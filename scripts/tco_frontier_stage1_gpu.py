@@ -1,5 +1,6 @@
 """Prospective five-room matched-update comparison and isolated score replay on the RTX 3080."""
 import argparse
+from functools import partial
 from pathlib import Path
 import random
 from unittest.mock import patch
@@ -71,7 +72,7 @@ def validate_results(job, attempt):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("register", "run", "score", "status", "archive"))
+    parser.add_argument("command", choices=("register", "run", "score", "score-low", "status", "archive"))
     parser.add_argument("--batch", choices=("pilot", "replicate"))
     parser.add_argument("--room", choices=ROOMS)
     args = parser.parse_args()
@@ -97,11 +98,15 @@ def main():
                 result = read(receipt)["status"] if receipt and receipt.exists() else "running" if found else "pending"
                 print(job["id"], result)
             return
-        if args.command == "score":
+        if args.command in ("score", "score-low"):
             if args.room or args.batch:
                 parser.error("Scoring snapshots include every registered case.")
+            scorer = scoring.launch
+            if args.command == "score-low":
+                from score_tco_frontier_low_cpu import launch_low_cpu
+                scorer = partial(launch_low_cpu, private=PRIVATE, prepared=PACKETS)
             with patch.multiple(scoring, MANIFEST=LEDGER, PRIVATE=PRIVATE, PUBLIC=PUBLIC/"stage1_gpu",
-                                STUDY=STUDY, PREP=PACKETS):
+                                STUDY=STUDY, PREP=PACKETS, launch=scorer):
                 scoring.release()
             return
         with host_lock():
