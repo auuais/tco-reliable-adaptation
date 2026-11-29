@@ -77,7 +77,7 @@ def container(stage, room, jobs):
                    cwd=ROOT, check=True, timeout=21600)
 
 
-def release(study, jobs, prior, require_all):
+def release(study, jobs, prior, require_all, publish_rooms=False):
     rows = []
     for j in jobs:
         f = PRIVATE / "scores" / (j["group"] + ".json")
@@ -116,6 +116,11 @@ def release(study, jobs, prior, require_all):
             arms["error_change_percent"] = {k:100*(arms[arm][k]/arms["Full10"][k]-1) for k in ERRORS}
             stats[readout] = arms
         rooms[dataset + "/" + room] = stats
+        if publish_rooms:
+            cases = [r for r in rows if (r["dataset"], r["room"]) == (dataset, room)]
+            seal(PUBLIC / "camera_components" / (cases[0]["dataset"]+"__"+room.replace("/","__")+".json"),
+                 dict(protocol_sha256=sha(MASTER), room=dataset+"/"+room, candidate=arm, statistics=stats,
+                      rows=cases, exposed=True, rental_usd=0))
     print(f"{len(rows)}/{len(jobs)} scored predictions. {len(rooms)} complete room comparisons.")
     for room, values in rooms.items():
         print(room, {k:tuple(round(v["error_change_percent"][m], 2) for m in ERRORS) for k,v in values.items()})
@@ -126,7 +131,7 @@ def release(study, jobs, prior, require_all):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("action", choices=("run", "status", "verify"))
+    p.add_argument("action", choices=("run", "status", "publish-rooms", "verify"))
     args = p.parse_args()
     protocol, jobs, prior = inventory()
     if args.action == "run":
@@ -135,4 +140,4 @@ if __name__ == "__main__":
             for stage in ("generate", "score"):
                 container(stage, slug, selected)
             release(protocol, selected, prior, False)
-    release(protocol, jobs, prior, args.action != "status")
+    release(protocol, jobs, prior, args.action in ("run","verify"), args.action in ("publish-rooms","run","verify"))
