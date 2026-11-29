@@ -6,6 +6,7 @@ import statistics
 import subprocess
 import sys
 import time
+from unittest.mock import patch
 
 from tco_final_ln_protocol import IMAGE,ROOT,seal,sha
 
@@ -18,7 +19,10 @@ def inside(folder):
     sys.path.insert(0,str(upstream))
     from tco_vggt_lora import TCO_VGGT_LoRA
     torch.set_num_threads(1)
-    with torch.device("meta"):
+    # The DINO constructor reads its small layer-wise drop-path schedule with
+    # .item(). Metadata-only matrices are sufficient for every parameter.
+    linear_schedule=torch.linspace
+    with torch.device("meta"),patch.object(torch,"linspace",lambda *a,**k:linear_schedule(*a,**{**k,"device":"cpu"})):
         model=TCO_VGGT_LoRA(enable_track=False).eval()
         model.point_head=None
         model.setup_lora_adapters(4,16,["qkv","proj","fc1","fc2"],0)
