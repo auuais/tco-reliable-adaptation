@@ -1,0 +1,57 @@
+{
+  "bf16_resident_bytes": 1208844288,
+  "checkpoint_fp32_bytes": 2417688576,
+  "checkpoint_sha256": "f164acf60724910d8fe1578bb499d800850c7bb0948db7555c413f9fbe60467e",
+  "checkpoint_tensor_count": 384,
+  "deterministic_signed_cases": [
+    {
+      "checkpoint_submatrix": "aggregator.frame_blocks.0.attn.qkv",
+      "negative_control": true,
+      "signed_comparisons": 26
+    },
+    {
+      "checkpoint_submatrix": "aggregator.frame_blocks.0.attn.proj",
+      "negative_control": true,
+      "signed_comparisons": 26
+    },
+    {
+      "checkpoint_submatrix": "aggregator.frame_blocks.0.mlp.fc1",
+      "negative_control": true,
+      "signed_comparisons": 26
+    },
+    {
+      "checkpoint_submatrix": "aggregator.frame_blocks.0.mlp.fc2",
+      "negative_control": true,
+      "signed_comparisons": 26
+    },
+    {
+      "checkpoint_submatrix": "aggregator.global_blocks.23.attn.qkv",
+      "negative_control": true,
+      "signed_comparisons": 26
+    },
+    {
+      "checkpoint_submatrix": "aggregator.global_blocks.23.attn.proj",
+      "negative_control": true,
+      "signed_comparisons": 26
+    },
+    {
+      "checkpoint_submatrix": "aggregator.global_blocks.23.mlp.fc1",
+      "negative_control": true,
+      "signed_comparisons": 26
+    },
+    {
+      "checkpoint_submatrix": "aggregator.global_blocks.23.mlp.fc2",
+      "negative_control": true,
+      "signed_comparisons": 26
+    }
+  ],
+  "device": "cpu",
+  "frozen_elements": 604422144,
+  "passed": true,
+  "peak_gpu_saving_measured": false,
+  "pinned_restore_verified": true,
+  "registration_sha256": "4265820105213da91f1e4340da691097130b6fd056616f560afd120fb89a5aff",
+  "resident_difference_gib": 1.125823974609375,
+  "torch": "2.6.0+cu124",
+  "wrong_precision_rejected": true
+}
