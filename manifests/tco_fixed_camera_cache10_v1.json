@@ -1,0 +1,2070 @@
+{
+  "archive": {
+    "cross_swaps": {
+      "office": {
+        "arms": [
+          "Narrow",
+          "Full10"
+        ],
+        "dataset": "7scenes",
+        "room": "office/seq-02",
+        "seeds": [
+          7,
+          77,
+          777
+        ]
+      },
+      "regression": "Largest adverse mean accuracy percentage from Cache10 native to supplied, among complete matched Cache10 and Full10 rooms; ties by dataset then room."
+    },
+    "expected_distinct_windows": 15,
+    "minimum_baseline_in_native_units": 1e-06,
+    "minimum_observable_pairs": 2,
+    "required_readouts": [
+      "native",
+      "rebuilt",
+      "supplied"
+    ],
+    "sources": [
+      {
+        "cohort": "development",
+        "expected_slots": 99,
+        "path": "results/tco_one_percent_v1/evidence.json",
+        "sha256": "b9739888e617167e4f835be93e049ec304ad4813451d3ed29a08a9ba1ae01a6e"
+      },
+      {
+        "cohort": "transfer",
+        "expected_slots": 216,
+        "path": "results/tco_one_percent_v1/confirmation_evidence.json",
+        "sha256": "c58b6cc09c96f92092da26d317ee63c1d35528ebfb57368d7c6fb681346fa414"
+      },
+      {
+        "cohort": "development",
+        "expected_slots": 45,
+        "path": "results/tco_two_track_v1/a_development_rows.json",
+        "sha256": "839131bf12bd927265e9390fe147e5dce698051dfeb4b9f31775eca8c52a6057"
+      },
+      {
+        "cohort": "development",
+        "expected_slots": 9,
+        "path": "results/tco_two_track_v1/a_alternative_rows.json",
+        "sha256": "cc896c6dfc8ea161cc63f24a168d49d20ce004d46b47a1759e5fb4580250038b"
+      },
+      {
+        "cohort": "stress",
+        "expected_slots": 18,
+        "path": "results/tco_two_track_v1/a_stress_hybrid_rows.json",
+        "sha256": "202b9683b49058ea9f752a1fef0963882dbc013c033d8a4075de83b971d4221a"
+      }
+    ]
+  },
+  "evaluation": {
+    "accuracy_ratio_limit": 1.01,
+    "alignment": "upstream_Umeyama_then_rigid_ICP_0.1m_then_nearest_neighbor",
+    "bootstrap": {
+      "draws": 10000,
+      "seed": 20261129,
+      "upper_quantile": 0.95
+    },
+    "candidates": [
+      "Cache10/supplied",
+      "Fixed10/supplied"
+    ],
+    "completeness_ratio_limit": 1.03,
+    "fresh_if_eligible": {
+      "dataset": "ARKitScenes Validation",
+      "seeds": [
+        7,
+        77,
+        777
+      ],
+      "selection": "deterministic sorted eligibility and exposure exclusion from handoff",
+      "visits": 6
+    },
+    "gate_cohorts": [
+      "development",
+      "stress"
+    ],
+    "gate_individual_room": "office/seq-02",
+    "max_attempts": 2,
+    "pairing": "ratio of matched seed medians; equal weighting across rooms",
+    "quality_references": [
+      "Full10/native",
+      "Full10/supplied"
+    ],
+    "rank_by": [
+      "mean room median development seconds",
+      "mean room median development peak",
+      "prefer Cache10/supplied for exact tie"
+    ],
+    "resource_targets": {
+      "peak_allocated_reduction": 0.2,
+      "speedup": 1.25
+    },
+    "retry_statuses": [
+      "timeout",
+      "interrupted",
+      "provisioning"
+    ],
+    "time_matched_control": "Full4 or Full5 with nearest mean development time; smaller step count wins a tie",
+    "time_ratio_exclusive_limit": 1,
+    "time_reference": "Full10/native",
+    "units": "mm",
+    "watchdog_seconds": 1200
+  },
+  "handoff": "docs/TCO_FIXED_CAMERA_CACHE10_SOL_HANDOFF.md",
+  "input_sources": {
+    "development": {
+      "path": "results/tco_two_track_v1/development_inputs.json",
+      "sha256": "b32cea2bd1d8b1baeea22d4b2b35fc9552d482f5614b0dd1f0c59f1b90dad0f6"
+    },
+    "stress": {
+      "path": "results/tco_two_track_v1/stress_inputs.json",
+      "sha256": "efa7d3610226425b103ac872da3593c41b793a0869abaec88b9fbea6d97e3f97"
+    }
+  },
+  "jobs": [
+    {
+      "arm": "Fixed10",
+      "batch": "engineering",
+      "cohort": "stress",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "eng_office_reference",
+      "input_file_sha256": "eb4a6304c58008c93ce47c1a0324c239b4f35315d182bf6e4a88388a4cd5fded",
+      "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+      "phase": "engineering",
+      "profile": "engineering",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "d2b74ead2939a1200682b7ccfb6e4c2ed62da52b4dea517b20f4bb5a0a9a5e81",
+      "reference_sha256": "06d96b488457568546ec992d39ce6da98836d2f30988b8f89120666378033d7c",
+      "reuse_prefix": false,
+      "room": "office/seq-02",
+      "seed": 7,
+      "skip_camera_head": false,
+      "slug": "office__seq-02",
+      "steps": 2
+    },
+    {
+      "arm": "Fixed10",
+      "batch": "engineering",
+      "cohort": "stress",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "eng_office_cache",
+      "input_file_sha256": "eb4a6304c58008c93ce47c1a0324c239b4f35315d182bf6e4a88388a4cd5fded",
+      "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+      "phase": "engineering",
+      "profile": "engineering",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "d2b74ead2939a1200682b7ccfb6e4c2ed62da52b4dea517b20f4bb5a0a9a5e81",
+      "reference_sha256": "06d96b488457568546ec992d39ce6da98836d2f30988b8f89120666378033d7c",
+      "reuse_prefix": true,
+      "room": "office/seq-02",
+      "seed": 7,
+      "skip_camera_head": false,
+      "slug": "office__seq-02",
+      "steps": 2
+    },
+    {
+      "arm": "Fixed10",
+      "batch": "engineering",
+      "cohort": "stress",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "eng_office_deployment",
+      "input_file_sha256": "eb4a6304c58008c93ce47c1a0324c239b4f35315d182bf6e4a88388a4cd5fded",
+      "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+      "phase": "engineering",
+      "profile": "engineering",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "d2b74ead2939a1200682b7ccfb6e4c2ed62da52b4dea517b20f4bb5a0a9a5e81",
+      "reference_sha256": "06d96b488457568546ec992d39ce6da98836d2f30988b8f89120666378033d7c",
+      "reuse_prefix": true,
+      "room": "office/seq-02",
+      "seed": 7,
+      "skip_camera_head": true,
+      "slug": "office__seq-02",
+      "steps": 2
+    },
+    {
+      "arm": "Fixed10",
+      "batch": "pilot",
+      "cohort": "stress",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "office__seq-02_7_Fixed10",
+      "input_file_sha256": "eb4a6304c58008c93ce47c1a0324c239b4f35315d182bf6e4a88388a4cd5fded",
+      "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "d2b74ead2939a1200682b7ccfb6e4c2ed62da52b4dea517b20f4bb5a0a9a5e81",
+      "reference_sha256": "06d96b488457568546ec992d39ce6da98836d2f30988b8f89120666378033d7c",
+      "room": "office/seq-02",
+      "seed": 7,
+      "slug": "office__seq-02",
+      "steps": 10
+    },
+    {
+      "arm": "Cache10",
+      "batch": "pilot",
+      "cohort": "stress",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "office__seq-02_7_Cache10",
+      "input_file_sha256": "eb4a6304c58008c93ce47c1a0324c239b4f35315d182bf6e4a88388a4cd5fded",
+      "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "d2b74ead2939a1200682b7ccfb6e4c2ed62da52b4dea517b20f4bb5a0a9a5e81",
+      "reference_sha256": "06d96b488457568546ec992d39ce6da98836d2f30988b8f89120666378033d7c",
+      "room": "office/seq-02",
+      "seed": 7,
+      "slug": "office__seq-02",
+      "steps": 10
+    },
+    {
+      "arm": "Full4",
+      "batch": "pilot",
+      "cohort": "stress",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "office__seq-02_7_Full4",
+      "input_file_sha256": "eb4a6304c58008c93ce47c1a0324c239b4f35315d182bf6e4a88388a4cd5fded",
+      "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "d2b74ead2939a1200682b7ccfb6e4c2ed62da52b4dea517b20f4bb5a0a9a5e81",
+      "reference_sha256": "06d96b488457568546ec992d39ce6da98836d2f30988b8f89120666378033d7c",
+      "room": "office/seq-02",
+      "seed": 7,
+      "slug": "office__seq-02",
+      "steps": 4
+    },
+    {
+      "arm": "Full10",
+      "batch": "pilot",
+      "cohort": "stress",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "office__seq-02_7_Full10",
+      "input_file_sha256": "eb4a6304c58008c93ce47c1a0324c239b4f35315d182bf6e4a88388a4cd5fded",
+      "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "d2b74ead2939a1200682b7ccfb6e4c2ed62da52b4dea517b20f4bb5a0a9a5e81",
+      "reference_sha256": "06d96b488457568546ec992d39ce6da98836d2f30988b8f89120666378033d7c",
+      "room": "office/seq-02",
+      "seed": 7,
+      "slug": "office__seq-02",
+      "steps": 10
+    },
+    {
+      "arm": "Full5",
+      "batch": "pilot",
+      "cohort": "stress",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "office__seq-02_7_Full5",
+      "input_file_sha256": "eb4a6304c58008c93ce47c1a0324c239b4f35315d182bf6e4a88388a4cd5fded",
+      "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "d2b74ead2939a1200682b7ccfb6e4c2ed62da52b4dea517b20f4bb5a0a9a5e81",
+      "reference_sha256": "06d96b488457568546ec992d39ce6da98836d2f30988b8f89120666378033d7c",
+      "room": "office/seq-02",
+      "seed": 7,
+      "slug": "office__seq-02",
+      "steps": 5
+    },
+    {
+      "arm": "ZERO",
+      "batch": "pilot",
+      "cohort": "stress",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "office__seq-02_7_ZERO",
+      "input_file_sha256": "eb4a6304c58008c93ce47c1a0324c239b4f35315d182bf6e4a88388a4cd5fded",
+      "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "d2b74ead2939a1200682b7ccfb6e4c2ed62da52b4dea517b20f4bb5a0a9a5e81",
+      "reference_sha256": "06d96b488457568546ec992d39ce6da98836d2f30988b8f89120666378033d7c",
+      "room": "office/seq-02",
+      "seed": 7,
+      "slug": "office__seq-02",
+      "steps": 0
+    },
+    {
+      "arm": "Fixed10",
+      "batch": "pilot",
+      "cohort": "development",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "chess__seq-03_42_Fixed10",
+      "input_file_sha256": "b9fbb64088abc80a05559f31d7b48d06fd279e47be4986ddc348198ca80e234a",
+      "input_sha256": "b3e20cd11ae3ce16f119f2b8ef81dd54ce23bea6e80e584cd833811a72b9bcf2",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "85c40690206762f60a3c25e7f87e366ddacdb2215c94f3ad5381d36c4671dd0e",
+      "reference_sha256": "8efdc6bd1ce9dc112fdece2512e8d5dfffeb42c14522866ee0017219b7747629",
+      "room": "chess/seq-03",
+      "seed": 42,
+      "slug": "chess__seq-03",
+      "steps": 10
+    },
+    {
+      "arm": "ZERO",
+      "batch": "pilot",
+      "cohort": "development",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "chess__seq-03_42_ZERO",
+      "input_file_sha256": "b9fbb64088abc80a05559f31d7b48d06fd279e47be4986ddc348198ca80e234a",
+      "input_sha256": "b3e20cd11ae3ce16f119f2b8ef81dd54ce23bea6e80e584cd833811a72b9bcf2",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "85c40690206762f60a3c25e7f87e366ddacdb2215c94f3ad5381d36c4671dd0e",
+      "reference_sha256": "8efdc6bd1ce9dc112fdece2512e8d5dfffeb42c14522866ee0017219b7747629",
+      "room": "chess/seq-03",
+      "seed": 42,
+      "slug": "chess__seq-03",
+      "steps": 0
+    },
+    {
+      "arm": "Full5",
+      "batch": "pilot",
+      "cohort": "development",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "chess__seq-03_42_Full5",
+      "input_file_sha256": "b9fbb64088abc80a05559f31d7b48d06fd279e47be4986ddc348198ca80e234a",
+      "input_sha256": "b3e20cd11ae3ce16f119f2b8ef81dd54ce23bea6e80e584cd833811a72b9bcf2",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "85c40690206762f60a3c25e7f87e366ddacdb2215c94f3ad5381d36c4671dd0e",
+      "reference_sha256": "8efdc6bd1ce9dc112fdece2512e8d5dfffeb42c14522866ee0017219b7747629",
+      "room": "chess/seq-03",
+      "seed": 42,
+      "slug": "chess__seq-03",
+      "steps": 5
+    },
+    {
+      "arm": "Full4",
+      "batch": "pilot",
+      "cohort": "development",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "chess__seq-03_42_Full4",
+      "input_file_sha256": "b9fbb64088abc80a05559f31d7b48d06fd279e47be4986ddc348198ca80e234a",
+      "input_sha256": "b3e20cd11ae3ce16f119f2b8ef81dd54ce23bea6e80e584cd833811a72b9bcf2",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "85c40690206762f60a3c25e7f87e366ddacdb2215c94f3ad5381d36c4671dd0e",
+      "reference_sha256": "8efdc6bd1ce9dc112fdece2512e8d5dfffeb42c14522866ee0017219b7747629",
+      "room": "chess/seq-03",
+      "seed": 42,
+      "slug": "chess__seq-03",
+      "steps": 4
+    },
+    {
+      "arm": "Full10",
+      "batch": "pilot",
+      "cohort": "development",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "chess__seq-03_42_Full10",
+      "input_file_sha256": "b9fbb64088abc80a05559f31d7b48d06fd279e47be4986ddc348198ca80e234a",
+      "input_sha256": "b3e20cd11ae3ce16f119f2b8ef81dd54ce23bea6e80e584cd833811a72b9bcf2",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "85c40690206762f60a3c25e7f87e366ddacdb2215c94f3ad5381d36c4671dd0e",
+      "reference_sha256": "8efdc6bd1ce9dc112fdece2512e8d5dfffeb42c14522866ee0017219b7747629",
+      "room": "chess/seq-03",
+      "seed": 42,
+      "slug": "chess__seq-03",
+      "steps": 10
+    },
+    {
+      "arm": "Cache10",
+      "batch": "pilot",
+      "cohort": "development",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "chess__seq-03_42_Cache10",
+      "input_file_sha256": "b9fbb64088abc80a05559f31d7b48d06fd279e47be4986ddc348198ca80e234a",
+      "input_sha256": "b3e20cd11ae3ce16f119f2b8ef81dd54ce23bea6e80e584cd833811a72b9bcf2",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "85c40690206762f60a3c25e7f87e366ddacdb2215c94f3ad5381d36c4671dd0e",
+      "reference_sha256": "8efdc6bd1ce9dc112fdece2512e8d5dfffeb42c14522866ee0017219b7747629",
+      "room": "chess/seq-03",
+      "seed": 42,
+      "slug": "chess__seq-03",
+      "steps": 10
+    },
+    {
+      "arm": "Cache10",
+      "batch": "matrix",
+      "cohort": "development",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "heads__seq-01_42_Cache10",
+      "input_file_sha256": "8b888d738fe61ccd69e1accbf4bb3e4348f85016a6fb4e4973d478e4fd89b190",
+      "input_sha256": "5d5eebc36f9f41007f8ff929f515788a2de5310d2d5c5f6dc0fbdd9f245c5f59",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "8f291956c726b40471efe9fad752bbc2534f657eb75ed06bf85a61fe735b6c2b",
+      "reference_sha256": "1a7fe85c5377c154666faf712689ab6c70dbe1e9323bb5b6f0db3aacefc794e9",
+      "room": "heads/seq-01",
+      "seed": 42,
+      "slug": "heads__seq-01",
+      "steps": 10
+    },
+    {
+      "arm": "Full4",
+      "batch": "matrix",
+      "cohort": "development",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "heads__seq-01_42_Full4",
+      "input_file_sha256": "8b888d738fe61ccd69e1accbf4bb3e4348f85016a6fb4e4973d478e4fd89b190",
+      "input_sha256": "5d5eebc36f9f41007f8ff929f515788a2de5310d2d5c5f6dc0fbdd9f245c5f59",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "8f291956c726b40471efe9fad752bbc2534f657eb75ed06bf85a61fe735b6c2b",
+      "reference_sha256": "1a7fe85c5377c154666faf712689ab6c70dbe1e9323bb5b6f0db3aacefc794e9",
+      "room": "heads/seq-01",
+      "seed": 42,
+      "slug": "heads__seq-01",
+      "steps": 4
+    },
+    {
+      "arm": "Full5",
+      "batch": "matrix",
+      "cohort": "development",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "heads__seq-01_42_Full5",
+      "input_file_sha256": "8b888d738fe61ccd69e1accbf4bb3e4348f85016a6fb4e4973d478e4fd89b190",
+      "input_sha256": "5d5eebc36f9f41007f8ff929f515788a2de5310d2d5c5f6dc0fbdd9f245c5f59",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "8f291956c726b40471efe9fad752bbc2534f657eb75ed06bf85a61fe735b6c2b",
+      "reference_sha256": "1a7fe85c5377c154666faf712689ab6c70dbe1e9323bb5b6f0db3aacefc794e9",
+      "room": "heads/seq-01",
+      "seed": 42,
+      "slug": "heads__seq-01",
+      "steps": 5
+    },
+    {
+      "arm": "Fixed10",
+      "batch": "matrix",
+      "cohort": "development",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "heads__seq-01_42_Fixed10",
+      "input_file_sha256": "8b888d738fe61ccd69e1accbf4bb3e4348f85016a6fb4e4973d478e4fd89b190",
+      "input_sha256": "5d5eebc36f9f41007f8ff929f515788a2de5310d2d5c5f6dc0fbdd9f245c5f59",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "8f291956c726b40471efe9fad752bbc2534f657eb75ed06bf85a61fe735b6c2b",
+      "reference_sha256": "1a7fe85c5377c154666faf712689ab6c70dbe1e9323bb5b6f0db3aacefc794e9",
+      "room": "heads/seq-01",
+      "seed": 42,
+      "slug": "heads__seq-01",
+      "steps": 10
+    },
+    {
+      "arm": "ZERO",
+      "batch": "matrix",
+      "cohort": "development",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "heads__seq-01_42_ZERO",
+      "input_file_sha256": "8b888d738fe61ccd69e1accbf4bb3e4348f85016a6fb4e4973d478e4fd89b190",
+      "input_sha256": "5d5eebc36f9f41007f8ff929f515788a2de5310d2d5c5f6dc0fbdd9f245c5f59",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "8f291956c726b40471efe9fad752bbc2534f657eb75ed06bf85a61fe735b6c2b",
+      "reference_sha256": "1a7fe85c5377c154666faf712689ab6c70dbe1e9323bb5b6f0db3aacefc794e9",
+      "room": "heads/seq-01",
+      "seed": 42,
+      "slug": "heads__seq-01",
+      "steps": 0
+    },
+    {
+      "arm": "Full10",
+      "batch": "matrix",
+      "cohort": "development",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "heads__seq-01_42_Full10",
+      "input_file_sha256": "8b888d738fe61ccd69e1accbf4bb3e4348f85016a6fb4e4973d478e4fd89b190",
+      "input_sha256": "5d5eebc36f9f41007f8ff929f515788a2de5310d2d5c5f6dc0fbdd9f245c5f59",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "8f291956c726b40471efe9fad752bbc2534f657eb75ed06bf85a61fe735b6c2b",
+      "reference_sha256": "1a7fe85c5377c154666faf712689ab6c70dbe1e9323bb5b6f0db3aacefc794e9",
+      "room": "heads/seq-01",
+      "seed": 42,
+      "slug": "heads__seq-01",
+      "steps": 10
+    },
+    {
+      "arm": "Full10",
+      "batch": "matrix",
+      "cohort": "development",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "heads__seq-01_43_Full10",
+      "input_file_sha256": "8b888d738fe61ccd69e1accbf4bb3e4348f85016a6fb4e4973d478e4fd89b190",
+      "input_sha256": "5d5eebc36f9f41007f8ff929f515788a2de5310d2d5c5f6dc0fbdd9f245c5f59",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "8f291956c726b40471efe9fad752bbc2534f657eb75ed06bf85a61fe735b6c2b",
+      "reference_sha256": "1a7fe85c5377c154666faf712689ab6c70dbe1e9323bb5b6f0db3aacefc794e9",
+      "room": "heads/seq-01",
+      "seed": 43,
+      "slug": "heads__seq-01",
+      "steps": 10
+    },
+    {
+      "arm": "Fixed10",
+      "batch": "matrix",
+      "cohort": "development",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "heads__seq-01_43_Fixed10",
+      "input_file_sha256": "8b888d738fe61ccd69e1accbf4bb3e4348f85016a6fb4e4973d478e4fd89b190",
+      "input_sha256": "5d5eebc36f9f41007f8ff929f515788a2de5310d2d5c5f6dc0fbdd9f245c5f59",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "8f291956c726b40471efe9fad752bbc2534f657eb75ed06bf85a61fe735b6c2b",
+      "reference_sha256": "1a7fe85c5377c154666faf712689ab6c70dbe1e9323bb5b6f0db3aacefc794e9",
+      "room": "heads/seq-01",
+      "seed": 43,
+      "slug": "heads__seq-01",
+      "steps": 10
+    },
+    {
+      "arm": "Cache10",
+      "batch": "matrix",
+      "cohort": "development",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "heads__seq-01_43_Cache10",
+      "input_file_sha256": "8b888d738fe61ccd69e1accbf4bb3e4348f85016a6fb4e4973d478e4fd89b190",
+      "input_sha256": "5d5eebc36f9f41007f8ff929f515788a2de5310d2d5c5f6dc0fbdd9f245c5f59",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "8f291956c726b40471efe9fad752bbc2534f657eb75ed06bf85a61fe735b6c2b",
+      "reference_sha256": "1a7fe85c5377c154666faf712689ab6c70dbe1e9323bb5b6f0db3aacefc794e9",
+      "room": "heads/seq-01",
+      "seed": 43,
+      "slug": "heads__seq-01",
+      "steps": 10
+    },
+    {
+      "arm": "Cache10",
+      "batch": "matrix",
+      "cohort": "development",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "heads__seq-01_44_Cache10",
+      "input_file_sha256": "8b888d738fe61ccd69e1accbf4bb3e4348f85016a6fb4e4973d478e4fd89b190",
+      "input_sha256": "5d5eebc36f9f41007f8ff929f515788a2de5310d2d5c5f6dc0fbdd9f245c5f59",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "8f291956c726b40471efe9fad752bbc2534f657eb75ed06bf85a61fe735b6c2b",
+      "reference_sha256": "1a7fe85c5377c154666faf712689ab6c70dbe1e9323bb5b6f0db3aacefc794e9",
+      "room": "heads/seq-01",
+      "seed": 44,
+      "slug": "heads__seq-01",
+      "steps": 10
+    },
+    {
+      "arm": "Full10",
+      "batch": "matrix",
+      "cohort": "development",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "heads__seq-01_44_Full10",
+      "input_file_sha256": "8b888d738fe61ccd69e1accbf4bb3e4348f85016a6fb4e4973d478e4fd89b190",
+      "input_sha256": "5d5eebc36f9f41007f8ff929f515788a2de5310d2d5c5f6dc0fbdd9f245c5f59",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "8f291956c726b40471efe9fad752bbc2534f657eb75ed06bf85a61fe735b6c2b",
+      "reference_sha256": "1a7fe85c5377c154666faf712689ab6c70dbe1e9323bb5b6f0db3aacefc794e9",
+      "room": "heads/seq-01",
+      "seed": 44,
+      "slug": "heads__seq-01",
+      "steps": 10
+    },
+    {
+      "arm": "Fixed10",
+      "batch": "matrix",
+      "cohort": "development",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "heads__seq-01_44_Fixed10",
+      "input_file_sha256": "8b888d738fe61ccd69e1accbf4bb3e4348f85016a6fb4e4973d478e4fd89b190",
+      "input_sha256": "5d5eebc36f9f41007f8ff929f515788a2de5310d2d5c5f6dc0fbdd9f245c5f59",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "8f291956c726b40471efe9fad752bbc2534f657eb75ed06bf85a61fe735b6c2b",
+      "reference_sha256": "1a7fe85c5377c154666faf712689ab6c70dbe1e9323bb5b6f0db3aacefc794e9",
+      "room": "heads/seq-01",
+      "seed": 44,
+      "slug": "heads__seq-01",
+      "steps": 10
+    },
+    {
+      "arm": "Cache10",
+      "batch": "matrix",
+      "cohort": "development",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "chess__seq-03_43_Cache10",
+      "input_file_sha256": "b9fbb64088abc80a05559f31d7b48d06fd279e47be4986ddc348198ca80e234a",
+      "input_sha256": "b3e20cd11ae3ce16f119f2b8ef81dd54ce23bea6e80e584cd833811a72b9bcf2",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "85c40690206762f60a3c25e7f87e366ddacdb2215c94f3ad5381d36c4671dd0e",
+      "reference_sha256": "8efdc6bd1ce9dc112fdece2512e8d5dfffeb42c14522866ee0017219b7747629",
+      "room": "chess/seq-03",
+      "seed": 43,
+      "slug": "chess__seq-03",
+      "steps": 10
+    },
+    {
+      "arm": "Fixed10",
+      "batch": "matrix",
+      "cohort": "development",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "chess__seq-03_43_Fixed10",
+      "input_file_sha256": "b9fbb64088abc80a05559f31d7b48d06fd279e47be4986ddc348198ca80e234a",
+      "input_sha256": "b3e20cd11ae3ce16f119f2b8ef81dd54ce23bea6e80e584cd833811a72b9bcf2",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "85c40690206762f60a3c25e7f87e366ddacdb2215c94f3ad5381d36c4671dd0e",
+      "reference_sha256": "8efdc6bd1ce9dc112fdece2512e8d5dfffeb42c14522866ee0017219b7747629",
+      "room": "chess/seq-03",
+      "seed": 43,
+      "slug": "chess__seq-03",
+      "steps": 10
+    },
+    {
+      "arm": "Full10",
+      "batch": "matrix",
+      "cohort": "development",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "chess__seq-03_43_Full10",
+      "input_file_sha256": "b9fbb64088abc80a05559f31d7b48d06fd279e47be4986ddc348198ca80e234a",
+      "input_sha256": "b3e20cd11ae3ce16f119f2b8ef81dd54ce23bea6e80e584cd833811a72b9bcf2",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "85c40690206762f60a3c25e7f87e366ddacdb2215c94f3ad5381d36c4671dd0e",
+      "reference_sha256": "8efdc6bd1ce9dc112fdece2512e8d5dfffeb42c14522866ee0017219b7747629",
+      "room": "chess/seq-03",
+      "seed": 43,
+      "slug": "chess__seq-03",
+      "steps": 10
+    },
+    {
+      "arm": "Fixed10",
+      "batch": "matrix",
+      "cohort": "development",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "chess__seq-03_44_Fixed10",
+      "input_file_sha256": "b9fbb64088abc80a05559f31d7b48d06fd279e47be4986ddc348198ca80e234a",
+      "input_sha256": "b3e20cd11ae3ce16f119f2b8ef81dd54ce23bea6e80e584cd833811a72b9bcf2",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "85c40690206762f60a3c25e7f87e366ddacdb2215c94f3ad5381d36c4671dd0e",
+      "reference_sha256": "8efdc6bd1ce9dc112fdece2512e8d5dfffeb42c14522866ee0017219b7747629",
+      "room": "chess/seq-03",
+      "seed": 44,
+      "slug": "chess__seq-03",
+      "steps": 10
+    },
+    {
+      "arm": "Full10",
+      "batch": "matrix",
+      "cohort": "development",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "chess__seq-03_44_Full10",
+      "input_file_sha256": "b9fbb64088abc80a05559f31d7b48d06fd279e47be4986ddc348198ca80e234a",
+      "input_sha256": "b3e20cd11ae3ce16f119f2b8ef81dd54ce23bea6e80e584cd833811a72b9bcf2",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "85c40690206762f60a3c25e7f87e366ddacdb2215c94f3ad5381d36c4671dd0e",
+      "reference_sha256": "8efdc6bd1ce9dc112fdece2512e8d5dfffeb42c14522866ee0017219b7747629",
+      "room": "chess/seq-03",
+      "seed": 44,
+      "slug": "chess__seq-03",
+      "steps": 10
+    },
+    {
+      "arm": "Cache10",
+      "batch": "matrix",
+      "cohort": "development",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "chess__seq-03_44_Cache10",
+      "input_file_sha256": "b9fbb64088abc80a05559f31d7b48d06fd279e47be4986ddc348198ca80e234a",
+      "input_sha256": "b3e20cd11ae3ce16f119f2b8ef81dd54ce23bea6e80e584cd833811a72b9bcf2",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "85c40690206762f60a3c25e7f87e366ddacdb2215c94f3ad5381d36c4671dd0e",
+      "reference_sha256": "8efdc6bd1ce9dc112fdece2512e8d5dfffeb42c14522866ee0017219b7747629",
+      "room": "chess/seq-03",
+      "seed": 44,
+      "slug": "chess__seq-03",
+      "steps": 10
+    },
+    {
+      "arm": "Cache10",
+      "batch": "matrix",
+      "cohort": "development",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "fire__seq-03_42_Cache10",
+      "input_file_sha256": "0d2422e8cc677f0d5e1ab12d73a4a4a261d29a36341f92afd4fea7567efddd8d",
+      "input_sha256": "60846479353bbf98f84bce5974e21f2f2cfdfb1ad05cb8478ed1f4141c3da88f",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "d97c78ef012b92bb7aa415b0e6398b6e45512524b2b234ca3454b76b85f276b4",
+      "reference_sha256": "c9b28f19dd0fa1c725c7d7c4b8cc9e76dbe330912c8359808d74e6d04f3858ec",
+      "room": "fire/seq-03",
+      "seed": 42,
+      "slug": "fire__seq-03",
+      "steps": 10
+    },
+    {
+      "arm": "Full4",
+      "batch": "matrix",
+      "cohort": "development",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "fire__seq-03_42_Full4",
+      "input_file_sha256": "0d2422e8cc677f0d5e1ab12d73a4a4a261d29a36341f92afd4fea7567efddd8d",
+      "input_sha256": "60846479353bbf98f84bce5974e21f2f2cfdfb1ad05cb8478ed1f4141c3da88f",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "d97c78ef012b92bb7aa415b0e6398b6e45512524b2b234ca3454b76b85f276b4",
+      "reference_sha256": "c9b28f19dd0fa1c725c7d7c4b8cc9e76dbe330912c8359808d74e6d04f3858ec",
+      "room": "fire/seq-03",
+      "seed": 42,
+      "slug": "fire__seq-03",
+      "steps": 4
+    },
+    {
+      "arm": "Fixed10",
+      "batch": "matrix",
+      "cohort": "development",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "fire__seq-03_42_Fixed10",
+      "input_file_sha256": "0d2422e8cc677f0d5e1ab12d73a4a4a261d29a36341f92afd4fea7567efddd8d",
+      "input_sha256": "60846479353bbf98f84bce5974e21f2f2cfdfb1ad05cb8478ed1f4141c3da88f",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "d97c78ef012b92bb7aa415b0e6398b6e45512524b2b234ca3454b76b85f276b4",
+      "reference_sha256": "c9b28f19dd0fa1c725c7d7c4b8cc9e76dbe330912c8359808d74e6d04f3858ec",
+      "room": "fire/seq-03",
+      "seed": 42,
+      "slug": "fire__seq-03",
+      "steps": 10
+    },
+    {
+      "arm": "Full10",
+      "batch": "matrix",
+      "cohort": "development",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "fire__seq-03_42_Full10",
+      "input_file_sha256": "0d2422e8cc677f0d5e1ab12d73a4a4a261d29a36341f92afd4fea7567efddd8d",
+      "input_sha256": "60846479353bbf98f84bce5974e21f2f2cfdfb1ad05cb8478ed1f4141c3da88f",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "d97c78ef012b92bb7aa415b0e6398b6e45512524b2b234ca3454b76b85f276b4",
+      "reference_sha256": "c9b28f19dd0fa1c725c7d7c4b8cc9e76dbe330912c8359808d74e6d04f3858ec",
+      "room": "fire/seq-03",
+      "seed": 42,
+      "slug": "fire__seq-03",
+      "steps": 10
+    },
+    {
+      "arm": "ZERO",
+      "batch": "matrix",
+      "cohort": "development",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "fire__seq-03_42_ZERO",
+      "input_file_sha256": "0d2422e8cc677f0d5e1ab12d73a4a4a261d29a36341f92afd4fea7567efddd8d",
+      "input_sha256": "60846479353bbf98f84bce5974e21f2f2cfdfb1ad05cb8478ed1f4141c3da88f",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "d97c78ef012b92bb7aa415b0e6398b6e45512524b2b234ca3454b76b85f276b4",
+      "reference_sha256": "c9b28f19dd0fa1c725c7d7c4b8cc9e76dbe330912c8359808d74e6d04f3858ec",
+      "room": "fire/seq-03",
+      "seed": 42,
+      "slug": "fire__seq-03",
+      "steps": 0
+    },
+    {
+      "arm": "Full5",
+      "batch": "matrix",
+      "cohort": "development",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "fire__seq-03_42_Full5",
+      "input_file_sha256": "0d2422e8cc677f0d5e1ab12d73a4a4a261d29a36341f92afd4fea7567efddd8d",
+      "input_sha256": "60846479353bbf98f84bce5974e21f2f2cfdfb1ad05cb8478ed1f4141c3da88f",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "d97c78ef012b92bb7aa415b0e6398b6e45512524b2b234ca3454b76b85f276b4",
+      "reference_sha256": "c9b28f19dd0fa1c725c7d7c4b8cc9e76dbe330912c8359808d74e6d04f3858ec",
+      "room": "fire/seq-03",
+      "seed": 42,
+      "slug": "fire__seq-03",
+      "steps": 5
+    },
+    {
+      "arm": "Fixed10",
+      "batch": "matrix",
+      "cohort": "development",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "fire__seq-03_43_Fixed10",
+      "input_file_sha256": "0d2422e8cc677f0d5e1ab12d73a4a4a261d29a36341f92afd4fea7567efddd8d",
+      "input_sha256": "60846479353bbf98f84bce5974e21f2f2cfdfb1ad05cb8478ed1f4141c3da88f",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "d97c78ef012b92bb7aa415b0e6398b6e45512524b2b234ca3454b76b85f276b4",
+      "reference_sha256": "c9b28f19dd0fa1c725c7d7c4b8cc9e76dbe330912c8359808d74e6d04f3858ec",
+      "room": "fire/seq-03",
+      "seed": 43,
+      "slug": "fire__seq-03",
+      "steps": 10
+    },
+    {
+      "arm": "Cache10",
+      "batch": "matrix",
+      "cohort": "development",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "fire__seq-03_43_Cache10",
+      "input_file_sha256": "0d2422e8cc677f0d5e1ab12d73a4a4a261d29a36341f92afd4fea7567efddd8d",
+      "input_sha256": "60846479353bbf98f84bce5974e21f2f2cfdfb1ad05cb8478ed1f4141c3da88f",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "d97c78ef012b92bb7aa415b0e6398b6e45512524b2b234ca3454b76b85f276b4",
+      "reference_sha256": "c9b28f19dd0fa1c725c7d7c4b8cc9e76dbe330912c8359808d74e6d04f3858ec",
+      "room": "fire/seq-03",
+      "seed": 43,
+      "slug": "fire__seq-03",
+      "steps": 10
+    },
+    {
+      "arm": "Full10",
+      "batch": "matrix",
+      "cohort": "development",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "fire__seq-03_43_Full10",
+      "input_file_sha256": "0d2422e8cc677f0d5e1ab12d73a4a4a261d29a36341f92afd4fea7567efddd8d",
+      "input_sha256": "60846479353bbf98f84bce5974e21f2f2cfdfb1ad05cb8478ed1f4141c3da88f",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "d97c78ef012b92bb7aa415b0e6398b6e45512524b2b234ca3454b76b85f276b4",
+      "reference_sha256": "c9b28f19dd0fa1c725c7d7c4b8cc9e76dbe330912c8359808d74e6d04f3858ec",
+      "room": "fire/seq-03",
+      "seed": 43,
+      "slug": "fire__seq-03",
+      "steps": 10
+    },
+    {
+      "arm": "Cache10",
+      "batch": "matrix",
+      "cohort": "development",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "fire__seq-03_44_Cache10",
+      "input_file_sha256": "0d2422e8cc677f0d5e1ab12d73a4a4a261d29a36341f92afd4fea7567efddd8d",
+      "input_sha256": "60846479353bbf98f84bce5974e21f2f2cfdfb1ad05cb8478ed1f4141c3da88f",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "d97c78ef012b92bb7aa415b0e6398b6e45512524b2b234ca3454b76b85f276b4",
+      "reference_sha256": "c9b28f19dd0fa1c725c7d7c4b8cc9e76dbe330912c8359808d74e6d04f3858ec",
+      "room": "fire/seq-03",
+      "seed": 44,
+      "slug": "fire__seq-03",
+      "steps": 10
+    },
+    {
+      "arm": "Fixed10",
+      "batch": "matrix",
+      "cohort": "development",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "fire__seq-03_44_Fixed10",
+      "input_file_sha256": "0d2422e8cc677f0d5e1ab12d73a4a4a261d29a36341f92afd4fea7567efddd8d",
+      "input_sha256": "60846479353bbf98f84bce5974e21f2f2cfdfb1ad05cb8478ed1f4141c3da88f",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "d97c78ef012b92bb7aa415b0e6398b6e45512524b2b234ca3454b76b85f276b4",
+      "reference_sha256": "c9b28f19dd0fa1c725c7d7c4b8cc9e76dbe330912c8359808d74e6d04f3858ec",
+      "room": "fire/seq-03",
+      "seed": 44,
+      "slug": "fire__seq-03",
+      "steps": 10
+    },
+    {
+      "arm": "Full10",
+      "batch": "matrix",
+      "cohort": "development",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "fire__seq-03_44_Full10",
+      "input_file_sha256": "0d2422e8cc677f0d5e1ab12d73a4a4a261d29a36341f92afd4fea7567efddd8d",
+      "input_sha256": "60846479353bbf98f84bce5974e21f2f2cfdfb1ad05cb8478ed1f4141c3da88f",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "d97c78ef012b92bb7aa415b0e6398b6e45512524b2b234ca3454b76b85f276b4",
+      "reference_sha256": "c9b28f19dd0fa1c725c7d7c4b8cc9e76dbe330912c8359808d74e6d04f3858ec",
+      "room": "fire/seq-03",
+      "seed": 44,
+      "slug": "fire__seq-03",
+      "steps": 10
+    },
+    {
+      "arm": "Cache10",
+      "batch": "matrix",
+      "cohort": "stress",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "office__seq-02_77_Cache10",
+      "input_file_sha256": "eb4a6304c58008c93ce47c1a0324c239b4f35315d182bf6e4a88388a4cd5fded",
+      "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "d2b74ead2939a1200682b7ccfb6e4c2ed62da52b4dea517b20f4bb5a0a9a5e81",
+      "reference_sha256": "06d96b488457568546ec992d39ce6da98836d2f30988b8f89120666378033d7c",
+      "room": "office/seq-02",
+      "seed": 77,
+      "slug": "office__seq-02",
+      "steps": 10
+    },
+    {
+      "arm": "Full10",
+      "batch": "matrix",
+      "cohort": "stress",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "office__seq-02_77_Full10",
+      "input_file_sha256": "eb4a6304c58008c93ce47c1a0324c239b4f35315d182bf6e4a88388a4cd5fded",
+      "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "d2b74ead2939a1200682b7ccfb6e4c2ed62da52b4dea517b20f4bb5a0a9a5e81",
+      "reference_sha256": "06d96b488457568546ec992d39ce6da98836d2f30988b8f89120666378033d7c",
+      "room": "office/seq-02",
+      "seed": 77,
+      "slug": "office__seq-02",
+      "steps": 10
+    },
+    {
+      "arm": "Fixed10",
+      "batch": "matrix",
+      "cohort": "stress",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "office__seq-02_77_Fixed10",
+      "input_file_sha256": "eb4a6304c58008c93ce47c1a0324c239b4f35315d182bf6e4a88388a4cd5fded",
+      "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "d2b74ead2939a1200682b7ccfb6e4c2ed62da52b4dea517b20f4bb5a0a9a5e81",
+      "reference_sha256": "06d96b488457568546ec992d39ce6da98836d2f30988b8f89120666378033d7c",
+      "room": "office/seq-02",
+      "seed": 77,
+      "slug": "office__seq-02",
+      "steps": 10
+    },
+    {
+      "arm": "Full10",
+      "batch": "matrix",
+      "cohort": "stress",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "office__seq-02_777_Full10",
+      "input_file_sha256": "eb4a6304c58008c93ce47c1a0324c239b4f35315d182bf6e4a88388a4cd5fded",
+      "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "d2b74ead2939a1200682b7ccfb6e4c2ed62da52b4dea517b20f4bb5a0a9a5e81",
+      "reference_sha256": "06d96b488457568546ec992d39ce6da98836d2f30988b8f89120666378033d7c",
+      "room": "office/seq-02",
+      "seed": 777,
+      "slug": "office__seq-02",
+      "steps": 10
+    },
+    {
+      "arm": "Fixed10",
+      "batch": "matrix",
+      "cohort": "stress",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "office__seq-02_777_Fixed10",
+      "input_file_sha256": "eb4a6304c58008c93ce47c1a0324c239b4f35315d182bf6e4a88388a4cd5fded",
+      "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "d2b74ead2939a1200682b7ccfb6e4c2ed62da52b4dea517b20f4bb5a0a9a5e81",
+      "reference_sha256": "06d96b488457568546ec992d39ce6da98836d2f30988b8f89120666378033d7c",
+      "room": "office/seq-02",
+      "seed": 777,
+      "slug": "office__seq-02",
+      "steps": 10
+    },
+    {
+      "arm": "Cache10",
+      "batch": "matrix",
+      "cohort": "stress",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "office__seq-02_777_Cache10",
+      "input_file_sha256": "eb4a6304c58008c93ce47c1a0324c239b4f35315d182bf6e4a88388a4cd5fded",
+      "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "d2b74ead2939a1200682b7ccfb6e4c2ed62da52b4dea517b20f4bb5a0a9a5e81",
+      "reference_sha256": "06d96b488457568546ec992d39ce6da98836d2f30988b8f89120666378033d7c",
+      "room": "office/seq-02",
+      "seed": 777,
+      "slug": "office__seq-02",
+      "steps": 10
+    },
+    {
+      "arm": "ZERO",
+      "batch": "matrix",
+      "cohort": "stress",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "courtyard_7_ZERO",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 7,
+      "slug": "courtyard",
+      "steps": 0
+    },
+    {
+      "arm": "Full5",
+      "batch": "matrix",
+      "cohort": "stress",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "courtyard_7_Full5",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 7,
+      "slug": "courtyard",
+      "steps": 5
+    },
+    {
+      "arm": "Fixed10",
+      "batch": "matrix",
+      "cohort": "stress",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "courtyard_7_Fixed10",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 7,
+      "slug": "courtyard",
+      "steps": 10
+    },
+    {
+      "arm": "Cache10",
+      "batch": "matrix",
+      "cohort": "stress",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "courtyard_7_Cache10",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 7,
+      "slug": "courtyard",
+      "steps": 10
+    },
+    {
+      "arm": "Full10",
+      "batch": "matrix",
+      "cohort": "stress",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "courtyard_7_Full10",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 7,
+      "slug": "courtyard",
+      "steps": 10
+    },
+    {
+      "arm": "Full4",
+      "batch": "matrix",
+      "cohort": "stress",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "courtyard_7_Full4",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 7,
+      "slug": "courtyard",
+      "steps": 4
+    },
+    {
+      "arm": "Full10",
+      "batch": "matrix",
+      "cohort": "stress",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "courtyard_77_Full10",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 77,
+      "slug": "courtyard",
+      "steps": 10
+    },
+    {
+      "arm": "Cache10",
+      "batch": "matrix",
+      "cohort": "stress",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "courtyard_77_Cache10",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 77,
+      "slug": "courtyard",
+      "steps": 10
+    },
+    {
+      "arm": "Fixed10",
+      "batch": "matrix",
+      "cohort": "stress",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "courtyard_77_Fixed10",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 77,
+      "slug": "courtyard",
+      "steps": 10
+    },
+    {
+      "arm": "Full10",
+      "batch": "matrix",
+      "cohort": "stress",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "courtyard_777_Full10",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 777,
+      "slug": "courtyard",
+      "steps": 10
+    },
+    {
+      "arm": "Fixed10",
+      "batch": "matrix",
+      "cohort": "stress",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "courtyard_777_Fixed10",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 777,
+      "slug": "courtyard",
+      "steps": 10
+    },
+    {
+      "arm": "Cache10",
+      "batch": "matrix",
+      "cohort": "stress",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "courtyard_777_Cache10",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 777,
+      "slug": "courtyard",
+      "steps": 10
+    },
+    {
+      "arm": "Fixed10FrozenScale",
+      "batch": "mechanism",
+      "cohort": "development",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "chess__seq-03_42_Fixed10FrozenScale",
+      "input_file_sha256": "b9fbb64088abc80a05559f31d7b48d06fd279e47be4986ddc348198ca80e234a",
+      "input_sha256": "b3e20cd11ae3ce16f119f2b8ef81dd54ce23bea6e80e584cd833811a72b9bcf2",
+      "phase": "mechanism",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "85c40690206762f60a3c25e7f87e366ddacdb2215c94f3ad5381d36c4671dd0e",
+      "reference_sha256": "8efdc6bd1ce9dc112fdece2512e8d5dfffeb42c14522866ee0017219b7747629",
+      "room": "chess/seq-03",
+      "seed": 42,
+      "slug": "chess__seq-03",
+      "steps": 10
+    },
+    {
+      "arm": "Fixed10FrozenScaleAux",
+      "batch": "mechanism",
+      "cohort": "development",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "chess__seq-03_42_Fixed10FrozenScaleAux",
+      "input_file_sha256": "b9fbb64088abc80a05559f31d7b48d06fd279e47be4986ddc348198ca80e234a",
+      "input_sha256": "b3e20cd11ae3ce16f119f2b8ef81dd54ce23bea6e80e584cd833811a72b9bcf2",
+      "phase": "mechanism",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "85c40690206762f60a3c25e7f87e366ddacdb2215c94f3ad5381d36c4671dd0e",
+      "reference_sha256": "8efdc6bd1ce9dc112fdece2512e8d5dfffeb42c14522866ee0017219b7747629",
+      "room": "chess/seq-03",
+      "seed": 42,
+      "slug": "chess__seq-03",
+      "steps": 10
+    },
+    {
+      "arm": "Fixed10FrozenScale",
+      "batch": "mechanism",
+      "cohort": "stress",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "office__seq-02_7_Fixed10FrozenScale",
+      "input_file_sha256": "eb4a6304c58008c93ce47c1a0324c239b4f35315d182bf6e4a88388a4cd5fded",
+      "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+      "phase": "mechanism",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "d2b74ead2939a1200682b7ccfb6e4c2ed62da52b4dea517b20f4bb5a0a9a5e81",
+      "reference_sha256": "06d96b488457568546ec992d39ce6da98836d2f30988b8f89120666378033d7c",
+      "room": "office/seq-02",
+      "seed": 7,
+      "slug": "office__seq-02",
+      "steps": 10
+    },
+    {
+      "arm": "Fixed10FrozenScaleAux",
+      "batch": "mechanism",
+      "cohort": "stress",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "office__seq-02_7_Fixed10FrozenScaleAux",
+      "input_file_sha256": "eb4a6304c58008c93ce47c1a0324c239b4f35315d182bf6e4a88388a4cd5fded",
+      "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+      "phase": "mechanism",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "d2b74ead2939a1200682b7ccfb6e4c2ed62da52b4dea517b20f4bb5a0a9a5e81",
+      "reference_sha256": "06d96b488457568546ec992d39ce6da98836d2f30988b8f89120666378033d7c",
+      "room": "office/seq-02",
+      "seed": 7,
+      "slug": "office__seq-02",
+      "steps": 10
+    }
+  ],
+  "model": {
+    "cached_suffix_paired_stages": 12,
+    "fixed_scale": "detached initial median camera baseline ratio times exp(scene-local FP32 log scale)",
+    "fixed_uses_aux_camera_losses": false,
+    "initial_log_scale": 0,
+    "learning_rate": 0.0003,
+    "log_scale_lr": 0.0003,
+    "lora_alpha": 16,
+    "lora_dropout": 0,
+    "lora_rank": 4,
+    "rgb_loss_weight": 0.2,
+    "suffix_factors": 192,
+    "use_reference_depth": false,
+    "views": 5,
+    "width": 518
+  },
+  "pins": {
+    "configs/7scenes_baseline.yaml": "da2393f4f571e3a5e361fe2cc84bb1a948371192801edd4891ee6c265dc68c39",
+    "results/tco_two_track_v1/runtime.json": "d0ef68eb5f7264a5aaa1ced3c07b0b505dfeb77aaf17fd2c37620cc1caec187c",
+    "scripts/run_experiment.py": "016f49cabd339c817cbfa09dc32d0efa9345476ae8f8c6ec3d995bcb2dcbfbfe",
+    "scripts/run_tco_two_track_a.py": "691a711b5649966340287f84d3b079fb506e5583d6d3aa811c14d106b1c181ea",
+    "scripts/tco_frozen_prefix.py": "091a564824b350cbbea748103ab008fff49243f05c702f59ca73718f0bce522d",
+    "scripts/tco_one_percent_geometry.py": "3e1dcb7a0fba979fce73adfc68d3155a63dc5eedebd8a87b2fc22cee9bf601ca",
+    "scripts/tco_two_track_hybrid.py": "ea0caad7592469d437f21b09f5d5937baa129862a4d025cbda2fe58075139edb"
+  },
+  "registered_date_kst": "2026-11-29",
+  "rental_compute_usd": 0,
+  "runtime": {
+    "cap_mib": 8960,
+    "checkpoint_sha256": "f164acf60724910d8fe1578bb499d800850c7bb0948db7555c413f9fbe60467e",
+    "docker_image": "sha256:541dd1e09a32b8da7851929e73810882415aa30967b0ae2acd5473c9cf5ec3f1",
+    "gpu": "NVIDIA GeForce RTX 3080",
+    "nominal_memory_mib": 10240,
+    "upstream_commit": "65387333877723cf99086f7f29089379dd50c59a",
+    "upstream_modified_files": {
+      "utils/interfaces.py": "1189694107cc247b8bf13580df294a44019d3042571c3c24dc4e1b19f71248e6"
+    },
+    "worker_runtime": {
+      "allocator": "garbage_collection_threshold:0.75,expandable_segments:True",
+      "cuda": "12.8",
+      "fraction": 0.8750427266956394,
+      "gpu": "NVIDIA GeForce RTX 3080",
+      "gsplat_sha256": "339c0272e544d6a166814cf49e2d21f500eaf9018e69585f1fcaadb5ed3c940e",
+      "torch": "2.7.1+cu128"
+    }
+  },
+  "seeds": {
+    "development": [
+      42,
+      43,
+      44
+    ],
+    "stress": [
+      7,
+      77,
+      777
+    ]
+  },
+  "starting_revision": "e55cb06e79d96d9a12276a490d56bfe1a4faadbf",
+  "study": "tco_fixed_camera_cache10_v1",
+  "weekly_remaining_stop_percent": 1
+}
