@@ -1,5 +1,7 @@
 """Prepare a local model-only SM86 pilot bundle and rehearse renderer import without a GPU."""
 import ast
+import hashlib
+import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -63,7 +65,7 @@ def main():
         raise ValueError("The local TCO source differs from the registered runtime")
     allowed={".py",".json",".yaml",".yml"}
     for name in g("ls-files","-z").decode().split("\0"):
-        if name and (Path(name).suffix in allowed or "license" in Path(name).name.lower()):
+        if name and (Path(name).suffix in allowed or name==".project-root" or "license" in Path(name).name.lower()):
             copy_locked(upstream/name,bundle/"third_party/TCO"/name)
     rooms={name for name,_,_ in read(PLAN)["cases"]}
     chosen={j["room"]:j for j in read(LEDGER)["jobs"] if j["arm"]=="Full10" and j["seed"]==117 and j["room"] in rooms}
@@ -88,16 +90,16 @@ def main():
            "print('Both production workers and the signed renderer loaded without a GPU or reference mount')")
     subprocess.run(cpu+[*mount(bundle,"/bundle"),IMAGE,"-B","-c",smoke],check=True)
     entries={p.relative_to(bundle).as_posix():sha(p) for p in sorted(bundle.rglob("*")) if p.is_file()}
-    tar=DIR/"model_only.tar.gz"
+    content_hash=hashlib.sha256(json.dumps(entries,sort_keys=True).encode()).hexdigest()
+    tar=DIR/("model_only_"+content_hash[:16]+".tar.gz")
     if not tar.exists():
         with tarfile.open(tar,"x:gz",compresslevel=3) as out:
             for name in entries:
                 out.add(bundle/name,arcname=name,recursive=False)
     with tarfile.open(tar,"r:gz") as check:
-        import hashlib
         if {m.name:hashlib.sha256(check.extractfile(m).read()).hexdigest() for m in check if m.isfile()}!=entries:
             raise ValueError("Transfer archive differs from its contents")
-    seal(DIR/"transfer.json",dict(archive_sha256=sha(tar),bytes=tar.stat().st_size,files=entries,
+    seal(DIR/"transfer.json",dict(archive_name=tar.name,archive_sha256=sha(tar),bytes=tar.stat().st_size,files=entries,
          upstream_commit=runtime["upstream_commit"],checkpoint_sha256=runtime["checkpoint_sha256"],
          protocol_sha256=sha(PLAN),compute_rental_usd=0))
     print(len(entries),"files",tar.stat().st_size,"bytes. Portable inputs and CPU import verified.")
