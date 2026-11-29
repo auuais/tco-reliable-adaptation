@@ -1,0 +1,9 @@
+{
+  "scope": "Five previously exposed 3080 camera packets. No model output or training.",
+  "rooms": ["chess/seq-03", "fire/seq-03", "office/seq-02", "courtyard", "electro"],
+  "source_pixels_per_frame": 1500,
+  "sampling_seed": 20261130,
+  "depth": "Sample uniformly without replacement among valid source pixels, reuse each source sample toward all four other views. Project its released world point with the target supplied OpenCV W2C and K. Round to the nearest target pixel. Compare signed axial z against the measured depth encoded by that target's separately stored reference surface. Report all overlaps, signed and absolute medians, p90, 1% and 5% agreements. A source point behind the target by more than max(30 mm, 1% of target z) is possibly occluded; report both signs and the all-overlap metric before this classification.",
+  "publisher_tracks": "For all 10 unordered ETH3D view pairs, use up to 1500 common nonnegative COLMAP point IDs per pair sampled without replacement, with positive- and low-overlap counts including empty pairs. Use only the two measured 2D observations. No triangulated 3D points, images, model or calibrated-track-error filtering. Compare root Sampson distances in processed-image pixels from supplied packet cameras and from the publisher intrinsics mapped with separate horizontal and vertical resize factors and the integer-center offset. Report a 5 degree target-camera yaw perturbation as a check. Ratio of focal lengths, metric scale and rotation are not independently observable from each residual.",
+  "reporting": "Per-pair counts and descriptive distributions, pooled sample and median across nonempty pairs. Pixels, overlapping view pairs and observations are correlated. No claim of independent external ground truth for camera calibration."
+}
