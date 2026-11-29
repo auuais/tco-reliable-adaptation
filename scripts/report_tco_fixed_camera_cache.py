@@ -6,7 +6,7 @@ import math
 import random
 from statistics import mean, median
 
-from replay_tco_final_ln import scalar_summary
+from replay_tco_final_ln import grade, scalar_summary
 from tco_two_track_protocol import ROOT, digest, read, seal
 
 
@@ -198,9 +198,9 @@ def archive_analysis(inventory, scored, draws=DRAWS):
     return out
 
 
-def locked_gpu_index(plan, rows):
-    jobs={j["id"]:j for j in plan["jobs"] if j["phase"] in ("clean","mechanism")}
-    require(len(jobs)==sum(j["phase"] in ("clean","mechanism") for j in plan["jobs"]),"Duplicate registered job ID")
+def locked_gpu_index(plan, rows, phases=("clean","mechanism")):
+    jobs={j["id"]:j for j in plan["jobs"] if j["phase"] in phases}
+    require(len(jobs)==sum(j["phase"] in phases for j in plan["jobs"]),"Duplicate registered job ID")
     index={}
     states={}
     seen=set()
@@ -335,6 +335,118 @@ def mechanisms(index, groups, jobs, draws):
                            ("Fixed10FrozenScaleAux/supplied","Cache10/supplied")):
             result[f"{room} {left} vs {right}"]=comparison(index,cases,left,right,draws=draws)
     return result
+
+
+def fresh_checks(table,limits,strict=()):
+    checks={}
+    for k,margin in limits.items():
+        if table["complete_coverage"] and table["complete"]==6 and k in table["metrics"]:
+            checks[k]=grade(table["metrics"][k],margin,k in strict)
+        else:
+            checks[k]="insufficient_coverage"
+    if all(x=="pass" for x in checks.values()):
+        status="pass"
+    elif "insufficient_coverage" in checks.values():
+        status="insufficient_coverage"
+    elif "supported_violation" in checks.values():
+        status="supported_violation"
+    else:
+        status="inconclusive"
+    return dict(passed=status=="pass",verdict=status,checks=checks)
+
+
+def fresh_analysis(master, nominee, roster, packet, draws=DRAWS):
+    selected=nominee["selected"]
+    timed=nominee["time_matched_arm"]
+    require(selected in master["evaluation"]["candidates"] and timed in ("Full4","Full5") and
+            selected==roster["selected"] and timed==roster["time_matched_arm"],"Changed nominee or time control")
+    require(roster["stage"]=="fresh" and roster["split"]=="Validation" and roster["dataset"]=="arkitscenes",
+            "Expected the locked six-visit ARKitScenes Validation study")
+    seeds=master["evaluation"]["fresh_if_eligible"]["seeds"]
+    require(seeds==[7,77,777],"Changed fresh seed order")
+    rooms=roster["rooms"]
+    require(len(rooms)==6 and all(len({r[key] for r in rooms})==6 for key in
+            ("room","visit","site_group","input_sha256")) and all(r["split"]=="Validation" and r["dataset"]=="arkitscenes"
+            and len(r["frames"])==len(set(r["frames"]))==5 for r in rooms),"Invalid fresh cohort or site independence")
+    by_room={room_key(r):r for r in rooms}
+    groups={k:seeds for k in sorted(by_room)}
+    methods={selected.split("/")[0],"Full10","Cache10","ZERO",timed}
+    expected={(room,a,s) for room in groups for a in methods for s in (seeds[:1] if a=="ZERO" else seeds)}
+    jobs,index,states=locked_gpu_index(roster,packet["rows"],("fresh",))
+    observed={(room_key(j),j["arm"],j["seed"]) for j in jobs.values()}
+    require(observed==expected and len(jobs)==len(expected),"Missing, duplicate or changed fresh jobs")
+    step_counts={"ZERO":0,"Full4":4,"Full5":5,"Full10":10,"Cache10":10,"Fixed10":10}
+    for j in jobs.values():
+        r=by_room[room_key(j)]
+        require(j["cohort"]==j["phase"]==j["batch"]=="fresh" and j["profile"]=="clean" and
+                j["steps"]==step_counts[j["arm"]]
+                and all(j[k]==r[k] for k in ("frames","input_sha256","reference_sha256")),"Unmatched fresh job or window")
+    require(set(states)==set(jobs) and all(not ({"pending","running"} & set(v)) for v in states.values()),
+            "Wait for terminal fresh attempts before publishing")
+    limits={ERRORS[0]:master["evaluation"]["accuracy_ratio_limit"],ERRORS[1]:master["evaluation"]["completeness_ratio_limit"]}
+    controls=["Full10/native","Full10/supplied","Cache10/supplied","ZERO/supplied",timed+"/native"]
+    cmp={}
+    for endpoint in controls:
+        if endpoint==selected:
+            cmp[endpoint]=dict(identical_to_candidate=True)
+            continue
+        frozen=("ZERO/supplied",)
+        q=comparison(index,groups,selected,endpoint,ERRORS,singleton=frozen,draws=draws)
+        timing=comparison(index,groups,selected,endpoint,(TIME,),singleton=frozen,draws=draws)
+        hardware=comparison(index,groups,selected,endpoint,RESOURCES,singleton=frozen,draws=draws)
+        cmp[endpoint]=dict(quality=q,runtime=timing,resources=hardware,
+                           quality_noninferiority=fresh_checks(q,limits),
+                           accuracy_superiority=fresh_checks(q,{ERRORS[0]:1.,ERRORS[1]:limits[ERRORS[1]]},(ERRORS[0],)),
+                           faster=fresh_checks(timing,{TIME:1.},(TIME,)),resource_targets=resource_summary(hardware))
+    required_quality=[cmp[k]["quality_noninferiority"] for k in ("Full10/native","Full10/supplied")]
+    required_time=cmp["Full10/native"]["faster"]
+    quality_supported=all(g["passed"] for g in required_quality)
+    needed=controls+[selected]
+    independent={}
+    for ep in dict.fromkeys(needed):
+        eligible=[r for (room,endpoint,seed),r in index.items() if endpoint==ep and room in groups
+                  and r.get("independent_rescore_max_abs_mm") is not None]
+        require(all(0<=r["independent_rescore_max_abs_mm"]<=.0001 for r in eligible),"Independent fresh rescore outside tolerance")
+        independent[ep]=dict(cases=len(eligible),ids=sorted(r["id"] for r in eligible))
+    absent=[dict(id=j["id"],arm=j["arm"],room=room_key(j),statuses=states[j["id"]])
+            for j in jobs.values() if "completed" not in states[j["id"]]]
+    endpoint_coverage=all(v.get("identical_to_candidate") or v["quality"]["complete_coverage"] for v in cmp.values())
+    audit_complete=all(v["cases"]>0 for v in independent.values())
+    success=quality_supported and required_time["passed"] and endpoint_coverage and audit_complete and not absent
+    verdict=("pass" if success else "incomplete" if absent or not (endpoint_coverage and audit_complete)
+             else "supported_violation" if any(g["verdict"]=="supported_violation" for g in [*required_quality,required_time])
+             else "inconclusive")
+    return dict(candidate=selected,time_matched=timed,registered_visits=len(groups),registered_jobs=len(jobs),
+                jobs_with_any_completed_output=sum("completed" in ss for ss in states.values()),
+                terminal_failures=absent,comparisons=cmp,required_quality_supported=quality_supported,
+                speed_supported=required_time["passed"],independent_verification=independent,
+                complete_required_geometry=endpoint_coverage,formal_fresh_verdict=verdict,
+                bootstrap_seed=DRAW_SEED,draws=draws)
+
+
+def fresh_evidence():
+    nominee=PUBLIC/"fresh_nominee.json"
+    ledger=MASTER.with_name(STUDY+"_fresh.json")
+    rows=PUBLIC/"fresh_rows.json"
+    n,r,s=read(nominee),read(ledger),read(rows)
+    require(n["study"]==r["study"]==s["study"]==STUDY and
+            n["registration_sha256"]==r["registration_sha256"]==s["registration_sha256"]==digest(MASTER)
+            and r["nominee_sha256"]==s["nominee_sha256"]==digest(nominee)
+            and s["fresh_manifest_sha256"]==digest(ledger) and all(p["rental_compute_usd"]==0 for p in (n,r,s)),
+            "Nominee, fresh roster or published rows use a different source")
+    dep=PUBLIC/"gpu_analysis.json"
+    qual=PUBLIC/"gpu_qualification.json"
+    exposed,engineering=read(dep),read(qual)
+    require(n["analysis_sha256"]==digest(dep) and n["score_file_sha256"]==exposed["score_file_sha256"]==digest(PUBLIC/"gpu_rows.json")
+            and engineering["passed"] and engineering["registration_sha256"]==digest(MASTER) and n["qualification_sha256"]==digest(qual)
+            and n["selected"]==exposed["selected"] and n["time_matched_arm"]=="Full"+str(exposed["candidates"][n["selected"]]["time_match"]["selected_steps"])
+            and r["source_revision"]==n["source_revision"],"Exposed decision or source revision changed before fresh evaluation")
+    design=n["design"]
+    require(design["visits"]==len(r["rooms"])==6 and r["seeds"]==design["seeds"]==[7,77,777]
+            and r["public_metadata_sha256"]==n["historical_metadata_sha256"] and r["public_metadata_sha256"]["splits"]==n["split_sha256"]
+            and not ({int(x["visit"]) for x in r["rooms"]} & set(design["explicit_excluded_visits"])),
+            "The released validation visits or split contradict the frozen nominee design")
+    return n,r,s,dict(nominee_sha256=digest(nominee),fresh_manifest_sha256=digest(ledger),exposed_analysis_sha256=digest(dep))
 
 
 def archive_audit(plan):
@@ -491,6 +603,39 @@ def md_gpu(report):
     return "\n".join(lines)+"\n"
 
 
+def md_fresh(report):
+    lines=["# Fresh ARKitScenes Validation results","",
+           f"**{report['candidate']}** reached a **{report['formal_fresh_verdict']}** decision across "
+           f"{report['registered_visits']} held-out visits. {report['jobs_with_any_completed_output']} of "
+           f"{report['registered_jobs']} registered model jobs delivered a scored output. The ordinary time-matched control was {report['time_matched']}.","",
+           "The table gives percentage changes in surface error and elapsed time. Parentheses give the paired hierarchical bootstrap’s one-sided 95% upper bound. Each visit contributes one three-seed median per method. Frozen outputs are held fixed during seed resampling.","",
+           "| Comparator | Accuracy change (upper) | Completeness change (upper) | Time change (upper) | Error margins | Accuracy superiority | Faster |",
+           "| --- | ---: | ---: | ---: | --- | --- | --- |"]
+    for endpoint,c in report["comparisons"].items():
+        if c.get("identical_to_candidate"):
+            continue
+        g,t=c["quality"],c["runtime"]
+        lines.append(f"| {endpoint} | {metric_text(g,ERRORS[0])} | {metric_text(g,ERRORS[1])} | {metric_text(t,TIME)} | "
+                     f"{c['quality_noninferiority']['verdict']} | {c['accuracy_superiority']['verdict']} | {c['faster']['verdict']} |")
+    lines.extend(["","| Visit | Candidate accuracy / completeness, mm | Full10 native, mm | Full10 supplied, mm | Candidate / Full10 native time, s | Candidate / Full10 native peak live, MiB |",
+                  "| --- | ---: | ---: | ---: | ---: | ---: |"])
+    full=report["comparisons"]["Full10/native"]
+    common=report["comparisons"]["Full10/supplied"]["quality"]["per_room"]
+    keys=set(common)|set(full["quality"]["per_room"])|set(full["resources"]["per_room"])
+    for room in sorted(keys):
+        own=full["quality"]["per_room"].get(room)
+        equal=common.get(room)
+        hardware=full["resources"]["per_room"].get(room)
+        def pair(row,side):
+            return " / ".join(f"{row[m][side]:.3f}" for m in ERRORS) if row else "—"
+        def cost(field,scale):
+            return " / ".join(f"{hardware[field][k]/scale:.3f}" for k in ("candidate","control")) if hardware else "—"
+        lines.append(f"| {room} | {pair(own,'candidate')} | {pair(own,'control')} | {pair(equal,'control')} | "
+                     f"{cost(TIME,1)} | {cost(PEAK,2**20)} |")
+    lines.extend(["","Quality requires upper ratios within 1.01 for accuracy and 1.03 for completeness. A named superiority comparison also requires the upper accuracy ratio strictly below one. A demonstrated time gain requires the upper elapsed-time ratio strictly below one. The JSON report retains each comparator’s leave-one-visit-out estimates, memory and coverage."])
+    return "\n".join(lines)+"\n"
+
+
 def sealed_text(path, message):
     if path.exists():
         require(path.read_bytes()==message.encode(),"Changed sealed report: "+str(path))
@@ -501,7 +646,7 @@ def sealed_text(path, message):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage",choices=("archive","gpu"))
+    parser.add_argument("stage",choices=("archive","gpu","fresh"))
     args=parser.parse_args()
     plan=read(MASTER)
     require(plan["study"]==STUDY,"Wrong study")
@@ -525,7 +670,7 @@ def main():
                       cross_camera=archived_factorial(packet,read(swap)),swap_file_sha256=digest(swap))
         result.update(original_sources=archive_audit(plan),inventory_file_sha256=digest(inv))
         note=md_archive(result)
-    else:
+    elif args.stage=="gpu":
         path=PUBLIC/"gpu_rows.json"
         packet=read(path)
         require(packet["study"]==STUDY and packet["registration_sha256"]==digest(MASTER),"Wrong GPU score registration")
@@ -535,6 +680,12 @@ def main():
                 "GPU snapshot is incomplete; wait for terminal case receipts before sealing the decision")
         result=gpu_analysis(plan,packet)
         note=md_gpu(result)
+    else:
+        path=PUBLIC/"fresh_rows.json"
+        nominee,roster,packet,provenance=fresh_evidence()
+        result=fresh_analysis(plan,nominee,roster,packet)
+        result.update(provenance)
+        note=md_fresh(result)
     result.update(study=STUDY,registration_sha256=digest(MASTER),score_file_sha256=digest(path),
                   draws=DRAWS,bootstrap_seed=DRAW_SEED,rental_compute_usd=0)
     seal(PUBLIC/(args.stage+"_analysis.json"),result)

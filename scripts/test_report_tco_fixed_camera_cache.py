@@ -20,7 +20,72 @@ def dataset():
     return plan,rows
 
 
+def fresh_data(arm="Fixed10",late=None):
+    plan=report.read(report.MASTER)
+    nominee=dict(selected=arm+"/supplied",time_matched_arm="Full4")
+    rooms=[]
+    jobs=[]
+    rows=[]
+    for i in range(6):
+        visit=10000+i
+        room=f"arkit/{visit}/1"
+        base=dict(dataset="arkitscenes",room=room,visit=visit,site_group=visit,split="Validation",
+                  frames=[p+10*i for p in range(5)],input_sha256="i"+str(visit),reference_sha256="r"+str(visit))
+        rooms.append(base)
+        for model in sorted({arm,"ZERO","Full4","Cache10","Full10"}):
+            for seed in ([7] if model=="ZERO" else [7,77,777]):
+                steps={"ZERO":0,"Full4":4}.get(model,10)
+                job=dict(base,id=f"{visit}_{model}_{seed}",arm=model,seed=seed,cohort="fresh",phase="fresh",
+                         batch="fresh",profile="clean",steps=steps)
+                jobs.append(job)
+                for k in ("native","supplied"):
+                    row=dict(job,readout=k,status="completed",accuracy_mm=100.,completeness_mm=100.,valid_points=9999,
+                             scene_seconds=10.,cold_seconds=13.,peak_allocated_bytes=1000,peak_reserved_bytes=1200)
+                    if model==arm and k=="supplied":
+                        row.update(accuracy_mm=98. if late is None else late[i],completeness_mm=99.,
+                                   scene_seconds=7.,peak_allocated_bytes=760)
+                    if i==0 and seed==7:
+                        row["independent_rescore_max_abs_mm"]=0.
+                    rows.append(row)
+    roster=dict(nominee,stage="fresh",split="Validation",dataset="arkitscenes",rooms=rooms,jobs=jobs)
+    return plan,nominee,roster,dict(rows=rows)
+
+
 class FixedCameraReport(unittest.TestCase):
+    def test_fresh_bound_and_point_conclusions_differ(self):
+        p,n,l,s=fresh_data()
+        good=report.fresh_analysis(p,n,l,s,draws=480)
+        self.assertEqual(good["formal_fresh_verdict"],"pass")
+        self.assertTrue(good["comparisons"]["Full10/supplied"]["accuracy_superiority"]["passed"])
+        self.assertIn("ARKitScenes Validation",report.md_fresh(good))
+        mixed=report.fresh_analysis(*fresh_data(late=[96.,96.,96.,96.,96.,122.]),draws=1400)
+        c=mixed["comparisons"]["Full10/supplied"]
+        self.assertLess(c["quality"]["metrics"]["accuracy_mm"]["ratio"],1.01)
+        self.assertGreater(c["quality"]["metrics"]["accuracy_mm"]["upper_95"],1.01)
+        self.assertEqual(mixed["formal_fresh_verdict"],"inconclusive")
+        self.assertFalse(c["accuracy_superiority"]["passed"])
+
+    def test_fresh_missing_receipts_or_checks_cannot_pass(self):
+        p,n,l,s=fresh_data("Cache10")
+        case=next(j["id"] for j in l["jobs"] if j["arm"]=="ZERO")
+        for row in s["rows"]:
+            if row["id"]==case:
+                row["status"]="timeout"
+        result=report.fresh_analysis(p,n,l,s,draws=20)
+        self.assertEqual(result["formal_fresh_verdict"],"incomplete")
+        self.assertEqual(len(result["terminal_failures"]),1)
+        self.assertTrue(result["comparisons"]["Cache10/supplied"]["identical_to_candidate"])
+        s["rows"]=[r for r in s["rows"] if r["id"]!=case]
+        with self.assertRaisesRegex(ValueError,"terminal fresh"):
+            report.fresh_analysis(p,n,l,s,draws=8)
+        p,n,l,s=fresh_data()
+        for r in s["rows"]:
+            r.pop("independent_rescore_max_abs_mm",None)
+        self.assertEqual(report.fresh_analysis(p,n,l,s,draws=8)["formal_fresh_verdict"],"incomplete")
+        l["rooms"][-1]["site_group"]=l["rooms"][0]["site_group"]
+        with self.assertRaisesRegex(ValueError,"site independence"):
+            report.fresh_analysis(p,n,l,s,draws=8)
+
     def test_complete_pipeline_ranks_speed_and_rejects_office_only_failure(self):
         plan,rows=dataset()
         result=report.gpu_analysis(plan,dict(rows=rows),draws=18)
