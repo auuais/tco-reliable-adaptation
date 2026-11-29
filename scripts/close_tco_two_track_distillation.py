@@ -244,7 +244,24 @@ def close(stage):
     print("Verified distillation resource closure:",stage,"Hybrid nominee:",can_nominate)
 
 
+def audit_teachers():
+    """Verify the completed six-visit inference ledger before any offline training."""
+    prep=intake_proof()
+    rows=model_rows(TEACHERS)
+    for row in rows:
+        if row['status']=='completed':
+            require(row['completed_adam_updates']==40,"Teacher update count differs")
+    ready=all(row['status']=='completed' for row in rows)
+    seal(PUBLIC/'a_distillation_teacher_audit.json',dict(ready_for_training=ready,preparation=prep,rows=rows,
+         trigger_sha256=sha(TRIGGER),registration_sha256=sha(MANIFEST),rental_compute_usd=0))
+    print(f"Verified {sum(row['status']=='completed' for row in rows)}/{len(rows)} Full40 teachers")
+
+
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("stage",choices=("teachers","offline","students","stress_student"))
-    close(p.parse_args().stage)
+    p.add_argument("stage",choices=("audit-teachers","teachers","offline","students","stress_student"))
+    stage=p.parse_args().stage
+    if stage=="audit-teachers":
+        audit_teachers()
+    else:
+        close(stage)
