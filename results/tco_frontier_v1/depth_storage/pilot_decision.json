@@ -1,0 +1,1318 @@
+{
+  "batch": "pilot",
+  "evidence": {
+    "results\\tco_frontier_v1\\depth_storage\\gpu_rows.json": "67b60b23d967c4485d5fec83233a6ecece73bc30208b74db263b7ebd75133087",
+    "results\\tco_frontier_v1\\projection\\gpu_rows.json": "1db4ffc57a1a5c5073d6596c7ab05000bc377f80e8cfb533bcefc53cd83981f4",
+    "results\\tco_frontier_v1\\stage1_gpu\\gpu_rows.json": "4e33d98ee7f9bf571c3914a3874047182df1b2fa69b354cb90d50be59c5f3f84"
+  },
+  "methods": {
+    "PackedStorage10": {
+      "advance": true,
+      "comparisons": {
+        "Full10/native": {
+          "candidate": "PackedStorage10/native",
+          "complete": 2,
+          "complete_coverage": true,
+          "control": "Full10/native",
+          "metrics": {
+            "accuracy_mm": {
+              "equal_room_candidate": 784.041458407915,
+              "equal_room_control": 755.8368230803078,
+              "leave_one_room_out": {
+                "7scenes/office/seq-02": 1.0390299974666946,
+                "eth3d/courtyard": 0.9355211997423892
+              },
+              "losses": 1,
+              "lower_95": 0.9355211997423892,
+              "percent_change": -1.2724401395458163,
+              "ratio": 0.9872755986045418,
+              "ties": 0,
+              "upper_95": 1.0390299974666946,
+              "wins": 1,
+              "worst_room": "eth3d/courtyard"
+            },
+            "completeness_mm": {
+              "equal_room_candidate": 690.1575292044214,
+              "equal_room_control": 665.5286613090994,
+              "leave_one_room_out": {
+                "7scenes/office/seq-02": 1.0396229484436375,
+                "eth3d/courtyard": 0.9299252480154588
+              },
+              "losses": 1,
+              "lower_95": 0.9299252480154588,
+              "percent_change": -1.522590177045191,
+              "ratio": 0.9847740982295481,
+              "ties": 0,
+              "upper_95": 1.0396229484436375,
+              "wins": 1,
+              "worst_room": "eth3d/courtyard"
+            },
+            "peak_allocated_bytes": {
+              "equal_room_candidate": 6414848512,
+              "equal_room_control": 8226637312,
+              "leave_one_room_out": {
+                "7scenes/office/seq-02": 0.7792958481255563,
+                "eth3d/courtyard": 0.78021603677835
+              },
+              "losses": 0,
+              "lower_95": 0.7792958481255563,
+              "percent_change": -22.02440575480469,
+              "ratio": 0.7797559424519531,
+              "ties": 0,
+              "upper_95": 0.78021603677835,
+              "wins": 2,
+              "worst_room": "7scenes/office/seq-02"
+            },
+            "scene_seconds": {
+              "equal_room_candidate": 22.446820209530415,
+              "equal_room_control": 109.50027174048591,
+              "leave_one_room_out": {
+                "7scenes/office/seq-02": 0.6981865159823865,
+                "eth3d/courtyard": 0.12383351046462338
+              },
+              "losses": 0,
+              "lower_95": 0.12383351046462338,
+              "percent_change": -58.89899867764951,
+              "ratio": 0.41101001322350494,
+              "ties": 0,
+              "upper_95": 0.6981865159823865,
+              "wins": 2,
+              "worst_room": "eth3d/courtyard"
+            }
+          },
+          "missing": [],
+          "per_room": {
+            "7scenes/office/seq-02": {
+              "accuracy_mm": {
+                "candidate": 23.420819997472055,
+                "control": 25.03504998488688,
+                "delta": -1.6142299874148236,
+                "ratio": 0.9355211997423892
+              },
+              "completeness_mm": {
+                "candidate": 29.523243765188223,
+                "control": 31.747975257359005,
+                "delta": -2.2247314921707826,
+                "ratio": 0.9299252480154588
+              },
+              "peak_allocated_bytes": {
+                "candidate": 6552828416,
+                "control": 8398735872,
+                "delta": -1845907456,
+                "ratio": 0.78021603677835
+              },
+              "scene_seconds": {
+                "candidate": 23.287431377044413,
+                "control": 188.05435854697134,
+                "delta": -164.76692716992693,
+                "ratio": 0.12383351046462338
+              }
+            },
+            "eth3d/courtyard": {
+              "accuracy_mm": {
+                "candidate": 1544.662096818358,
+                "control": 1486.6385961757287,
+                "delta": 58.02350064262919,
+                "ratio": 1.0390299974666946
+              },
+              "completeness_mm": {
+                "candidate": 1350.7918146436546,
+                "control": 1299.3093473608399,
+                "delta": 51.482467282814696,
+                "ratio": 1.0396229484436375
+              },
+              "peak_allocated_bytes": {
+                "candidate": 6276868608,
+                "control": 8054538752,
+                "delta": -1777670144,
+                "ratio": 0.7792958481255563
+              },
+              "scene_seconds": {
+                "candidate": 21.606209042016417,
+                "control": 30.946184934000485,
+                "delta": -9.339975891984068,
+                "ratio": 0.6981865159823865
+              }
+            }
+          },
+          "registered_rooms": 2,
+          "wins_both": 1
+        },
+        "Full10/supplied": {
+          "candidate": "PackedStorage10/supplied",
+          "complete": 2,
+          "complete_coverage": true,
+          "control": "Full10/supplied",
+          "metrics": {
+            "accuracy_mm": {
+              "equal_room_candidate": 198.4740751477822,
+              "equal_room_control": 215.46739384237523,
+              "leave_one_room_out": {
+                "7scenes/office/seq-02": 0.9181347763451302,
+                "eth3d/courtyard": 0.9764870176734686
+              },
+              "losses": 0,
+              "lower_95": 0.9181347763451302,
+              "percent_change": -5.268910299070062,
+              "ratio": 0.9473108970092994,
+              "ties": 0,
+              "upper_95": 0.9764870176734686,
+              "wins": 2,
+              "worst_room": "7scenes/office/seq-02"
+            },
+            "completeness_mm": {
+              "equal_room_candidate": 155.86030585665688,
+              "equal_room_control": 182.24140347361742,
+              "leave_one_room_out": {
+                "7scenes/office/seq-02": 0.8436892533380764,
+                "eth3d/courtyard": 1.0146580056166845
+              },
+              "losses": 1,
+              "lower_95": 0.8436892533380764,
+              "percent_change": -7.082637052261953,
+              "ratio": 0.9291736294773805,
+              "ties": 0,
+              "upper_95": 1.0146580056166845,
+              "wins": 1,
+              "worst_room": "7scenes/office/seq-02"
+            },
+            "peak_allocated_bytes": {
+              "equal_room_candidate": 6414848512,
+              "equal_room_control": 8226637312,
+              "leave_one_room_out": {
+                "7scenes/office/seq-02": 0.7792958481255563,
+                "eth3d/courtyard": 0.78021603677835
+              },
+              "losses": 0,
+              "lower_95": 0.7792958481255563,
+              "percent_change": -22.02440575480469,
+              "ratio": 0.7797559424519531,
+              "ties": 0,
+              "upper_95": 0.78021603677835,
+              "wins": 2,
+              "worst_room": "7scenes/office/seq-02"
+            },
+            "scene_seconds": {
+              "equal_room_candidate": 22.464428762497846,
+              "equal_room_control": 109.5343202649965,
+              "leave_one_room_out": {
+                "7scenes/office/seq-02": 0.6980318680269967,
+                "eth3d/courtyard": 0.12390119981463299
+              },
+              "losses": 0,
+              "lower_95": 0.12390119981463299,
+              "percent_change": -58.903346607918515,
+              "ratio": 0.41096653392081484,
+              "ties": 0,
+              "upper_95": 0.6980318680269967,
+              "wins": 2,
+              "worst_room": "eth3d/courtyard"
+            }
+          },
+          "missing": [],
+          "per_room": {
+            "7scenes/office/seq-02": {
+              "accuracy_mm": {
+                "candidate": 21.619703077213185,
+                "control": 22.1402872602682,
+                "delta": -0.5205841830550142,
+                "ratio": 0.9764870176734686
+              },
+              "completeness_mm": {
+                "candidate": 24.987608832846437,
+                "control": 24.626631529566037,
+                "delta": 0.3609773032804,
+                "ratio": 1.0146580056166845
+              },
+              "peak_allocated_bytes": {
+                "candidate": 6552828416,
+                "control": 8398735872,
+                "delta": -1845907456,
+                "ratio": 0.78021603677835
+              },
+              "scene_seconds": {
+                "candidate": 23.30453296500491,
+                "control": 188.08964723401004,
+                "delta": -164.78511426900513,
+                "ratio": 0.12390119981463299
+              }
+            },
+            "eth3d/courtyard": {
+              "accuracy_mm": {
+                "candidate": 375.32844721835124,
+                "control": 408.79450042448224,
+                "delta": -33.466053206130994,
+                "ratio": 0.9181347763451302
+              },
+              "completeness_mm": {
+                "candidate": 286.7330028804673,
+                "control": 339.8561754176688,
+                "delta": -53.12317253720147,
+                "ratio": 0.8436892533380764
+              },
+              "peak_allocated_bytes": {
+                "candidate": 6276868608,
+                "control": 8054538752,
+                "delta": -1777670144,
+                "ratio": 0.7792958481255563
+              },
+              "scene_seconds": {
+                "candidate": 21.624324559990782,
+                "control": 30.978993295982946,
+                "delta": -9.354668735992163,
+                "ratio": 0.6980318680269967
+              }
+            }
+          },
+          "registered_rooms": 2,
+          "wins_both": 1
+        },
+        "PackedDirect10/native": {
+          "candidate": "PackedStorage10/native",
+          "complete": 2,
+          "complete_coverage": true,
+          "control": "PackedDirect10/native",
+          "metrics": {
+            "accuracy_mm": {
+              "equal_room_candidate": 784.041458407915,
+              "equal_room_control": 793.8248835075146,
+              "leave_one_room_out": {
+                "7scenes/office/seq-02": 0.9876448678587336,
+                "eth3d/courtyard": 0.9897058715423678
+              },
+              "losses": 0,
+              "lower_95": 0.9876448678587336,
+              "percent_change": -1.13246302994493,
+              "ratio": 0.9886753697005507,
+              "ties": 0,
+              "upper_95": 0.9897058715423678,
+              "wins": 2,
+              "worst_room": "7scenes/office/seq-02"
+            },
+            "completeness_mm": {
+              "equal_room_candidate": 690.1575292044214,
+              "equal_room_control": 702.3587590672673,
+              "leave_one_room_out": {
+                "7scenes/office/seq-02": 0.9824412165917115,
+                "eth3d/courtyard": 0.9912605498491373
+              },
+              "losses": 0,
+              "lower_95": 0.9824412165917115,
+              "percent_change": -1.3149116779575643,
+              "ratio": 0.9868508832204244,
+              "ties": 0,
+              "upper_95": 0.9912605498491373,
+              "wins": 2,
+              "worst_room": "7scenes/office/seq-02"
+            },
+            "peak_allocated_bytes": {
+              "equal_room_candidate": 6414848512,
+              "equal_room_control": 7017793024,
+              "leave_one_room_out": {
+                "7scenes/office/seq-02": 0.916907501643357,
+                "eth3d/courtyard": 0.9113946071985722
+              },
+              "losses": 0,
+              "lower_95": 0.9113946071985722,
+              "percent_change": -8.584894557903544,
+              "ratio": 0.9141510544209646,
+              "ties": 0,
+              "upper_95": 0.916907501643357,
+              "wins": 2,
+              "worst_room": "eth3d/courtyard"
+            },
+            "scene_seconds": {
+              "equal_room_candidate": 22.446820209530415,
+              "equal_room_control": 22.784172855492216,
+              "leave_one_room_out": {
+                "7scenes/office/seq-02": 0.9968863884176418,
+                "eth3d/courtyard": 0.9745875436397167
+              },
+              "losses": 0,
+              "lower_95": 0.9745875436397167,
+              "percent_change": -1.4263033971320782,
+              "ratio": 0.9857369660286792,
+              "ties": 0,
+              "upper_95": 0.9968863884176418,
+              "wins": 2,
+              "worst_room": "eth3d/courtyard"
+            }
+          },
+          "missing": [],
+          "per_room": {
+            "7scenes/office/seq-02": {
+              "accuracy_mm": {
+                "candidate": 23.420819997472055,
+                "control": 23.664424624431913,
+                "delta": -0.24360462695985774,
+                "ratio": 0.9897058715423678
+              },
+              "completeness_mm": {
+                "candidate": 29.523243765188223,
+                "control": 29.783535488910005,
+                "delta": -0.26029172372178166,
+                "ratio": 0.9912605498491373
+              },
+              "peak_allocated_bytes": {
+                "candidate": 6552828416,
+                "control": 7189891584,
+                "delta": -637063168,
+                "ratio": 0.9113946071985722
+              },
+              "scene_seconds": {
+                "candidate": 23.287431377044413,
+                "control": 23.894653208961245,
+                "delta": -0.6072218319168314,
+                "ratio": 0.9745875436397167
+              }
+            },
+            "eth3d/courtyard": {
+              "accuracy_mm": {
+                "candidate": 1544.662096818358,
+                "control": 1563.9853423905975,
+                "delta": -19.323245572239557,
+                "ratio": 0.9876448678587336
+              },
+              "completeness_mm": {
+                "candidate": 1350.7918146436546,
+                "control": 1374.9339826456246,
+                "delta": -24.14216800197005,
+                "ratio": 0.9824412165917115
+              },
+              "peak_allocated_bytes": {
+                "candidate": 6276868608,
+                "control": 6845694464,
+                "delta": -568825856,
+                "ratio": 0.916907501643357
+              },
+              "scene_seconds": {
+                "candidate": 21.606209042016417,
+                "control": 21.673692502023187,
+                "delta": -0.06748346000676975,
+                "ratio": 0.9968863884176418
+              }
+            }
+          },
+          "registered_rooms": 2,
+          "wins_both": 2
+        },
+        "PackedDirect10/supplied": {
+          "candidate": "PackedStorage10/supplied",
+          "complete": 2,
+          "complete_coverage": true,
+          "control": "PackedDirect10/supplied",
+          "metrics": {
+            "accuracy_mm": {
+              "equal_room_candidate": 198.4740751477822,
+              "equal_room_control": 193.24735584530416,
+              "leave_one_room_out": {
+                "7scenes/office/seq-02": 1.0312797364603783,
+                "eth3d/courtyard": 0.9587303415625534
+              },
+              "losses": 1,
+              "lower_95": 0.9587303415625534,
+              "percent_change": -0.4994960988534136,
+              "ratio": 0.9950050390114659,
+              "ties": 0,
+              "upper_95": 1.0312797364603783,
+              "wins": 1,
+              "worst_room": "eth3d/courtyard"
+            },
+            "completeness_mm": {
+              "equal_room_candidate": 155.86030585665688,
+              "equal_room_control": 159.49677863564574,
+              "leave_one_room_out": {
+                "7scenes/office/seq-02": 0.979825318628014,
+                "eth3d/courtyard": 0.9480553242237236
+              },
+              "losses": 0,
+              "lower_95": 0.9480553242237236,
+              "percent_change": -3.605967857413117,
+              "ratio": 0.9639403214258688,
+              "ties": 0,
+              "upper_95": 0.979825318628014,
+              "wins": 2,
+              "worst_room": "eth3d/courtyard"
+            },
+            "peak_allocated_bytes": {
+              "equal_room_candidate": 6414848512,
+              "equal_room_control": 7017793024,
+              "leave_one_room_out": {
+                "7scenes/office/seq-02": 0.916907501643357,
+                "eth3d/courtyard": 0.9113946071985722
+              },
+              "losses": 0,
+              "lower_95": 0.9113946071985722,
+              "percent_change": -8.584894557903544,
+              "ratio": 0.9141510544209646,
+              "ties": 0,
+              "upper_95": 0.916907501643357,
+              "wins": 2,
+              "worst_room": "eth3d/courtyard"
+            },
+            "scene_seconds": {
+              "equal_room_candidate": 22.464428762497846,
+              "equal_room_control": 22.82740627450403,
+              "leave_one_room_out": {
+                "7scenes/office/seq-02": 0.9949973527702257,
+                "eth3d/courtyard": 0.9741978800761216
+              },
+              "losses": 0,
+              "lower_95": 0.9741978800761216,
+              "percent_change": -1.5402383576826328,
+              "ratio": 0.9845976164231737,
+              "ties": 0,
+              "upper_95": 0.9949973527702257,
+              "wins": 2,
+              "worst_room": "eth3d/courtyard"
+            }
+          },
+          "missing": [],
+          "per_room": {
+            "7scenes/office/seq-02": {
+              "accuracy_mm": {
+                "candidate": 21.619703077213185,
+                "control": 22.550348247012877,
+                "delta": -0.9306451697996927,
+                "ratio": 0.9587303415625534
+              },
+              "completeness_mm": {
+                "candidate": 24.987608832846437,
+                "control": 26.35669901786219,
+                "delta": -1.3690901850157537,
+                "ratio": 0.9480553242237236
+              },
+              "peak_allocated_bytes": {
+                "candidate": 6552828416,
+                "control": 7189891584,
+                "delta": -637063168,
+                "ratio": 0.9113946071985722
+              },
+              "scene_seconds": {
+                "candidate": 23.30453296500491,
+                "control": 23.92176522000227,
+                "delta": -0.6172322549973615,
+                "ratio": 0.9741978800761216
+              }
+            },
+            "eth3d/courtyard": {
+              "accuracy_mm": {
+                "candidate": 375.32844721835124,
+                "control": 363.9443634435954,
+                "delta": 11.384083774755823,
+                "ratio": 1.0312797364603783
+              },
+              "completeness_mm": {
+                "candidate": 286.7330028804673,
+                "control": 292.6368582534293,
+                "delta": -5.903855372961971,
+                "ratio": 0.979825318628014
+              },
+              "peak_allocated_bytes": {
+                "candidate": 6276868608,
+                "control": 6845694464,
+                "delta": -568825856,
+                "ratio": 0.916907501643357
+              },
+              "scene_seconds": {
+                "candidate": 21.624324559990782,
+                "control": 21.733047329005785,
+                "delta": -0.108722769015003,
+                "ratio": 0.9949973527702257
+              }
+            }
+          },
+          "registered_rooms": 2,
+          "wins_both": 1
+        },
+        "deployed_supplied_vs_Full10_native": {
+          "candidate": "PackedStorage10/supplied",
+          "complete": 2,
+          "complete_coverage": true,
+          "control": "Full10/native",
+          "metrics": {
+            "accuracy_mm": {
+              "equal_room_candidate": 198.4740751477822,
+              "equal_room_control": 755.8368230803078,
+              "leave_one_room_out": {
+                "7scenes/office/seq-02": 0.25246784805927736,
+                "eth3d/courtyard": 0.8635773881124478
+              },
+              "losses": 0,
+              "lower_95": 0.25246784805927736,
+              "percent_change": -44.19773819141375,
+              "ratio": 0.5580226180858625,
+              "ties": 0,
+              "upper_95": 0.8635773881124478,
+              "wins": 2,
+              "worst_room": "7scenes/office/seq-02"
+            },
+            "completeness_mm": {
+              "equal_room_candidate": 155.86030585665688,
+              "equal_room_control": 665.5286613090994,
+              "leave_one_room_out": {
+                "7scenes/office/seq-02": 0.22068108989047147,
+                "eth3d/courtyard": 0.7870614938524134
+              },
+              "losses": 0,
+              "lower_95": 0.22068108989047147,
+              "percent_change": -49.61287081285576,
+              "ratio": 0.5038712918714424,
+              "ties": 0,
+              "upper_95": 0.7870614938524134,
+              "wins": 2,
+              "worst_room": "7scenes/office/seq-02"
+            },
+            "peak_allocated_bytes": {
+              "equal_room_candidate": 6414848512,
+              "equal_room_control": 8226637312,
+              "leave_one_room_out": {
+                "7scenes/office/seq-02": 0.7792958481255563,
+                "eth3d/courtyard": 0.78021603677835
+              },
+              "losses": 0,
+              "lower_95": 0.7792958481255563,
+              "percent_change": -22.02440575480469,
+              "ratio": 0.7797559424519531,
+              "ties": 0,
+              "upper_95": 0.78021603677835,
+              "wins": 2,
+              "worst_room": "7scenes/office/seq-02"
+            },
+            "scene_seconds": {
+              "equal_room_candidate": 22.464428762497846,
+              "equal_room_control": 109.50027174048591,
+              "leave_one_room_out": {
+                "7scenes/office/seq-02": 0.6987719037454662,
+                "eth3d/courtyard": 0.12392445006364483
+              },
+              "losses": 0,
+              "lower_95": 0.12392445006364483,
+              "percent_change": -58.86518230954445,
+              "ratio": 0.4113481769045555,
+              "ties": 0,
+              "upper_95": 0.6987719037454662,
+              "wins": 2,
+              "worst_room": "eth3d/courtyard"
+            }
+          },
+          "missing": [],
+          "per_room": {
+            "7scenes/office/seq-02": {
+              "accuracy_mm": {
+                "candidate": 21.619703077213185,
+                "control": 25.03504998488688,
+                "delta": -3.415346907673694,
+                "ratio": 0.8635773881124478
+              },
+              "completeness_mm": {
+                "candidate": 24.987608832846437,
+                "control": 31.747975257359005,
+                "delta": -6.7603664245125685,
+                "ratio": 0.7870614938524134
+              },
+              "peak_allocated_bytes": {
+                "candidate": 6552828416,
+                "control": 8398735872,
+                "delta": -1845907456,
+                "ratio": 0.78021603677835
+              },
+              "scene_seconds": {
+                "candidate": 23.30453296500491,
+                "control": 188.05435854697134,
+                "delta": -164.74982558196643,
+                "ratio": 0.12392445006364483
+              }
+            },
+            "eth3d/courtyard": {
+              "accuracy_mm": {
+                "candidate": 375.32844721835124,
+                "control": 1486.6385961757287,
+                "delta": -1111.3101489573774,
+                "ratio": 0.25246784805927736
+              },
+              "completeness_mm": {
+                "candidate": 286.7330028804673,
+                "control": 1299.3093473608399,
+                "delta": -1012.5763444803725,
+                "ratio": 0.22068108989047147
+              },
+              "peak_allocated_bytes": {
+                "candidate": 6276868608,
+                "control": 8054538752,
+                "delta": -1777670144,
+                "ratio": 0.7792958481255563
+              },
+              "scene_seconds": {
+                "candidate": 21.624324559990782,
+                "control": 30.946184934000485,
+                "delta": -9.321860374009702,
+                "ratio": 0.6987719037454662
+              }
+            }
+          },
+          "registered_rooms": 2,
+          "wins_both": 2
+        }
+      },
+      "entered_gate": true,
+      "open_cases": [],
+      "paired_terminal_failures": []
+    },
+    "Storage10": {
+      "advance": false,
+      "comparisons": {
+        "Full10/native": {
+          "candidate": "Storage10/native",
+          "complete": 2,
+          "complete_coverage": true,
+          "control": "Full10/native",
+          "metrics": {
+            "accuracy_mm": {
+              "equal_room_candidate": 750.7274285378058,
+              "equal_room_control": 755.8368230803078,
+              "leave_one_room_out": {
+                "7scenes/office/seq-02": 0.9930163247805164,
+                "eth3d/courtyard": 1.0065273302643747
+              },
+              "losses": 1,
+              "lower_95": 0.9930163247805164,
+              "percent_change": -0.02281724775544669,
+              "ratio": 0.9997718275224455,
+              "ties": 0,
+              "upper_95": 1.0065273302643747,
+              "wins": 1,
+              "worst_room": "7scenes/office/seq-02"
+            },
+            "completeness_mm": {
+              "equal_room_candidate": 672.9087764039075,
+              "equal_room_control": 665.5286613090994,
+              "leave_one_room_out": {
+                "7scenes/office/seq-02": 1.011687110635872,
+                "eth3d/courtyard": 0.9866151494774671
+              },
+              "losses": 1,
+              "lower_95": 0.9866151494774671,
+              "percent_change": -0.08488699433304436,
+              "ratio": 0.9991511300566696,
+              "ties": 0,
+              "upper_95": 1.011687110635872,
+              "wins": 1,
+              "worst_room": "eth3d/courtyard"
+            },
+            "peak_allocated_bytes": {
+              "equal_room_candidate": 7623692800,
+              "equal_room_control": 8226637312,
+              "leave_one_room_out": {
+                "7scenes/office/seq-02": 0.9293782209615968,
+                "eth3d/courtyard": 0.9241477315504273
+              },
+              "losses": 0,
+              "lower_95": 0.9241477315504273,
+              "percent_change": -7.323702374398788,
+              "ratio": 0.9267629762560121,
+              "ties": 0,
+              "upper_95": 0.9293782209615968,
+              "wins": 2,
+              "worst_room": "eth3d/courtyard"
+            },
+            "scene_seconds": {
+              "equal_room_candidate": 26.56761495801038,
+              "equal_room_control": 109.50027174048591,
+              "leave_one_room_out": {
+                "7scenes/office/seq-02": 0.833526412384656,
+                "eth3d/courtyard": 0.1453875763489002
+              },
+              "losses": 0,
+              "lower_95": 0.1453875763489002,
+              "percent_change": -51.05430056332219,
+              "ratio": 0.4894569943667781,
+              "ties": 0,
+              "upper_95": 0.833526412384656,
+              "wins": 2,
+              "worst_room": "eth3d/courtyard"
+            }
+          },
+          "missing": [],
+          "per_room": {
+            "7scenes/office/seq-02": {
+              "accuracy_mm": {
+                "candidate": 25.198462024323362,
+                "control": 25.03504998488688,
+                "delta": 0.16341203943648352,
+                "ratio": 1.0065273302643747
+              },
+              "completeness_mm": {
+                "candidate": 31.323033354146183,
+                "control": 31.747975257359005,
+                "delta": -0.4249419032128223,
+                "ratio": 0.9866151494774671
+              },
+              "peak_allocated_bytes": {
+                "candidate": 7761672704,
+                "control": 8398735872,
+                "delta": -637063168,
+                "ratio": 0.9241477315504273
+              },
+              "scene_seconds": {
+                "candidate": 27.340767410991248,
+                "control": 188.05435854697134,
+                "delta": -160.7135911359801,
+                "ratio": 0.1453875763489002
+              }
+            },
+            "eth3d/courtyard": {
+              "accuracy_mm": {
+                "candidate": 1476.2563950512883,
+                "control": 1486.6385961757287,
+                "delta": -10.382201124440371,
+                "ratio": 0.9930163247805164
+              },
+              "completeness_mm": {
+                "candidate": 1314.4945194536688,
+                "control": 1299.3093473608399,
+                "delta": 15.185172092828907,
+                "ratio": 1.011687110635872
+              },
+              "peak_allocated_bytes": {
+                "candidate": 7485712896,
+                "control": 8054538752,
+                "delta": -568825856,
+                "ratio": 0.9293782209615968
+              },
+              "scene_seconds": {
+                "candidate": 25.794462505029514,
+                "control": 30.946184934000485,
+                "delta": -5.15172242897097,
+                "ratio": 0.833526412384656
+              }
+            }
+          },
+          "registered_rooms": 2,
+          "wins_both": 0
+        },
+        "Full10/supplied": {
+          "candidate": "Storage10/supplied",
+          "complete": 2,
+          "complete_coverage": true,
+          "control": "Full10/supplied",
+          "metrics": {
+            "accuracy_mm": {
+              "equal_room_candidate": 274.205670961205,
+              "equal_room_control": 215.46739384237523,
+              "leave_one_room_out": {
+                "7scenes/office/seq-02": 1.2809188247218752,
+                "eth3d/courtyard": 1.1191711559399122
+              },
+              "losses": 2,
+              "lower_95": 1.1191711559399122,
+              "percent_change": 20.004499033089385,
+              "ratio": 1.2000449903308938,
+              "ties": 0,
+              "upper_95": 1.2809188247218752,
+              "wins": 0,
+              "worst_room": "eth3d/courtyard"
+            },
+            "completeness_mm": {
+              "equal_room_candidate": 239.22075387574205,
+              "equal_room_control": 182.24140347361742,
+              "leave_one_room_out": {
+                "7scenes/office/seq-02": 1.3329729454375383,
+                "eth3d/courtyard": 1.0323141656355221
+              },
+              "losses": 2,
+              "lower_95": 1.0323141656355221,
+              "percent_change": 18.264355553653022,
+              "ratio": 1.1826435555365302,
+              "ties": 0,
+              "upper_95": 1.3329729454375383,
+              "wins": 0,
+              "worst_room": "eth3d/courtyard"
+            },
+            "peak_allocated_bytes": {
+              "equal_room_candidate": 7623692800,
+              "equal_room_control": 8226637312,
+              "leave_one_room_out": {
+                "7scenes/office/seq-02": 0.9293782209615968,
+                "eth3d/courtyard": 0.9241477315504273
+              },
+              "losses": 0,
+              "lower_95": 0.9241477315504273,
+              "percent_change": -7.323702374398788,
+              "ratio": 0.9267629762560121,
+              "ties": 0,
+              "upper_95": 0.9293782209615968,
+              "wins": 2,
+              "worst_room": "eth3d/courtyard"
+            },
+            "scene_seconds": {
+              "equal_room_candidate": 26.599866860487964,
+              "equal_room_control": 109.5343202649965,
+              "leave_one_room_out": {
+                "7scenes/office/seq-02": 0.8332404228041119,
+                "eth3d/courtyard": 0.14560495301962223
+              },
+              "losses": 0,
+              "lower_95": 0.14560495301962223,
+              "percent_change": -51.057731208813294,
+              "ratio": 0.48942268791186705,
+              "ties": 0,
+              "upper_95": 0.8332404228041119,
+              "wins": 2,
+              "worst_room": "eth3d/courtyard"
+            }
+          },
+          "missing": [],
+          "per_room": {
+            "7scenes/office/seq-02": {
+              "accuracy_mm": {
+                "candidate": 24.778770885916074,
+                "control": 22.1402872602682,
+                "delta": 2.6384836256478756,
+                "ratio": 1.1191711559399122
+              },
+              "completeness_mm": {
+                "candidate": 25.422420579857405,
+                "control": 24.626631529566037,
+                "delta": 0.7957890502913685,
+                "ratio": 1.0323141656355221
+              },
+              "peak_allocated_bytes": {
+                "candidate": 7761672704,
+                "control": 8398735872,
+                "delta": -637063168,
+                "ratio": 0.9241477315504273
+              },
+              "scene_seconds": {
+                "candidate": 27.38678424898535,
+                "control": 188.08964723401004,
+                "delta": -160.7028629850247,
+                "ratio": 0.14560495301962223
+              }
+            },
+            "eth3d/courtyard": {
+              "accuracy_mm": {
+                "candidate": 523.6325710364939,
+                "control": 408.79450042448224,
+                "delta": 114.83807061201168,
+                "ratio": 1.2809188247218752
+              },
+              "completeness_mm": {
+                "candidate": 453.01908717162667,
+                "control": 339.8561754176688,
+                "delta": 113.16291175395787,
+                "ratio": 1.3329729454375383
+              },
+              "peak_allocated_bytes": {
+                "candidate": 7485712896,
+                "control": 8054538752,
+                "delta": -568825856,
+                "ratio": 0.9293782209615968
+              },
+              "scene_seconds": {
+                "candidate": 25.812949471990578,
+                "control": 30.978993295982946,
+                "delta": -5.166043823992368,
+                "ratio": 0.8332404228041119
+              }
+            }
+          },
+          "registered_rooms": 2,
+          "wins_both": 0
+        },
+        "PackedDirect10/native": {
+          "candidate": "Storage10/native",
+          "complete": 2,
+          "complete_coverage": true,
+          "control": "PackedDirect10/native",
+          "metrics": {
+            "accuracy_mm": {
+              "equal_room_candidate": 750.7274285378058,
+              "equal_room_control": 793.8248835075146,
+              "leave_one_room_out": {
+                "7scenes/office/seq-02": 0.9439067969747,
+                "eth3d/courtyard": 1.0648246227929692
+              },
+              "losses": 1,
+              "lower_95": 0.9439067969747,
+              "percent_change": 0.43657098838345565,
+              "ratio": 1.0043657098838346,
+              "ties": 0,
+              "upper_95": 1.0648246227929692,
+              "wins": 1,
+              "worst_room": "7scenes/office/seq-02"
+            },
+            "completeness_mm": {
+              "equal_room_candidate": 672.9087764039075,
+              "equal_room_control": 702.3587590672673,
+              "leave_one_room_out": {
+                "7scenes/office/seq-02": 0.9560419162266546,
+                "eth3d/courtyard": 1.0516895606906513
+              },
+              "losses": 1,
+              "lower_95": 0.9560419162266546,
+              "percent_change": 0.3865738458652901,
+              "ratio": 1.003865738458653,
+              "ties": 0,
+              "upper_95": 1.0516895606906513,
+              "wins": 1,
+              "worst_room": "7scenes/office/seq-02"
+            },
+            "peak_allocated_bytes": {
+              "equal_room_candidate": 7623692800,
+              "equal_room_control": 7017793024,
+              "leave_one_room_out": {
+                "7scenes/office/seq-02": 1.0934921117741547,
+                "eth3d/courtyard": 1.0795256942778402
+              },
+              "losses": 2,
+              "lower_95": 1.0795256942778402,
+              "percent_change": 8.650890302599734,
+              "ratio": 1.0865089030259973,
+              "ties": 0,
+              "upper_95": 1.0934921117741547,
+              "wins": 0,
+              "worst_room": "eth3d/courtyard"
+            },
+            "scene_seconds": {
+              "equal_room_candidate": 26.56761495801038,
+              "equal_room_control": 22.784172855492216,
+              "leave_one_room_out": {
+                "7scenes/office/seq-02": 1.1901277321629282,
+                "eth3d/courtyard": 1.1442211431943947
+              },
+              "losses": 2,
+              "lower_95": 1.1442211431943947,
+              "percent_change": 16.717443767866147,
+              "ratio": 1.1671744376786615,
+              "ties": 0,
+              "upper_95": 1.1901277321629282,
+              "wins": 0,
+              "worst_room": "eth3d/courtyard"
+            }
+          },
+          "missing": [],
+          "per_room": {
+            "7scenes/office/seq-02": {
+              "accuracy_mm": {
+                "candidate": 25.198462024323362,
+                "control": 23.664424624431913,
+                "delta": 1.5340373998914494,
+                "ratio": 1.0648246227929692
+              },
+              "completeness_mm": {
+                "candidate": 31.323033354146183,
+                "control": 29.783535488910005,
+                "delta": 1.5394978652361786,
+                "ratio": 1.0516895606906513
+              },
+              "peak_allocated_bytes": {
+                "candidate": 7761672704,
+                "control": 7189891584,
+                "delta": 571781120,
+                "ratio": 1.0795256942778402
+              },
+              "scene_seconds": {
+                "candidate": 27.340767410991248,
+                "control": 23.894653208961245,
+                "delta": 3.446114202030003,
+                "ratio": 1.1442211431943947
+              }
+            },
+            "eth3d/courtyard": {
+              "accuracy_mm": {
+                "candidate": 1476.2563950512883,
+                "control": 1563.9853423905975,
+                "delta": -87.72894733930912,
+                "ratio": 0.9439067969747
+              },
+              "completeness_mm": {
+                "candidate": 1314.4945194536688,
+                "control": 1374.9339826456246,
+                "delta": -60.43946319195584,
+                "ratio": 0.9560419162266546
+              },
+              "peak_allocated_bytes": {
+                "candidate": 7485712896,
+                "control": 6845694464,
+                "delta": 640018432,
+                "ratio": 1.0934921117741547
+              },
+              "scene_seconds": {
+                "candidate": 25.794462505029514,
+                "control": 21.673692502023187,
+                "delta": 4.120770003006328,
+                "ratio": 1.1901277321629282
+              }
+            }
+          },
+          "registered_rooms": 2,
+          "wins_both": 1
+        },
+        "PackedDirect10/supplied": {
+          "candidate": "Storage10/supplied",
+          "complete": 2,
+          "complete_coverage": true,
+          "control": "PackedDirect10/supplied",
+          "metrics": {
+            "accuracy_mm": {
+              "equal_room_candidate": 274.205670961205,
+              "equal_room_control": 193.24735584530416,
+              "leave_one_room_out": {
+                "7scenes/office/seq-02": 1.4387709321335518,
+                "eth3d/courtyard": 1.0988198769479485
+              },
+              "losses": 2,
+              "lower_95": 1.0988198769479485,
+              "percent_change": 26.879540454075013,
+              "ratio": 1.2687954045407501,
+              "ties": 0,
+              "upper_95": 1.4387709321335518,
+              "wins": 0,
+              "worst_room": "eth3d/courtyard"
+            },
+            "completeness_mm": {
+              "equal_room_candidate": 239.22075387574205,
+              "equal_room_control": 159.49677863564574,
+              "leave_one_room_out": {
+                "7scenes/office/seq-02": 1.548058880468513,
+                "eth3d/courtyard": 0.9645525246780101
+              },
+              "losses": 1,
+              "lower_95": 0.9645525246780101,
+              "percent_change": 25.630570257326156,
+              "ratio": 1.2563057025732616,
+              "ties": 0,
+              "upper_95": 1.548058880468513,
+              "wins": 1,
+              "worst_room": "eth3d/courtyard"
+            },
+            "peak_allocated_bytes": {
+              "equal_room_candidate": 7623692800,
+              "equal_room_control": 7017793024,
+              "leave_one_room_out": {
+                "7scenes/office/seq-02": 1.0934921117741547,
+                "eth3d/courtyard": 1.0795256942778402
+              },
+              "losses": 2,
+              "lower_95": 1.0795256942778402,
+              "percent_change": 8.650890302599734,
+              "ratio": 1.0865089030259973,
+              "ties": 0,
+              "upper_95": 1.0934921117741547,
+              "wins": 0,
+              "worst_room": "eth3d/courtyard"
+            },
+            "scene_seconds": {
+              "equal_room_candidate": 26.599866860487964,
+              "equal_room_control": 22.82740627450403,
+              "leave_one_room_out": {
+                "7scenes/office/seq-02": 1.187728029172402,
+                "eth3d/courtyard": 1.1448479657381552
+              },
+              "losses": 2,
+              "lower_95": 1.1448479657381552,
+              "percent_change": 16.628799745527843,
+              "ratio": 1.1662879974552784,
+              "ties": 0,
+              "upper_95": 1.187728029172402,
+              "wins": 0,
+              "worst_room": "eth3d/courtyard"
+            }
+          },
+          "missing": [],
+          "per_room": {
+            "7scenes/office/seq-02": {
+              "accuracy_mm": {
+                "candidate": 24.778770885916074,
+                "control": 22.550348247012877,
+                "delta": 2.228422638903197,
+                "ratio": 1.0988198769479485
+              },
+              "completeness_mm": {
+                "candidate": 25.422420579857405,
+                "control": 26.35669901786219,
+                "delta": -0.9342784380047853,
+                "ratio": 0.9645525246780101
+              },
+              "peak_allocated_bytes": {
+                "candidate": 7761672704,
+                "control": 7189891584,
+                "delta": 571781120,
+                "ratio": 1.0795256942778402
+              },
+              "scene_seconds": {
+                "candidate": 27.38678424898535,
+                "control": 23.92176522000227,
+                "delta": 3.465019028983079,
+                "ratio": 1.1448479657381552
+              }
+            },
+            "eth3d/courtyard": {
+              "accuracy_mm": {
+                "candidate": 523.6325710364939,
+                "control": 363.9443634435954,
+                "delta": 159.6882075928985,
+                "ratio": 1.4387709321335518
+              },
+              "completeness_mm": {
+                "candidate": 453.01908717162667,
+                "control": 292.6368582534293,
+                "delta": 160.38222891819737,
+                "ratio": 1.548058880468513
+              },
+              "peak_allocated_bytes": {
+                "candidate": 7485712896,
+                "control": 6845694464,
+                "delta": 640018432,
+                "ratio": 1.0934921117741547
+              },
+              "scene_seconds": {
+                "candidate": 25.812949471990578,
+                "control": 21.733047329005785,
+                "delta": 4.079902142984793,
+                "ratio": 1.187728029172402
+              }
+            }
+          },
+          "registered_rooms": 2,
+          "wins_both": 0
+        },
+        "deployed_supplied_vs_Full10_native": {
+          "candidate": "Storage10/supplied",
+          "complete": 2,
+          "complete_coverage": true,
+          "control": "Full10/native",
+          "metrics": {
+            "accuracy_mm": {
+              "equal_room_candidate": 274.205670961205,
+              "equal_room_control": 755.8368230803078,
+              "leave_one_room_out": {
+                "7scenes/office/seq-02": 0.3522258687373658,
+                "eth3d/courtyard": 0.9897631880453399
+              },
+              "losses": 0,
+              "lower_95": 0.3522258687373658,
+              "percent_change": -32.90054716086471,
+              "ratio": 0.6709945283913529,
+              "ties": 0,
+              "upper_95": 0.9897631880453399,
+              "wins": 2,
+              "worst_room": "7scenes/office/seq-02"
+            },
+            "completeness_mm": {
+              "equal_room_candidate": 239.22075387574205,
+              "equal_room_control": 665.5286613090994,
+              "leave_one_room_out": {
+                "7scenes/office/seq-02": 0.34866145471192067,
+                "eth3d/courtyard": 0.8007572254222615
+              },
+              "losses": 0,
+              "lower_95": 0.34866145471192067,
+              "percent_change": -42.52906599329089,
+              "ratio": 0.5747093400670911,
+              "ties": 0,
+              "upper_95": 0.8007572254222615,
+              "wins": 2,
+              "worst_room": "7scenes/office/seq-02"
+            },
+            "peak_allocated_bytes": {
+              "equal_room_candidate": 7623692800,
+              "equal_room_control": 8226637312,
+              "leave_one_room_out": {
+                "7scenes/office/seq-02": 0.9293782209615968,
+                "eth3d/courtyard": 0.9241477315504273
+              },
+              "losses": 0,
+              "lower_95": 0.9241477315504273,
+              "percent_change": -7.323702374398788,
+              "ratio": 0.9267629762560121,
+              "ties": 0,
+              "upper_95": 0.9293782209615968,
+              "wins": 2,
+              "worst_room": "eth3d/courtyard"
+            },
+            "scene_seconds": {
+              "equal_room_candidate": 26.599866860487964,
+              "equal_room_control": 109.50027174048591,
+              "leave_one_room_out": {
+                "7scenes/office/seq-02": 0.8341238032100675,
+                "eth3d/courtyard": 0.1456322760110067
+              },
+              "losses": 0,
+              "lower_95": 0.1456322760110067,
+              "percent_change": -51.012196038946286,
+              "ratio": 0.4898780396105371,
+              "ties": 0,
+              "upper_95": 0.8341238032100675,
+              "wins": 2,
+              "worst_room": "eth3d/courtyard"
+            }
+          },
+          "missing": [],
+          "per_room": {
+            "7scenes/office/seq-02": {
+              "accuracy_mm": {
+                "candidate": 24.778770885916074,
+                "control": 25.03504998488688,
+                "delta": -0.25627909897080414,
+                "ratio": 0.9897631880453399
+              },
+              "completeness_mm": {
+                "candidate": 25.422420579857405,
+                "control": 31.747975257359005,
+                "delta": -6.3255546775016,
+                "ratio": 0.8007572254222615
+              },
+              "peak_allocated_bytes": {
+                "candidate": 7761672704,
+                "control": 8398735872,
+                "delta": -637063168,
+                "ratio": 0.9241477315504273
+              },
+              "scene_seconds": {
+                "candidate": 27.38678424898535,
+                "control": 188.05435854697134,
+                "delta": -160.667574297986,
+                "ratio": 0.1456322760110067
+              }
+            },
+            "eth3d/courtyard": {
+              "accuracy_mm": {
+                "candidate": 523.6325710364939,
+                "control": 1486.6385961757287,
+                "delta": -963.0060251392348,
+                "ratio": 0.3522258687373658
+              },
+              "completeness_mm": {
+                "candidate": 453.01908717162667,
+                "control": 1299.3093473608399,
+                "delta": -846.2902601892132,
+                "ratio": 0.34866145471192067
+              },
+              "peak_allocated_bytes": {
+                "candidate": 7485712896,
+                "control": 8054538752,
+                "delta": -568825856,
+                "ratio": 0.9293782209615968
+              },
+              "scene_seconds": {
+                "candidate": 25.812949471990578,
+                "control": 30.946184934000485,
+                "delta": -5.133235462009907,
+                "ratio": 0.8341238032100675
+              }
+            }
+          },
+          "registered_rooms": 2,
+          "wins_both": 2
+        }
+      },
+      "entered_gate": true,
+      "open_cases": [],
+      "paired_terminal_failures": []
+    }
+  },
+  "registration_sha256": "246749c825e9d869f75b85fc035a4d3a25759cbe8dcf03ee397f3375aac868f2",
+  "rental_compute_usd": 0
+}
