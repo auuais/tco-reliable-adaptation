@@ -286,6 +286,17 @@ jobs:
         run: |
           python -B -S scripts/replay_tco_native_stalls_quality_capacity_release.py
           python -B -S scripts/test_tco_native_stalls_quality_capacity.py
+      - name: Recompute the three-seed five-view TCO comparisons from public score files
+        if: ${{ hashFiles('results/tco_frontier_v1/depth_storage/incremental_three_seed.json') != '' }}
+        run: |
+          python -B scripts/report_tco_frontier_storage_increment.py
+          python -B scripts/report_tco_frontier_cold_resources.py incremental
+          if [ -f results/tco_frontier_v1/original_missing_error_bounds.json ]; then
+            python -B scripts/report_tco_frontier_missing_error_bounds.py --verify
+          fi
+          if [ -f results/tco_frontier_v1/cold_resources_original.json ]; then
+            python -B scripts/report_tco_frontier_cold_resources.py original
+          fi
       - name: Exercise immutable profiled evidence backup fixtures
         run: python scripts/test_archive_profiled_evidence.py
       - name: Replay the five-view LoRA and LayerNorm comparison
