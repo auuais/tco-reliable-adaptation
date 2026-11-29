@@ -1,5 +1,6 @@
 """Verify the matched-horizon aggregates and fail-closed source-order checks."""
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
@@ -41,6 +42,30 @@ def release(rows):
 
 
 class TransferTest(unittest.TestCase):
+    def test_mixed_deadlines_leave_an_explicit_common_time_subset(self):
+        cells=[(room,17) for room in transfer.NAMES]
+        rows=[dict(row,dataset=room.split("/")[0],room=room.split("/",1)[1],input_sha256=room)
+              for room,seed in cells for row in fixtures() if row["room"]=="courtyard"]
+        index=transfer.index_rows([({"rows":rows},transfer.ARMS[40])])
+        included=cells[1:]
+        def summarize(c):
+            return {ep:transfer.summarize(index,c,40,ep,False) for ep in transfer.OUTPUTS}
+        details=[]
+        for room,seed in cells:
+            cap=3600 if room=="eth3d/courtyard" else 600
+            details.append(dict(room=room,seed=seed,arms={arm:dict(status="completed",effective_watchdog_seconds=cap,
+                attempts=[dict(watchdog_seconds=cap)]) for arm in transfer.ARMS[40]}))
+        raw=dict(pair_details=details,deadline_amendment_sha256="synthetic amendment",by_stage={"pilot":dict(
+            available_comparisons=summarize(cells),matched_by_600s_seeds=transfer.group(included),
+            matched_by_600s_comparisons=summarize(included))})
+        with patch.object(transfer,"DRAWS",20):
+            a=transfer.analyze(5,raw,{"rows":rows},[({"rows":rows},transfer.ARMS[10])],{})
+            self.assertEqual(len(a["deadlines"]["assigned_room_seeds"]["3600"]),1)
+            self.assertEqual(a["deadlines"]["delivered_both_within_600s"],transfer.group(included))
+            details[0]["arms"]["Full40"]["effective_watchdog_seconds"]=3600
+            with self.assertRaisesRegex(ValueError,"deadline"):
+                transfer.analyze(5,raw,{"rows":rows},[({"rows":rows},transfer.ARMS[10])],{})
+
     def test_matched_ratios_and_joint_uncertainty(self):
         rows = fixtures()
         index = transfer.index_rows([({"rows":rows}, [a for arms in transfer.ARMS.values() for a in arms])])

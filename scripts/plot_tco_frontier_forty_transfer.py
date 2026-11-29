@@ -152,6 +152,9 @@ def figure(data, folder, transfer):
     else:
         line1="Accuracy measures predicted-to-reference distance. Completeness measures reference-to-predicted distance. Smaller is better for all four quantities."
         line2="Room labels give observed / assigned paired seeds. The summary is the equal-room mean of arm medians. Both arms use five views, 40 Adam updates and local LR 0.0003."
+    if "deadlines" in data:
+        fig.text(.027,.120,"Forty-update cutoffs were 3,600 s for Courtyard seed 17 and 600 s for each later case. Timeouts yield missing geometry.",
+                 color=MUTED,fontsize=8.5,va="center")
     fig.text(.027,.094,line1,color=INK,fontsize=9.2,va="center")
     fig.text(.027,.049,line2,color=MUTED,fontsize=8.8,va="center")
     stem="ten_to_forty" if transfer else "forty_standard_vs_packed"
@@ -206,6 +209,14 @@ def summary(data):
             lines+=["", f"For {OUT_NAMES[ep].lower()}, speedup changed by **{change('scene_seconds','×')}** and peak saving by **{change('peak_allocated_bytes',' percentage points')}** from 10 to 40 updates."]
     lines+=["", "[Matched-horizon figure (PDF)](ten_to_forty.pdf) · [PNG](ten_to_forty.png)",
             "", "## Coverage and uncertainty", ""]
+    if "deadlines" in data:
+        d=data["deadlines"]
+        k=count(d["delivered_both_within_600s"])
+        lines+=[f"Courtyard seed 17 retained 3,600 seconds per forty-update arm. Every later forty-update arm received 600 seconds. The original ten-update runs allowed up to two 1,200-second attempts. Across forty-update arms, **{k}/{target}** pairs returned both surfaces within 600 seconds of occupied wall time, including teardown. This count applies the same rule to the first pair.", ""]
+        common=d["metrics_both_within_600s"]["supplied"]
+        if common:
+            a,c,t,m=performance([common[f] for f in FIELDS])
+            lines+=[f"On those {k} common-time pairs, forty-update supplied-camera results are {a:+.2f}% accuracy error, {c:+.2f}% completeness error, {t:.3f}× speedup and {m:.2f}% peak saving.", ""]
     for ep in OUTPUTS:
         c=data["forty"][ep]
         if c["upper_bounds_displayed"]:

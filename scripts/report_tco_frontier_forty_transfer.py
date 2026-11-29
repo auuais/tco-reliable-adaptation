@@ -14,6 +14,7 @@ FORTY = PUBLIC / "forty_step"
 REGISTER = ROOT / "manifests/tco_frontier_40step_jobs.json"
 TEN_ANCHOR = PUBLIC / "four_arm_pareto/comparison.json"
 PROTOCOL = ROOT / "docs/TCO_FRONTIER_FORTY_STEP_TRANSFER.md"
+DEADLINES = ROOT / "manifests/tco_frontier_40step_deadline_amendment_v1.json"
 FIELDS = ("accuracy_mm", "completeness_mm", "scene_seconds", "peak_allocated_bytes")
 OUTPUTS = ("supplied", "native")
 ARMS = {10: ("Full10", "PackedStorage10"), 40: ("Full40", "PackedStorage40")}
@@ -177,12 +178,29 @@ def analyze(n, release, rows40, releases10, provenance):
             if present[40] and not np.isclose(forty[endpoint]["metrics"][m]["ratio"],original[endpoint]["metrics"][m]["ratio"],
                                               rtol=1e-12,atol=1e-13):
                 raise ValueError("Plot does not reconstruct the released 40-update metric")
-    return dict(stage=stage, milestone=n, target=group(selected), forty_pairs=group(present[40]),
+    result = dict(stage=stage, milestone=n, target=group(selected), forty_pairs=group(present[40]),
                 ten_pairs=group(present[10]), matched_pairs=group(shared), exclusions=reasons,
                 forty=forty, transfer=transfer, statuses=states, retry_free_speedup=retry_free,
                 retry_free_forty_pairs=group(subset40), retry_free_cross_horizon_pairs=group(subset_both),
                 provenance=provenance, inference="Equal mean across room-specific ratios of the two arm medians. Displayed metric upper limits are one-sided 95% from 10000 paired room/seed bootstrap draws. Changes from 10 to 40 use two-sided 95% paired intervals with one joint room/seed resample for all four arms, RNG 407117. At seed 17 only between-room uncertainty is sampled. No test-set or individual-pixel inference.",
                 rental_compute_usd=0)
+    if n>=5 and release.get("deadline_amendment_sha256"):
+        assigned={}
+        for detail in details:
+            room,seed=detail["room"],detail["seed"]
+            expected=3600 if (room,seed)==("eth3d/courtyard",17) else 600
+            for arm in ARMS[40]:
+                row=detail["arms"][arm]
+                if row["effective_watchdog_seconds"]!=expected or any(a["watchdog_seconds"]!=expected for a in row["attempts"]):
+                    raise ValueError("Unregistered 40-update case deadline")
+            assigned.setdefault(str(expected),[]).append([room,seed])
+        stage_report=release["by_stage"][stage_key]
+        common=stage_report["matched_by_600s_seeds"]
+        result["deadlines"]=dict(assigned_room_seeds=assigned,registered_sha256=release["deadline_amendment_sha256"],
+            delivered_both_within_600s=common,metrics_both_within_600s={ep:{
+                f:stage_report["matched_by_600s_comparisons"][ep]["metrics"][f]["ratio"] for f in FIELDS} if common else {}
+                for ep in OUTPUTS})
+    return result
 
 
 def sources(n):
@@ -197,6 +215,11 @@ def sources(n):
     ten_hashes = read(TEN_ANCHOR)["sources"]
     ten = []
     prov = {p.relative_to(ROOT).as_posix(): sha(p) for p in (REGISTER,TEN_ANCHOR,PROTOCOL,immutable,report)}
+    if n>=5:
+        committed(DEADLINES)
+        if raw.get("deadline_amendment_sha256")!=sha(DEADLINES) or current.get("deadline_amendment_sha256")!=sha(DEADLINES):
+            raise ValueError("Missing or changed 40-update deadline registration")
+        prov[DEADLINES.relative_to(ROOT).as_posix()]=sha(DEADLINES)
     for folder, arm in (("stage1_gpu","Full10"), ("depth_storage","PackedStorage10")):
         filename = f"results/tco_frontier_v1/{folder}/gpu_rows.json"
         data, digest = snapshot(ROOT / filename, ten_hashes[filename])
