@@ -96,7 +96,7 @@ def launch_fixture():
     if SYNTHETIC.is_file():
         saved = read(SYNTHETIC)
         if (not saved["passed"] or saved["registration_sha256"] != sha(MANIFEST)
-                or saved["fixture_sha256"] != sha(Path(__file__)):
+                or saved["fixture_sha256"] != sha(Path(__file__))):
             raise ValueError("Stored rasterizer qualification failed or has different provenance")
         print(saved)
         return
