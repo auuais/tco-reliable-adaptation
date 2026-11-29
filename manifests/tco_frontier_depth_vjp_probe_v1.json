@@ -1,0 +1,71 @@
+{
+  "cpu_fixture_sha256": "c2b5b15f0159cbb546d91b7d928c1f20e0fd30b9c37dff704d7d636aff6edce4",
+  "evaluation": {
+    "max_attempts": 2,
+    "retry_statuses": [
+      "timeout",
+      "interrupted",
+      "provisioning"
+    ],
+    "watchdog_seconds": 1200
+  },
+  "jobs": [
+    {
+      "arm": "Full2",
+      "batch": "pilot",
+      "cohort": "exposed",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "dpt_support_office_17",
+      "input_file_sha256": "eb4a6304c58008c93ce47c1a0324c239b4f35315d182bf6e4a88388a4cd5fded",
+      "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "d2b74ead2939a1200682b7ccfb6e4c2ed62da52b4dea517b20f4bb5a0a9a5e81",
+      "reference_sha256": "06d96b488457568546ec992d39ce6da98836d2f30988b8f89120666378033d7c",
+      "room": "office/seq-02",
+      "seed": 17,
+      "slug": "office__seq-02",
+      "steps": 2
+    }
+  ],
+  "pins": {
+    "scripts/run_tco_fixed_camera.py": "c9de11aa68b5f3a038f12098964074eaeb950202fca5250617b22e0ebff4f6d6",
+    "scripts/run_tco_frontier_depth_vjp_probe.py": "b660eaa1fde15e31e012ce23004eda188e8f6025fc57334ba21507d47729d047",
+    "scripts/tco_frontier_depth_vjp.py": "42b4774779cac34de3cb1e30b4d736c1481dbe98e2987fb9b2bc05e6e15141e0",
+    "scripts/tco_full40_recompute.py": "dfe662510132e3da00d1b39a8db246a84a851a48f37726f002dca94d15afdfa2"
+  },
+  "policy_sha256": "5ee87ff9caa5cadf4fbbe432c5462c9a54e1478c0c61f0c26f2367520ef0086a",
+  "prespecified": "Use real RGB/camera loss from 2 ordinary full-scope Office updates. Record the 4 signed native DPT tap VJPs per update and a mixed-view fallback, require identical native forward including the capture and reported per-tap tolerances. No fresh scores or scored quality claims.",
+  "rental_usd": 0,
+  "runtime": {
+    "cap_mib": 8960,
+    "checkpoint_sha256": "f164acf60724910d8fe1578bb499d800850c7bb0948db7555c413f9fbe60467e",
+    "docker_image": "sha256:541dd1e09a32b8da7851929e73810882415aa30967b0ae2acd5473c9cf5ec3f1",
+    "gpu": "NVIDIA GeForce RTX 3080",
+    "nominal_memory_mib": 10240,
+    "upstream_commit": "65387333877723cf99086f7f29089379dd50c59a",
+    "upstream_modified_files": {
+      "utils/interfaces.py": "1189694107cc247b8bf13580df294a44019d3042571c3c24dc4e1b19f71248e6"
+    },
+    "worker_runtime": {
+      "allocator": "garbage_collection_threshold:0.75,expandable_segments:True",
+      "cuda": "12.8",
+      "fraction": 0.8750427266956394,
+      "gpu": "NVIDIA GeForce RTX 3080",
+      "gsplat_sha256": "339c0272e544d6a166814cf49e2d21f500eaf9018e69585f1fcaadb5ed3c940e",
+      "torch": "2.7.1+cu128"
+    }
+  },
+  "study": "tco_frontier_depth_vjp_v1"
+}
