@@ -35,6 +35,10 @@ def publish_milestone(n):
     if latest.read_bytes() == sources[0].read_bytes():
         sources.append(latest)
     publish(sources, f"Publish {n} of 15 matched forty-update TCO pairs")
+    if n in (1, 6, 11, 15):
+        scale = PUBLIC / f"courtyard_scale_{n:02d}.json"
+        run_script("replay_tco_frontier_courtyard_forty_scale.py", "--pairs", str(n), "--publish")
+        publish([scale], f"Compare starting and final Courtyard scale on the {n}-pair release")
     if n in MILESTONES:
         dest = PUBLIC / "figures" / f"pairs_{n:02d}"
         plots = [dest / name for name in FIGURES]
