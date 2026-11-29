@@ -1,5 +1,19 @@
 # Five-view pilot on Courtyard and Office
 
+## Updated three-seed comparison with packing alone
+
+All 15 paired runs are now available for the two optimized methods. Both packed the frozen projections, trained the same 384 adapter tensors for ten updates, used the same five views and produced supplied-camera reconstructions. Adding source-view depth activation storage reduced measured peak live GPU memory on **15 of 15 pairs**, by another **608 MiB** on the three 7-Scenes inputs and **542 MiB** on the two ETH3D inputs. The equal-room mean peak reduction was **8.64%**. All 30 runs finished without an allocator retry.
+
+| Development group | Accuracy error change | Completeness error change | Scene time change | Peak live memory change |
+|---|---:|---:|---:|---:|
+| Three 7-Scenes rooms | −1.83% | −1.50% | −7.84% | −8.86% |
+| Two ETH3D scenes | +2.20% | −0.36% | −7.75% | −8.31% |
+| All five, equal room weight | **−0.22%** | **−1.05%** | **−7.81%** | **−8.64%** |
+
+The one-sided 95% upper error changes across the five exposed rooms were +3.50% for accuracy and +3.72% for completeness. Individual dataset bounds were wider. The additional storage optimization recorded a shorter scene time in every pair; the two methods ran in different sessions and only the storage arm required a quiet-CPU receipt at every launch. This table measures the incremental change over weight packing alone. Ordinary ten-step TCO and the fresh-site confirmation have their own comparisons. [Room medians, paired resource deltas and independently replayed bounds](incremental_three_seed.json)
+
+## Original two-room pilot
+
 Packing the frozen transformer projections and keeping one source view’s depth-head activations cleared the registered pilot. With ten optimizer updates in both arms, the combination lowered the equal-room mean accuracy-error ratio by 5.27% and the completeness-error ratio by 7.08% relative to ordinary TCO10 with the same supplied-camera readout. It saved 22.02% of peak allocated GPU memory. These measurements cover two exposed rooms and one seed. The next registered screen adds Fire, Chess and Electro.
 
 | Room and method | Accuracy error (mm) | Completeness error (mm) | Scene time (s) | Peak allocated (MiB) | Allocator retries |
