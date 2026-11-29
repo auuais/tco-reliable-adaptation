@@ -1,0 +1,1027 @@
+{
+  "formula": "100 * (method_mm / frozen_mm - 1); negative lowers the directional error. Native pairs with frozen native; both supplied-camera policies pair with frozen supplied. For the starting-scale readout the frozen zero-update scale must agree with the applied starting scale within float rounding.",
+  "forty_step_pair_report_sha256": "9aaa656fc843ac95dc7a19ff042c13ed7b42eb67c5a49c7b14a585d5311a43a3",
+  "forty_step_score_sha256": "bfbc43b64ceb563551dd216f5f9278035198c027c8e088127892fa8452870483",
+  "frozen_reference_archive_sha256": "2a0fd383f5403c6e161225bec1685944c34348147ff5b3ac008d4ce82a3c7717",
+  "ground_truth": "Dataset ground-truth depth unprojected into a 3D reference point at each valid pixel of the same five views, using its dataset cameras. The valid mask and 3D reference arrays are bound by reference_sha256. The frozen and adapted outputs are scored on exactly the same support after a common upstream alignment procedure. A 3D point set is the reference; it has no single ground-truth error in millimetres.",
+  "pairs": [
+    {
+      "adapted": {
+        "Full10": {
+          "endpoints": {
+            "native": {
+              "case_id": "g_office__seq-02_17_Full10",
+              "change_mm": {
+                "accuracy_mm": -52.378991524308034,
+                "completeness_mm": -21.433134572524718
+              },
+              "change_percent": {
+                "accuracy_mm": -67.66084098333334,
+                "completeness_mm": -40.302157365811375
+              },
+              "frozen_mm": {
+                "accuracy_mm": 77.41404150919492,
+                "completeness_mm": 53.181109829883724
+              },
+              "frozen_readout": "native",
+              "matched": true,
+              "mm": {
+                "accuracy_mm": 25.03504998488688,
+                "completeness_mm": 31.747975257359005
+              },
+              "score_sha256": "abc70ffdb788d0c3b098ca28719b13dd3a7f6b17b296eae4a4cbf7857391ef5b",
+              "surface_receipt_sha256": "07fd1e7662ed285e8f9d37c70b59b75346dc65af7a37bb7428db87c63a8068c9"
+            },
+            "shared_s0": {
+              "case_id": "g_office__seq-02_17_Full10",
+              "change_mm": {
+                "accuracy_mm": -16.392241484595075,
+                "completeness_mm": -9.550913649396215
+              },
+              "change_percent": {
+                "accuracy_mm": -42.637020137219395,
+                "completeness_mm": -27.992544778220353
+              },
+              "frozen_mm": {
+                "accuracy_mm": 38.446029839420454,
+                "completeness_mm": 34.119490475290114
+              },
+              "frozen_readout": "supplied",
+              "matched": true,
+              "mm": {
+                "accuracy_mm": 22.05378835482538,
+                "completeness_mm": 24.5685768258939
+              },
+              "score_sha256": "abc70ffdb788d0c3b098ca28719b13dd3a7f6b17b296eae4a4cbf7857391ef5b",
+              "surface_receipt_sha256": "07fd1e7662ed285e8f9d37c70b59b75346dc65af7a37bb7428db87c63a8068c9"
+            },
+            "supplied": {
+              "case_id": "g_office__seq-02_17_Full10",
+              "change_mm": {
+                "accuracy_mm": -16.305742579152255,
+                "completeness_mm": -9.492858945724077
+              },
+              "change_percent": {
+                "accuracy_mm": -42.41203226251788,
+                "completeness_mm": -27.822393633336816
+              },
+              "frozen_mm": {
+                "accuracy_mm": 38.446029839420454,
+                "completeness_mm": 34.119490475290114
+              },
+              "frozen_readout": "supplied",
+              "matched": true,
+              "mm": {
+                "accuracy_mm": 22.1402872602682,
+                "completeness_mm": 24.626631529566037
+              },
+              "score_sha256": "abc70ffdb788d0c3b098ca28719b13dd3a7f6b17b296eae4a4cbf7857391ef5b",
+              "surface_receipt_sha256": "07fd1e7662ed285e8f9d37c70b59b75346dc65af7a37bb7428db87c63a8068c9"
+            }
+          },
+          "id": "g_office__seq-02_17_Full10",
+          "status": "completed"
+        },
+        "Full40": {
+          "attempts": [
+            {
+              "attempt": 1,
+              "start_sha256": "529b34431c5efaf583b8ca2b63f26a665cb091cf372816d2c3461df046083fdc",
+              "status": "timeout",
+              "terminal_sha256": "97abb8c2de30fe12764aa5e6d0ed617961cf588908f9f6edcf0e62b9e4a72336",
+              "wall_seconds": 605.6409999998286,
+              "watchdog_seconds": 600,
+              "worker_sha256": "8cfd0aa85f241641b6d9c9fbba7e0c6e499338433737b696fa2fc8aa2546d0e0"
+            }
+          ],
+          "endpoints": {},
+          "id": "forty_office__seq-02_17_Full40",
+          "status": "timeout",
+          "terminal_sha256": "97abb8c2de30fe12764aa5e6d0ed617961cf588908f9f6edcf0e62b9e4a72336"
+        },
+        "PackedStorage10": {
+          "endpoints": {
+            "native": {
+              "case_id": "ds_office__seq-02_17_PackedStorage10",
+              "change_mm": {
+                "accuracy_mm": -53.993221511722865,
+                "completeness_mm": -23.6578660646955
+              },
+              "change_percent": {
+                "accuracy_mm": -69.7460311580681,
+                "completeness_mm": -44.4854688824143
+              },
+              "frozen_mm": {
+                "accuracy_mm": 77.41404150919492,
+                "completeness_mm": 53.181109829883724
+              },
+              "frozen_readout": "native",
+              "matched": true,
+              "mm": {
+                "accuracy_mm": 23.420819997472055,
+                "completeness_mm": 29.523243765188223
+              },
+              "score_sha256": "b900f3879a6ffdd7b01de56e45fae27c09f7fc5d51d54265ef197c5976b67252",
+              "surface_receipt_sha256": "f1eae80ae8dd4d1fc1dcfbee5a9fbcb50177f53ea099a93eab68525c58ebc300"
+            },
+            "shared_s0": {
+              "case_id": "ds_office__seq-02_17_PackedStorage10",
+              "change_mm": {
+                "accuracy_mm": -10.79584785896349,
+                "completeness_mm": -4.701027401955361
+              },
+              "change_percent": {
+                "accuracy_mm": -28.080527180713,
+                "completeness_mm": -13.778128971063975
+              },
+              "frozen_mm": {
+                "accuracy_mm": 38.446029839420454,
+                "completeness_mm": 34.119490475290114
+              },
+              "frozen_readout": "supplied",
+              "matched": true,
+              "mm": {
+                "accuracy_mm": 27.650181980456964,
+                "completeness_mm": 29.418463073334753
+              },
+              "score_sha256": "b900f3879a6ffdd7b01de56e45fae27c09f7fc5d51d54265ef197c5976b67252",
+              "surface_receipt_sha256": "f1eae80ae8dd4d1fc1dcfbee5a9fbcb50177f53ea099a93eab68525c58ebc300"
+            },
+            "supplied": {
+              "case_id": "ds_office__seq-02_17_PackedStorage10",
+              "change_mm": {
+                "accuracy_mm": -16.82632676220727,
+                "completeness_mm": -9.131881642443677
+              },
+              "change_percent": {
+                "accuracy_mm": -43.76609713015016,
+                "completeness_mm": -26.764413873815418
+              },
+              "frozen_mm": {
+                "accuracy_mm": 38.446029839420454,
+                "completeness_mm": 34.119490475290114
+              },
+              "frozen_readout": "supplied",
+              "matched": true,
+              "mm": {
+                "accuracy_mm": 21.619703077213185,
+                "completeness_mm": 24.987608832846437
+              },
+              "score_sha256": "b900f3879a6ffdd7b01de56e45fae27c09f7fc5d51d54265ef197c5976b67252",
+              "surface_receipt_sha256": "f1eae80ae8dd4d1fc1dcfbee5a9fbcb50177f53ea099a93eab68525c58ebc300"
+            }
+          },
+          "id": "ds_office__seq-02_17_PackedStorage10",
+          "status": "completed"
+        },
+        "PackedStorage40": {
+          "endpoints": {
+            "native": {
+              "case_id": "forty_office__seq-02_17_PackedStorage40",
+              "change_mm": {
+                "accuracy_mm": -57.97239873175759,
+                "completeness_mm": -28.276167405749636
+              },
+              "change_percent": {
+                "accuracy_mm": -74.88615450321358,
+                "completeness_mm": -53.16956997738431
+              },
+              "frozen_mm": {
+                "accuracy_mm": 77.41404150919492,
+                "completeness_mm": 53.181109829883724
+              },
+              "frozen_readout": "native",
+              "matched": true,
+              "mm": {
+                "accuracy_mm": 19.44164277743732,
+                "completeness_mm": 24.904942424134088
+              },
+              "score_sha256": "f6fcdc4fe0bbc3acc8fa67f2c98ee68fd1e9bfef53bc38fffc921c3e104d5b8a",
+              "surface_receipt_sha256": "85876e84037afd6f44369020104cdac1243d3d0ac7288d83e7feb3aa7a911d8f"
+            },
+            "shared_s0": {
+              "case_id": "forty_office__seq-02_17_PackedStorage40",
+              "change_mm": {
+                "accuracy_mm": -12.89207527681825,
+                "completeness_mm": -6.646852118712154
+              },
+              "change_percent": {
+                "accuracy_mm": -33.53291700252342,
+                "completeness_mm": -19.481100175062437
+              },
+              "frozen_mm": {
+                "accuracy_mm": 38.446029839420454,
+                "completeness_mm": 34.119490475290114
+              },
+              "frozen_readout": "supplied",
+              "matched": true,
+              "mm": {
+                "accuracy_mm": 25.553954562602204,
+                "completeness_mm": 27.47263835657796
+              },
+              "score_sha256": "f6fcdc4fe0bbc3acc8fa67f2c98ee68fd1e9bfef53bc38fffc921c3e104d5b8a",
+              "surface_receipt_sha256": "85876e84037afd6f44369020104cdac1243d3d0ac7288d83e7feb3aa7a911d8f"
+            },
+            "supplied": {
+              "case_id": "forty_office__seq-02_17_PackedStorage40",
+              "change_mm": {
+                "accuracy_mm": -20.683280846329517,
+                "completeness_mm": -12.052850022483238
+              },
+              "change_percent": {
+                "accuracy_mm": -53.79822294452368,
+                "completeness_mm": -35.325410358082884
+              },
+              "frozen_mm": {
+                "accuracy_mm": 38.446029839420454,
+                "completeness_mm": 34.119490475290114
+              },
+              "frozen_readout": "supplied",
+              "matched": true,
+              "mm": {
+                "accuracy_mm": 17.762748993090938,
+                "completeness_mm": 22.066640452806876
+              },
+              "score_sha256": "f6fcdc4fe0bbc3acc8fa67f2c98ee68fd1e9bfef53bc38fffc921c3e104d5b8a",
+              "surface_receipt_sha256": "85876e84037afd6f44369020104cdac1243d3d0ac7288d83e7feb3aa7a911d8f"
+            }
+          },
+          "id": "forty_office__seq-02_17_PackedStorage40",
+          "status": "completed"
+        }
+      },
+      "dataset": "7scenes",
+      "frozen": {
+        "dataset": "7scenes",
+        "emitted_points": 1015280,
+        "frames": [
+          0,
+          200,
+          400,
+          600,
+          800
+        ],
+        "historical_ids": [
+          "historical_transfer:p_7scenes_office_seq02_zero_00_7",
+          "historical_transfer:p_7scenes_office_seq02_zero_00_77",
+          "historical_transfer:p_7scenes_office_seq02_zero_00_777"
+        ],
+        "historical_seeds": [
+          7,
+          77,
+          777
+        ],
+        "historical_source_files": [
+          "3290a31c1b649bb067a467d975fdc70f297e6f3ecb3046ae610f8f66a53e1c2e"
+        ],
+        "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+        "original_scale": 2.8423657417297363,
+        "reference_sha256": "06d96b488457568546ec992d39ce6da98836d2f30988b8f89120666378033d7c",
+        "room": "office/seq-02",
+        "scores": {
+          "native": {
+            "accuracy_mm": 77.41404150919492,
+            "completeness_mm": 53.181109829883724,
+            "emitted_points": 1015280,
+            "point_sha256": "682a8ebd6391c99def562aa3fe610867feb7ed73f586508d2e47210cabd6b840",
+            "valid_points": 736931
+          },
+          "supplied": {
+            "accuracy_mm": 38.446029839420454,
+            "completeness_mm": 34.119490475290114,
+            "emitted_points": 1015280,
+            "point_sha256": "112b1eac23f93c9cbdf8f30975bc727d3d7a4ccdc9f51f12c96deb3686ffa91c",
+            "valid_points": 736931
+          }
+        },
+        "valid_fraction": 0.7258401623197541,
+        "valid_points": 736931
+      },
+      "packed40_over_5percent_vs_standard40": null,
+      "room": "office/seq-02",
+      "seed": 17
+    },
+    {
+      "adapted": {
+        "Full10": {
+          "endpoints": {
+            "native": {
+              "case_id": "g_courtyard_17_Full10",
+              "change_mm": {
+                "accuracy_mm": -325.5616910936251,
+                "completeness_mm": -801.914883934028
+              },
+              "change_percent": {
+                "accuracy_mm": -17.96499500528087,
+                "completeness_mm": -38.16417457930476
+              },
+              "frozen_mm": {
+                "accuracy_mm": 1812.2002872693538,
+                "completeness_mm": 2101.224231294868
+              },
+              "frozen_readout": "native",
+              "matched": true,
+              "mm": {
+                "accuracy_mm": 1486.6385961757287,
+                "completeness_mm": 1299.3093473608399
+              },
+              "score_sha256": "7ce2e4daa7f1630fa06fc2dbdae9c25608ade029fd961ab7a2b23e9984d571cf",
+              "surface_receipt_sha256": "af01b34a4e1333320774e11807affe958827eb15718e4756c0eb23656d9923c4"
+            },
+            "shared_s0": {
+              "case_id": "g_courtyard_17_Full10",
+              "change_mm": {
+                "accuracy_mm": 6.6259388573661795,
+                "completeness_mm": -34.45350023509991
+              },
+              "change_percent": {
+                "accuracy_mm": 1.9444113063458612,
+                "completeness_mm": -11.403679089387309
+              },
+              "frozen_mm": {
+                "accuracy_mm": 340.76837733567544,
+                "completeness_mm": 302.12618195441524
+              },
+              "frozen_readout": "supplied",
+              "matched": true,
+              "mm": {
+                "accuracy_mm": 347.3943161930416,
+                "completeness_mm": 267.67268171931534
+              },
+              "score_sha256": "7ce2e4daa7f1630fa06fc2dbdae9c25608ade029fd961ab7a2b23e9984d571cf",
+              "surface_receipt_sha256": "af01b34a4e1333320774e11807affe958827eb15718e4756c0eb23656d9923c4"
+            },
+            "supplied": {
+              "case_id": "g_courtyard_17_Full10",
+              "change_mm": {
+                "accuracy_mm": 68.0261230888068,
+                "completeness_mm": 37.72999346325355
+              },
+              "change_percent": {
+                "accuracy_mm": 19.962569185754386,
+                "completeness_mm": 12.488157503988262
+              },
+              "frozen_mm": {
+                "accuracy_mm": 340.76837733567544,
+                "completeness_mm": 302.12618195441524
+              },
+              "frozen_readout": "supplied",
+              "matched": true,
+              "mm": {
+                "accuracy_mm": 408.79450042448224,
+                "completeness_mm": 339.8561754176688
+              },
+              "score_sha256": "7ce2e4daa7f1630fa06fc2dbdae9c25608ade029fd961ab7a2b23e9984d571cf",
+              "surface_receipt_sha256": "af01b34a4e1333320774e11807affe958827eb15718e4756c0eb23656d9923c4"
+            }
+          },
+          "id": "g_courtyard_17_Full10",
+          "status": "completed"
+        },
+        "Full40": {
+          "endpoints": {
+            "native": {
+              "case_id": "forty_courtyard_17_Full40",
+              "change_mm": {
+                "accuracy_mm": -1268.4779460042346,
+                "completeness_mm": -1604.0409087952773
+              },
+              "change_percent": {
+                "accuracy_mm": -69.99656466866546,
+                "completeness_mm": -76.33839763054684
+              },
+              "frozen_mm": {
+                "accuracy_mm": 1812.2002872693538,
+                "completeness_mm": 2101.224231294868
+              },
+              "frozen_readout": "native",
+              "matched": true,
+              "mm": {
+                "accuracy_mm": 543.7223412651193,
+                "completeness_mm": 497.1833224995905
+              },
+              "score_sha256": "057a4eb7fb76695b5dd017eef3098a0440386d2d618a8a9d2f8b95351e9dbb15",
+              "surface_receipt_sha256": "65d24878684e7e1bf38463fb791c7ec9b548d13cf73737b0ee7fd3c4b3dfdb99"
+            },
+            "shared_s0": {
+              "case_id": "forty_courtyard_17_Full40",
+              "change_mm": {
+                "accuracy_mm": 138.89988620637973,
+                "completeness_mm": 91.05956195335932
+              },
+              "change_percent": {
+                "accuracy_mm": 40.760791037120136,
+                "completeness_mm": 30.139579881593438
+              },
+              "frozen_mm": {
+                "accuracy_mm": 340.76837733567544,
+                "completeness_mm": 302.12618195441524
+              },
+              "frozen_readout": "supplied",
+              "matched": true,
+              "mm": {
+                "accuracy_mm": 479.6682635420552,
+                "completeness_mm": 393.18574390777457
+              },
+              "score_sha256": "057a4eb7fb76695b5dd017eef3098a0440386d2d618a8a9d2f8b95351e9dbb15",
+              "surface_receipt_sha256": "65d24878684e7e1bf38463fb791c7ec9b548d13cf73737b0ee7fd3c4b3dfdb99"
+            },
+            "supplied": {
+              "case_id": "forty_courtyard_17_Full40",
+              "change_mm": {
+                "accuracy_mm": 152.738799324127,
+                "completeness_mm": 101.69716372013744
+              },
+              "change_percent": {
+                "accuracy_mm": 44.82188180673554,
+                "completeness_mm": 33.66049346080224
+              },
+              "frozen_mm": {
+                "accuracy_mm": 340.76837733567544,
+                "completeness_mm": 302.12618195441524
+              },
+              "frozen_readout": "supplied",
+              "matched": true,
+              "mm": {
+                "accuracy_mm": 493.50717665980244,
+                "completeness_mm": 403.8233456745527
+              },
+              "score_sha256": "057a4eb7fb76695b5dd017eef3098a0440386d2d618a8a9d2f8b95351e9dbb15",
+              "surface_receipt_sha256": "65d24878684e7e1bf38463fb791c7ec9b548d13cf73737b0ee7fd3c4b3dfdb99"
+            }
+          },
+          "id": "forty_courtyard_17_Full40",
+          "status": "completed"
+        },
+        "PackedStorage10": {
+          "endpoints": {
+            "native": {
+              "case_id": "ds_courtyard_17_PackedStorage10",
+              "change_mm": {
+                "accuracy_mm": -267.5381904509959,
+                "completeness_mm": -750.4324166512133
+              },
+              "change_percent": {
+                "accuracy_mm": -14.763168968156704,
+                "completeness_mm": -35.7140568566908
+              },
+              "frozen_mm": {
+                "accuracy_mm": 1812.2002872693538,
+                "completeness_mm": 2101.224231294868
+              },
+              "frozen_readout": "native",
+              "matched": true,
+              "mm": {
+                "accuracy_mm": 1544.662096818358,
+                "completeness_mm": 1350.7918146436546
+              },
+              "score_sha256": "a3e61ed57d6d65a7ed91f7a49f1482b3d453730b7530938bf294d06782f267ce",
+              "surface_receipt_sha256": "2a8598423d4f23c56636c84db72346113fb0675d68c904bda4b25e03c576e91f"
+            },
+            "shared_s0": {
+              "case_id": "ds_courtyard_17_PackedStorage10",
+              "change_mm": {
+                "accuracy_mm": -0.06871992743811006,
+                "completeness_mm": -51.774764664115
+              },
+              "change_percent": {
+                "accuracy_mm": -0.020166169166102588,
+                "completeness_mm": -17.13680169298494
+              },
+              "frozen_mm": {
+                "accuracy_mm": 340.76837733567544,
+                "completeness_mm": 302.12618195441524
+              },
+              "frozen_readout": "supplied",
+              "matched": true,
+              "mm": {
+                "accuracy_mm": 340.69965740823733,
+                "completeness_mm": 250.35141729030025
+              },
+              "score_sha256": "a3e61ed57d6d65a7ed91f7a49f1482b3d453730b7530938bf294d06782f267ce",
+              "surface_receipt_sha256": "2a8598423d4f23c56636c84db72346113fb0675d68c904bda4b25e03c576e91f"
+            },
+            "supplied": {
+              "case_id": "ds_courtyard_17_PackedStorage10",
+              "change_mm": {
+                "accuracy_mm": 34.560069882675805,
+                "completeness_mm": -15.39317907394792
+              },
+              "change_percent": {
+                "accuracy_mm": 10.14180662914983,
+                "completeness_mm": -5.0949503860841965
+              },
+              "frozen_mm": {
+                "accuracy_mm": 340.76837733567544,
+                "completeness_mm": 302.12618195441524
+              },
+              "frozen_readout": "supplied",
+              "matched": true,
+              "mm": {
+                "accuracy_mm": 375.32844721835124,
+                "completeness_mm": 286.7330028804673
+              },
+              "score_sha256": "a3e61ed57d6d65a7ed91f7a49f1482b3d453730b7530938bf294d06782f267ce",
+              "surface_receipt_sha256": "2a8598423d4f23c56636c84db72346113fb0675d68c904bda4b25e03c576e91f"
+            }
+          },
+          "id": "ds_courtyard_17_PackedStorage10",
+          "status": "completed"
+        },
+        "PackedStorage40": {
+          "endpoints": {
+            "native": {
+              "case_id": "forty_courtyard_17_PackedStorage40",
+              "change_mm": {
+                "accuracy_mm": -910.7853278186432,
+                "completeness_mm": -1436.0374882968176
+              },
+              "change_percent": {
+                "accuracy_mm": -50.25853567162966,
+                "completeness_mm": -68.34289586561009
+              },
+              "frozen_mm": {
+                "accuracy_mm": 1812.2002872693538,
+                "completeness_mm": 2101.224231294868
+              },
+              "frozen_readout": "native",
+              "matched": true,
+              "mm": {
+                "accuracy_mm": 901.4149594507106,
+                "completeness_mm": 665.1867429980504
+              },
+              "score_sha256": "e1c416a3e5e2638fdb1dbc9ee6877c61aa86aa03acc44404451821653703a76f",
+              "surface_receipt_sha256": "56b99176314db5aa880ba27ed1f072269b620de62c57b256f6de94cdfcb2390a"
+            },
+            "shared_s0": {
+              "case_id": "forty_courtyard_17_PackedStorage40",
+              "change_mm": {
+                "accuracy_mm": 552.1646007376307,
+                "completeness_mm": 441.79657819030484
+              },
+              "change_percent": {
+                "accuracy_mm": 162.0351644876128,
+                "completeness_mm": 146.22916005901237
+              },
+              "frozen_mm": {
+                "accuracy_mm": 340.76837733567544,
+                "completeness_mm": 302.12618195441524
+              },
+              "frozen_readout": "supplied",
+              "matched": true,
+              "mm": {
+                "accuracy_mm": 892.9329780733061,
+                "completeness_mm": 743.9227601447201
+              },
+              "score_sha256": "e1c416a3e5e2638fdb1dbc9ee6877c61aa86aa03acc44404451821653703a76f",
+              "surface_receipt_sha256": "56b99176314db5aa880ba27ed1f072269b620de62c57b256f6de94cdfcb2390a"
+            },
+            "supplied": {
+              "case_id": "forty_courtyard_17_PackedStorage40",
+              "change_mm": {
+                "accuracy_mm": 634.1087492142528,
+                "completeness_mm": 500.9153237669307
+              },
+              "change_percent": {
+                "accuracy_mm": 186.08204029143855,
+                "completeness_mm": 165.79672788587013
+              },
+              "frozen_mm": {
+                "accuracy_mm": 340.76837733567544,
+                "completeness_mm": 302.12618195441524
+              },
+              "frozen_readout": "supplied",
+              "matched": true,
+              "mm": {
+                "accuracy_mm": 974.8771265499283,
+                "completeness_mm": 803.041505721346
+              },
+              "score_sha256": "e1c416a3e5e2638fdb1dbc9ee6877c61aa86aa03acc44404451821653703a76f",
+              "surface_receipt_sha256": "56b99176314db5aa880ba27ed1f072269b620de62c57b256f6de94cdfcb2390a"
+            }
+          },
+          "id": "forty_courtyard_17_PackedStorage40",
+          "status": "completed"
+        }
+      },
+      "dataset": "eth3d",
+      "frozen": {
+        "dataset": "eth3d",
+        "emitted_points": 906500,
+        "frames": [
+          0,
+          5,
+          10,
+          15,
+          20
+        ],
+        "historical_ids": [
+          "historical_transfer:p_eth3d_courtyard_zero_00_7",
+          "historical_transfer:p_eth3d_courtyard_zero_00_77",
+          "historical_transfer:p_eth3d_courtyard_zero_00_777"
+        ],
+        "historical_seeds": [
+          7,
+          77,
+          777
+        ],
+        "historical_source_files": [
+          "e8f03594f2bb788a7c475d3a973d61efbb7f6b7463b96371fa618e1044b8c972"
+        ],
+        "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+        "original_scale": 10.736984252929688,
+        "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+        "room": "courtyard",
+        "scores": {
+          "native": {
+            "accuracy_mm": 1812.2002872693538,
+            "completeness_mm": 2101.224231294868,
+            "emitted_points": 906500,
+            "point_sha256": "27eacf2d0c9793231a2f2d530337f1327c94659a199ea201b86cbad2859b495c",
+            "valid_points": 77863
+          },
+          "supplied": {
+            "accuracy_mm": 340.76837733567544,
+            "completeness_mm": 302.12618195441524,
+            "emitted_points": 906500,
+            "point_sha256": "4defdd239386e7208a7f33482a28487b5eb329397000de68d0a6e012ee33aa5b",
+            "valid_points": 77863
+          }
+        },
+        "valid_fraction": 0.08589409817981246,
+        "valid_points": 77863
+      },
+      "packed40_over_5percent_vs_standard40": {
+        "accuracy_mm": true,
+        "completeness_mm": true
+      },
+      "room": "courtyard",
+      "seed": 17
+    },
+    {
+      "adapted": {
+        "Full10": {
+          "endpoints": {
+            "native": {
+              "case_id": "g_electro_17_Full10",
+              "change_mm": {
+                "accuracy_mm": -407.31363155076076,
+                "completeness_mm": -2934.5478683124666
+              },
+              "change_percent": {
+                "accuracy_mm": -82.8790058317339,
+                "completeness_mm": -97.56254126204684
+              },
+              "frozen_mm": {
+                "accuracy_mm": 491.4557401638168,
+                "completeness_mm": 3007.863295022683
+              },
+              "frozen_readout": "native",
+              "matched": true,
+              "mm": {
+                "accuracy_mm": 84.14210861305602,
+                "completeness_mm": 73.31542671021643
+              },
+              "score_sha256": "00abd88b1f923084abe90436e925f83427f11321b37fb4b082bfacaed8ea727e",
+              "surface_receipt_sha256": "d663a6ed98a3d992d151bcc9bb53c1a9434cc2704d64a80d6e069c0908fa4e15"
+            },
+            "shared_s0": {
+              "case_id": "g_electro_17_Full10",
+              "change_mm": {
+                "accuracy_mm": 42.74929216248874,
+                "completeness_mm": 18.440290915854774
+              },
+              "change_percent": {
+                "accuracy_mm": 38.65177894671905,
+                "completeness_mm": 19.395795427866048
+              },
+              "frozen_mm": {
+                "accuracy_mm": 110.60109864908951,
+                "completeness_mm": 95.07365132012842
+              },
+              "frozen_readout": "supplied",
+              "matched": true,
+              "mm": {
+                "accuracy_mm": 153.35039081157825,
+                "completeness_mm": 113.5139422359832
+              },
+              "score_sha256": "00abd88b1f923084abe90436e925f83427f11321b37fb4b082bfacaed8ea727e",
+              "surface_receipt_sha256": "d663a6ed98a3d992d151bcc9bb53c1a9434cc2704d64a80d6e069c0908fa4e15"
+            },
+            "supplied": {
+              "case_id": "g_electro_17_Full10",
+              "change_mm": {
+                "accuracy_mm": -23.694776907523234,
+                "completeness_mm": -21.799939947339652
+              },
+              "change_percent": {
+                "accuracy_mm": -21.423636109349165,
+                "completeness_mm": -22.92952847044416
+              },
+              "frozen_mm": {
+                "accuracy_mm": 110.60109864908951,
+                "completeness_mm": 95.07365132012842
+              },
+              "frozen_readout": "supplied",
+              "matched": true,
+              "mm": {
+                "accuracy_mm": 86.90632174156627,
+                "completeness_mm": 73.27371137278877
+              },
+              "score_sha256": "00abd88b1f923084abe90436e925f83427f11321b37fb4b082bfacaed8ea727e",
+              "surface_receipt_sha256": "d663a6ed98a3d992d151bcc9bb53c1a9434cc2704d64a80d6e069c0908fa4e15"
+            }
+          },
+          "id": "g_electro_17_Full10",
+          "status": "completed"
+        },
+        "Full40": {
+          "endpoints": {
+            "native": {
+              "case_id": "forty_electro_17_Full40",
+              "change_mm": {
+                "accuracy_mm": -444.4332488274225,
+                "completeness_mm": -2962.0123145326847
+              },
+              "change_percent": {
+                "accuracy_mm": -90.43199875522457,
+                "completeness_mm": -98.47562950863257
+              },
+              "frozen_mm": {
+                "accuracy_mm": 491.4557401638168,
+                "completeness_mm": 3007.863295022683
+              },
+              "frozen_readout": "native",
+              "matched": true,
+              "mm": {
+                "accuracy_mm": 47.02249133639428,
+                "completeness_mm": 45.850980489998086
+              },
+              "score_sha256": "02220c57f29f40947fa66959c37297c0d2477066d27d32d36a1c3621f81398fb",
+              "surface_receipt_sha256": "b2de4185d43e955aaaa8bd8a9fe69c971c974b0120b07429e0133392973b7499"
+            },
+            "shared_s0": {
+              "case_id": "forty_electro_17_Full40",
+              "change_mm": {
+                "accuracy_mm": 31.006770098589143,
+                "completeness_mm": 14.764735648960126
+              },
+              "change_percent": {
+                "accuracy_mm": 28.034775854230997,
+                "completeness_mm": 15.52978711130475
+              },
+              "frozen_mm": {
+                "accuracy_mm": 110.60109864908951,
+                "completeness_mm": 95.07365132012842
+              },
+              "frozen_readout": "supplied",
+              "matched": true,
+              "mm": {
+                "accuracy_mm": 141.60786874767865,
+                "completeness_mm": 109.83838696908855
+              },
+              "score_sha256": "02220c57f29f40947fa66959c37297c0d2477066d27d32d36a1c3621f81398fb",
+              "surface_receipt_sha256": "b2de4185d43e955aaaa8bd8a9fe69c971c974b0120b07429e0133392973b7499"
+            },
+            "supplied": {
+              "case_id": "forty_electro_17_Full40",
+              "change_mm": {
+                "accuracy_mm": -65.19590808107175,
+                "completeness_mm": -51.11129160733329
+              },
+              "change_percent": {
+                "accuracy_mm": -58.94689010994598,
+                "completeness_mm": -53.75968093960468
+              },
+              "frozen_mm": {
+                "accuracy_mm": 110.60109864908951,
+                "completeness_mm": 95.07365132012842
+              },
+              "frozen_readout": "supplied",
+              "matched": true,
+              "mm": {
+                "accuracy_mm": 45.40519056801776,
+                "completeness_mm": 43.96235971279513
+              },
+              "score_sha256": "02220c57f29f40947fa66959c37297c0d2477066d27d32d36a1c3621f81398fb",
+              "surface_receipt_sha256": "b2de4185d43e955aaaa8bd8a9fe69c971c974b0120b07429e0133392973b7499"
+            }
+          },
+          "id": "forty_electro_17_Full40",
+          "status": "completed"
+        },
+        "PackedStorage10": {
+          "endpoints": {
+            "native": {
+              "case_id": "ds_electro_17_PackedStorage10",
+              "change_mm": {
+                "accuracy_mm": -414.5793389934058,
+                "completeness_mm": -2936.872596751975
+              },
+              "change_percent": {
+                "accuracy_mm": -84.35741107738698,
+                "completeness_mm": -97.63982962961843
+              },
+              "frozen_mm": {
+                "accuracy_mm": 491.4557401638168,
+                "completeness_mm": 3007.863295022683
+              },
+              "frozen_readout": "native",
+              "matched": true,
+              "mm": {
+                "accuracy_mm": 76.87640117041097,
+                "completeness_mm": 70.99069827070788
+              },
+              "score_sha256": "1d08d04ebe744aef6060a12dedc59383b60b618b02c3b046930e3e8ab6604144",
+              "surface_receipt_sha256": "03327b40b53004063df69c7a77cf31834ff83d44ea8934030d94f3f7ccde53c8"
+            },
+            "shared_s0": {
+              "case_id": "ds_electro_17_PackedStorage10",
+              "change_mm": {
+                "accuracy_mm": 51.3674252283768,
+                "completeness_mm": 20.497567788111667
+              },
+              "change_percent": {
+                "accuracy_mm": 46.44386525612481,
+                "completeness_mm": 21.559672426057386
+              },
+              "frozen_mm": {
+                "accuracy_mm": 110.60109864908951,
+                "completeness_mm": 95.07365132012842
+              },
+              "frozen_readout": "supplied",
+              "matched": true,
+              "mm": {
+                "accuracy_mm": 161.9685238774663,
+                "completeness_mm": 115.57121910824009
+              },
+              "score_sha256": "1d08d04ebe744aef6060a12dedc59383b60b618b02c3b046930e3e8ab6604144",
+              "surface_receipt_sha256": "03327b40b53004063df69c7a77cf31834ff83d44ea8934030d94f3f7ccde53c8"
+            },
+            "supplied": {
+              "case_id": "ds_electro_17_PackedStorage10",
+              "change_mm": {
+                "accuracy_mm": -11.67570001734525,
+                "completeness_mm": -15.205796468683118
+              },
+              "change_percent": {
+                "accuracy_mm": -10.556585929032602,
+                "completeness_mm": -15.993701995816622
+              },
+              "frozen_mm": {
+                "accuracy_mm": 110.60109864908951,
+                "completeness_mm": 95.07365132012842
+              },
+              "frozen_readout": "supplied",
+              "matched": true,
+              "mm": {
+                "accuracy_mm": 98.92539863174426,
+                "completeness_mm": 79.8678548514453
+              },
+              "score_sha256": "1d08d04ebe744aef6060a12dedc59383b60b618b02c3b046930e3e8ab6604144",
+              "surface_receipt_sha256": "03327b40b53004063df69c7a77cf31834ff83d44ea8934030d94f3f7ccde53c8"
+            }
+          },
+          "id": "ds_electro_17_PackedStorage10",
+          "status": "completed"
+        },
+        "PackedStorage40": {
+          "endpoints": {
+            "native": {
+              "case_id": "forty_electro_17_PackedStorage40",
+              "change_mm": {
+                "accuracy_mm": -448.38901650752575,
+                "completeness_mm": -2965.0624867794945
+              },
+              "change_percent": {
+                "accuracy_mm": -91.23690698130098,
+                "completeness_mm": -98.57703612015834
+              },
+              "frozen_mm": {
+                "accuracy_mm": 491.4557401638168,
+                "completeness_mm": 3007.863295022683
+              },
+              "frozen_readout": "native",
+              "matched": true,
+              "mm": {
+                "accuracy_mm": 43.06672365629108,
+                "completeness_mm": 42.80080824318822
+              },
+              "score_sha256": "dd637470230a64d46586ecd47b7ef22a9a84a1b7b7ec3ae884589cfb144fb456",
+              "surface_receipt_sha256": "d17a533c10a0e550674cf2b8770d7329bf9a17ba43a7859a3672b9936934df3d"
+            },
+            "shared_s0": {
+              "case_id": "forty_electro_17_PackedStorage40",
+              "change_mm": {
+                "accuracy_mm": 34.922281367618226,
+                "completeness_mm": 19.584767816241637
+              },
+              "change_percent": {
+                "accuracy_mm": 31.57498595779611,
+                "completeness_mm": 20.599574692147392
+              },
+              "frozen_mm": {
+                "accuracy_mm": 110.60109864908951,
+                "completeness_mm": 95.07365132012842
+              },
+              "frozen_readout": "supplied",
+              "matched": true,
+              "mm": {
+                "accuracy_mm": 145.52338001670773,
+                "completeness_mm": 114.65841913637006
+              },
+              "score_sha256": "dd637470230a64d46586ecd47b7ef22a9a84a1b7b7ec3ae884589cfb144fb456",
+              "surface_receipt_sha256": "d17a533c10a0e550674cf2b8770d7329bf9a17ba43a7859a3672b9936934df3d"
+            },
+            "supplied": {
+              "case_id": "forty_electro_17_PackedStorage40",
+              "change_mm": {
+                "accuracy_mm": -68.88426885464756,
+                "completeness_mm": -55.0243011406234
+              },
+              "change_percent": {
+                "accuracy_mm": -62.281722058838376,
+                "completeness_mm": -57.875447483706765
+              },
+              "frozen_mm": {
+                "accuracy_mm": 110.60109864908951,
+                "completeness_mm": 95.07365132012842
+              },
+              "frozen_readout": "supplied",
+              "matched": true,
+              "mm": {
+                "accuracy_mm": 41.71682979444194,
+                "completeness_mm": 40.04935017950502
+              },
+              "score_sha256": "dd637470230a64d46586ecd47b7ef22a9a84a1b7b7ec3ae884589cfb144fb456",
+              "surface_receipt_sha256": "d17a533c10a0e550674cf2b8770d7329bf9a17ba43a7859a3672b9936934df3d"
+            }
+          },
+          "id": "forty_electro_17_PackedStorage40",
+          "status": "completed"
+        }
+      },
+      "dataset": "eth3d",
+      "frozen": {
+        "dataset": "eth3d",
+        "emitted_points": 906500,
+        "frames": [
+          0,
+          5,
+          10,
+          15,
+          20
+        ],
+        "historical_ids": [
+          "historical_transfer:p_eth3d_electro_zero_00_7",
+          "historical_transfer:p_eth3d_electro_zero_00_77",
+          "historical_transfer:p_eth3d_electro_zero_00_777"
+        ],
+        "historical_seeds": [
+          7,
+          77,
+          777
+        ],
+        "historical_source_files": [
+          "836e26b154d487c2b5ae5ae35d75022f09ca36243bbd6e66cd70cf3f8e7870da"
+        ],
+        "input_sha256": "c82ac821e30538e7fc76b96c0ad50eff18af1e0526ebd28cd08a4b7f7e1df33a",
+        "original_scale": 10.464151382446289,
+        "reference_sha256": "acb473a6f48ff2aa9fdfed8444273a989bf929cd3f141a8144c57f50831db3cc",
+        "room": "electro",
+        "scores": {
+          "native": {
+            "accuracy_mm": 491.4557401638168,
+            "completeness_mm": 3007.863295022683,
+            "emitted_points": 906500,
+            "point_sha256": "2f6369d5d6750501b77120d45ca3d2ee8deccdaa9f5e9d82bbdc9e09a9c1455a",
+            "valid_points": 269035
+          },
+          "supplied": {
+            "accuracy_mm": 110.60109864908951,
+            "completeness_mm": 95.07365132012842,
+            "emitted_points": 906500,
+            "point_sha256": "4d1a12c1f4ba3c64ed0c6da05c8ab7af68e2085ea7064d9528292a0cb24219c9",
+            "valid_points": 269035
+          }
+        },
+        "valid_fraction": 0.29678433535576393,
+        "valid_points": 269035
+      },
+      "packed40_over_5percent_vs_standard40": {
+        "accuracy_mm": false,
+        "completeness_mm": false
+      },
+      "room": "electro",
+      "seed": 17
+    }
+  ],
+  "rental_compute_usd": 0,
+  "surface_evaluator_sha256": "016f49cabd339c817cbfa09dc32d0efa9345476ae8f8c6ec3d995bcb2dcbfbfe",
+  "ten_step_score_hashes": {
+    "Full10": "79aac69c2fbfdd3e967da89fa89fef00008f42808423a9a98d6eede9f11304d9",
+    "PackedStorage10": "0d35de54ecd6c0f7b985b64e6ab2ec16efc588cb7419bf30f79fdd8080656964"
+  },
+  "ten_step_study_commit": "57fa767869a2a6c21666239e6f2b8e0a8282c62d",
+  "terminal_pairs": 3
+}
