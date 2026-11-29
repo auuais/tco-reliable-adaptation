@@ -4,6 +4,8 @@ Both optimized methods produced all **15 of 15** five-view reconstructions on th
 
 ## Quality and speed where both methods finished
 
+![Per-room accuracy and completeness changes and scene speedup, including the number of available matched seeds.](original_development.png)
+
 The tables give every room equal weight and take medians over its available matched seeds. All methods use supplied camera poses and intrinsics at output and their own final depth multiplier. Error and speed percentages compare the optimized method with ordinary TCO in the same 12 pairs. The speedup is the reciprocal of the equal-room elapsed-time ratio.
 
 | Method vs. standard TCO | Accuracy error change (95% upper) | Completeness error change (95% upper) | Scene speedup | Peak live saving |
