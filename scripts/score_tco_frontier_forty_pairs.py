@@ -8,7 +8,9 @@ from unittest.mock import patch
 
 import run_tco_fixed_camera_local as gpu
 import run_profiled_d1_local as locking
+import run_tco_final_ln_local as host
 import score_tco_fixed_camera as scoring
+import score_tco_frontier_confirmation_independent as open3d_scoring
 from report_tco_frontier_forty_pairs import ARMS,SEEDS,summarize
 from run_tco_two_track_a_local import committed
 from tco_final_ln_protocol import ROOT,read,seal,sha
@@ -84,7 +86,22 @@ def public_job(job,rows):
         merged['depth_source_audit']=[dict(renderer=s,actual=t['actual'],forecast=t['forecast'],path=t['path']) for s,t in zip(source,tape)]
     if any(r['model_receipt_sha256']!=last['complete_sha256'] or r['view_permutations']!=order for r in rows):
         raise ValueError('Shared scorer changed the model receipt or renderer ordering')
-    return [dict(r,**merged) for r in rows]
+    result=[dict(r,**merged) for r in rows]
+    audit=PRIVATE/'scores/independent'/(job['id']+'.json')
+    if audit.is_file():
+        proof=read(audit)
+        other={r['readout']:r for r in proof['rows']}
+        if proof['receipt_sha256']!=last['complete_sha256'] or set(other)!={r['readout'] for r in result}:
+            raise ValueError('Independent scorer used a different model receipt or endpoint inventory')
+        for r in result:
+            a=other[r['readout']]
+            delta=max(abs(a[k]-r[k]) for k in ('accuracy_mm','completeness_mm'))
+            if ('independent Open3D' not in a['protocol'] or a['valid_points']!=r['valid_points']
+                    or a['emitted_points']!=r['emitted_points'] or delta>1e-4):
+                raise ValueError('Separate Open3D nearest-neighbor query disagrees with the primary SciPy geometry')
+            r.update(independent_evaluator='Open3D bidirectional point-cloud query after matched upstream Umeyama/ICP',
+                     independent_rescore_sha256=sha(audit),independent_rescore_max_abs_mm=delta)
+    return result
 
 
 def score_one_more(reg,prior,jobs):
@@ -96,9 +113,26 @@ def score_one_more(reg,prior,jobs):
     def restricted_read(path):
         return dict(reg,jobs=selected) if Path(path)==REGISTER else read(path)
     staging=PRIVATE/'score_work'
+    primary=scoring.launch
+    original_mount=host.mount
+    def exposed_mount(path,destination,*args):
+        if destination in ('/fresh/model','/fresh/reference'):
+            destination=destination.replace('/fresh/','/prepared/')
+        return original_mount(path,destination,*args)
+    def launch_endpoints(tasks,independent):
+        if not independent:
+            return primary(tasks,False)
+        verify={t['job']['id']:t for t in tasks}
+        for job in selected:
+            if job['seed']==17 and job['room'] in ('courtyard','office/seq-02'):
+                folder,last=gpu.terminal_rows(job)[-1]
+                if last['status']=='completed':
+                    verify[job['id']]=dict(job=job,path=folder.relative_to(PRIVATE/'cases').as_posix(),receipt_sha256=last['complete_sha256'])
+        with patch.object(host,'mount',exposed_mount):
+            open3d_scoring.launch(list(verify.values()),PRIVATE,PACKETS)
     # The outer Windows lock covers this entire interval. The existing scorer's
     # per-container lock may be elided while both first and independent CPU jobs run.
-    with patch.multiple(scoring,PRIVATE=PRIVATE,PUBLIC=staging,MANIFEST=REGISTER,STUDY=reg['study'],PREP=PACKETS,read=restricted_read),patch.object(locking,'host_lock',nullcontext):
+    with patch.multiple(scoring,PRIVATE=PRIVATE,PUBLIC=staging,MANIFEST=REGISTER,STUDY=reg['study'],PREP=PACKETS,read=restricted_read,launch=launch_endpoints),patch.object(locking,'host_lock',nullcontext):
         scoring.release()
     scored=read(staging/'gpu_rows.json')
     table=defaultdict(list)
