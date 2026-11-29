@@ -8,6 +8,8 @@ Two full-scope implementations qualified for replication in the five-room, singl
 
 The frozen VGGT control gives another view of the effect. Across the same five rooms at seed 17 with supplied cameras, standard ten-update TCO averaged **10.27% lower accuracy error and 9.24% lower completeness error** than frozen VGGT. The packed full-model variant averaged **11.24% and 9.10% lower errors**. Standard TCO improved both distances in four rooms, and the packed variant improved both in three. Courtyard illustrates the difference between comparisons. Its packed-plus-storage reconstruction improved both distances against TCO, yet its accuracy error was 375.33 mm versus 340.77 mm for frozen VGGT. [Stimulus, reference, surface support and per-room checks](frozen_five_room_pilot.json)
 
+Using all three registered compound seeds per room, the packed-plus-storage model averaged **10.71% lower accuracy error and 10.88% lower completeness error than frozen VGGT** on these five exposed rooms. Office improved by 43.77% and 31.28% and Electro by 16.18% and 19.48%. Chess completeness rose 4.37% and Courtyard accuracy rose 10.14%. The one-sided 95% upper changes over rooms and seeds were +2.53% for accuracy and −0.59% for completeness. Every arm used the same supplied-camera output convention, evaluation support and surface alignment. [Three-seed results against frozen VGGT](compound_vs_frozen.json)
+
 ## What has been measured
 
 | Exposed room, seed 17, supplied cameras at output | Accuracy error (mm) | Completeness error (mm) | Time (s) | Peak live GPU (MiB) | Allocator retries |
