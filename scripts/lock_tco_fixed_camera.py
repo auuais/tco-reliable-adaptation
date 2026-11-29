@@ -13,6 +13,7 @@ MANIFEST = ROOT / "manifests" / f"{STUDY}.json"
 PRIVATE = ROOT / "reports" / STUDY
 PUBLIC = ROOT / "results" / STUDY
 PREP = Path("E:/ResearchData/TCO/preparation/tco_two_track_v1")
+FRESH_PREP = PREP.parent / STUDY
 MIRROR = Path("E:/ResearchData/TCO/research_results") / STUDY
 
 ARCHIVE_SOURCES = [

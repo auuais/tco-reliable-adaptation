@@ -94,7 +94,11 @@ def launch_fixture():
     if not ARCHIVE.is_file() or read(ARCHIVE)["registration_sha256"] != sha(MANIFEST):
         raise ValueError("Complete the archive replay before GPU qualification")
     if SYNTHETIC.is_file():
-        print(read(SYNTHETIC))
+        saved = read(SYNTHETIC)
+        if (not saved["passed"] or saved["registration_sha256"] != sha(MANIFEST)
+                or saved["fixture_sha256"] != sha(Path(__file__)):
+            raise ValueError("Stored rasterizer qualification failed or has different provenance")
+        print(saved)
         return
     name = "tco-fixed-synthetic-" + uuid4().hex[:10]
     argv = docker_base(name, gpu=True)
@@ -151,7 +155,7 @@ def verify():
     (reference, control, gradient_path), *twins = results
     if not (control["prefix_immutable"] and control["provided_renderer_calls"] == 2
             and control["active_counts"] == [192, 192] and control["camera_head_calls"] == 4
-            and control["scalar_adam_updates"] == 2
+            and control["scalar_adam_updates"] == 2 and control["cache"]["builds"] == control["cache"]["hits"] == 0
             and any(abs(value) > 1e-6 for value in control["scalar_gradient_trajectory"])):
         raise ValueError("Reference did not apply two fixed-camera updates")
     checks = []
@@ -160,6 +164,7 @@ def verify():
         support = [value for step in row["per_view_visibility"] for value in step["positive_weight"]]
         same = (row["prefix_immutable"] and row["provided_renderer_calls"] == 2
                 and row["camera_head_calls"] == expected_calls and row["scalar_adam_updates"] == 2
+                and row["cache"]["builds"] >= 1 and row["cache"]["hits"] >= 1
                 and len(support) == 10 and min(support) > 0.0
                 and abs(row["initial_scale"]["scale"] - control["initial_scale"]["scale"]) <= 1e-6 and
                 all(row[key] == control[key] for key in ("lora_initial_sha256", "view_permutations",
@@ -170,8 +175,8 @@ def verify():
                 raise ValueError("Signed gradients differ in coverage")
             for token in ("grad/1/", "grad/2/"):
                 names = sorted(key for key in a.files if key.startswith(token))
-                if not names:
-                    raise ValueError(f"Missing signed gradients: {token}")
+                if len(names) != 192:
+                    raise ValueError(f"Signed gradients must cover all 192 suffix factors: {token}")
                 src = np.concatenate([a[key].ravel() for key in names])
                 dst = np.concatenate([b[key].ravel() for key in names])
                 stats = similarity(src, dst)
@@ -185,14 +190,19 @@ def verify():
         with np.load(reference / "prediction.npz") as a, np.load(directory / "prediction.npz") as b:
             depth = similarity(a["depth"], b["depth"])
             points = similarity(a["canonical"], b["canonical"])
+        scalar_grad = similarity(np.array(control["scalar_gradient_trajectory"]),
+                                 np.array(row["scalar_gradient_trajectory"]))
+        scalar_steps = similarity(np.array(control["scalar_trajectory"]), np.array(row["scalar_trajectory"]))
         passed = (same and update_nonzero and all(d["relative_l2"] <= 0.02 and d["cosine"] >= 0.9998
                   and d["robust_sign_agreement"] >= 0.999 for d in comparisons)
                   and updates["relative_l2"] <= 0.02 and depth["relative_l2"] <= 0.005
-                  and points["relative_l2"] <= 0.005)
+                  and points["relative_l2"] <= 0.005 and scalar_grad["relative_l2"] <= 0.02
+                  and scalar_grad["robust_sign_agreement"] == 1 and scalar_steps["relative_l2"] <= 0.02)
         checks.append(dict(id=row["id"], same_policy=same, nonzero_adapter_updates=update_nonzero,
                            comparisons=comparisons, final_lora_b=updates, depth=depth, points=points,
                            camera_head_calls=row["camera_head_calls"], minimum_visible_fraction=min(support),
-                           scalar_gradient_trajectory=row["scalar_gradient_trajectory"], passed=passed))
+                           scalar_gradient_trajectory=row["scalar_gradient_trajectory"], scalar_gradient=scalar_grad,
+                           scalar_updates=scalar_steps, passed=passed))
     fixture = read(SYNTHETIC)
     pass_all = fixture["passed"] and all(check["passed"] for check in checks)
     report = dict(passed=pass_all, worker_sha256=sha(WORKER), fixture_sha256=sha(SYNTHETIC), checks=checks,

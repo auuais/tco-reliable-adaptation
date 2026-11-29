@@ -9,7 +9,7 @@ import tempfile
 import time
 from uuid import uuid4
 
-from lock_tco_fixed_camera import MANIFEST, PREP, PRIVATE, PUBLIC, STUDY
+from lock_tco_fixed_camera import FRESH_PREP, MANIFEST, PREP, PRIVATE, PUBLIC, STUDY
 from run_tco_fixed_camera_local import terminal_rows
 from tco_final_ln_protocol import IMAGE, read, seal, sha
 
@@ -53,7 +53,7 @@ def score(task):
             or receipt["cap_mib"] != 8960 or receipt["runtime"]["gpu"] != "NVIDIA GeForce RTX 3080"):
         raise ValueError(f"Model receipt is outside the registered run limits: {identifier}")
 
-    prepared = Path("/prepared")
+    prepared = Path("/fresh") if job["batch"] == "fresh" else Path("/prepared")
     model = prepared / "model" / f'{job["slug"]}.npz'
     reference = prepared / "reference" / f'{job["slug"]}.npz'
     if sha(model) != job["input_file_sha256"] or sha(reference) != job["reference_file_sha256"]:
@@ -157,6 +157,8 @@ def launch(tasks, independent):
     cmd[cmd.index("create")] = "run"
     cmd.insert(cmd.index("run") + 1, "--rm")
     cmd += mount(plan, "/scoring_plan.json") + mount(PREP, "/prepared")
+    if any(task["job"]["batch"] == "fresh" for task in pending):
+        cmd += mount(FRESH_PREP, "/fresh")
     cmd += mount(PRIVATE / "cases", "/cases") + mount(destination, "/scores", True)
     cmd += [IMAGE, "python", "-B", "-u", "scripts/score_tco_fixed_camera.py", "--inside"]
     if independent:

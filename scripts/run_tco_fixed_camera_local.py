@@ -6,7 +6,7 @@ import re
 import subprocess
 import time
 
-from lock_tco_fixed_camera import MANIFEST, PREP, PRIVATE, PUBLIC, STUDY
+from lock_tco_fixed_camera import FRESH_PREP, MANIFEST, PREP, PRIVATE, PUBLIC, STUDY
 from run_profiled_d0_local import DOCKER, docker_json, ensure_stopped
 from run_profiled_d1_local import host_lock
 from run_tco_courtyard_camera_local import check_device_available
@@ -76,7 +76,8 @@ def launch(job, registration):
         if last not in policy["retry_statuses"] or len(previous) >= policy["max_attempts"]:
             return last
     check_device_available()
-    packet = PREP / "model" / f'{job["slug"]}.npz'
+    prepared = FRESH_PREP if job["batch"] == "fresh" else PREP
+    packet = prepared / "model" / f'{job["slug"]}.npz'
     if sha(packet) != job["input_file_sha256"]:
         raise ValueError(f"Isolated model packet differs from the registration: {identifier}")
 
@@ -170,7 +171,8 @@ def main():
         print(dict(counts))
         return
 
-    committed(MANIFEST, WORKER, Path(__file__), *[ROOT / p for p in reg["pins"]])
+    committed(MANIFEST, WORKER, Path(__file__), ROOT / "scripts/tco_fixed_camera_policy.py",
+              *[ROOT / p for p in reg["pins"]])
     if not ARCHIVE.is_file() or read(ARCHIVE)["registration_sha256"] != sha(MANIFEST):
         raise ValueError("Finish the registered archive replay before starting the GPU")
     if options.batch != "engineering":
