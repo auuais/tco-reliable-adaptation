@@ -43,6 +43,8 @@ def completed(job):
     files = {"prediction.npz": "predictions_sha256", "fixed_signed_gradients.npz": "fixed_signed_gradients_sha256"}
     if job.get("gradient_fixture_mode") == "capture":
         files[EVIDENCE] = "renderer_signed_gradients_sha256"
+    if job.get("gradient_fixture_mode"):
+        files["renderer_boundary.npz"] = "renderer_boundary_sha256"
     if any(sha(model / path) != row[key] for path, key in files.items()):
         raise ValueError("Sealed engineering arrays differ")
     return model, row
@@ -86,7 +88,7 @@ def verify():
     (capture_dir, capture), (reference_dir, reference), *alternatives = map(completed, jobs)
     capture_sha = sha(capture_dir / EVIDENCE)
     for folder, row in [(reference_dir, reference), *alternatives]:
-        if row["gradient_fixture_sha256"] != capture_sha:
+        if row["renderer_signed_gradients_sha256"] != capture_sha:
             raise ValueError("Replay received a different signed renderer fixture")
     if (reference["cache"]["builds"] or reference["cache"]["hits"]
             or reference["camera_head_calls"] != 4 or reference["provided_renderer_calls"] != 2):
@@ -106,6 +108,12 @@ def verify():
         with np.load(reference_dir / "prediction.npz", allow_pickle=False) as a, np.load(
                 folder / "prediction.npz", allow_pickle=False) as b:
             depth, cloud = (similarity(a[key], b[key]) for key in ("depth", "canonical"))
+        with np.load(reference_dir / "renderer_boundary.npz", allow_pickle=False) as a, np.load(
+                folder / "renderer_boundary.npz", allow_pickle=False) as b:
+            boundary = {key: similarity(a[key], b[key]) for key in sorted(a.files)
+                        if key in b.files and key.rsplit("/", 1)[-1] in ("depth", "depth_conf", "a")}
+        if len(boundary) != 6:
+            raise ValueError("Missing renderer-boundary predictions")
         scalar = similarity(np.array(reference["scalar_gradient_trajectory"]), np.array(row["scalar_gradient_trajectory"]))
         expected_calls = 1 if row["skip_camera_head"] else 4
         matching_policy = ([row[k] for k in shared] == expected_shared
@@ -117,9 +125,11 @@ def verify():
             return (item["relative_l2"] <= settings["max_relative_l2"] and item["cosine"] >= settings["min_cosine"]
                     and item["robust_sign_agreement"] >= settings["min_robust_sign_agreement"])
         checks.append(dict(id=row["id"], matching_policy=matching_policy, signed=derivatives, scalar=scalar,
-            depth=depth, points=cloud, visibility=visibility(row), camera_head_calls=row["camera_head_calls"],
+            depth=depth, points=cloud, renderer_boundary=boundary, visibility=visibility(row),
+            camera_head_calls=row["camera_head_calls"],
             passed=matching_policy and all(signed_pass(d) for d in (*derivatives.values(),scalar)) and max(
-                depth["relative_l2"], cloud["relative_l2"]) <= settings["max_depth_and_cloud_relative_l2"]))
+                depth["relative_l2"], cloud["relative_l2"], *(d["relative_l2"] for d in boundary.values())
+            ) <= settings["max_depth_and_cloud_relative_l2"]))
     fixture_ok = (reference["active_counts"] == [192, 192] and reference["scalar_adam_updates"] == 2
                   and reference["view_permutations"] == capture["view_permutations"]
                   and reference["lora_initial_sha256"] == capture["lora_initial_sha256"]

@@ -45,7 +45,7 @@ def series(values):
     return [float(x) for x in values]
 
 
-def run(job, packet, out):
+def run(job, packet, out, gradient_fixture=None):
     import gsplat
     from gsplat.cuda._backend import _C
     arm, steps, seed = job["arm"], job["steps"], job["seed"]
@@ -63,6 +63,12 @@ def run(job, packet, out):
     if engineering:
         os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
         torch.use_deterministic_algorithms(True)
+    vjp = None
+    if job.get("gradient_fixture_mode") is not None:
+        from tco_fixed_camera_vjp import RendererVjp
+        vjp = RendererVjp(job, gradient_fixture)
+    elif gradient_fixture is not None:
+        raise ValueError("A renderer VJP input is restricted to registered replay jobs")
     fraction = warm_local()
     seed_model(seed)
     supplied, input_id = inputs(packet, job["input_file_sha256"], fixed=False)
@@ -125,6 +131,9 @@ def run(job, packet, out):
         if kwargs["depths"] is not None or kwargs["depth_masks"] is not None:
             raise ValueError("Dense supervision reached adaptation")
         pred = kwargs["predictions"]
+        step = len(history) + 1
+        if vjp is not None:
+            raw_boundary = vjp.observe(step, pred, rig.a)
         if skip:
             # Upstream selects its VGGT branch by testing these keys. The fixed
             # renderer supplies its own rays, and auxiliary losses are disabled.
@@ -132,7 +141,12 @@ def run(job, packet, out):
         if engineering:
             render_state["raw"] = pred["depth"].detach()
         with patch.object(torch, "randperm", permutation):
-            value, terms = native_loss(*args, **kwargs)
+            if vjp is not None and vjp.mode == "replay":
+                with torch.no_grad():
+                    value, terms = native_loss(*args, **kwargs)
+                value = vjp.surrogate(step, value, raw_boundary)
+            else:
+                value, terms = native_loss(*args, **kwargs)
         history.append(value.detach())
         return value, terms
 
@@ -249,6 +263,8 @@ def run(job, packet, out):
         np.savez_compressed(out/"fixed_signed_gradients.npz", **audit.signed)
         signed_sha = sha(out/"fixed_signed_gradients.npz")
     result = dict(job)
+    if vjp is not None:
+        result.update(vjp.finish(out, rig.scalar_gradients))
     result.update(input_sha256=input_id, predictions_sha256=sha(out/"prediction.npz"), output_sha256=signature(arrays),
         readouts_sha256=sha(out/"readouts.npz"), readouts_array_sha256=signature(readouts),
         completed_adam_updates=audit.updates, adam_state_counts=verify, active_counts=audit.steps,
@@ -285,12 +301,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("job", "inputs", "out"):
         parser.add_argument("--"+key, type=Path, required=True)
+    parser.add_argument("--gradient-fixture", type=Path, help="Sealed renderer VJPs, required only for replay")
     args = parser.parse_args()
     job = json.loads(args.job.read_text(encoding="utf-8"))
     args.out.mkdir(parents=True, exist_ok=False)
     faulthandler.dump_traceback_later(150,repeat=True)
     try:
-        run(job,args.inputs,args.out)
+        run(job,args.inputs,args.out,args.gradient_fixture)
     except Exception as exc:
         write_new(args.out/"failed.json",dict(id=job["id"],error_type=type(exc).__name__,message=str(exc),rental_compute_usd=0))
         raise
