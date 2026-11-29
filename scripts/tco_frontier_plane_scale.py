@@ -16,13 +16,13 @@ IDENTITY = 20
 CYCLE = {(0, 1), (1, 2), (2, 3), (3, 4), (0, 4)}
 
 
-def _plane_rows(points, grid, rotations, centres, intrinsics, i, j):
+def _plane_rows(points, grid, rotations, translations, centres, intrinsics, i, j):
     """Return columns b and d for the normalized signed residual b + a*d."""
     source = points[i][grid].astype(np.float64)
     finite = np.isfinite(source).all(axis=1)
     source = source[finite]
-    source = source[((source - centres[i]) @ rotations[i, 2]) > 0]
-    target_camera = (source - centres[j]) @ rotations[j].T
+    source = source[(source @ rotations[i, 2] + translations[i, 2]) > 0]
+    target_camera = source @ rotations[j].T + translations[j]
     front = target_camera[:, 2] > 0
     source, target_camera = source[front], target_camera[front]
     uvz = target_camera @ intrinsics[j].T
@@ -38,8 +38,8 @@ def _plane_rows(points, grid, rotations, centres, intrinsics, i, j):
                            plane[y - 2, x], plane[y + 2, x]], axis=1).astype(np.float64)
     valid = np.isfinite(centre).all(axis=1) & np.isfinite(neighbours).all(axis=(1, 2))
     source, centre, neighbours, projected_z = (v[valid] for v in (source, centre, neighbours, projected_z))
-    depth = (centre - centres[j]) @ rotations[j, 2]
-    neighbour_depth = (neighbours - centres[j]) @ rotations[j, 2]
+    depth = centre @ rotations[j, 2] + translations[j, 2]
+    neighbour_depth = neighbours @ rotations[j, 2] + translations[j, 2]
     valid = ((depth > 0) & (neighbour_depth.min(axis=1) > 0)
              & (np.ptp(neighbour_depth, axis=1) <= 0.05 * depth)
              & (np.abs(projected_z - depth) <= 0.12 * depth))
@@ -70,12 +70,18 @@ def correct(points, extrinsics, intrinsics):
     if rig.shape not in {(5, 3, 4), (5, 4, 4)} or k.shape != (5, 3, 3):
         raise ValueError("Expected five world-to-camera and five intrinsic matrices")
     rotations = rig[:, :3, :3]
+    translations = rig[:, :3, 3]
+    # Public cameras can be rounded near-rotations. This bound is only an
+    # input-integrity check; it never changes the residual or acceptance rule.
+    ortho_error = np.linalg.norm(rotations @ rotations.transpose(0, 2, 1) - np.eye(3), axis=(1, 2))
     if (not np.isfinite(rig).all() or not np.isfinite(k).all()
-            or not np.allclose(rotations @ rotations.transpose(0, 2, 1), np.eye(3), atol=1e-4)
+            or np.any(ortho_error > 1e-3)
             or np.any(np.linalg.det(rotations) <= 0) or not np.allclose(k[:, 2], [0, 0, 1])
             or np.any(k[:, [0, 1], [0, 1]] <= 0)):
         raise ValueError("Non-finite or invalid camera calibration")
-    centres = -np.einsum("vij,vi->vj", rotations, rig[:, :3, 3])
+    # The input point map uses R.T @ (camera - t), so its actual per-view
+    # origin is -R.T @ t. Project back with the supplied nominal R @ world + t.
+    centres = -np.einsum("vij,vi->vj", rotations, translations)
     height, width = points.shape[1:3]
     grid = np.meshgrid(np.arange(8, height - 8, 16), np.arange(8, width - 8, 16), indexing="ij")
     grid = tuple(axis.ravel() for axis in grid)
@@ -83,8 +89,8 @@ def correct(points, extrinsics, intrinsics):
     edge_losses = {}
     folds = {"fit": [], "validation": []}
     for i, j in combinations(range(5), 2):
-        forward = _plane_rows(points, grid, rotations, centres, k, i, j)
-        reverse = _plane_rows(points, grid, rotations, centres, k, j, i)
+        forward = _plane_rows(points, grid, rotations, translations, centres, k, i, j)
+        reverse = _plane_rows(points, grid, rotations, translations, centres, k, j, i)
         key = f"{i}-{j}"
         fold = "fit" if (i, j) in CYCLE else "validation"
         count = len(forward) + len(reverse)
@@ -208,6 +214,31 @@ def synthetic_qualification():
         cases[name] = dict(accepted=diag["accepted"], scale=diag["scale"], reason=diag["reason"],
                            initial_mean_world_error=initial_error, corrected_mean_world_error=corrected_error,
                            retained_correspondences=sum(edge["support"] for edge in diag["edges"].values()))
+    # Recreate the upstream map construction with independently rounded
+    # extrinsics, including its nominal rotation transpose and translation.
+    points, rig, k, _ = _synthetic_scene("observable", 1 / 0.9175)
+    rounded = np.round(rig, 3)
+    rotations = rounded[:, :, :3]
+    defect = np.linalg.norm(rotations @ rotations.transpose(0, 2, 1) - np.eye(3), axis=(1, 2)).max()
+    assert 1e-4 < defect < 1e-3
+    remapped = []
+    for world, exact, coarse in zip(points, rig, rounded):
+        camera = world @ exact[:, :3].T + exact[:, 3]
+        remapped.append((camera - coarse[:, 3]) @ coarse[:, :3])
+    remapped = np.array(remapped, dtype=np.float32)
+    output, diag = correct(remapped, rounded, k)
+    assert diag["accepted"] and abs(diag["scale"] - 0.9175) < 1e-9
+    centre = -(rotations.transpose(0, 2, 1) @ rounded[:, :, 3:4])[:, None, None, :, 0]
+    np.testing.assert_allclose(output, centre + 0.9175 * (remapped - centre), rtol=0, atol=8e-7)
+    cases["rounded_poses"] = dict(accepted=True, scale=diag["scale"], max_orthogonality_frobenius=float(defect))
+    invalid = rounded.copy()
+    invalid[:, 0, 0] *= 1.1
+    try:
+        correct(remapped, invalid, k)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Malformed camera calibration unexpectedly passed")
     return cases
 
 
