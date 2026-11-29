@@ -75,6 +75,16 @@ def validate_case(job, directory, terminal):
         need(receipt["projection_policy"]["fp32_factors_reinitialized"]==384,"Packed full adapter fidelity failed")
     if arm=="PackedCamera10":
         need(receipt["factorial"]["camera_checkpoint"],"Registered camera checkpoint missing")
+    if arm in ("Storage10","PackedStorage10"):
+        tapes=receipt["depth_storage_tapes"]
+        need(len(tapes)==job["steps"] and all(t["native_views"]==5 and t["path"] in ("compressed","zero","dense_fallback") for t in tapes),
+             "Missing native depth-gradient support receipts")
+        need(all(t["actual"]==[t["forecast"]] and t.get("native_unpacks",0)>0 for t in tapes if t["path"]=="compressed"),
+             "Compressed backward discarded an active view or failed to reuse its tape")
+        need(receipt["forecasts_matching_renderer"]==sum(t["forecast"]==p[0] for t,p in zip(tapes,receipt["view_permutations"])),
+             "Incorrect renderer source count")
+        if arm=="PackedStorage10":
+            need(receipt["packed_projections"]["fp32_factors_reinitialized"]==384,"Packed full adapter scope differs")
     if arm.startswith("Balanced"):
         from tco_frontier_source_schedule import balanced_sources
         need([v[0] for v in receipt["view_permutations"]]==balanced_sources(job["seed"]),"Balanced source schedule changed")

@@ -1,0 +1,569 @@
+{
+  "cap_mib": 8960,
+  "capture_sha256": [
+    "4d2dc8fa2cbad19d724aac98918e6b346b4ae7035ba8e7dc14f4f8b1157dbf41",
+    "8f31b25133b46f97488272545a961d50edb338520f828ffe450c3390780843fa"
+  ],
+  "cuda": "12.8",
+  "device": "NVIDIA GeForce RTX 3080",
+  "output_sha256": "ffd6a0001eeb1e13be3820cc956ad0369814ea202758a2dffa53983f878d3de9",
+  "passed": true,
+  "registration_sha256": "246749c825e9d869f75b85fc035a4d3a25759cbe8dcf03ee397f3375aac868f2",
+  "rental_compute_usd": 0,
+  "rows": [
+    {
+      "compact_cost": {
+        "end_forward_gpu_bytes": 637850112,
+        "peak_gpu_bytes": 1709385728,
+        "vjp_forward_backward_seconds": 0.1509333880385384
+      },
+      "condition": "actual",
+      "exact_primal_and_capture": true,
+      "forecast": 2,
+      "native_cost": {
+        "end_forward_gpu_bytes": 1539984896,
+        "peak_gpu_bytes": 2346448896,
+        "vjp_forward_backward_seconds": 0.9382044420344755
+      },
+      "native_repeat": [
+        {
+          "bitwise": false,
+          "cosine": 0.9999999649492128,
+          "max_abs": 1.9070466805715114e-07,
+          "native_l2": 0.00215192811113632,
+          "relative_l2": 0.0002647759037066079
+        },
+        {
+          "bitwise": false,
+          "cosine": 0.9999997601952194,
+          "max_abs": 2.6289490051567554e-07,
+          "native_l2": 0.005119553662550883,
+          "relative_l2": 0.0006925448619448861
+        },
+        {
+          "bitwise": false,
+          "cosine": 0.9999997846074282,
+          "max_abs": 1.195803633891046e-07,
+          "native_l2": 0.0015948986163900163,
+          "relative_l2": 0.0006563639842138263
+        },
+        {
+          "bitwise": false,
+          "cosine": 0.9999998285435093,
+          "max_abs": 1.2332606047493755e-09,
+          "native_l2": 2.3666672370894418e-05,
+          "relative_l2": 0.000585857994646884
+        }
+      ],
+      "passed": true,
+      "repeat_cost": {
+        "end_forward_gpu_bytes": 1539984896,
+        "peak_gpu_bytes": 2346448896,
+        "vjp_forward_backward_seconds": 0.1578029390075244
+      },
+      "tape": {
+        "actual": [
+          2
+        ],
+        "allocated_slice_bytes": 226549120,
+        "distinct_candidate_storage_bytes": 1132745600,
+        "forecast": 2,
+        "layouts": {
+          "((5, 1024, 14, 19), (272384, 1, 19456, 1024), 0, 'torch.bfloat16')": 1,
+          "((5, 1024, 28, 37), (1060864, 1, 37888, 1024), 0, 'torch.bfloat16')": 2,
+          "((5, 128, 392, 518), (25991168, 1, 66304, 128), 0, 'torch.bfloat16')": 1,
+          "((5, 2048, 28, 37), (2121728, 1, 75776, 2048), 0, 'torch.bfloat16')": 4,
+          "((5, 256, 112, 148), (4243456, 1, 37888, 256), 0, 'torch.bfloat16')": 6,
+          "((5, 256, 14, 19), (68096, 1, 4864, 256), 0, 'torch.bfloat16')": 2,
+          "((5, 256, 224, 296), (16973824, 1, 75776, 256), 0, 'torch.bfloat16')": 2,
+          "((5, 256, 28, 37), (265216, 1, 9472, 256), 0, 'torch.bfloat16')": 6,
+          "((5, 256, 56, 74), (1060864, 1, 18944, 256), 0, 'torch.bfloat16')": 5,
+          "((5, 32, 392, 518), (6497792, 1, 16576, 32), 0, 'torch.bfloat16')": 1,
+          "((5, 392, 518), (203056, 518, 1), 0, 'torch.float32')": 1,
+          "((5, 392, 518, 1), (203056, 518, 1, 1), 0, 'torch.float32')": 1,
+          "((5, 512, 28, 37), (530432, 1, 18944, 512), 0, 'torch.bfloat16')": 1,
+          "((5, 512, 56, 74), (2121728, 1, 37888, 512), 0, 'torch.bfloat16')": 1
+        },
+        "native_unpacks": 49,
+        "native_views": 5,
+        "packed_saves": 49,
+        "path": "compressed",
+        "unique_packed_layouts": 34
+      },
+      "taps": [
+        {
+          "bitwise": true,
+          "cosine": 1.0000000000000058,
+          "max_abs": 0.0,
+          "native_l2": 0.00215192811113632,
+          "relative_l2": 0.0
+        },
+        {
+          "bitwise": true,
+          "cosine": 0.9999999999999916,
+          "max_abs": 0.0,
+          "native_l2": 0.005119553662550883,
+          "relative_l2": 0.0
+        },
+        {
+          "bitwise": true,
+          "cosine": 0.9999999999999654,
+          "max_abs": 0.0,
+          "native_l2": 0.0015948986163900163,
+          "relative_l2": 0.0
+        },
+        {
+          "bitwise": true,
+          "cosine": 0.9999999999999226,
+          "max_abs": 0.0,
+          "native_l2": 2.3666672370894418e-05,
+          "relative_l2": 0.0
+        }
+      ],
+      "update": 1
+    },
+    {
+      "compact_cost": {
+        "end_forward_gpu_bytes": 637850112,
+        "peak_gpu_bytes": 2354571264,
+        "vjp_forward_backward_seconds": 0.1991580619942397
+      },
+      "condition": "wrong_source",
+      "exact_primal_and_capture": true,
+      "forecast": 3,
+      "native_cost": {
+        "end_forward_gpu_bytes": 1539984896,
+        "peak_gpu_bytes": 2346448896,
+        "vjp_forward_backward_seconds": 0.26150499103823677
+      },
+      "native_repeat": [
+        {
+          "bitwise": true,
+          "cosine": 1.0000000000000058,
+          "max_abs": 0.0,
+          "native_l2": 0.00215192811113632,
+          "relative_l2": 0.0
+        },
+        {
+          "bitwise": false,
+          "cosine": 0.9999999320634376,
+          "max_abs": 1.7351703718304634e-07,
+          "native_l2": 0.0051195396544963965,
+          "relative_l2": 0.00036862035405114095
+        },
+        {
+          "bitwise": false,
+          "cosine": 0.9999998604519502,
+          "max_abs": 5.956826498731971e-08,
+          "native_l2": 0.0015948943572125507,
+          "relative_l2": 0.0005283028472937304
+        },
+        {
+          "bitwise": false,
+          "cosine": 0.9999999426594304,
+          "max_abs": 9.123510835706838e-10,
+          "native_l2": 2.366664989573222e-05,
+          "relative_l2": 0.00033864733076794203
+        }
+      ],
+      "passed": true,
+      "repeat_cost": {
+        "end_forward_gpu_bytes": 1539984896,
+        "peak_gpu_bytes": 2346448896,
+        "vjp_forward_backward_seconds": 0.14246971701504663
+      },
+      "tape": {
+        "actual": [
+          2
+        ],
+        "allocated_slice_bytes": 226549120,
+        "distinct_candidate_storage_bytes": 1132745600,
+        "forecast": 3,
+        "layouts": {
+          "((5, 1024, 14, 19), (272384, 1, 19456, 1024), 0, 'torch.bfloat16')": 1,
+          "((5, 1024, 28, 37), (1060864, 1, 37888, 1024), 0, 'torch.bfloat16')": 2,
+          "((5, 128, 392, 518), (25991168, 1, 66304, 128), 0, 'torch.bfloat16')": 1,
+          "((5, 2048, 28, 37), (2121728, 1, 75776, 2048), 0, 'torch.bfloat16')": 4,
+          "((5, 256, 112, 148), (4243456, 1, 37888, 256), 0, 'torch.bfloat16')": 6,
+          "((5, 256, 14, 19), (68096, 1, 4864, 256), 0, 'torch.bfloat16')": 2,
+          "((5, 256, 224, 296), (16973824, 1, 75776, 256), 0, 'torch.bfloat16')": 2,
+          "((5, 256, 28, 37), (265216, 1, 9472, 256), 0, 'torch.bfloat16')": 6,
+          "((5, 256, 56, 74), (1060864, 1, 18944, 256), 0, 'torch.bfloat16')": 5,
+          "((5, 32, 392, 518), (6497792, 1, 16576, 32), 0, 'torch.bfloat16')": 1,
+          "((5, 392, 518), (203056, 518, 1), 0, 'torch.float32')": 1,
+          "((5, 392, 518, 1), (203056, 518, 1, 1), 0, 'torch.float32')": 1,
+          "((5, 512, 28, 37), (530432, 1, 18944, 512), 0, 'torch.bfloat16')": 1,
+          "((5, 512, 56, 74), (2121728, 1, 37888, 512), 0, 'torch.bfloat16')": 1
+        },
+        "native_views": 5,
+        "packed_saves": 49,
+        "path": "dense_fallback",
+        "unique_packed_layouts": 34
+      },
+      "taps": [
+        {
+          "bitwise": false,
+          "cosine": 0.9999999649492128,
+          "max_abs": 1.9070466805715114e-07,
+          "native_l2": 0.00215192811113632,
+          "relative_l2": 0.0002647759037066079
+        },
+        {
+          "bitwise": false,
+          "cosine": 0.9999996922489691,
+          "max_abs": 2.6289490051567554e-07,
+          "native_l2": 0.0051195396544963965,
+          "relative_l2": 0.0007845393399241906
+        },
+        {
+          "bitwise": false,
+          "cosine": 0.9999996458164085,
+          "max_abs": 1.195803633891046e-07,
+          "native_l2": 0.0015948943572125507,
+          "relative_l2": 0.0008416857582150899
+        },
+        {
+          "bitwise": false,
+          "cosine": 0.9999997802426774,
+          "max_abs": 1.2332606047493755e-09,
+          "native_l2": 2.366664989573222e-05,
+          "relative_l2": 0.0006632412459655968
+        }
+      ],
+      "update": 1
+    },
+    {
+      "compact_cost": {
+        "end_forward_gpu_bytes": 637850112,
+        "peak_gpu_bytes": 2354571264,
+        "vjp_forward_backward_seconds": 0.17720497801201418
+      },
+      "condition": "multiple_view",
+      "exact_primal_and_capture": true,
+      "forecast": 2,
+      "native_cost": {
+        "end_forward_gpu_bytes": 1539984896,
+        "peak_gpu_bytes": 2346448896,
+        "vjp_forward_backward_seconds": 0.12017543200636283
+      },
+      "native_repeat": [
+        {
+          "bitwise": true,
+          "cosine": 1.0000000000000566,
+          "max_abs": 0.0,
+          "native_l2": 0.002762384684886076,
+          "relative_l2": 0.0
+        },
+        {
+          "bitwise": false,
+          "cosine": 0.9999998824588123,
+          "max_abs": 4.1764724301174283e-07,
+          "native_l2": 0.005967203919309242,
+          "relative_l2": 0.0004848530565861646
+        },
+        {
+          "bitwise": false,
+          "cosine": 0.9999999380794363,
+          "max_abs": 1.1423071555327624e-07,
+          "native_l2": 0.002155759302521504,
+          "relative_l2": 0.0003519407404352225
+        },
+        {
+          "bitwise": false,
+          "cosine": 0.9999999389819474,
+          "max_abs": 9.897007657855283e-10,
+          "native_l2": 2.4593224316928303e-05,
+          "relative_l2": 0.00034941083104846803
+        }
+      ],
+      "passed": true,
+      "repeat_cost": {
+        "end_forward_gpu_bytes": 1539984896,
+        "peak_gpu_bytes": 2346448896,
+        "vjp_forward_backward_seconds": 0.1150091159506701
+      },
+      "tape": {
+        "actual": [
+          2,
+          3
+        ],
+        "allocated_slice_bytes": 226549120,
+        "distinct_candidate_storage_bytes": 1132745600,
+        "forecast": 2,
+        "layouts": {
+          "((5, 1024, 14, 19), (272384, 1, 19456, 1024), 0, 'torch.bfloat16')": 1,
+          "((5, 1024, 28, 37), (1060864, 1, 37888, 1024), 0, 'torch.bfloat16')": 2,
+          "((5, 128, 392, 518), (25991168, 1, 66304, 128), 0, 'torch.bfloat16')": 1,
+          "((5, 2048, 28, 37), (2121728, 1, 75776, 2048), 0, 'torch.bfloat16')": 4,
+          "((5, 256, 112, 148), (4243456, 1, 37888, 256), 0, 'torch.bfloat16')": 6,
+          "((5, 256, 14, 19), (68096, 1, 4864, 256), 0, 'torch.bfloat16')": 2,
+          "((5, 256, 224, 296), (16973824, 1, 75776, 256), 0, 'torch.bfloat16')": 2,
+          "((5, 256, 28, 37), (265216, 1, 9472, 256), 0, 'torch.bfloat16')": 6,
+          "((5, 256, 56, 74), (1060864, 1, 18944, 256), 0, 'torch.bfloat16')": 5,
+          "((5, 32, 392, 518), (6497792, 1, 16576, 32), 0, 'torch.bfloat16')": 1,
+          "((5, 392, 518), (203056, 518, 1), 0, 'torch.float32')": 1,
+          "((5, 392, 518, 1), (203056, 518, 1, 1), 0, 'torch.float32')": 1,
+          "((5, 512, 28, 37), (530432, 1, 18944, 512), 0, 'torch.bfloat16')": 1,
+          "((5, 512, 56, 74), (2121728, 1, 37888, 512), 0, 'torch.bfloat16')": 1
+        },
+        "native_views": 5,
+        "packed_saves": 49,
+        "path": "dense_fallback",
+        "unique_packed_layouts": 34
+      },
+      "taps": [
+        {
+          "bitwise": false,
+          "cosine": 0.9999999787286364,
+          "max_abs": 1.9070466805715114e-07,
+          "native_l2": 0.002762384684886076,
+          "relative_l2": 0.00020626334683044743
+        },
+        {
+          "bitwise": false,
+          "cosine": 0.9999997059430509,
+          "max_abs": 4.1764724301174283e-07,
+          "native_l2": 0.005967203919309242,
+          "relative_l2": 0.0007668884487420111
+        },
+        {
+          "bitwise": false,
+          "cosine": 0.9999998204761881,
+          "max_abs": 1.195803633891046e-07,
+          "native_l2": 0.002155759302521504,
+          "relative_l2": 0.0005992079718688287
+        },
+        {
+          "bitwise": false,
+          "cosine": 0.9999997947842193,
+          "max_abs": 1.2332606047493755e-09,
+          "native_l2": 2.4593224316928303e-05,
+          "relative_l2": 0.0006410645740752852
+        }
+      ],
+      "update": 1
+    },
+    {
+      "compact_cost": {
+        "end_forward_gpu_bytes": 637850112,
+        "peak_gpu_bytes": 1709385728,
+        "vjp_forward_backward_seconds": 0.07688200502889231
+      },
+      "condition": "zero",
+      "exact_primal_and_capture": true,
+      "forecast": 2,
+      "native_cost": {
+        "end_forward_gpu_bytes": 1539984896,
+        "peak_gpu_bytes": 2346448896,
+        "vjp_forward_backward_seconds": 0.12913469201885164
+      },
+      "native_repeat": [
+        {
+          "bitwise": true,
+          "cosine": 1.0,
+          "max_abs": 0.0,
+          "native_l2": 0.0,
+          "relative_l2": 0.0
+        },
+        {
+          "bitwise": true,
+          "cosine": 1.0,
+          "max_abs": 0.0,
+          "native_l2": 0.0,
+          "relative_l2": 0.0
+        },
+        {
+          "bitwise": true,
+          "cosine": 1.0,
+          "max_abs": 0.0,
+          "native_l2": 0.0,
+          "relative_l2": 0.0
+        },
+        {
+          "bitwise": true,
+          "cosine": 1.0,
+          "max_abs": 0.0,
+          "native_l2": 0.0,
+          "relative_l2": 0.0
+        }
+      ],
+      "passed": true,
+      "repeat_cost": {
+        "end_forward_gpu_bytes": 1539984896,
+        "peak_gpu_bytes": 2346448896,
+        "vjp_forward_backward_seconds": 0.12225677800597623
+      },
+      "tape": {
+        "actual": [],
+        "allocated_slice_bytes": 226549120,
+        "distinct_candidate_storage_bytes": 1132745600,
+        "forecast": 2,
+        "layouts": {
+          "((5, 1024, 14, 19), (272384, 1, 19456, 1024), 0, 'torch.bfloat16')": 1,
+          "((5, 1024, 28, 37), (1060864, 1, 37888, 1024), 0, 'torch.bfloat16')": 2,
+          "((5, 128, 392, 518), (25991168, 1, 66304, 128), 0, 'torch.bfloat16')": 1,
+          "((5, 2048, 28, 37), (2121728, 1, 75776, 2048), 0, 'torch.bfloat16')": 4,
+          "((5, 256, 112, 148), (4243456, 1, 37888, 256), 0, 'torch.bfloat16')": 6,
+          "((5, 256, 14, 19), (68096, 1, 4864, 256), 0, 'torch.bfloat16')": 2,
+          "((5, 256, 224, 296), (16973824, 1, 75776, 256), 0, 'torch.bfloat16')": 2,
+          "((5, 256, 28, 37), (265216, 1, 9472, 256), 0, 'torch.bfloat16')": 6,
+          "((5, 256, 56, 74), (1060864, 1, 18944, 256), 0, 'torch.bfloat16')": 5,
+          "((5, 32, 392, 518), (6497792, 1, 16576, 32), 0, 'torch.bfloat16')": 1,
+          "((5, 392, 518), (203056, 518, 1), 0, 'torch.float32')": 1,
+          "((5, 392, 518, 1), (203056, 518, 1, 1), 0, 'torch.float32')": 1,
+          "((5, 512, 28, 37), (530432, 1, 18944, 512), 0, 'torch.bfloat16')": 1,
+          "((5, 512, 56, 74), (2121728, 1, 37888, 512), 0, 'torch.bfloat16')": 1
+        },
+        "native_views": 5,
+        "packed_saves": 49,
+        "path": "zero",
+        "unique_packed_layouts": 34
+      },
+      "taps": [
+        {
+          "bitwise": true,
+          "cosine": 1.0,
+          "max_abs": 0.0,
+          "native_l2": 0.0,
+          "relative_l2": 0.0
+        },
+        {
+          "bitwise": true,
+          "cosine": 1.0,
+          "max_abs": 0.0,
+          "native_l2": 0.0,
+          "relative_l2": 0.0
+        },
+        {
+          "bitwise": true,
+          "cosine": 1.0,
+          "max_abs": 0.0,
+          "native_l2": 0.0,
+          "relative_l2": 0.0
+        },
+        {
+          "bitwise": true,
+          "cosine": 1.0,
+          "max_abs": 0.0,
+          "native_l2": 0.0,
+          "relative_l2": 0.0
+        }
+      ],
+      "update": 1
+    },
+    {
+      "compact_cost": {
+        "end_forward_gpu_bytes": 621605376,
+        "peak_gpu_bytes": 1693140992,
+        "vjp_forward_backward_seconds": 0.12225950800348073
+      },
+      "condition": "actual",
+      "exact_primal_and_capture": true,
+      "forecast": 1,
+      "native_cost": {
+        "end_forward_gpu_bytes": 1523740160,
+        "peak_gpu_bytes": 2330204160,
+        "vjp_forward_backward_seconds": 0.32742912496905774
+      },
+      "native_repeat": [
+        {
+          "bitwise": false,
+          "cosine": 0.9999999921768999,
+          "max_abs": 1.809871719160583e-08,
+          "native_l2": 0.0009332229686348981,
+          "relative_l2": 0.00012508482583385212
+        },
+        {
+          "bitwise": false,
+          "cosine": 0.9999999583859676,
+          "max_abs": 3.609011400840245e-08,
+          "native_l2": 0.0015549257205934224,
+          "relative_l2": 0.0002884947146550884
+        },
+        {
+          "bitwise": false,
+          "cosine": 0.9999999638451875,
+          "max_abs": 2.7376017897040583e-08,
+          "native_l2": 0.000572737541792693,
+          "relative_l2": 0.00026891153434089736
+        },
+        {
+          "bitwise": false,
+          "cosine": 0.9999999704362034,
+          "max_abs": 7.078426733642118e-11,
+          "native_l2": 2.4776358965392635e-06,
+          "relative_l2": 0.00024326983041388046
+        }
+      ],
+      "passed": true,
+      "repeat_cost": {
+        "end_forward_gpu_bytes": 1523740160,
+        "peak_gpu_bytes": 2330204160,
+        "vjp_forward_backward_seconds": 0.11758648901013657
+      },
+      "tape": {
+        "actual": [
+          1
+        ],
+        "allocated_slice_bytes": 226549120,
+        "distinct_candidate_storage_bytes": 1132745600,
+        "forecast": 1,
+        "layouts": {
+          "((5, 1024, 14, 19), (272384, 1, 19456, 1024), 0, 'torch.bfloat16')": 1,
+          "((5, 1024, 28, 37), (1060864, 1, 37888, 1024), 0, 'torch.bfloat16')": 2,
+          "((5, 128, 392, 518), (25991168, 1, 66304, 128), 0, 'torch.bfloat16')": 1,
+          "((5, 2048, 28, 37), (2121728, 1, 75776, 2048), 0, 'torch.bfloat16')": 4,
+          "((5, 256, 112, 148), (4243456, 1, 37888, 256), 0, 'torch.bfloat16')": 6,
+          "((5, 256, 14, 19), (68096, 1, 4864, 256), 0, 'torch.bfloat16')": 2,
+          "((5, 256, 224, 296), (16973824, 1, 75776, 256), 0, 'torch.bfloat16')": 2,
+          "((5, 256, 28, 37), (265216, 1, 9472, 256), 0, 'torch.bfloat16')": 6,
+          "((5, 256, 56, 74), (1060864, 1, 18944, 256), 0, 'torch.bfloat16')": 5,
+          "((5, 32, 392, 518), (6497792, 1, 16576, 32), 0, 'torch.bfloat16')": 1,
+          "((5, 392, 518), (203056, 518, 1), 0, 'torch.float32')": 1,
+          "((5, 392, 518, 1), (203056, 518, 1, 1), 0, 'torch.float32')": 1,
+          "((5, 512, 28, 37), (530432, 1, 18944, 512), 0, 'torch.bfloat16')": 1,
+          "((5, 512, 56, 74), (2121728, 1, 37888, 512), 0, 'torch.bfloat16')": 1
+        },
+        "native_unpacks": 49,
+        "native_views": 5,
+        "packed_saves": 49,
+        "path": "compressed",
+        "unique_packed_layouts": 34
+      },
+      "taps": [
+        {
+          "bitwise": false,
+          "cosine": 0.9999999862961402,
+          "max_abs": 4.278217602404766e-08,
+          "native_l2": 0.0009332229686348981,
+          "relative_l2": 0.00016555250597278227
+        },
+        {
+          "bitwise": false,
+          "cosine": 0.9999999444873869,
+          "max_abs": 5.7787474361248314e-08,
+          "native_l2": 0.0015549257205934224,
+          "relative_l2": 0.0003332086889052401
+        },
+        {
+          "bitwise": false,
+          "cosine": 0.9999999215795824,
+          "max_abs": 5.81003405386582e-08,
+          "native_l2": 0.000572737541792693,
+          "relative_l2": 0.0003960570703366317
+        },
+        {
+          "bitwise": false,
+          "cosine": 0.9999999481495673,
+          "max_abs": 1.4157919281387876e-10,
+          "native_l2": 2.4776358965392635e-06,
+          "relative_l2": 0.0003220420841102141
+        }
+      ],
+      "update": 2
+    }
+  ],
+  "study": "tco_frontier_depth_storage_v1",
+  "terminal_sha256": "c60a099e875e15c220232926b6fc3fe30864e19c0bc36843f98327b56cb272f5",
+  "torch_version": "2.7.1+cu128"
+}
