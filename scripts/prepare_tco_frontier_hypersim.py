@@ -18,7 +18,7 @@ from tco_hypersim_range import SceneArchive
 
 POLICY = ROOT / "manifests" / (STUDY + "_fresh_hypersim.json")
 BRIDGE = PUB / "fresh_hypersim_bridge.json"
-EXPOSURE = PUB / "fresh_hypersim_exposure.json"
+EXPOSURE = PUB / "fresh_hypersim_scientific_exposure.json"
 CACHE = PREP / "hypersim_publisher"
 PATTERN = "ai_[0-9]{3}_[0-9]{3}"
 
@@ -40,6 +40,8 @@ def prior(policy):
         raise ValueError("Unable to audit committed scientific exposure")
     ids = set(tracked.stdout.split())
     historic_files = {}
+    verified_catalogues = {}
+    publisher_files = {name.replace("/","__"): digest for name,digest in policy["metadata"].items()}
     for label, base in (("reports",ROOT/"reports"),("runs",ROOT/"runs"),("archive",ARCHIVE)):
         filters = ["-g","!**/"+STUDY+"/**"]
         for suffix in EXPOSURE_SUFFIXES:
@@ -53,11 +55,19 @@ def prior(policy):
             p = Path(value.decode("utf-8"))
             if STUDY in p.parts:
                 continue
+            path_key = label+"/"+p.relative_to(base).as_posix()
+            # The prior private backup includes the publisher's complete camera
+            # and split tables. Every candidate appears there by construction.
+            expected = publisher_files.get(p.name)
+            if expected and sha(p) == expected:
+                verified_catalogues[path_key] = expected
+                continue
             found = sorted(set(re.findall(PATTERN,p.read_text(encoding="utf-8-sig",errors="replace"))))
-            historic_files[label+"/"+p.relative_to(base).as_posix()] = found
+            historic_files[path_key] = found
             ids.update(found)
     seal(EXPOSURE, dict(anchor=policy["exposure_anchor"],policy_sha256=sha(POLICY),
-                        prior_scene_ids=sorted(ids), prior_raw_records=historic_files))
+                        prior_scene_ids=sorted(ids), prior_raw_records=historic_files,
+                        identical_publisher_catalogues=verified_catalogues))
     return ids
 
 
