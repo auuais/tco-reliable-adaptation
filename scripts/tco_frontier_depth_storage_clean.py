@@ -18,13 +18,17 @@ METRICS=("accuracy_mm","completeness_mm","scene_seconds","peak_allocated_bytes")
 
 
 def quiescent():
-    live=subprocess.check_output(DOCKER+["ps","--filter","status=running","-q"],text=True,timeout=25).splitlines()
+    live=subprocess.check_output(DOCKER+["ps","-q"],text=True,timeout=25).splitlines()
     states=docker_json(["inspect",*live]) if live else []
-    research=[s["Name"] for s in states if s["HostConfig"].get("DeviceRequests") or "tco.study" in (s["Config"].get("Labels") or {})
+    paused=[s for s in states if s["State"].get("Paused")]
+    active=[s for s in states if not s["State"].get("Paused")]
+    research=[s["Name"] for s in active if s["HostConfig"].get("DeviceRequests") or "tco.study" in (s["Config"].get("Labels") or {})
               or s["Name"].startswith(("/tco-","/frontier-"))]
+    research += [s["Name"] for s in paused if s["HostConfig"].get("DeviceRequests")]
     if research:
         raise RuntimeError("Research CPU or GPU workload remains active: "+", ".join(research))
-    return sorted(s["Name"].lstrip("/") for s in states)
+    return dict(active_services=sorted(s["Name"].lstrip("/") for s in active),
+                paused_cpu_services=sorted(s["Name"].lstrip("/") for s in paused))
 
 
 def run(reg,batch,arm,room,seed):
