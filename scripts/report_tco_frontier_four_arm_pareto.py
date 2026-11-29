@@ -120,13 +120,18 @@ def markdown(result):
         a, c, t, m = row["primary_ratios"]
         both = row["practical"]["speedup_at_least_1_25"] and row["practical"]["live_saving_at_least_20_percent"]
         lines.append(f"| {name} | {(a-1)*100:+.2f}% | {(c-1)*100:+.2f}% | {1/t:.3f}× | {(1-m)*100:.2f}% | {'Yes' if row['both_error_points_within_5pct'] else 'No'} | {'Yes' if both else 'No'} |")
-    lines += ["", "**Nondominated on the four point estimates:** " + ", ".join(result["nondominated_on_four_point_ratios"]) + ". A method dominates another when it is at least as good on all four ratios and strictly better on at least one. The practical targets are a speedup of at least 1.25× and a peak-live saving of at least 20%.", "",
+    hits = [name for name, row in result["optimized"].items() if row["both_error_points_within_5pct"]
+            and row["practical"]["speedup_at_least_1_25"] and row["practical"]["live_saving_at_least_20_percent"]]
+    lines += ["", "**Methods meeting all four point targets:** " + ", ".join(hits) + ". The practical targets are a speedup of at least 1.25× and a peak-live saving of at least 20%.",
+              "", "**Nondominated on the four point estimates:** " + ", ".join(result["nondominated_on_four_point_ratios"]) + ". A method dominates another when it is at least as good on all four ratios and strictly better on at least one.", "",
               "| One-sided 95% upper ratio versus Full10 | Accuracy error | Completeness error | Scene time | Peak live bytes |",
               "|---|---:|---:|---:|---:|"]
     for name, row in result["optimized"].items():
         fields = " | ".join(f"{x:.4f}" for x in row["one_sided_95_upper_ratios"])
         lines.append(f"| {name} | {fields} |")
-    lines += ["", "Each room contributes equally. Within each room, compute the two arm medians over its available paired seeds before dividing. The one-sided bounds come from 10,000 paired room/seed bootstrap draws. A ratio of 1.05 is the error limit; 0.80 is the ratio corresponding to either practical resource target.", "",
+    packed = result["optimized"]["PackedStorage10"]["one_sided_95_upper_ratios"]
+    lines += ["", f"PackedStorage10's upper bounds correspond to {(packed[0]-1)*100:+.2f}% accuracy error and {(packed[1]-1)*100:+.2f}% completeness error. The latter narrowly crosses the 5% limit on these observed pairs.",
+              "", "Each room contributes equally. Within each room, compute the two arm medians over its available paired seeds before dividing. The one-sided bounds come from 10,000 paired room/seed bootstrap draws. A ratio of 1.05 is the error limit; 0.80 is the ratio corresponding to either practical resource target.", "",
               "Three ordinary runs exhausted both 1,200-second attempts: Fire at seed 117 and Office at seeds 117 and 1017. Office contributes one observed seed, Fire two, and the other three rooms contribute three each. These bounds cover the five exposed rooms conditional on successful ordinary reconstruction. The missing surfaces and times limit inference about the full 15-case roster. A separate NumPy reduction reproduced all sixteen metric ratios.", "",
               "[Per-room estimates, absolute units, matched rows and source hashes](comparison.json)"]
     return "\n".join(lines) + "\n"
