@@ -192,6 +192,7 @@ def main():
         return
 
     committed(MANIFEST, WORKER, Path(__file__), ROOT / "scripts/tco_fixed_camera_policy.py",
+              ROOT / "scripts/tco_fixed_camera_vjp.py",
               *[ROOT / p for p in reg["pins"]])
     if not ARCHIVE.is_file() or read(ARCHIVE)["registration_sha256"] != sha(MANIFEST):
         raise ValueError("Finish the registered archive replay before starting the GPU")
