@@ -303,6 +303,9 @@ jobs:
           if [ -f results/tco_frontier_v1/original_datasets.json ]; then
             python -B scripts/report_tco_frontier_development_datasets.py --verify
           fi
+          if [ -f results/tco_frontier_v1/photometric_scale/scores.json ]; then
+            python -B scripts/study_tco_photometric_scale.py verify
+          fi
       - name: Exercise immutable profiled evidence backup fixtures
         run: python scripts/test_archive_profiled_evidence.py
       - name: Replay the five-view LoRA and LayerNorm comparison

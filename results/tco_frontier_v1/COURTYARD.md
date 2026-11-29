@@ -8,6 +8,8 @@ Each supplied camera casts its depth rays from its own position. The model conve
 
 The individual baselines explain the movement in that multiplier. The predicted distance between frames 0 and 5 grew 31–38% from the frozen prediction across three optimized runs. The distance between frames 5 and 20 shrank 57–63%. The resulting median multiplier fell 10.5–17.6%. Different changes in predicted camera spacing distort the relation between ray depths and the fixed camera positions. A single rescaling of the assembled point cloud cannot generally undo a depth change around five different camera centres. These measurements identify an output mechanism. The particular training update responsible remains unresolved. [Three-seed pose trace](courtyard_baselines.json)
 
+A follow-up used the input images to choose the scale. On each of the three optimized Courtyard runs, the final scale gave fewer local brightness-order mismatches when projecting patches from one camera to another, even though the starting scale gave lower errors against the reference surface. Across all five development rooms this selector kept the final scale for every one of the 27 available standard and optimized outputs. [Image-based scale experiment](photometric_scale/README.md)
+
 ## Equal-update standard TCO on the same frames
 
 Standard TCO also expanded the predicted distance from frame 0 to 5 and contracted the one from 5 to 20 in all three seeds. Its depth multiplier fell 23.1%, 21.9% and 24.0%. Both methods used the same five input images, public camera information, ten updates and supplied-camera output. The table uses each method's final scale. Each number is a distance to the ground-truth surface, in millimetres. Smaller is better.
