@@ -1,0 +1,108 @@
+{
+  "analysis": "Post hoc choice of method, tests, rooms and seeds, prospective factor estimator and scoring. Frozen now before any PackedStorage40 factors were calculated.",
+  "interpretation": "Directional diagnostic of sampled axial depth only. Even a positive outcome here is not proof of improved surface accuracy/completeness, causality, fresh-room transfer, or robustness to camera miscalibration. There are four exposed case measurements from two fixed windows.",
+  "jobs": [
+    {
+      "arm": "PackedStorage40",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "forty_courtyard_17_PackedStorage40",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "model_receipt_sha256": "56b99176314db5aa880ba27ed1f072269b620de62c57b256f6de94cdfcb2390a",
+      "predictions_sha256": "03d53c012b3e7b076ef461651adb608831b0584b1d448888b7ea1774eca7f00c",
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 17,
+      "steps": 40
+    },
+    {
+      "arm": "PackedStorage40",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "forty_electro_17_PackedStorage40",
+      "input_file_sha256": "a4aab587f449c0b11226a40f01865f94bf72814c5bdcfe688c28205c3359a79f",
+      "input_sha256": "c82ac821e30538e7fc76b96c0ad50eff18af1e0526ebd28cd08a4b7f7e1df33a",
+      "model_receipt_sha256": "d17a533c10a0e550674cf2b8770d7329bf9a17ba43a7859a3672b9936934df3d",
+      "predictions_sha256": "34f0c47c9bf46289c73e0f1236665d5081c61a80a65dc46a91e572a03c1088ee",
+      "reference_file_sha256": "6932544517b349d8d66adcf46587805df15f0736a9890e09f4a0c18b5996da2f",
+      "reference_sha256": "acb473a6f48ff2aa9fdfed8444273a989bf929cd3f141a8144c57f50831db3cc",
+      "room": "electro",
+      "seed": 17,
+      "steps": 40
+    },
+    {
+      "arm": "PackedStorage40",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "forty_courtyard_117_PackedStorage40",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "model_receipt_sha256": "b2308c9c2b468c66f1c3beb48a469af199bdfed2f70befdccb1735d845de955d",
+      "predictions_sha256": "2361333ca3e145403fd707ff53f4354c8a0abb2472b4dc61c348d49a7a664959",
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 117,
+      "steps": 40
+    },
+    {
+      "arm": "PackedStorage40",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "forty_electro_117_PackedStorage40",
+      "input_file_sha256": "a4aab587f449c0b11226a40f01865f94bf72814c5bdcfe688c28205c3359a79f",
+      "input_sha256": "c82ac821e30538e7fc76b96c0ad50eff18af1e0526ebd28cd08a4b7f7e1df33a",
+      "model_receipt_sha256": "6a9cf1585b10598daddf58ec71cd21e66470b92038af51ff0353486b28d02376",
+      "predictions_sha256": "09922ba1f4b7ad33faf83579ab003b236d36f18ac993150e91370a5774ed11a7",
+      "reference_file_sha256": "6932544517b349d8d66adcf46587805df15f0736a9890e09f4a0c18b5996da2f",
+      "reference_sha256": "acb473a6f48ff2aa9fdfed8444273a989bf929cd3f141a8144c57f50831db3cc",
+      "room": "electro",
+      "seed": 117,
+      "steps": 40
+    }
+  ],
+  "model_stage": "One CPU thread, below-normal priority, two original five-image ETH3D packets, supplied camera extrinsics and intrinsics, saved raw axial PackedStorage40 depth. No GT or surface arrays enter factor estimation. Recompute the registered mutual-ratio SIFT matcher once per room and require raw pair counts to reproduce the independent RGB-only audit on all ten possible edges. Hash accepted image coordinates and triangulated depths. Reuse without modification the original cheirality, minimum 2 degree angle, both-view <=1.5 pixel reprojection, and >=12 shared valid matches per pair, bilinear depth at descriptor locations. Count nonunique track endpoints when the same keypoint matches multiple partners, expose view/frame and spatial coverage.",
+  "pins": {
+    "manifests/tco_frontier_40step_jobs.json": "5a79d022621fe6299951b0e8a48ebfc41cbf988c0c0618927c98c84b96ad999f",
+    "results/tco_fixed_camera_cache10_v1/archive_inventory.json": "3ec621480c697bcb7bdb6acca7958a6ad21dbda33dfbe458013cf584b75099cb",
+    "results/tco_frontier_v1/camera_prior_audit/rgb_feature_consistency.json": "866e50bd90d42093dd1c0a59d89518c92ee726db48786ae0b7420c535a2ceee3",
+    "results/tco_frontier_v1/forty_step/pairs_07.json": "ff609c23c4a27b094e57058252fe0d059218edb8b27be019224c30021da82dce",
+    "scripts/audit_tco_frontier_depth_roundtrip.py": "818338e0d2c9f848fcbc915429b3d5079550c9399c8dc5a8a1dcc0ccd11f1312",
+    "scripts/audit_tco_frontier_forty_axial_depth.py": "cc187f3f372f36d461cb0d20f21d4dc56edb0c02f00c2e69c4e5442417afa78c",
+    "scripts/audit_tco_frontier_metric_depth.py": "a446f332fb1f501afd262ca337aa8cab37fdf6b4a6093797423a1a86b44f5dbf",
+    "scripts/fixed_match_validation.py": "ff982bd4352f2798223d66185940861635c75764814643674a720cf1cdafa9d1",
+    "scripts/tco_frontier_descriptor_gauge.py": "f1bdf3618f4647e7ff12a0ce85fc1faab2b57bbf7ae06240ffc18161a03f06a8",
+    "scripts/tco_frontier_parallax.py": "945150c3dc1596309d72d6e9048e7ec7c406150fe9817d2d4abf0515da06ef1c"
+  },
+  "readouts": "Primary: multiply saved raw depth by the original supplied-camera final scale, and optionally also by the fixed per-view factor. Sensitivity: use the unchanged original starting scale with the same factors. Do not score native predicted cameras, optimize a global scale or pool two seeds as independent rooms.",
+  "relative_correction": "For every view with at least 12 usable endpoints on one or more accepted incident pairs, compute median over those endpoints of log(triangulated axial depth / predicted axial depth). Use the median of these supported view medians as the scene log centre. View factor = exp(view median minus scene median); no clipping or tuning. For any unsupported view use exactly 1. If fewer than two supported views, use factor 1 on every view. No interpolation, smoothing, ground-truth alignment or absolute scale correction. One-pair support and disconnected components are reported; supplied poses establish the shared metric frame.",
+  "rental_compute_usd": 0,
+  "seal_and_score": "Commit the model-only factor file from all four cases first. Only then call the published reference_pixels selection from the independent axial audit (uniform <=2000 valid pixel locations per view; RNG 20261130+view; reprojection p95 <=1.5 px). Evaluate exactly the same pixels with and without correction using MAE in mm and mean absolute relative error, both per-view and together and by first three/last two. Report source counts, coverage, both endpoints and percentage change, including uncorrected views. No surface ICP, no rental.",
+  "study": "Center per-view SIFT triangulation depth factors on two exposed 40-update rooms"
+}
