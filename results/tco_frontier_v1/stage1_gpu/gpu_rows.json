@@ -3,50 +3,6 @@
   "rental_compute_usd": 0,
   "rows": [
     {
-      "arm": "Narrow",
-      "batch": "pilot",
-      "cohort": "exposed",
-      "dataset": "7scenes",
-      "frames": [
-        0,
-        200,
-        400,
-        600,
-        800
-      ],
-      "id": "g_chess__seq-03_17_Narrow",
-      "input_sha256": "b3e20cd11ae3ce16f119f2b8ef81dd54ce23bea6e80e584cd833811a72b9bcf2",
-      "phase": "clean",
-      "readout": "native",
-      "reference_sha256": "8efdc6bd1ce9dc112fdece2512e8d5dfffeb42c14522866ee0017219b7747629",
-      "room": "chess/seq-03",
-      "seed": 17,
-      "status": "pending",
-      "steps": 10
-    },
-    {
-      "arm": "Cache10",
-      "batch": "pilot",
-      "cohort": "exposed",
-      "dataset": "7scenes",
-      "frames": [
-        0,
-        200,
-        400,
-        600,
-        800
-      ],
-      "id": "g_chess__seq-03_17_Cache10",
-      "input_sha256": "b3e20cd11ae3ce16f119f2b8ef81dd54ce23bea6e80e584cd833811a72b9bcf2",
-      "phase": "clean",
-      "readout": "native",
-      "reference_sha256": "8efdc6bd1ce9dc112fdece2512e8d5dfffeb42c14522866ee0017219b7747629",
-      "room": "chess/seq-03",
-      "seed": 17,
-      "status": "pending",
-      "steps": 10
-    },
-    {
       "arm": "Full10",
       "attempt": 2,
       "batch": "replicate",
@@ -71,50 +27,6 @@
       "terminal_sha256": "4f036f32fb01a4044c85ac8a2d7a8b9f91427bbba0ac78c6607856cd6ceed81a"
     },
     {
-      "arm": "Cache10",
-      "batch": "replicate",
-      "cohort": "exposed",
-      "dataset": "7scenes",
-      "frames": [
-        0,
-        200,
-        400,
-        600,
-        800
-      ],
-      "id": "g_office__seq-02_117_Cache10",
-      "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
-      "phase": "clean",
-      "readout": "native",
-      "reference_sha256": "06d96b488457568546ec992d39ce6da98836d2f30988b8f89120666378033d7c",
-      "room": "office/seq-02",
-      "seed": 117,
-      "status": "pending",
-      "steps": 10
-    },
-    {
-      "arm": "Narrow",
-      "batch": "replicate",
-      "cohort": "exposed",
-      "dataset": "7scenes",
-      "frames": [
-        0,
-        200,
-        400,
-        600,
-        800
-      ],
-      "id": "g_office__seq-02_117_Narrow",
-      "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
-      "phase": "clean",
-      "readout": "native",
-      "reference_sha256": "06d96b488457568546ec992d39ce6da98836d2f30988b8f89120666378033d7c",
-      "room": "office/seq-02",
-      "seed": 117,
-      "status": "pending",
-      "steps": 10
-    },
-    {
       "arm": "Narrow",
       "batch": "replicate",
       "cohort": "exposed",
@@ -133,7 +45,7 @@
       "reference_sha256": "8efdc6bd1ce9dc112fdece2512e8d5dfffeb42c14522866ee0017219b7747629",
       "room": "chess/seq-03",
       "seed": 117,
-      "status": "pending",
+      "status": "running",
       "steps": 10
     },
     {
@@ -1823,6 +1735,892 @@
         1.0
       ],
       "valid_points": 736931,
+      "view_permutations": [
+        [
+          2,
+          4,
+          3,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          4,
+          2,
+          3
+        ],
+        [
+          3,
+          2,
+          4,
+          1,
+          0
+        ],
+        [
+          4,
+          2,
+          0,
+          1,
+          3
+        ],
+        [
+          1,
+          2,
+          4,
+          0,
+          3
+        ],
+        [
+          3,
+          4,
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          3,
+          4,
+          2
+        ],
+        [
+          1,
+          4,
+          3,
+          0,
+          2
+        ],
+        [
+          2,
+          4,
+          3,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "accuracy_mm": 17.437209942192872,
+      "allocation_retries": 0,
+      "arm": "Narrow",
+      "attempts": [
+        {
+          "status": "completed",
+          "terminal_sha256": "391ce78bc10e69a9e274d56aea112138f9b9a4455bb1c345fe1d0d29b5765f78",
+          "wall_seconds": 58.686999999918044
+        }
+      ],
+      "batch": "pilot",
+      "cache": {
+        "builds": 1,
+        "bytes": 106681680,
+        "hits": 9,
+        "prefix_stages": 12
+      },
+      "cohort": "exposed",
+      "cold_seconds": 44.44454791903263,
+      "completed_adam_updates": 10,
+      "completeness_mm": 22.822629371539946,
+      "confidence_per_view": [
+        3.3152692473297067,
+        4.9245966815815105,
+        4.670831150892154,
+        3.8458797799907822,
+        3.605926659971196
+      ],
+      "dataset": "7scenes",
+      "emitted_points": 1015280,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "g_chess__seq-03_17_Narrow",
+      "initial_scale": {
+        "pairs": 10,
+        "scale": 2.497342348098755,
+        "scale_range": [
+          2.3931427001953125,
+          2.6357314586639404
+        ]
+      },
+      "input_sha256": "b3e20cd11ae3ce16f119f2b8ef81dd54ce23bea6e80e584cd833811a72b9bcf2",
+      "model_receipt_sha256": "ec0a4ee171a54b16f9b7ab02e06764db22761fa3a23235d22443e739aa37e9de",
+      "oom_count": 0,
+      "peak_allocated_bytes": 6570450432,
+      "peak_reserved_bytes": 7348420608,
+      "phase": "clean",
+      "predictions_sha256": "c7cbab8538965e6155c23e021b6c34efd33edb2d97e0e6585bd90bc41d03539b",
+      "protocol": "upstream_Umeyama_then_rigid_ICP_0.1m_then_nearest_neighbor",
+      "readout": "native",
+      "readouts_sha256": "201d56d0ff5a241d90d8ab2a8d38a051a48a8d79048f7d16e28d3175b2f79d90",
+      "reference_sha256": "8efdc6bd1ce9dc112fdece2512e8d5dfffeb42c14522866ee0017219b7747629",
+      "rental_compute_usd": 0,
+      "room": "chess/seq-03",
+      "scalar_gradient_trajectory": [],
+      "scalar_trajectory": [],
+      "scene_seconds": 19.955017187981866,
+      "score_sha256": "3976d9ac8734da35cc990637b9fccfd46b3e18fbb661eb3838193bde8809f473",
+      "scoring_seconds": 22.377120589022525,
+      "seed": 17,
+      "status": "completed",
+      "steps": 10,
+      "valid_fraction_per_view": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "valid_points": 716290,
+      "view_permutations": [
+        [
+          2,
+          4,
+          3,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          4,
+          2,
+          3
+        ],
+        [
+          3,
+          2,
+          4,
+          1,
+          0
+        ],
+        [
+          4,
+          2,
+          0,
+          1,
+          3
+        ],
+        [
+          1,
+          2,
+          4,
+          0,
+          3
+        ],
+        [
+          3,
+          4,
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          3,
+          4,
+          2
+        ],
+        [
+          1,
+          4,
+          3,
+          0,
+          2
+        ],
+        [
+          2,
+          4,
+          3,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "accuracy_mm": 17.7858834634697,
+      "allocation_retries": 0,
+      "arm": "Narrow",
+      "attempts": [
+        {
+          "status": "completed",
+          "terminal_sha256": "391ce78bc10e69a9e274d56aea112138f9b9a4455bb1c345fe1d0d29b5765f78",
+          "wall_seconds": 58.686999999918044
+        }
+      ],
+      "batch": "pilot",
+      "cache": {
+        "builds": 1,
+        "bytes": 106681680,
+        "hits": 9,
+        "prefix_stages": 12
+      },
+      "cohort": "exposed",
+      "cold_seconds": 44.47133762697922,
+      "completed_adam_updates": 10,
+      "completeness_mm": 21.73491809019002,
+      "confidence_per_view": [
+        3.3152692473297067,
+        4.9245966815815105,
+        4.670831150892154,
+        3.8458797799907822,
+        3.605926659971196
+      ],
+      "dataset": "7scenes",
+      "emitted_points": 1015280,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "g_chess__seq-03_17_Narrow",
+      "initial_scale": {
+        "pairs": 10,
+        "scale": 2.497342348098755,
+        "scale_range": [
+          2.3931427001953125,
+          2.6357314586639404
+        ]
+      },
+      "input_sha256": "b3e20cd11ae3ce16f119f2b8ef81dd54ce23bea6e80e584cd833811a72b9bcf2",
+      "model_receipt_sha256": "ec0a4ee171a54b16f9b7ab02e06764db22761fa3a23235d22443e739aa37e9de",
+      "oom_count": 0,
+      "peak_allocated_bytes": 6570450432,
+      "peak_reserved_bytes": 7348420608,
+      "phase": "clean",
+      "predictions_sha256": "c7cbab8538965e6155c23e021b6c34efd33edb2d97e0e6585bd90bc41d03539b",
+      "protocol": "upstream_Umeyama_then_rigid_ICP_0.1m_then_nearest_neighbor",
+      "readout": "supplied",
+      "readouts_sha256": "201d56d0ff5a241d90d8ab2a8d38a051a48a8d79048f7d16e28d3175b2f79d90",
+      "reference_sha256": "8efdc6bd1ce9dc112fdece2512e8d5dfffeb42c14522866ee0017219b7747629",
+      "rental_compute_usd": 0,
+      "room": "chess/seq-03",
+      "scalar_gradient_trajectory": [],
+      "scalar_trajectory": [],
+      "scene_seconds": 19.981806895928457,
+      "score_sha256": "3976d9ac8734da35cc990637b9fccfd46b3e18fbb661eb3838193bde8809f473",
+      "scoring_seconds": 21.807274827966467,
+      "seed": 17,
+      "status": "completed",
+      "steps": 10,
+      "valid_fraction_per_view": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "valid_points": 716290,
+      "view_permutations": [
+        [
+          2,
+          4,
+          3,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          4,
+          2,
+          3
+        ],
+        [
+          3,
+          2,
+          4,
+          1,
+          0
+        ],
+        [
+          4,
+          2,
+          0,
+          1,
+          3
+        ],
+        [
+          1,
+          2,
+          4,
+          0,
+          3
+        ],
+        [
+          3,
+          4,
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          3,
+          4,
+          2
+        ],
+        [
+          1,
+          4,
+          3,
+          0,
+          2
+        ],
+        [
+          2,
+          4,
+          3,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "accuracy_mm": 17.660500896982246,
+      "allocation_retries": 0,
+      "arm": "Narrow",
+      "attempts": [
+        {
+          "status": "completed",
+          "terminal_sha256": "391ce78bc10e69a9e274d56aea112138f9b9a4455bb1c345fe1d0d29b5765f78",
+          "wall_seconds": 58.686999999918044
+        }
+      ],
+      "batch": "pilot",
+      "cache": {
+        "builds": 1,
+        "bytes": 106681680,
+        "hits": 9,
+        "prefix_stages": 12
+      },
+      "cohort": "exposed",
+      "completed_adam_updates": 10,
+      "completeness_mm": 21.793117520838877,
+      "confidence_per_view": [
+        3.3152692473297067,
+        4.9245966815815105,
+        4.670831150892154,
+        3.8458797799907822,
+        3.605926659971196
+      ],
+      "dataset": "7scenes",
+      "emitted_points": 1015280,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "g_chess__seq-03_17_Narrow",
+      "initial_scale": {
+        "pairs": 10,
+        "scale": 2.497342348098755,
+        "scale_range": [
+          2.3931427001953125,
+          2.6357314586639404
+        ]
+      },
+      "input_sha256": "b3e20cd11ae3ce16f119f2b8ef81dd54ce23bea6e80e584cd833811a72b9bcf2",
+      "model_receipt_sha256": "ec0a4ee171a54b16f9b7ab02e06764db22761fa3a23235d22443e739aa37e9de",
+      "oom_count": 0,
+      "phase": "clean",
+      "predictions_sha256": "c7cbab8538965e6155c23e021b6c34efd33edb2d97e0e6585bd90bc41d03539b",
+      "protocol": "upstream_Umeyama_then_rigid_ICP_0.1m_then_nearest_neighbor",
+      "readout": "shared_s0",
+      "readouts_sha256": "201d56d0ff5a241d90d8ab2a8d38a051a48a8d79048f7d16e28d3175b2f79d90",
+      "reference_sha256": "8efdc6bd1ce9dc112fdece2512e8d5dfffeb42c14522866ee0017219b7747629",
+      "rental_compute_usd": 0,
+      "room": "chess/seq-03",
+      "scalar_gradient_trajectory": [],
+      "scalar_trajectory": [],
+      "score_sha256": "3976d9ac8734da35cc990637b9fccfd46b3e18fbb661eb3838193bde8809f473",
+      "scoring_seconds": 22.313081292028073,
+      "seed": 17,
+      "status": "completed",
+      "steps": 10,
+      "valid_fraction_per_view": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "valid_points": 716290,
+      "view_permutations": [
+        [
+          2,
+          4,
+          3,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          4,
+          2,
+          3
+        ],
+        [
+          3,
+          2,
+          4,
+          1,
+          0
+        ],
+        [
+          4,
+          2,
+          0,
+          1,
+          3
+        ],
+        [
+          1,
+          2,
+          4,
+          0,
+          3
+        ],
+        [
+          3,
+          4,
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          3,
+          4,
+          2
+        ],
+        [
+          1,
+          4,
+          3,
+          0,
+          2
+        ],
+        [
+          2,
+          4,
+          3,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "accuracy_mm": 17.73972811087295,
+      "allocation_retries": 0,
+      "arm": "Cache10",
+      "attempts": [
+        {
+          "status": "completed",
+          "terminal_sha256": "8b57c8a289be04d538ec6b9146738ac49f0b13c776dd74e883b5e255d5188565",
+          "wall_seconds": 56.23399999924004
+        }
+      ],
+      "batch": "pilot",
+      "cache": {
+        "builds": 1,
+        "bytes": 106681680,
+        "hits": 11,
+        "prefix_stages": 12
+      },
+      "cohort": "exposed",
+      "cold_seconds": 41.12284696503775,
+      "completed_adam_updates": 10,
+      "completeness_mm": 23.319971005555313,
+      "confidence_per_view": [
+        3.2899015985541418,
+        4.890902364093021,
+        4.635297888216092,
+        3.8157779774017655,
+        3.5595893856246894
+      ],
+      "dataset": "7scenes",
+      "emitted_points": 1015280,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "g_chess__seq-03_17_Cache10",
+      "initial_scale": {
+        "pairs": 10,
+        "scale": 2.497342348098755,
+        "scale_range": [
+          2.3931427001953125,
+          2.6357314586639404
+        ]
+      },
+      "input_sha256": "b3e20cd11ae3ce16f119f2b8ef81dd54ce23bea6e80e584cd833811a72b9bcf2",
+      "model_receipt_sha256": "e985f83ee445941f894dfa4b79bfe711a7e0c4dea8fbe2bbedbfe25b321c927a",
+      "oom_count": 0,
+      "peak_allocated_bytes": 6416603648,
+      "peak_reserved_bytes": 7327449088,
+      "phase": "clean",
+      "predictions_sha256": "3408bad7122d93424e8d60364a56f9a0f3dae8ad3d59bfdc851580f33680083a",
+      "protocol": "upstream_Umeyama_then_rigid_ICP_0.1m_then_nearest_neighbor",
+      "readout": "native",
+      "readouts_sha256": "53540254efc5183ea073a699a8b95f1a13f0bf9b448eea3941ba7b4c065d2ab9",
+      "reference_sha256": "8efdc6bd1ce9dc112fdece2512e8d5dfffeb42c14522866ee0017219b7747629",
+      "rental_compute_usd": 0,
+      "room": "chess/seq-03",
+      "scalar_gradient_trajectory": [],
+      "scalar_trajectory": [],
+      "scene_seconds": 19.459216363029554,
+      "score_sha256": "6d6544e987f6534033da603d7b7c7bf54e55d48a9aae32b01e72adc612c0f14a",
+      "scoring_seconds": 23.108752712025307,
+      "seed": 17,
+      "status": "completed",
+      "steps": 10,
+      "valid_fraction_per_view": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "valid_points": 716290,
+      "view_permutations": [
+        [
+          2,
+          4,
+          3,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          4,
+          2,
+          3
+        ],
+        [
+          3,
+          2,
+          4,
+          1,
+          0
+        ],
+        [
+          4,
+          2,
+          0,
+          1,
+          3
+        ],
+        [
+          1,
+          2,
+          4,
+          0,
+          3
+        ],
+        [
+          3,
+          4,
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          3,
+          4,
+          2
+        ],
+        [
+          1,
+          4,
+          3,
+          0,
+          2
+        ],
+        [
+          2,
+          4,
+          3,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "accuracy_mm": 17.933803235746854,
+      "allocation_retries": 0,
+      "arm": "Cache10",
+      "attempts": [
+        {
+          "status": "completed",
+          "terminal_sha256": "8b57c8a289be04d538ec6b9146738ac49f0b13c776dd74e883b5e255d5188565",
+          "wall_seconds": 56.23399999924004
+        }
+      ],
+      "batch": "pilot",
+      "cache": {
+        "builds": 1,
+        "bytes": 106681680,
+        "hits": 11,
+        "prefix_stages": 12
+      },
+      "cohort": "exposed",
+      "cold_seconds": 41.149455276026856,
+      "completed_adam_updates": 10,
+      "completeness_mm": 22.806243060428685,
+      "confidence_per_view": [
+        3.2899015985541418,
+        4.890902364093021,
+        4.635297888216092,
+        3.8157779774017655,
+        3.5595893856246894
+      ],
+      "dataset": "7scenes",
+      "emitted_points": 1015280,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "g_chess__seq-03_17_Cache10",
+      "initial_scale": {
+        "pairs": 10,
+        "scale": 2.497342348098755,
+        "scale_range": [
+          2.3931427001953125,
+          2.6357314586639404
+        ]
+      },
+      "input_sha256": "b3e20cd11ae3ce16f119f2b8ef81dd54ce23bea6e80e584cd833811a72b9bcf2",
+      "model_receipt_sha256": "e985f83ee445941f894dfa4b79bfe711a7e0c4dea8fbe2bbedbfe25b321c927a",
+      "oom_count": 0,
+      "peak_allocated_bytes": 6416603648,
+      "peak_reserved_bytes": 7327449088,
+      "phase": "clean",
+      "predictions_sha256": "3408bad7122d93424e8d60364a56f9a0f3dae8ad3d59bfdc851580f33680083a",
+      "protocol": "upstream_Umeyama_then_rigid_ICP_0.1m_then_nearest_neighbor",
+      "readout": "supplied",
+      "readouts_sha256": "53540254efc5183ea073a699a8b95f1a13f0bf9b448eea3941ba7b4c065d2ab9",
+      "reference_sha256": "8efdc6bd1ce9dc112fdece2512e8d5dfffeb42c14522866ee0017219b7747629",
+      "rental_compute_usd": 0,
+      "room": "chess/seq-03",
+      "scalar_gradient_trajectory": [],
+      "scalar_trajectory": [],
+      "scene_seconds": 19.48582467401866,
+      "score_sha256": "6d6544e987f6534033da603d7b7c7bf54e55d48a9aae32b01e72adc612c0f14a",
+      "scoring_seconds": 23.66234764602268,
+      "seed": 17,
+      "status": "completed",
+      "steps": 10,
+      "valid_fraction_per_view": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "valid_points": 716290,
+      "view_permutations": [
+        [
+          2,
+          4,
+          3,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          4,
+          2,
+          3
+        ],
+        [
+          3,
+          2,
+          4,
+          1,
+          0
+        ],
+        [
+          4,
+          2,
+          0,
+          1,
+          3
+        ],
+        [
+          1,
+          2,
+          4,
+          0,
+          3
+        ],
+        [
+          3,
+          4,
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          3,
+          4,
+          2
+        ],
+        [
+          1,
+          4,
+          3,
+          0,
+          2
+        ],
+        [
+          2,
+          4,
+          3,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "accuracy_mm": 17.944531081676008,
+      "allocation_retries": 0,
+      "arm": "Cache10",
+      "attempts": [
+        {
+          "status": "completed",
+          "terminal_sha256": "8b57c8a289be04d538ec6b9146738ac49f0b13c776dd74e883b5e255d5188565",
+          "wall_seconds": 56.23399999924004
+        }
+      ],
+      "batch": "pilot",
+      "cache": {
+        "builds": 1,
+        "bytes": 106681680,
+        "hits": 11,
+        "prefix_stages": 12
+      },
+      "cohort": "exposed",
+      "completed_adam_updates": 10,
+      "completeness_mm": 22.805368419738965,
+      "confidence_per_view": [
+        3.2899015985541418,
+        4.890902364093021,
+        4.635297888216092,
+        3.8157779774017655,
+        3.5595893856246894
+      ],
+      "dataset": "7scenes",
+      "emitted_points": 1015280,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "g_chess__seq-03_17_Cache10",
+      "initial_scale": {
+        "pairs": 10,
+        "scale": 2.497342348098755,
+        "scale_range": [
+          2.3931427001953125,
+          2.6357314586639404
+        ]
+      },
+      "input_sha256": "b3e20cd11ae3ce16f119f2b8ef81dd54ce23bea6e80e584cd833811a72b9bcf2",
+      "model_receipt_sha256": "e985f83ee445941f894dfa4b79bfe711a7e0c4dea8fbe2bbedbfe25b321c927a",
+      "oom_count": 0,
+      "phase": "clean",
+      "predictions_sha256": "3408bad7122d93424e8d60364a56f9a0f3dae8ad3d59bfdc851580f33680083a",
+      "protocol": "upstream_Umeyama_then_rigid_ICP_0.1m_then_nearest_neighbor",
+      "readout": "shared_s0",
+      "readouts_sha256": "53540254efc5183ea073a699a8b95f1a13f0bf9b448eea3941ba7b4c065d2ab9",
+      "reference_sha256": "8efdc6bd1ce9dc112fdece2512e8d5dfffeb42c14522866ee0017219b7747629",
+      "rental_compute_usd": 0,
+      "room": "chess/seq-03",
+      "scalar_gradient_trajectory": [],
+      "scalar_trajectory": [],
+      "score_sha256": "6d6544e987f6534033da603d7b7c7bf54e55d48a9aae32b01e72adc612c0f14a",
+      "scoring_seconds": 22.715838853968307,
+      "seed": 17,
+      "status": "completed",
+      "steps": 10,
+      "valid_fraction_per_view": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "valid_points": 716290,
       "view_permutations": [
         [
           2,
@@ -6347,6 +7145,892 @@
           3,
           0,
           1
+        ]
+      ]
+    },
+    {
+      "accuracy_mm": 32.989843426994945,
+      "allocation_retries": 0,
+      "arm": "Cache10",
+      "attempts": [
+        {
+          "status": "completed",
+          "terminal_sha256": "82e10c6c08b3bba4f8fc270514bd98f36384834cfb8451505548c6592c573aad",
+          "wall_seconds": 55.90600000042468
+        }
+      ],
+      "batch": "replicate",
+      "cache": {
+        "builds": 1,
+        "bytes": 106681680,
+        "hits": 11,
+        "prefix_stages": 12
+      },
+      "cohort": "exposed",
+      "cold_seconds": 41.9922765980009,
+      "completed_adam_updates": 10,
+      "completeness_mm": 37.24021403682441,
+      "confidence_per_view": [
+        1.9156764538392288,
+        1.8229786249238844,
+        1.3106927658395935,
+        1.4806434170460177,
+        1.8325021074875367
+      ],
+      "dataset": "7scenes",
+      "emitted_points": 1015280,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "g_office__seq-02_117_Cache10",
+      "initial_scale": {
+        "pairs": 10,
+        "scale": 2.8423655033111572,
+        "scale_range": [
+          2.3587262630462646,
+          9.738676071166992
+        ]
+      },
+      "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+      "model_receipt_sha256": "0162982e1551170f51295aac5083ce7b32da2487475b1713e52ad48fdd232562",
+      "oom_count": 0,
+      "peak_allocated_bytes": 6416603648,
+      "peak_reserved_bytes": 7327449088,
+      "phase": "clean",
+      "predictions_sha256": "cbd3b5f8f93e2ec7917e66925a0169735eb016d68dbd44a481e1b08781745313",
+      "protocol": "upstream_Umeyama_then_rigid_ICP_0.1m_then_nearest_neighbor",
+      "readout": "native",
+      "readouts_sha256": "48d6c9873115ab1ba82e21c4b54879ab8d62f3d2ba8ac2de912a847c3473a917",
+      "reference_sha256": "06d96b488457568546ec992d39ce6da98836d2f30988b8f89120666378033d7c",
+      "rental_compute_usd": 0,
+      "room": "office/seq-02",
+      "scalar_gradient_trajectory": [],
+      "scalar_trajectory": [],
+      "scene_seconds": 19.54208727600053,
+      "score_sha256": "be7d116a247531a489bf5812c6d7d71da9e72b2d2f223d253e3a838a7b38f1f8",
+      "scoring_seconds": 26.36069539003074,
+      "seed": 117,
+      "status": "completed",
+      "steps": 10,
+      "valid_fraction_per_view": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "valid_points": 736931,
+      "view_permutations": [
+        [
+          1,
+          2,
+          3,
+          4,
+          0
+        ],
+        [
+          4,
+          0,
+          2,
+          1,
+          3
+        ],
+        [
+          4,
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          4,
+          3,
+          0,
+          1
+        ],
+        [
+          1,
+          2,
+          3,
+          0,
+          4
+        ],
+        [
+          4,
+          3,
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          3,
+          0,
+          4,
+          2
+        ],
+        [
+          3,
+          1,
+          2,
+          4,
+          0
+        ],
+        [
+          0,
+          2,
+          3,
+          4,
+          1
+        ],
+        [
+          2,
+          1,
+          3,
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "accuracy_mm": 24.763099613524215,
+      "allocation_retries": 0,
+      "arm": "Cache10",
+      "attempts": [
+        {
+          "status": "completed",
+          "terminal_sha256": "82e10c6c08b3bba4f8fc270514bd98f36384834cfb8451505548c6592c573aad",
+          "wall_seconds": 55.90600000042468
+        }
+      ],
+      "batch": "replicate",
+      "cache": {
+        "builds": 1,
+        "bytes": 106681680,
+        "hits": 11,
+        "prefix_stages": 12
+      },
+      "cohort": "exposed",
+      "cold_seconds": 42.01886485592695,
+      "completed_adam_updates": 10,
+      "completeness_mm": 25.507969388803275,
+      "confidence_per_view": [
+        1.9156764538392288,
+        1.8229786249238844,
+        1.3106927658395935,
+        1.4806434170460177,
+        1.8325021074875367
+      ],
+      "dataset": "7scenes",
+      "emitted_points": 1015280,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "g_office__seq-02_117_Cache10",
+      "initial_scale": {
+        "pairs": 10,
+        "scale": 2.8423655033111572,
+        "scale_range": [
+          2.3587262630462646,
+          9.738676071166992
+        ]
+      },
+      "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+      "model_receipt_sha256": "0162982e1551170f51295aac5083ce7b32da2487475b1713e52ad48fdd232562",
+      "oom_count": 0,
+      "peak_allocated_bytes": 6416603648,
+      "peak_reserved_bytes": 7327449088,
+      "phase": "clean",
+      "predictions_sha256": "cbd3b5f8f93e2ec7917e66925a0169735eb016d68dbd44a481e1b08781745313",
+      "protocol": "upstream_Umeyama_then_rigid_ICP_0.1m_then_nearest_neighbor",
+      "readout": "supplied",
+      "readouts_sha256": "48d6c9873115ab1ba82e21c4b54879ab8d62f3d2ba8ac2de912a847c3473a917",
+      "reference_sha256": "06d96b488457568546ec992d39ce6da98836d2f30988b8f89120666378033d7c",
+      "rental_compute_usd": 0,
+      "room": "office/seq-02",
+      "scalar_gradient_trajectory": [],
+      "scalar_trajectory": [],
+      "scene_seconds": 19.56867553392658,
+      "score_sha256": "be7d116a247531a489bf5812c6d7d71da9e72b2d2f223d253e3a838a7b38f1f8",
+      "scoring_seconds": 24.026231130002998,
+      "seed": 117,
+      "status": "completed",
+      "steps": 10,
+      "valid_fraction_per_view": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "valid_points": 736931,
+      "view_permutations": [
+        [
+          1,
+          2,
+          3,
+          4,
+          0
+        ],
+        [
+          4,
+          0,
+          2,
+          1,
+          3
+        ],
+        [
+          4,
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          4,
+          3,
+          0,
+          1
+        ],
+        [
+          1,
+          2,
+          3,
+          0,
+          4
+        ],
+        [
+          4,
+          3,
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          3,
+          0,
+          4,
+          2
+        ],
+        [
+          3,
+          1,
+          2,
+          4,
+          0
+        ],
+        [
+          0,
+          2,
+          3,
+          4,
+          1
+        ],
+        [
+          2,
+          1,
+          3,
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "accuracy_mm": 28.96892037629801,
+      "allocation_retries": 0,
+      "arm": "Cache10",
+      "attempts": [
+        {
+          "status": "completed",
+          "terminal_sha256": "82e10c6c08b3bba4f8fc270514bd98f36384834cfb8451505548c6592c573aad",
+          "wall_seconds": 55.90600000042468
+        }
+      ],
+      "batch": "replicate",
+      "cache": {
+        "builds": 1,
+        "bytes": 106681680,
+        "hits": 11,
+        "prefix_stages": 12
+      },
+      "cohort": "exposed",
+      "completed_adam_updates": 10,
+      "completeness_mm": 28.68509425150796,
+      "confidence_per_view": [
+        1.9156764538392288,
+        1.8229786249238844,
+        1.3106927658395935,
+        1.4806434170460177,
+        1.8325021074875367
+      ],
+      "dataset": "7scenes",
+      "emitted_points": 1015280,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "g_office__seq-02_117_Cache10",
+      "initial_scale": {
+        "pairs": 10,
+        "scale": 2.8423655033111572,
+        "scale_range": [
+          2.3587262630462646,
+          9.738676071166992
+        ]
+      },
+      "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+      "model_receipt_sha256": "0162982e1551170f51295aac5083ce7b32da2487475b1713e52ad48fdd232562",
+      "oom_count": 0,
+      "phase": "clean",
+      "predictions_sha256": "cbd3b5f8f93e2ec7917e66925a0169735eb016d68dbd44a481e1b08781745313",
+      "protocol": "upstream_Umeyama_then_rigid_ICP_0.1m_then_nearest_neighbor",
+      "readout": "shared_s0",
+      "readouts_sha256": "48d6c9873115ab1ba82e21c4b54879ab8d62f3d2ba8ac2de912a847c3473a917",
+      "reference_sha256": "06d96b488457568546ec992d39ce6da98836d2f30988b8f89120666378033d7c",
+      "rental_compute_usd": 0,
+      "room": "office/seq-02",
+      "scalar_gradient_trajectory": [],
+      "scalar_trajectory": [],
+      "score_sha256": "be7d116a247531a489bf5812c6d7d71da9e72b2d2f223d253e3a838a7b38f1f8",
+      "scoring_seconds": 25.589096717943903,
+      "seed": 117,
+      "status": "completed",
+      "steps": 10,
+      "valid_fraction_per_view": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "valid_points": 736931,
+      "view_permutations": [
+        [
+          1,
+          2,
+          3,
+          4,
+          0
+        ],
+        [
+          4,
+          0,
+          2,
+          1,
+          3
+        ],
+        [
+          4,
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          4,
+          3,
+          0,
+          1
+        ],
+        [
+          1,
+          2,
+          3,
+          0,
+          4
+        ],
+        [
+          4,
+          3,
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          3,
+          0,
+          4,
+          2
+        ],
+        [
+          3,
+          1,
+          2,
+          4,
+          0
+        ],
+        [
+          0,
+          2,
+          3,
+          4,
+          1
+        ],
+        [
+          2,
+          1,
+          3,
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "accuracy_mm": 32.50963292100975,
+      "allocation_retries": 0,
+      "arm": "Narrow",
+      "attempts": [
+        {
+          "status": "completed",
+          "terminal_sha256": "eae9170e92cbf3f21bfe024350ed85af907b725a20f5580631e10c032f4b3257",
+          "wall_seconds": 57.28099999949336
+        }
+      ],
+      "batch": "replicate",
+      "cache": {
+        "builds": 1,
+        "bytes": 106681680,
+        "hits": 9,
+        "prefix_stages": 12
+      },
+      "cohort": "exposed",
+      "cold_seconds": 41.947315714962315,
+      "completed_adam_updates": 10,
+      "completeness_mm": 36.672829928605466,
+      "confidence_per_view": [
+        1.9714612527964348,
+        1.87202910901222,
+        1.350155092360172,
+        1.5329758256900423,
+        1.8900991984421494
+      ],
+      "dataset": "7scenes",
+      "emitted_points": 1015280,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "g_office__seq-02_117_Narrow",
+      "initial_scale": {
+        "pairs": 10,
+        "scale": 2.8423655033111572,
+        "scale_range": [
+          2.3587262630462646,
+          9.738676071166992
+        ]
+      },
+      "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+      "model_receipt_sha256": "540af55f64d307a56670fe86123941150e332a2301051d805b7b5efb2ea71791",
+      "oom_count": 0,
+      "peak_allocated_bytes": 6570450432,
+      "peak_reserved_bytes": 7369392128,
+      "phase": "clean",
+      "predictions_sha256": "899f369ec75d4cddf4e33f1a24ab577751fceeb3ff9a50d057b09e6bcda91fed",
+      "protocol": "upstream_Umeyama_then_rigid_ICP_0.1m_then_nearest_neighbor",
+      "readout": "native",
+      "readouts_sha256": "9d29502bed4aaeff48aededb0f299f894a53b62d71faff845f6938ac8fe99208",
+      "reference_sha256": "06d96b488457568546ec992d39ce6da98836d2f30988b8f89120666378033d7c",
+      "rental_compute_usd": 0,
+      "room": "office/seq-02",
+      "scalar_gradient_trajectory": [],
+      "scalar_trajectory": [],
+      "scene_seconds": 19.587857348960824,
+      "score_sha256": "b405b671ae9ef101841d5c3f06b26abae147a1101ecd59e893685c5780acde67",
+      "scoring_seconds": 24.4268914659624,
+      "seed": 117,
+      "status": "completed",
+      "steps": 10,
+      "valid_fraction_per_view": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "valid_points": 736931,
+      "view_permutations": [
+        [
+          1,
+          2,
+          3,
+          4,
+          0
+        ],
+        [
+          4,
+          0,
+          2,
+          1,
+          3
+        ],
+        [
+          4,
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          4,
+          3,
+          0,
+          1
+        ],
+        [
+          1,
+          2,
+          3,
+          0,
+          4
+        ],
+        [
+          4,
+          3,
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          3,
+          0,
+          4,
+          2
+        ],
+        [
+          3,
+          1,
+          2,
+          4,
+          0
+        ],
+        [
+          0,
+          2,
+          3,
+          4,
+          1
+        ],
+        [
+          2,
+          1,
+          3,
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "accuracy_mm": 24.849572438975947,
+      "allocation_retries": 0,
+      "arm": "Narrow",
+      "attempts": [
+        {
+          "status": "completed",
+          "terminal_sha256": "eae9170e92cbf3f21bfe024350ed85af907b725a20f5580631e10c032f4b3257",
+          "wall_seconds": 57.28099999949336
+        }
+      ],
+      "batch": "replicate",
+      "cache": {
+        "builds": 1,
+        "bytes": 106681680,
+        "hits": 9,
+        "prefix_stages": 12
+      },
+      "cohort": "exposed",
+      "cold_seconds": 41.97540959494654,
+      "completed_adam_updates": 10,
+      "completeness_mm": 25.62257744250088,
+      "confidence_per_view": [
+        1.9714612527964348,
+        1.87202910901222,
+        1.350155092360172,
+        1.5329758256900423,
+        1.8900991984421494
+      ],
+      "dataset": "7scenes",
+      "emitted_points": 1015280,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "g_office__seq-02_117_Narrow",
+      "initial_scale": {
+        "pairs": 10,
+        "scale": 2.8423655033111572,
+        "scale_range": [
+          2.3587262630462646,
+          9.738676071166992
+        ]
+      },
+      "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+      "model_receipt_sha256": "540af55f64d307a56670fe86123941150e332a2301051d805b7b5efb2ea71791",
+      "oom_count": 0,
+      "peak_allocated_bytes": 6570450432,
+      "peak_reserved_bytes": 7369392128,
+      "phase": "clean",
+      "predictions_sha256": "899f369ec75d4cddf4e33f1a24ab577751fceeb3ff9a50d057b09e6bcda91fed",
+      "protocol": "upstream_Umeyama_then_rigid_ICP_0.1m_then_nearest_neighbor",
+      "readout": "supplied",
+      "readouts_sha256": "9d29502bed4aaeff48aededb0f299f894a53b62d71faff845f6938ac8fe99208",
+      "reference_sha256": "06d96b488457568546ec992d39ce6da98836d2f30988b8f89120666378033d7c",
+      "rental_compute_usd": 0,
+      "room": "office/seq-02",
+      "scalar_gradient_trajectory": [],
+      "scalar_trajectory": [],
+      "scene_seconds": 19.61595122894505,
+      "score_sha256": "b405b671ae9ef101841d5c3f06b26abae147a1101ecd59e893685c5780acde67",
+      "scoring_seconds": 20.627371501002926,
+      "seed": 117,
+      "status": "completed",
+      "steps": 10,
+      "valid_fraction_per_view": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "valid_points": 736931,
+      "view_permutations": [
+        [
+          1,
+          2,
+          3,
+          4,
+          0
+        ],
+        [
+          4,
+          0,
+          2,
+          1,
+          3
+        ],
+        [
+          4,
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          4,
+          3,
+          0,
+          1
+        ],
+        [
+          1,
+          2,
+          3,
+          0,
+          4
+        ],
+        [
+          4,
+          3,
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          3,
+          0,
+          4,
+          2
+        ],
+        [
+          3,
+          1,
+          2,
+          4,
+          0
+        ],
+        [
+          0,
+          2,
+          3,
+          4,
+          1
+        ],
+        [
+          2,
+          1,
+          3,
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "accuracy_mm": 31.34025432357985,
+      "allocation_retries": 0,
+      "arm": "Narrow",
+      "attempts": [
+        {
+          "status": "completed",
+          "terminal_sha256": "eae9170e92cbf3f21bfe024350ed85af907b725a20f5580631e10c032f4b3257",
+          "wall_seconds": 57.28099999949336
+        }
+      ],
+      "batch": "replicate",
+      "cache": {
+        "builds": 1,
+        "bytes": 106681680,
+        "hits": 9,
+        "prefix_stages": 12
+      },
+      "cohort": "exposed",
+      "completed_adam_updates": 10,
+      "completeness_mm": 30.258223488460594,
+      "confidence_per_view": [
+        1.9714612527964348,
+        1.87202910901222,
+        1.350155092360172,
+        1.5329758256900423,
+        1.8900991984421494
+      ],
+      "dataset": "7scenes",
+      "emitted_points": 1015280,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "g_office__seq-02_117_Narrow",
+      "initial_scale": {
+        "pairs": 10,
+        "scale": 2.8423655033111572,
+        "scale_range": [
+          2.3587262630462646,
+          9.738676071166992
+        ]
+      },
+      "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+      "model_receipt_sha256": "540af55f64d307a56670fe86123941150e332a2301051d805b7b5efb2ea71791",
+      "oom_count": 0,
+      "phase": "clean",
+      "predictions_sha256": "899f369ec75d4cddf4e33f1a24ab577751fceeb3ff9a50d057b09e6bcda91fed",
+      "protocol": "upstream_Umeyama_then_rigid_ICP_0.1m_then_nearest_neighbor",
+      "readout": "shared_s0",
+      "readouts_sha256": "9d29502bed4aaeff48aededb0f299f894a53b62d71faff845f6938ac8fe99208",
+      "reference_sha256": "06d96b488457568546ec992d39ce6da98836d2f30988b8f89120666378033d7c",
+      "rental_compute_usd": 0,
+      "room": "office/seq-02",
+      "scalar_gradient_trajectory": [],
+      "scalar_trajectory": [],
+      "score_sha256": "b405b671ae9ef101841d5c3f06b26abae147a1101ecd59e893685c5780acde67",
+      "scoring_seconds": 24.573305880010594,
+      "seed": 117,
+      "status": "completed",
+      "steps": 10,
+      "valid_fraction_per_view": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "valid_points": 736931,
+      "view_permutations": [
+        [
+          1,
+          2,
+          3,
+          4,
+          0
+        ],
+        [
+          4,
+          0,
+          2,
+          1,
+          3
+        ],
+        [
+          4,
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          4,
+          3,
+          0,
+          1
+        ],
+        [
+          1,
+          2,
+          3,
+          0,
+          4
+        ],
+        [
+          4,
+          3,
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          3,
+          0,
+          4,
+          2
+        ],
+        [
+          3,
+          1,
+          2,
+          4,
+          0
+        ],
+        [
+          0,
+          2,
+          3,
+          4,
+          1
+        ],
+        [
+          2,
+          1,
+          3,
+          0,
+          4
         ]
       ]
     },
