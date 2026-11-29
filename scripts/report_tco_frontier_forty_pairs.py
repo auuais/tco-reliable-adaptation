@@ -48,18 +48,34 @@ def summarize(register,scored,*,draws=10_000):
         registered={r:list(seeds) for r in sorted(rooms)}
         available={r:[s for s in seeds if (r,'Full40/supplied',s) in index and (r,'PackedStorage40/supplied',s) in index] for r in sorted(rooms)}
         available={r:ss for r,ss in available.items() if ss}
+        retry_free={r:[s for s in ss if all(index[(r,a+'/supplied',s)]['allocation_retries']==0 and
+                    index[(r,a+'/supplied',s)]['oom_count']==0 and len(index[(r,a+'/supplied',s)]['attempts'])==1 for a in ARMS)] for r,ss in available.items()}
+        retry_free={r:ss for r,ss in retry_free.items() if ss}
+        retry_free_timing=comparison(index,retry_free,'PackedStorage40/supplied','Full40/supplied',metrics=RESOURCES,draws=draws)
+        costs={}
+        for arm in ARMS:
+            published=[g[arm] for (_,s),g in groups.items() if s in seeds]
+            costs[arm]=dict(terminal_cases=len(published),completed=sum(v['status']=='completed' for v in published),
+                            attempts=sum(len(v['attempts']) for v in published),
+                            occupied_wall_seconds=sum(a['wall_seconds'] for v in published for a in v['attempts']),
+                            failed_case_wall_seconds=sum(a['wall_seconds'] for v in published if v['status']!='completed' for a in v['attempts']),
+                            completed_allocator_retries=sum(v['endpoints']['supplied']['allocation_retries'] for v in published if v['status']=='completed'))
         complete={}; available_comparisons={}
         for endpoint in ('native','supplied'):
             a='PackedStorage40/'+endpoint; b='Full40/'+endpoint
             complete[endpoint]=comparison(index,registered,a,b,metrics=METRICS,draws=draws)
             available_comparisons[endpoint]=comparison(index,available,a,b,metrics=METRICS,draws=draws)
         p=complete['supplied']; required=len(rooms)*len(seeds); terminal=sum(s in seeds for _,s in groups)
-        gate=None
+        gate=None; stronger=None; practical=None
         if p['complete_coverage']:
             gate=all(p['metrics'][m]['ratio']<=1.05 for m in ERRORS) and all(p['metrics'][m]['ratio']<1 for m in ('scene_seconds','peak_allocated_bytes'))
+            stronger=all(p['metrics'][m]['upper_95']<=1.05 for m in ERRORS) and all(p['metrics'][m]['upper_95']<1 for m in ('scene_seconds','peak_allocated_bytes'))
+            practical=p['metrics']['scene_seconds']['ratio']<=1/1.25 and p['metrics']['peak_allocated_bytes']['ratio']<=.80
         stages[stage]=dict(comparisons=complete,available_comparisons=available_comparisons,
                            registered_pairs=required,terminal_pairs=terminal,matched_surfaces=sum(map(len,available.values())),
-                           available_paired_seeds=available,all_slots_terminal=terminal==required,quality_resource_point_gate=gate)
+                           available_paired_seeds=available,all_slots_terminal=terminal==required,quality_resource_point_gate=gate,
+                           stronger_upper_bound_gate=stronger,practical_1p25x_and_20percent_peak=practical,attempt_costs=costs,
+                           retry_free_paired_seeds=retry_free,retry_free_supplied_timing=retry_free_timing)
     return dict(pair_details=details,by_stage=stages,registered_seeds=list(SEEDS),bootstrap_draws=draws,
                 point_rule='Within each room divide the candidate median by the ordinary median across matched seeds, then average ratios across rooms. Supplied-camera point gate requires complete surface coverage, both directional error ratios at most 1.05, scene seconds and peak allocated ratios below 1. The pilot gate is descriptive and all three seeds remain registered.',
                 uncertainty='Paired room and seed bootstrap; complete-stage and available-pair estimates are distinguished. Fewer than five complete pilot rooms and fewer than fifteen complete final pairs are interim or censored evidence.',rental_compute_usd=0)

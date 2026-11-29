@@ -59,12 +59,14 @@ def public_job(job,rows):
     history=[]
     for path,t in attempts:
         start=read(path/'start.json')
-        if (start['registration_sha256']!=sha(REGISTER) or t['rental_compute_usd']!=0 or start['rental_compute_usd']!=0
+        if (start['registration_sha256']!=sha(REGISTER) or start['worker_sha256']!=job['model_worker_sha256']
+                or start['timeout_seconds']!=3600 or t['rental_compute_usd']!=0 or start['rental_compute_usd']!=0
                 or 'NVIDIA GeForce RTX 3080' not in start['device']):
             raise ValueError('Model worker did not use the committed local forty-step run')
         history.append(dict(status=t['status'],attempt=t['attempt'],wall_seconds=t['wall_seconds'],terminal_sha256=sha(path/'terminal.json'),
                             start_sha256=sha(path/'start.json'),watchdog_seconds=start['timeout_seconds'],worker_sha256=start['worker_sha256']))
-    merged=dict(id=job['id'],attempts=history,input_file_sha256=job['input_file_sha256'],reference_file_sha256=job['reference_file_sha256'])
+    merged=dict(id=job['id'],attempts=history,input_file_sha256=job['input_file_sha256'],reference_file_sha256=job['reference_file_sha256'],
+                paired_preset_sha256=job['paired_preset_sha256'],original_10_id=job['original_10_id'])
     if not rows or any(r['status']!=last['status'] for r in rows):
         raise ValueError('Private output and published score status disagree')
     if last['status']!='completed':
@@ -72,7 +74,8 @@ def public_job(job,rows):
             raise ValueError('Failure does not bind its terminal receipt')
         return [dict(r,**merged) for r in rows]
     rec=read(folder/'model/complete.json'); order=rec['view_permutations']
-    if (rec['completed_adam_updates']!=40 or rec['active_counts']!=[384]*40 or len(order)!=40
+    if (rec['completed_adam_updates']!=40 or rec['active_counts']!=[384]*40 or len(order)!=40 or
+            rec['adam_state_counts']!={'prefix_40':192,'suffix_40':192} or rec['camera_head_calls']!=42
             or rec['cap_mib']!=8960 or any(sorted(p)!=list(range(5)) for p in order)):
         raise ValueError('Run did not complete the registered full-scope 40-update objective')
     source=[p[0] for p in order]
