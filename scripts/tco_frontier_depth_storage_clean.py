@@ -113,6 +113,8 @@ def decision(reg,batch,snapshot):
                         if a and b and a["view_permutations"]!=b["view_permutations"]:
                             raise ValueError("Source schedule mismatch")
                 pairs[baseline+"/"+endpoint]=c
+        pairs["deployed_supplied_vs_Full10_native"]=comparison(
+            index,room_seeds,arm+"/supplied","Full10/native",METRICS)
         main=pairs["Full10/supplied"]
         ok=main["complete_coverage"] and all(main["metrics"][k]["ratio"]<=1.05 for k in METRICS[:2]) and any(
              main["metrics"][k]["ratio"]<1 for k in METRICS[2:])
