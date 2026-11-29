@@ -4,6 +4,7 @@ from pathlib import Path
 import random
 from unittest.mock import patch
 
+import archive_tco_fixed_camera as archiving
 import run_tco_fixed_camera_local as gpu
 import score_tco_fixed_camera as scoring
 from run_profiled_d1_local import host_lock
@@ -70,7 +71,7 @@ def validate_results(job, attempt):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("register", "run", "score", "status"))
+    parser.add_argument("command", choices=("register", "run", "score", "status", "archive"))
     parser.add_argument("--batch", choices=("pilot", "replicate"))
     parser.add_argument("--room", choices=ROOMS)
     args = parser.parse_args()
@@ -79,6 +80,12 @@ def main():
         return
     committed(LEDGER, WORKER, Path(__file__), *[ROOT/p for p in PINNED])
     registration = read(LEDGER)
+    if args.command == "archive":
+        mirror = Path("E:/ResearchData/TCO/research_results")/STUDY/"stage1_gpu"
+        with host_lock(), patch.multiple(archiving, MANIFEST=LEDGER, MIRROR=mirror,
+                                        PRIVATE=PRIVATE, PUBLIC=PUBLIC/"stage1_gpu"):
+            archiving.archive()
+        return
     jobs = [j for j in registration["jobs"] if (args.batch is None or args.batch == j["batch"])
             and (args.room is None or args.room == j["room"])]
     # The validated prior launcher/scorer use these locations as their configuration.
