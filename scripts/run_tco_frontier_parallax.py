@@ -10,6 +10,8 @@ from tco_final_ln_protocol import ROOT, read, seal, sha
 DESIGN = ROOT/"manifests/tco_frontier_parallax_gauge_v1.json"
 PRIVATE = ROOT/"reports/tco_frontier_v1/parallax"
 RESULTS = PUBLIC/"parallax"
+WORKER = "tco_frontier_parallax.py"
+LABEL = "parallax"
 
 
 def proof(j):
@@ -17,8 +19,7 @@ def proof(j):
 
 
 def launch(stage, jobs):
-    container(stage, jobs[0]["slug"], jobs, private=PRIVATE, policy=DESIGN, study_label="parallax",
-              script="tco_frontier_parallax.py")
+    container(stage, jobs[0]["slug"], jobs, private=PRIVATE, policy=DESIGN, study_label=LABEL, script=WORKER)
 
 
 def feasibility(jobs):
@@ -93,7 +94,15 @@ def report(jobs, old):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=("run","status","verify"))
-    stage = parser.parse_args().stage
+    parser.add_argument("--matcher", choices=("flow","descriptor"), default="flow")
+    args = parser.parse_args()
+    stage = args.stage
+    if args.matcher == "descriptor":
+        LABEL = "descriptor"
+        WORKER = "tco_frontier_descriptor_gauge.py"
+        DESIGN = ROOT/"manifests/tco_frontier_descriptor_gauge_v1.json"
+        PRIVATE = ROOT/"reports/tco_frontier_v1/descriptor"
+        RESULTS = PUBLIC/"descriptor"
     jobs, old = inventory()
     jobs = [j for j in jobs if j["room"] in PILOT]
     if len(jobs)!=30 or len({j["slot"] for j in jobs})!=30:
@@ -101,7 +110,13 @@ if __name__ == "__main__":
     if stage == "run":
         for room in PILOT:
             launch("generate", [j for j in jobs if j["room"]==room])
-        if feasibility(jobs):
+        proceed = feasibility(jobs)
+        for j in jobs:
+            observation = read(proof(j))
+            if (observation["fit"]["state"] != "accepted" and
+                    observation["scores_input_hashes"]["parallax"] != old[j["slot"]]["scores"]["supplied"]["point_sha256"]):
+                raise ValueError("Fallback did not preserve the ordinary reconstruction exactly")
+        if proceed:
             score(jobs, old)
     if stage=="verify" and (not read(RESULTS/"feasibility.json")["dense_gate"] or
             not all((PRIVATE/"scores"/(j["group"]+".json")).exists() for j in jobs)):
