@@ -12,6 +12,8 @@ All 15 paired runs are now available for the two optimized methods. Both packed 
 
 The one-sided 95% upper error changes across the five exposed rooms were +3.50% for accuracy and +3.72% for completeness. Individual dataset bounds were wider. The additional storage optimization recorded a shorter scene time in every pair; the two methods ran in different sessions and only the storage arm required a quiet-CPU receipt at every launch. This table measures the incremental change over weight packing alone. Ordinary ten-step TCO and the fresh-site confirmation have their own comparisons. [Room medians, paired resource deltas and independently replayed bounds](incremental_three_seed.json)
 
+Timing from the beginning of checkpoint loading through the CPU point-cloud output also favored the combined method by **10.32%** on average. Peak memory reserved by the CUDA allocator fell **3.82%**. The latter includes cached unused blocks, which explains why it can differ from the reduction in live tensors. Container startup and reference scoring are outside the cold timer. [Matched warm and cold timings, live and reserved memory](../cold_resources_incremental.json)
+
 ## Original two-room pilot
 
 Packing the frozen transformer projections and keeping one source view’s depth-head activations cleared the registered pilot. With ten optimizer updates in both arms, the combination lowered the equal-room mean accuracy-error ratio by 5.27% and the completeness-error ratio by 7.08% relative to ordinary TCO10 with the same supplied-camera readout. It saved 22.02% of peak allocated GPU memory. These measurements cover two exposed rooms and one seed. The next registered screen adds Fire, Chess and Electro.
