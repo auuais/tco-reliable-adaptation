@@ -5,10 +5,20 @@ from tco_final_ln_protocol import read, seal, sha
 from tco_frontier_stage1_gpu import ARMS, LEDGER, PRIVATE, PUBLIC, ROOMS, SEEDS, validate_results
 
 
-def snapshot(room, seed):
+def snapshot(room, seed, score=False):
     jobs = [j for j in read(LEDGER)["jobs"] if j["room"] == room and j["seed"] == seed]
     if {j["arm"] for j in jobs} != set(ARMS) or len(jobs) != len(ARMS):
         raise ValueError("Incomplete registered triplet")
+    if score:
+        from score_tco_frontier_low_cpu import launch_low_cpu
+        from tco_frontier_stage1_gpu import PACKETS
+        tasks = []
+        for job in jobs:
+            case = PRIVATE/"cases"/job["id"]
+            attempt, = [d for d in case.glob("attempt[0-9][0-9]") if read(d/"terminal.json")["status"]=="completed"]
+            tasks.append(dict(job=job, path=attempt.relative_to(PRIVATE/"cases").as_posix(),
+                              receipt_sha256=read(attempt/"terminal.json")["complete_sha256"]))
+        launch_low_cpu(tasks, False, private=PRIVATE, prepared=PACKETS)
     results, orders, masks = {}, [], set()
     for j in jobs:
         base = PRIVATE/"cases"/j["id"]
@@ -55,5 +65,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("room", choices=ROOMS)
     parser.add_argument("seed",type=int,choices=SEEDS)
+    parser.add_argument("--score", action="store_true", help="Score the finished triplet using the isolated CPU evaluator.")
     args = parser.parse_args()
-    snapshot(args.room,args.seed)
+    snapshot(args.room,args.seed,args.score)
