@@ -47,22 +47,22 @@ def inventory():
     return study, jobs, prior
 
 
-def container(stage, room, jobs):
-    plan = PRIVATE / "plans" / (room + "_" + stage + ".json")
-    output = PRIVATE / "points"
-    scores = PRIVATE / "scores"
+def container(stage, room, jobs, *, private=PRIVATE, policy=MASTER, study_label="component", script="tco_frontier_components.py"):
+    plan = private / "plans" / (room + "_" + stage + ".json")
+    output = private / "points"
+    scores = private / "scores"
     output.mkdir(parents=True, exist_ok=True)
     scores.mkdir(parents=True, exist_ok=True)
     # Separate the two jobs' capabilities as well as their inputs.
     fields = (("group", "slug", "input_sha256", "model_file_sha256", "check_endpoint", "source") if stage == "generate"
               else ("group", "slug", "input_sha256", "model_file_sha256", "reference_sha256", "reference_file_sha256",
                     "seed", "valid_points"))
-    seal(plan, dict(jobs=[{k:j[k] for k in fields} for j in jobs], protocol_sha256=sha(MASTER)))
+    seal(plan, dict(jobs=[{k:j[k] for k in fields} for j in jobs], protocol_sha256=sha(policy)))
     completed = [(output / j["group"] / "prediction.json" if stage == "generate" else scores / (j["group"] + ".json"))
                  for j in jobs]
     if all(p.is_file() for p in completed):
         return
-    args = DOCKER + ["run", "--rm", "--name", "tco-frontier-component-" + stage + "-" + room.replace("_", "-"),
+    args = DOCKER + ["run", "--rm", "--name", "tco-frontier-" + study_label + "-" + stage + "-" + room.replace("_", "-"),
                      "--network", "none", "--pull", "never", "--cpus", "2", "--cpu-shares", "128", "--shm-size", "2g",
                      "-e", "CUDA_VISIBLE_DEVICES=", "-e", "OMP_NUM_THREADS=2", "-e", "MKL_NUM_THREADS=1",
                      "-e", "OPENBLAS_NUM_THREADS=1", "-e", "PYTHONDONTWRITEBYTECODE=1", "-w", "/workspace"]
@@ -73,7 +73,7 @@ def container(stage, room, jobs):
         args += mount(ARCHIVE / "sources", "/sources")
     else:
         args += mount(ARCHIVE / "packets/reference", "/reference") + mount(scores, "/scores", True)
-    subprocess.run(args + [IMAGE, "python", "-Bu", "scripts/tco_frontier_components.py", stage],
+    subprocess.run(args + [IMAGE, "python", "-Bu", "scripts/" + script, stage],
                    cwd=ROOT, check=True, timeout=21600)
 
 
