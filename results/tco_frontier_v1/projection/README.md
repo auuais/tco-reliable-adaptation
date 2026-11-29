@@ -37,6 +37,8 @@ The prespecified pilot gives each room equal weight by first taking the ratio to
 
 Courtyard was the only room to improve both errors at this seed. Office exceeded the completeness margin, and Electro exceeded both. The one-sided bootstrap upper limit on the five-room completeness ratio was **1.060**, above the **1.050** margin. Under native predicted cameras at output, the five-room mean accuracy and completeness errors increased **7.60%** and **7.57%**. Ordinary TCO encountered memory allocator retries in Office and an initial timeout in Chess. Its completed attempts contribute to the time ratios above. These endpoints and the high-pressure timing cases are retained for the three-seed analysis. [Paired endpoints and uncertainty](pilot_decision.json)
 
+In the two pilot rooms where both methods completed on the first attempt with zero allocator retries, Courtyard and Electro, the packed method still reduced mean relative scene time by **21.14%** (1.27×), cold time by **11.45%**, and peak live memory by **15.01%**. Across the three rooms with a retry or earlier failed attempt, relative scene time fell **64.03%**. The latter group spent appreciably more time under memory pressure. These are descriptive subsets of one seed, with different rooms in each. [Attempt-inclusive timing and retry strata](timing_pilot.json)
+
 ## Replay
 
 Run these from the repository root. The engineering comparison uses shared deterministic probe gradients. The production experiment uses gradients from the actual rendering objective.
