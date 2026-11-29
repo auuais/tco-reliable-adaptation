@@ -85,6 +85,42 @@ def live_dependencies(attested):
     return flat
 
 
+def storage_closure(directory=None):
+    directory=directory or screen.PUBLIC/"depth_storage"
+    reg=SCREENS["storage"][0]
+    arms=set(SCREENS["storage"][2])
+    evidence={}
+    for batch in ("pilot","extension","replication"):
+        if not arms:
+            break
+        f=directory/(batch+"_decision.json")
+        need(f.is_file(),"Native storage decision still pending for "+batch)
+        decision=read(f)
+        need(decision["batch"]==batch and decision["registration_sha256"]==sha(reg),"Incorrect native storage gate")
+        need(set(decision["methods"])==set(SCREENS["storage"][2]),"Incomplete native storage gate")
+        for arm,v in decision["methods"].items():
+            need(v["entered_gate"]==(arm in arms) and (not v["advance"] or arm in arms),"Native storage gate chain changed")
+        arms={arm for arm in arms if decision["methods"][arm]["advance"]}
+        evidence[relative(f)]=sha(f)
+    return evidence
+
+
+def git_snapshot(path,expected,revision="HEAD"):
+    commit=subprocess.check_output(["git","rev-parse","--verify",revision+"^{commit}"],cwd=ROOT,text=True).strip()
+    blob=subprocess.check_output(["git","rev-parse","--verify",commit+":"+path],cwd=ROOT,text=True).strip()
+    raw=subprocess.check_output(["git","cat-file","blob",blob],cwd=ROOT)
+    need(hashlib.sha256(raw).hexdigest()==expected,"Committed released score snapshot differs: "+path)
+    return dict(commit=commit,blob=blob,path=path,sha256=expected)
+
+
+def score_snapshots(selection):
+    result={}
+    for source in selection["exposed_code_by_study"]:
+        key=relative(SCREENS[source][1])
+        result[source]=git_snapshot(key,selection["sources"][key])
+    return result
+
+
 def index_rows(plan, evidence, index):
     jobs = {j["id"]:j for j in plan["jobs"] if j["phase"]!="engineering" and j["batch"]!="timing"}
     rows = evidence["rows"]
@@ -274,7 +310,12 @@ def nominate(persist):
             rows=read(f)["rows"]
             if source=="stage1":
                 need(all(r["status"] not in ("pending","running") for r in rows),"Exposed screen unfinished")
-    evidence={**pins(),**selection["sources"]}
+    evidence={**pins(),**selection["sources"],**storage_closure()}
+    # Snapshot files in a staged study can accumulate additional score rows. Freeze the
+    # exact committed bytes considered today independently of subsequent file updates.
+    selection["frozen_screen_scores"]=score_snapshots(selection)
+    for frozen in selection["frozen_screen_scores"].values():
+        del evidence[frozen["path"]]
     for path,h in live_dependencies(selection["exposed_code_by_study"]).items():
         need(path not in evidence or evidence[path]==h,"Live nomination and fresh-worker pins conflict: "+path)
         evidence[path]=h
@@ -300,6 +341,11 @@ def locked():
         planfile=SCREENS[source][0]
         need(sha(planfile)==r["pins"][relative(planfile)] and source_dependencies(source,read(planfile)["pins"])==old,
              "Exposed code evidence changed for "+source)
+    need(set(n["selection"]["frozen_screen_scores"])==set(n["selection"]["exposed_code_by_study"]),"Missing frozen exposure cohort")
+    for source,snapshot in n["selection"]["frozen_screen_scores"].items():
+        path=relative(SCREENS[source][1])
+        h=n["selection"]["sources"][path]
+        need(snapshot==git_snapshot(path,h,snapshot["commit"]),"Frozen exposed score origin differs: "+source)
     rooms={k:read(v)["rooms"] for k,v in COHORTS.items()}
     need(r["rooms"]==rooms and r["jobs"]==make_jobs(rooms,r["selected"],r["time_control"]),"Fresh job list changed")
     return r

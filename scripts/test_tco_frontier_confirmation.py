@@ -35,6 +35,30 @@ def example():
 
 
 class Confirmation(TestCase):
+    def test_storage_must_finish_each_promoted_gate_and_snapshots_are_versioned(self):
+        reg=plan.SCREENS["storage"][0]
+        arms=plan.SCREENS["storage"][2]
+        def record(root,batch,enter,advance):
+            plan.seal(root/(batch+"_decision.json"),dict(batch=batch,registration_sha256=plan.sha(reg),
+                      methods={a:dict(entered_gate=a in enter,advance=a in advance) for a in arms}))
+        with TemporaryDirectory() as tmp,patch.object(plan,"relative",lambda p:p.name):
+            root=Path(tmp)
+            with self.assertRaisesRegex(ValueError,"pending for pilot"):
+                plan.storage_closure(root)
+            record(root,"pilot",arms,[arms[1]])
+            with self.assertRaisesRegex(ValueError,"pending for extension"):
+                plan.storage_closure(root)
+            record(root,"extension",[arms[1]],[arms[1]])
+            with self.assertRaisesRegex(ValueError,"pending for replication"):
+                plan.storage_closure(root)
+            record(root,"replication",[arms[1]],[])
+            self.assertEqual(len(plan.storage_closure(root)),3)
+        key=plan.relative(reg)
+        snapshot=plan.git_snapshot(key,plan.sha(reg))
+        self.assertEqual(plan.git_snapshot(key,plan.sha(reg),snapshot["commit"]),snapshot)
+        with self.assertRaisesRegex(ValueError,"Committed released score snapshot differs"):
+            plan.git_snapshot(key,"7"*64)
+
     def test_historical_projection_helper_cannot_replace_live_workers(self):
         path=plan.PROJECTION_CONTROL_HELPER
         historical=plan.read(plan.SCREENS["projection"][0])["pins"][path]
