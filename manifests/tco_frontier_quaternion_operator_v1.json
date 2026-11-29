@@ -1,0 +1,62 @@
+{
+  "cases": {
+    "courtyard": {
+      "final_update_permutation": [
+        2,
+        1,
+        3,
+        0,
+        4
+      ],
+      "id": "ds_courtyard_117_PackedStorage10",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "raster": [
+        350,
+        518
+      ],
+      "receipt_sha256": "83fffaf392a7853302d2d4de1c82bea6c8a0a90b2c94ecbca9680c36f057716b",
+      "sha256": "74761790f2ce4494ab6d9b564e2265f90141c2f564d0e26985a983b1d4e837ac"
+    },
+    "fire__seq-03": {
+      "final_update_permutation": [
+        2,
+        1,
+        3,
+        0,
+        4
+      ],
+      "id": "ds_fire__seq-03_117_PackedStorage10",
+      "input_sha256": "60846479353bbf98f84bce5974e21f2f2cfdfb1ad05cb8478ed1f4141c3da88f",
+      "raster": [
+        392,
+        518
+      ],
+      "receipt_sha256": "9245e72c545324c25e8af8800f81d499c9f5fe6bda325b964cdbfa208690f6a7",
+      "sha256": "73f6810901e1f8f400350acd293cf78aa4d84b8af914f3d6a54b5302d11117b8"
+    }
+  },
+  "exact_output": "Publish numerical equality and full signed-bit equality separately. A signed-zero-only difference is flagged for downstream verification and uses the original numerical gate.",
+  "image": "sha256:541dd1e09a32b8da7851929e73810882415aa30967b0ae2acd5473c9cf5ec3f1",
+  "independent_geometry": "At three interior pixels, independently unproject depth to (X,Y,Z), form +du and -dv central tangents, normalize their cross product, restore orthogonal v by n\u00d7u, rotate columns by predicted W2C rotation transposed. Demand max absolute matrix difference <=0.015 in BF16, <=0.003 in FP16, <=0.0002 in FP32/64, and positive determinant within 0.06 of one. Record signed axes and determinants.",
+  "input": "Use saved final axial depth, predicted W2C and pixel intrinsics at the real raster. Convert W2C using upstream invert_se3. Replay upstream depth_multiview_consistency_energy under the TCO worker's outer CUDA BF16 autocast, num_view_groups=100, and its last signed five-view permutation. Intercept objective.mat_to_quat as called by its WXYZ wrapper before rasterization, record the actual dtype, strides, shape and raw matrix digest. These are final saved predictions with the last source schedule, not an instrumented optimizer step.",
+  "original_revision": "65387333877723cf99086f7f29089379dd50c59a",
+  "pins": {
+    "configs/7scenes_baseline.yaml": "da2393f4f571e3a5e361fe2cc84bb1a948371192801edd4891ee6c265dc68c39",
+    "manifests/tco_frontier_quaternion_policy_v1.json": "bb71194f9b79ce82ea7fb2ed3c7728cae3a099daae206629dcdbb7b68f81818e",
+    "results/tco_frontier_v1/scale_choice/choices.json": "724cfcf748b029cb3b097ccaa63bf3911eef03f0c515fb352fb32e9e38846567",
+    "scripts/bench_tco_frontier_quaternion.py": "c884feac3f7828a07da6b44fcc157f6e1c8bf9016f6a82a7c929fe8a764a2c37",
+    "scripts/run_tco_fixed_camera.py": "c9de11aa68b5f3a038f12098964074eaeb950202fca5250617b22e0ebff4f6d6",
+    "scripts/tco_frontier_quaternion.py": "20c418a709d7a1eb577e7bfef178f1b82755f05d3cc07c8a6ee58a5ba99ec03b"
+  },
+  "policy_sha256": "bb71194f9b79ce82ea7fb2ed3c7728cae3a099daae206629dcdbb7b68f81818e",
+  "rental_compute_usd": 0,
+  "resource_gate": "In an isolated local window collect at least 12 counterbalanced reference/candidate timings per input for forward plus VJP. Separate GPU event time, synchronized wall time, peak live allocated bytes above common starting bytes and absolute peak. Advance if numerical qualification passes in both scenes and either each scene shows at least 10% lower median synchronized wall time with no more than 5% higher incremental peak, or each shows at least 10% lower incremental peak with no more than 5% higher wall time. Retain all measurements, including failures. An operator result cannot establish faster whole-scene TCO.",
+  "timing": "One fresh 3080 process without dataset reference or checkpoint, no real renderer or adaptation. Preload both captured matrices and both cotangents. Warm each branch/cotangent pair once per case. Then collect 12 matched reference/candidate pairs per case, alternating both case order and which arm leads. Each cotangent appears in six pairs per case, three with each arm leading. Use the existing CUDA autocast context, fresh graph, original WXYZ wrapper and torch.autograd.grad. Before each call synchronize the device, reset peak allocated memory and read common live baseline. Start wall timer and CUDA event before the conversion; record end event after VJP, synchronize, stop wall timer, read absolute peak including outputs, subtract baseline. Discard output and gradient before the next measurement. Report every sample, per-case medians and common-baseline check. No timing division or speedup claim for complete TCO.",
+  "upstream": {
+    "objective.py": "f02759e396d4e475749c49d2f16f3052ea4750f065b1b7a3e71e8ccc8ac8b0f6",
+    "tco_loss.py": "4703ce16776743fd569dac5a17fe8918aa0347b04ebeb95ee1bb29a7c4c88f78",
+    "tco_vggt_lora.py": "e6aff5a73bde19e96da218e1ee8f72ab9f98cfd9af8dbb84936d58d3ae8e5279",
+    "utils/geometry.py": "66101567220e29ac31b3d20811b02c60b22178f42f41c6117611b37fc1d34471"
+  },
+  "vjp": "Use a shared matrix leaf per case and the original renderer's scalar-last XYZW to WXYZ reordering. Run two synthetic dense signed WXYZ cotangents: N(0,1) and independent Rademacher signs, from seeded CPU FP32 generators 73117+case_index and 96117+case_index, cast to the native output dtype on CUDA. Differentiate w.r.t. all nine matrix entries. Record bitwise differences, finite/zero masks, max absolute differences, relative L2, and gradient cosine; a zero native gradient qualifies only with exactly zero difference. The resource gate additionally requires the policy's finite equal outputs and prohibits newly nonfinite gradients."
+}
