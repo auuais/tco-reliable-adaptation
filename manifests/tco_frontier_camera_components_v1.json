@@ -1,0 +1,24 @@
+{
+  "study": "tco_frontier_v1",
+  "stage": "exposed_camera_component_replay",
+  "baseline_revision": "505ec088a5860726eb8d40115ddbd5dcfdb6c2fd",
+  "source_inventory": "results/tco_fixed_camera_cache10_v1/archive_inventory.json",
+  "source_rows": "results/tco_fixed_camera_cache10_v1/archive_rows.json",
+  "datasets_rooms": [
+    ["7scenes", "office/seq-02", "recent_stress", "recent_stress", "Narrow"],
+    ["7scenes", "chess/seq-03", "recent_development", "recent_alternative", "Narrow"],
+    ["7scenes", "fire/seq-03", "recent_development", "recent_alternative", "Narrow"],
+    ["eth3d", "courtyard", "recent_stress", "recent_stress", "Narrow"],
+    ["eth3d", "electro", "historical_transfer", "historical_transfer", "Cache10"]
+  ],
+  "paired_seeds": {"development": [42, 43, 44], "transfer": [7, 77, 777]},
+  "arms": ["Full10", "registered_room_candidate"],
+  "new_readouts": ["rotation_only", "centres_only", "intrinsics_only"],
+  "controls": ["native", "supplied"],
+  "alignment": "Fit a proper rotation to all five relative camera axes, take the FP32 median of ten observable supplied-to-own centre-baseline ratios, and align the two centre means. Build rotation-only and centres-only in this common metric frame; use the original predicted frame for intrinsics-only. Depth scale is common for metric-frame arms; every ray and every output pixel stays in the cloud.",
+  "scoring": "Use the pinned upstream Umeyama + 0.1 m rigid ICP and both mean directed surface distances in mm on identical masks. Verify input and reference hashes, source predictions and sealed point hashes. At least one synthetic rigid/similarity invariance check and one independently regenerated archived endpoint. CPU prediction and scoring in separate containers. Archive endpoints are controls. Fresh rooms never enter this stage.",
+  "selection": "Use only as exposed mechanism evidence. Show paired same-readout Full10 and native/supplied controls, absolute mm on every room and seed, per-room changes from native within each arm, no cherry-picked winner or pooled claim across Narrow and Cache10. A common recipe can be prospectively retested at ten updates. Electro uses Cache10 because archived Narrow is unavailable there.",
+  "accuracy_error_ratio_max": 1.05,
+  "completeness_error_ratio_max": 1.05,
+  "rental_usd": 0
+}
