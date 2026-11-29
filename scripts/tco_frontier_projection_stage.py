@@ -46,6 +46,7 @@ def register():
             add(c, "Packed10", batch)
         add(c, "PackedDirect10", batch)
     seal(REGISTER, dict(study=STUDY, jobs=jobs, runtime=source["runtime"], evaluation=source["evaluation"],
+        preflight_correction="Original registration 7bef3ba. Before the first numeric fixture or GPU result, explicitly load the pinned LoRA source to avoid a host Python namespace collision and observe requires_grad/autocast on two representative linears during the untimed GPU qualification only.",
         controls=screen.LEDGER.relative_to(ROOT).as_posix(), controls_sha256=sha(screen.LEDGER),
         pins={n:sha(ROOT/n) for n in PINS}, rental_compute_usd=0,
         hypotheses=["For frozen linears always consumed by native BF16 autocast, resident BF16 stores exactly the operand used by the ordinary GEMM. Keep unrelated parameters, the 384 rank-four LoRA factors and Adam state at native precision.",

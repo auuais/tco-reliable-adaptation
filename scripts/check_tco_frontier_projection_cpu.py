@@ -1,6 +1,7 @@
 """CPU signed-update qualification and real checkpoint storage accounting."""
 import ast
 import copy
+import importlib.util
 import json
 import math
 from pathlib import Path
@@ -17,8 +18,10 @@ from tco_final_ln_protocol import ROOT, read, seal, sha
 from tco_frontier_projection import ELEMENTS, pack_layer, restore_factor_precision
 
 UPSTREAM = ROOT / "third_party/TCO"
-sys.path.insert(0, str(UPSTREAM))
-from peft.lora import LoRALayer
+spec = importlib.util.spec_from_file_location("tco_frontier_upstream_lora", UPSTREAM/"peft/lora.py")
+upstream_lora = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(upstream_lora)
+LoRALayer = upstream_lora.LoRALayer
 
 MODEL = Path("E:/ResearchData/TCO/checkpoints/VGGT-1B/model.safetensors")
 REGISTER = ROOT / "manifests/tco_frontier_projection_v1.json"

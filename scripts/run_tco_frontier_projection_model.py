@@ -7,6 +7,7 @@ from pathlib import Path
 import time
 from unittest.mock import patch
 
+import torch
 from run_profiled_d0 import write_new
 from tco_frontier_projection import ELEMENTS, pack_model, use_direct_restore
 
@@ -39,6 +40,20 @@ def run(job, packet, out):
             use_direct_restore(model)
         receipt["pack_and_install_cpu_seconds"] = time.perf_counter() - start
         native_place(model, path)
+        if engineering:
+            states = {}
+            receipt["representative_projection_calls"] = states
+            for label, module in (("first_frame_qkv", model.aggregator.frame_blocks[0].attn.qkv),
+                                  ("last_global_fc2", model.aggregator.global_blocks[-1].mlp.fc2)):
+                def observe(layer, args, site=label):
+                    device = args[0].device.type
+                    stage = "before_LoRA" if not model._lora_setup_done else "with_LoRA"
+                    key = "/".join((site, stage, "grad" if torch.is_grad_enabled() else "no_grad",
+                                    "trainable_base" if layer.weight.requires_grad else "frozen_base",
+                                    str(layer.weight.dtype),str(torch.get_autocast_dtype(device)),
+                                    "amp" if torch.is_autocast_enabled(device) else "no_amp"))
+                    states[key] = states.get(key,0)+1
+                module.register_forward_pre_hook(observe)
 
     def record(path, data):
         if path.name == "complete.json":
