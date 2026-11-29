@@ -51,7 +51,7 @@ def main():
     bundle=DIR/"bundle"
     bundle.mkdir(parents=True,exist_ok=True)
     sources=local_imports(WORKER)
-    files=[*sources,PLAN,LEDGER,STORAGE,ROOT/"configs/7scenes_baseline.yaml"]
+    files=[*sources,PLAN,LEDGER,STORAGE,ROOT/"configs/7scenes_baseline.yaml",ROOT/"configs/diagnostic_profiles.json"]
     committed(*files,Path(__file__))
     for f in files:
         copy_locked(f,bundle/f.relative_to(ROOT))
