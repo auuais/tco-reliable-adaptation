@@ -1,0 +1,451 @@
+{
+  "all": {
+    "metrics": {
+      "all_attempt_wall_seconds": {
+        "equal_room_percent_change": -47.39883249389298,
+        "equal_room_ratio": 0.5260116750610702
+      },
+      "cold_seconds": {
+        "equal_room_percent_change": -49.292228985799035,
+        "equal_room_ratio": 0.5070777101420096
+      },
+      "peak_allocated_bytes": {
+        "equal_room_percent_change": -14.639196599766247,
+        "equal_room_ratio": 0.8536080340023375
+      },
+      "scene_seconds": {
+        "equal_room_percent_change": -59.10070437365056,
+        "equal_room_ratio": 0.4089929562634944
+      }
+    },
+    "pairs": 12,
+    "rooms": 5
+  },
+  "any_retry_or_prior_failure": {
+    "metrics": {
+      "all_attempt_wall_seconds": {
+        "equal_room_percent_change": -72.2832654166572,
+        "equal_room_ratio": 0.277167345833428
+      },
+      "cold_seconds": {
+        "equal_room_percent_change": -73.49429337999659,
+        "equal_room_ratio": 0.2650570662000341
+      },
+      "peak_allocated_bytes": {
+        "equal_room_percent_change": -14.393169477207724,
+        "equal_room_ratio": 0.8560683052279228
+      },
+      "scene_seconds": {
+        "equal_room_percent_change": -84.15628440905762,
+        "equal_room_ratio": 0.1584371559094237
+      }
+    },
+    "pairs": 6,
+    "rooms": 3
+  },
+  "both_retry_free": {
+    "metrics": {
+      "all_attempt_wall_seconds": {
+        "equal_room_percent_change": -10.072183109746646,
+        "equal_room_ratio": 0.8992781689025335
+      },
+      "cold_seconds": {
+        "equal_room_percent_change": -12.989132394502722,
+        "equal_room_ratio": 0.8701086760549728
+      },
+      "peak_allocated_bytes": {
+        "equal_room_percent_change": -15.008237283604043,
+        "equal_room_ratio": 0.8499176271639596
+      },
+      "scene_seconds": {
+        "equal_room_percent_change": -21.51733432053996,
+        "equal_room_ratio": 0.7848266567946004
+      }
+    },
+    "pairs": 6,
+    "rooms": 2
+  },
+  "candidate_sha256": "3bb8c096a244c0e30452f59d6915d7653d455ed36800e743e73714f7631bba41",
+  "complete_coverage": false,
+  "conditional_on_both_methods_producing_a_surface": true,
+  "control_sha256": "ef28350da8321e20305c3780b4e8de5f75530c22b7db099977e1187b5af79f5f",
+  "elapsed_definition": "all_attempt_wall_seconds adds complete recorded host wall time of every attempt in that case, including prior timeouts. It covers container launch and teardown and excludes CPU scoring.",
+  "interpretation": "Descriptive sensitivity analysis of the registered exposed runs. Each stratum uses per-room medians across present pairs followed by an equal-room mean of candidate/control ratios. The retry-free composition can differ from all pairs.",
+  "missing": [
+    {
+      "candidate": true,
+      "control": false,
+      "room": "7scenes/fire/seq-03",
+      "seed": 117
+    },
+    {
+      "candidate": true,
+      "control": false,
+      "room": "7scenes/office/seq-02",
+      "seed": 117
+    },
+    {
+      "candidate": true,
+      "control": false,
+      "room": "7scenes/office/seq-02",
+      "seed": 1017
+    }
+  ],
+  "rental_compute_usd": 0,
+  "rows": [
+    {
+      "both_retry_free": false,
+      "candidate": {
+        "all_attempt_wall_seconds": 66.95299999974668,
+        "allocation_retries": 0,
+        "attempt_status": [
+          "completed"
+        ],
+        "cold_seconds": 50.97185956593603,
+        "id": "pilot_chess__seq-03_17_PackedDirect10",
+        "oom_count": 0,
+        "peak_allocated_bytes": 7189891584,
+        "scene_seconds": 24.505265847954433
+      },
+      "control": {
+        "all_attempt_wall_seconds": 1378.7659999988973,
+        "allocation_retries": 7,
+        "attempt_status": [
+          "timeout",
+          "completed"
+        ],
+        "cold_seconds": 157.42120012897067,
+        "id": "g_chess__seq-03_17_Full10",
+        "oom_count": 0,
+        "peak_allocated_bytes": 8398735872,
+        "scene_seconds": 136.30223274498712
+      },
+      "room": "7scenes/chess/seq-03",
+      "seed": 17
+    },
+    {
+      "both_retry_free": false,
+      "candidate": {
+        "all_attempt_wall_seconds": 78.21800000034273,
+        "allocation_retries": 0,
+        "attempt_status": [
+          "completed"
+        ],
+        "cold_seconds": 58.07621068699518,
+        "id": "replication_chess__seq-03_117_PackedDirect10",
+        "oom_count": 0,
+        "peak_allocated_bytes": 7189891584,
+        "scene_seconds": 28.186090466042515
+      },
+      "control": {
+        "all_attempt_wall_seconds": 298.43800000008196,
+        "allocation_retries": 6,
+        "attempt_status": [
+          "completed"
+        ],
+        "cold_seconds": 280.0834422900225,
+        "id": "g_chess__seq-03_117_Full10",
+        "oom_count": 0,
+        "peak_allocated_bytes": 8398735872,
+        "scene_seconds": 249.32627184002195
+      },
+      "room": "7scenes/chess/seq-03",
+      "seed": 117
+    },
+    {
+      "both_retry_free": false,
+      "candidate": {
+        "all_attempt_wall_seconds": 60.938000000081956,
+        "allocation_retries": 0,
+        "attempt_status": [
+          "completed"
+        ],
+        "cold_seconds": 46.11041101202136,
+        "id": "replication_chess__seq-03_1017_PackedDirect10",
+        "oom_count": 0,
+        "peak_allocated_bytes": 7189891584,
+        "scene_seconds": 25.208401571027935
+      },
+      "control": {
+        "all_attempt_wall_seconds": 680.078000000678,
+        "allocation_retries": 4,
+        "attempt_status": [
+          "completed"
+        ],
+        "cold_seconds": 665.86309084401,
+        "id": "g_chess__seq-03_1017_Full10",
+        "oom_count": 0,
+        "peak_allocated_bytes": 8398735872,
+        "scene_seconds": 641.1166230509989
+      },
+      "room": "7scenes/chess/seq-03",
+      "seed": 1017
+    },
+    {
+      "both_retry_free": false,
+      "candidate": {
+        "all_attempt_wall_seconds": 69.64000000059605,
+        "allocation_retries": 0,
+        "attempt_status": [
+          "completed"
+        ],
+        "cold_seconds": 51.74666962196352,
+        "id": "pilot_fire__seq-03_17_PackedDirect10",
+        "oom_count": 0,
+        "peak_allocated_bytes": 7189891584,
+        "scene_seconds": 25.411198200949002
+      },
+      "control": {
+        "all_attempt_wall_seconds": 77.54700000025332,
+        "allocation_retries": 5,
+        "attempt_status": [
+          "completed"
+        ],
+        "cold_seconds": 59.70907889603404,
+        "id": "g_fire__seq-03_17_Full10",
+        "oom_count": 0,
+        "peak_allocated_bytes": 8398735872,
+        "scene_seconds": 32.914563859056216
+      },
+      "room": "7scenes/fire/seq-03",
+      "seed": 17
+    },
+    {
+      "both_retry_free": false,
+      "candidate": {
+        "all_attempt_wall_seconds": 62.57899999991059,
+        "allocation_retries": 0,
+        "attempt_status": [
+          "completed"
+        ],
+        "cold_seconds": 46.776044966012705,
+        "id": "replication_fire__seq-03_1017_PackedDirect10",
+        "oom_count": 0,
+        "peak_allocated_bytes": 7189891584,
+        "scene_seconds": 23.162259089003783
+      },
+      "control": {
+        "all_attempt_wall_seconds": 203.11000000033528,
+        "allocation_retries": 5,
+        "attempt_status": [
+          "completed"
+        ],
+        "cold_seconds": 188.09324065601686,
+        "id": "g_fire__seq-03_1017_Full10",
+        "oom_count": 0,
+        "peak_allocated_bytes": 8398735872,
+        "scene_seconds": 163.72111434699036
+      },
+      "room": "7scenes/fire/seq-03",
+      "seed": 1017
+    },
+    {
+      "both_retry_free": false,
+      "candidate": {
+        "all_attempt_wall_seconds": 58.92200000025332,
+        "allocation_retries": 0,
+        "attempt_status": [
+          "completed"
+        ],
+        "cold_seconds": 45.04042530298466,
+        "id": "pilot_office__seq-02_17_PackedDirect10",
+        "oom_count": 0,
+        "peak_allocated_bytes": 7189891584,
+        "scene_seconds": 23.92176522000227
+      },
+      "control": {
+        "all_attempt_wall_seconds": 224.93800000008196,
+        "allocation_retries": 2,
+        "attempt_status": [
+          "completed"
+        ],
+        "cold_seconds": 208.91011324705323,
+        "id": "g_office__seq-02_17_Full10",
+        "oom_count": 0,
+        "peak_allocated_bytes": 8398735872,
+        "scene_seconds": 188.08964723401004
+      },
+      "room": "7scenes/office/seq-02",
+      "seed": 17
+    },
+    {
+      "both_retry_free": true,
+      "candidate": {
+        "all_attempt_wall_seconds": 59.71899999957532,
+        "allocation_retries": 0,
+        "attempt_status": [
+          "completed"
+        ],
+        "cold_seconds": 43.957725658023264,
+        "id": "pilot_courtyard_17_PackedDirect10",
+        "oom_count": 0,
+        "peak_allocated_bytes": 6845694464,
+        "scene_seconds": 21.733047329005785
+      },
+      "control": {
+        "all_attempt_wall_seconds": 75.93800000008196,
+        "allocation_retries": 0,
+        "attempt_status": [
+          "completed"
+        ],
+        "cold_seconds": 58.99236397095956,
+        "id": "g_courtyard_17_Full10",
+        "oom_count": 0,
+        "peak_allocated_bytes": 8054538752,
+        "scene_seconds": 30.978993295982946
+      },
+      "room": "eth3d/courtyard",
+      "seed": 17
+    },
+    {
+      "both_retry_free": true,
+      "candidate": {
+        "all_attempt_wall_seconds": 82.90599999949336,
+        "allocation_retries": 0,
+        "attempt_status": [
+          "completed"
+        ],
+        "cold_seconds": 60.44417266000528,
+        "id": "replication_courtyard_117_PackedDirect10",
+        "oom_count": 0,
+        "peak_allocated_bytes": 6845694464,
+        "scene_seconds": 27.604012886993587
+      },
+      "control": {
+        "all_attempt_wall_seconds": 76.59399999957532,
+        "allocation_retries": 0,
+        "attempt_status": [
+          "completed"
+        ],
+        "cold_seconds": 58.93766272504581,
+        "id": "g_courtyard_117_Full10",
+        "oom_count": 0,
+        "peak_allocated_bytes": 8054538752,
+        "scene_seconds": 31.861264307051897
+      },
+      "room": "eth3d/courtyard",
+      "seed": 117
+    },
+    {
+      "both_retry_free": true,
+      "candidate": {
+        "all_attempt_wall_seconds": 57.75,
+        "allocation_retries": 0,
+        "attempt_status": [
+          "completed"
+        ],
+        "cold_seconds": 43.750228372984566,
+        "id": "replication_courtyard_1017_PackedDirect10",
+        "oom_count": 0,
+        "peak_allocated_bytes": 6845694464,
+        "scene_seconds": 21.696980940992944
+      },
+      "control": {
+        "all_attempt_wall_seconds": 62.188000000081956,
+        "allocation_retries": 0,
+        "attempt_status": [
+          "completed"
+        ],
+        "cold_seconds": 48.54523747501662,
+        "id": "g_courtyard_1017_Full10",
+        "oom_count": 0,
+        "peak_allocated_bytes": 8054538752,
+        "scene_seconds": 26.02195478003705
+      },
+      "room": "eth3d/courtyard",
+      "seed": 1017
+    },
+    {
+      "both_retry_free": true,
+      "candidate": {
+        "all_attempt_wall_seconds": 70.375,
+        "allocation_retries": 0,
+        "attempt_status": [
+          "completed"
+        ],
+        "cold_seconds": 53.1185749109718,
+        "id": "pilot_electro_17_PackedDirect10",
+        "oom_count": 0,
+        "peak_allocated_bytes": 6845694464,
+        "scene_seconds": 24.619726952980272
+      },
+      "control": {
+        "all_attempt_wall_seconds": 67.42200000025332,
+        "allocation_retries": 0,
+        "attempt_status": [
+          "completed"
+        ],
+        "cold_seconds": 51.7801501750364,
+        "id": "g_electro_17_Full10",
+        "oom_count": 0,
+        "peak_allocated_bytes": 8054538752,
+        "scene_seconds": 28.113829282985535
+      },
+      "room": "eth3d/electro",
+      "seed": 17
+    },
+    {
+      "both_retry_free": true,
+      "candidate": {
+        "all_attempt_wall_seconds": 72.75,
+        "allocation_retries": 0,
+        "attempt_status": [
+          "completed"
+        ],
+        "cold_seconds": 54.53851041098824,
+        "id": "replication_electro_117_PackedDirect10",
+        "oom_count": 0,
+        "peak_allocated_bytes": 6845694464,
+        "scene_seconds": 25.9789306439925
+      },
+      "control": {
+        "all_attempt_wall_seconds": 71.86000000033528,
+        "allocation_retries": 0,
+        "attempt_status": [
+          "completed"
+        ],
+        "cold_seconds": 54.94444828201085,
+        "id": "g_electro_117_Full10",
+        "oom_count": 0,
+        "peak_allocated_bytes": 8054538752,
+        "scene_seconds": 30.14195647300221
+      },
+      "room": "eth3d/electro",
+      "seed": 117
+    },
+    {
+      "both_retry_free": true,
+      "candidate": {
+        "all_attempt_wall_seconds": 62.625,
+        "allocation_retries": 0,
+        "attempt_status": [
+          "completed"
+        ],
+        "cold_seconds": 48.355964848946314,
+        "id": "replication_electro_1017_PackedDirect10",
+        "oom_count": 0,
+        "peak_allocated_bytes": 6845694464,
+        "scene_seconds": 24.330408343987074
+      },
+      "control": {
+        "all_attempt_wall_seconds": 69.53100000042468,
+        "allocation_retries": 0,
+        "attempt_status": [
+          "completed"
+        ],
+        "cold_seconds": 53.41862019896507,
+        "id": "g_electro_1017_Full10",
+        "oom_count": 0,
+        "peak_allocated_bytes": 8054538752,
+        "scene_seconds": 28.360085243009962
+      },
+      "room": "eth3d/electro",
+      "seed": 1017
+    }
+  ],
+  "seeds": [
+    17,
+    117,
+    1017
+  ]
+}

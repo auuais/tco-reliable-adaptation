@@ -39,6 +39,24 @@ Courtyard was the only room to improve both errors at this seed. Office exceeded
 
 In the two pilot rooms where both methods completed on the first attempt with zero allocator retries, Courtyard and Electro, the packed method still reduced mean relative scene time by **21.14%** (1.27×), cold time by **11.45%**, and peak live memory by **15.01%**. Across the three rooms with a retry or earlier failed attempt, relative scene time fell **64.03%**. The latter group spent appreciably more time under memory pressure. These are descriptive subsets of one seed, with different rooms in each. [Attempt-inclusive timing and retry strata](timing_pilot.json)
 
+## Three-seed result under the original 20-minute watchdog
+
+**PackedDirect10 completed all 15 room/seed jobs on their first attempt, with zero allocator retries and zero out-of-memory events.** Median scene time was **24.62 s** (range 21.70–28.19 s). Ordinary Full10 returned 12 of 15 surfaces. Fire seed 117 and Office seeds 117 and 1017 each timed out twice. Only Chess, Courtyard and Electro had all three matched seeds. The registered five-room gate therefore remains inconclusive. All 205 files in the packed evidence archive were verified on two local disks. [Registered outcome](original_replication_decision.json) · [Failed native jobs](incomplete_paired_jobs_3.json) · [Packed score ledger](gpu_rows.json) · [Archive verification](gpu_archive_3bb8c096a244c0e3.json)
+
+Across the **12 pairs that returned both surfaces**, matched supplied-camera accuracy error decreased **0.27%** and completeness error decreased **0.84%**. This descriptive calculation applies the original room-level estimator to available pairs. It takes each method's median over its matched seeds in a room, divides the two medians, then averages ratios across the five rooms. The one-sided upper 95% bounds on error increase were **3.81%** and **5.02%**, respectively. With native predicted cameras at output the corresponding point estimates were **+1.37%** and **+0.89%**, with upper bounds of **9.44%** and **9.49%**. These estimates are conditional on successful ordinary runs. [Available paired reconstruction errors, both camera policies](replication_deadline_availability.json)
+
+| Room | Observed matched seeds | Accuracy error | Completeness error | Timed scene | Peak live memory |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Chess | 17, 117, 1017 | −0.25% | +1.19% | −89.89% | −14.39% |
+| Fire | 17, 1017 | +2.84% | +0.89% | −75.30% | −14.39% |
+| Office | 17 | +1.85% | +7.03% | −87.28% | −14.39% |
+| Courtyard | 17, 117, 1017 | −11.11% | −16.43% | −29.85% | −15.01% |
+| Electro | 17, 117, 1017 | +5.33% | +3.14% | −13.19% | −15.01% |
+
+The six matched jobs with no allocator retry, no OOM and no prior failed attempt on either arm were all in Courtyard and Electro. In these jobs, PackedDirect10 reduced relative scene time by **21.52%** (1.27× speed), cold time by **12.99%** and peak live memory by **15.01%**. Across all 12 available pairs, including the memory-pressure cases, relative scene time fell **59.10%** and peak live memory fell **14.64%**. The independent 2×2 timing ablation separates the contribution of Python parameter restoration from the contribution of smaller frozen weights. [Resource and attempt timing by workload](timing_replication_available_pairs.json) · [Timing ablation protocol](../../../manifests/tco_frontier_projection_factorial_v1.json)
+
+Actual ordinary TCO runs also diverged at the same seed. Four ordinary jobs had a registered second attempt. In each, the initial printed losses matched and the first divergence appeared at the following update. For example, Chess seed 17 had total loss 0.2107 in both attempts at initialization, then differed at update 1 (0.1972 vs. 0.1982) and update 2 (0.1174 vs. 0.1384). Only one of these paired attempts produced a final surface. These records establish run-to-run divergence in training losses and leave the magnitude of ordinary within-seed surface-error variation open. [Chess 17](retry_trace_g_chess__seq-03_17_Full10.json) · [Fire 117](retry_trace_g_fire__seq-03_117_Full10.json) · [Office 117](retry_trace_g_office__seq-02_117_Full10.json) · [Office 1017](retry_trace_g_office__seq-02_1017_Full10.json)
+
 ## Replay
 
 Run these from the repository root. The engineering comparison uses shared deterministic probe gradients. The production experiment uses gradients from the actual rendering objective.
@@ -52,8 +70,12 @@ python -B scripts/run_tco_frontier_projection_pinned.py run --batch pilot
 python -B scripts/score_tco_frontier_projection_local.py
 python -B scripts/report_tco_frontier_projection.py pilot
 python -B scripts/run_tco_frontier_paired_replications.py run
+# If a job exhausted both registered attempts, retain the frozen failure and continue independent jobs.
+python -B scripts/continue_tco_frontier_incomplete_pairs.py
 python -B scripts/score_tco_frontier_projection_local.py
-python -B scripts/report_tco_frontier_projection.py replication
+python -B scripts/report_tco_frontier_projection.py replication --snapshot original_replication_decision.json
+python -B scripts/report_tco_frontier_projection_availability.py
+python -B scripts/report_tco_frontier_projection_timing.py replication --allow-missing
 ```
 
 The pilot pairs each output with its seed-17 Full10 control from the broader study. A complete five-room pilot with lower mean time and peak allocation and at most 5% higher error in each direction earns the two registered replication seeds. The sibling stage must have scored its Full10 controls before the decision can be evaluated. Previously examined rooms supply development evidence. Confirmation uses a separately locked candidate and fresh public rooms. [Matched controls](../../../manifests/tco_frontier_v1_stage1_gpu.json)
