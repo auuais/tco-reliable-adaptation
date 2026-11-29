@@ -35,6 +35,20 @@ def example():
 
 
 class Confirmation(TestCase):
+    def test_quiet_host_distinguishes_frozen_cpu_from_gpu_occupancy(self):
+        scorer=dict(Name="/tco-frontier-gauge-score",State=dict(Paused=True),Config=dict(Labels={"tco.study":"frontier"}),
+                    HostConfig=dict(DeviceRequests=[]))
+        with patch.object(run.subprocess,"check_output",return_value="worker\n"),patch.object(run,"docker_json",return_value=[scorer]), \
+                patch.object(run.gpu,"device",return_value="local"):
+            self.assertEqual(run.observe_quiet()["paused_cpu_docker"],[scorer["Name"]])
+            scorer["State"]["Paused"]=False
+            with self.assertRaisesRegex(ValueError,"active"):
+                run.observe_quiet()
+            scorer["State"]["Paused"]=True
+            scorer["HostConfig"]["DeviceRequests"]=[{"Driver":"nvidia"}]
+            with self.assertRaisesRegex(ValueError,"active"):
+                run.observe_quiet()
+
     def test_storage_must_finish_each_promoted_gate_and_snapshots_are_versioned(self):
         reg=plan.SCREENS["storage"][0]
         arms=plan.SCREENS["storage"][2]

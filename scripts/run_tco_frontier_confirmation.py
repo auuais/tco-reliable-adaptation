@@ -26,10 +26,11 @@ def workspace():
 def observe_quiet():
     live=subprocess.check_output(DOCKER+["ps","-q"],text=True,timeout=25).splitlines()
     states=docker_json(["inspect",*live]) if live else []
-    workers=[c["Name"] for c in states if c["HostConfig"].get("DeviceRequests") or
-             "tco.study" in (c["Config"].get("Labels") or {}) or c["Name"].lower().startswith(("/tco-","/frontier-"))]
+    paused=[c["Name"] for c in states if c["State"].get("Paused")]
+    workers=[c["Name"] for c in states if c["HostConfig"].get("DeviceRequests") or (c["Name"] not in paused and
+             ("tco.study" in (c["Config"].get("Labels") or {}) or c["Name"].lower().startswith(("/tco-","/frontier-"))))]
     need(not workers,"A research scorer or GPU container is active: "+str(workers))
-    return dict(running_docker=[c["Name"] for c in states],gpu_snapshot=gpu.device())
+    return dict(running_docker=[c["Name"] for c in states if c["Name"] not in paused],paused_cpu_docker=paused,gpu_snapshot=gpu.device())
 
 
 def run(reg, cohort=None, limit=None):
