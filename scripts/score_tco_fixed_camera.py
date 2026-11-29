@@ -243,7 +243,13 @@ def release(fresh=False):
                 if delta > 0.0001 or audit["valid_points"] != row["valid_points"]:
                     raise ValueError(f"Independent replay drift for {identifier}")
         for row in first["rows"]:
-            rows.append(dict(row, score_sha256=sha(location)))
+            verified = terminal_rows(job)
+            model = verified[-1][0] / "model" / "complete.json"
+            receipt = read(model)
+            attempts = [dict(status=terminal["status"], wall_seconds=terminal["wall_seconds"],
+                             terminal_sha256=sha(path / "terminal.json")) for path, terminal in verified]
+            rows.append(dict(row, score_sha256=sha(location), attempts=attempts,
+                             allocation_retries=receipt["allocation_retries"], oom_count=receipt["oom_count"]))
 
     # Intermediate releases are snapshots of the immutable job and score records.
     record = dict(study=STUDY, registration_sha256=sha(MANIFEST), rows=rows, rental_compute_usd=0)
