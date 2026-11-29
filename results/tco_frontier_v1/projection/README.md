@@ -23,6 +23,20 @@ In the actual GPU qualification, each candidate matched all 768 signed adapter g
 
 All six rows use supplied cameras at readout. On Courtyard, PackedDirect10 ran **1.43× faster**, used **15.0% less peak allocated memory**, and lowered accuracy and completeness errors by **10.97% and 13.89%**. Office shows the variability that makes further rooms and seeds necessary. Its PackedDirect10 accuracy error was within 5%, while completeness increased **7.03%**. The slow Office baseline encountered allocator retries. The Courtyard timings were collected in an exposed screen with concurrent low-priority CPU work. The prespecified quiescent timing comparison includes FP32 with direct restoration as an additional control. [Independent scoring](first_two_rooms.json) · [Office resources](resources_office__seq-02_17.json) · [Courtyard resources](resources_courtyard_17.json) · [Timing design](../../../manifests/tco_frontier_projection_factorial_v1.json)
 
+## Five-room pilot with matched cameras
+
+The prespecified pilot gives each room equal weight by first taking the ratio to ordinary ten-step TCO in that room. With supplied cameras at the output, the five-room mean accuracy error changed by **−0.07%** and completeness error by **+1.21%**. Average relative scene time fell **46.87%**, and peak live GPU memory fell **14.64%**. Both error point estimates passed the 5% limit and both resource measures improved, qualifying PackedDirect10 for the two additional registered seeds. [Pilot decision](pilot_decision.json) · [Alternating paired replication schedule](../../../manifests/tco_frontier_full_paired_replications_v1.json)
+
+| Change against ordinary ten-update TCO | Accuracy error | Completeness error | Timed scene | Peak live GPU memory |
+| --- | ---: | ---: | ---: | ---: |
+| Chess | +1.17% | +4.88% | −82.02% | −14.39% |
+| Fire | +0.73% | +1.97% | −22.80% | −14.39% |
+| Office | +1.85% | +7.03% | −87.28% | −14.39% |
+| Courtyard | −10.97% | −13.89% | −29.85% | −15.01% |
+| Electro | +6.88% | +6.08% | −12.43% | −15.01% |
+
+Courtyard was the only room to improve both errors at this seed. Office exceeded the completeness margin, and Electro exceeded both. The one-sided bootstrap upper limit on the five-room completeness ratio was **1.060**, above the **1.050** margin. Under native predicted cameras at output, the five-room mean accuracy and completeness errors increased **7.60%** and **7.57%**. Ordinary TCO encountered memory allocator retries in Office and an initial timeout in Chess. Its completed attempts contribute to the time ratios above. These endpoints and the high-pressure timing cases are retained for the three-seed analysis. [Paired endpoints and uncertainty](pilot_decision.json)
+
 ## Replay
 
 Run these from the repository root. The engineering comparison uses shared deterministic probe gradients. The production experiment uses gradients from the actual rendering objective.
@@ -35,6 +49,9 @@ python -B scripts/run_tco_frontier_projection_pinned.py qualify
 python -B scripts/run_tco_frontier_projection_pinned.py run --batch pilot
 python -B scripts/score_tco_frontier_projection_local.py
 python -B scripts/report_tco_frontier_projection.py pilot
+python -B scripts/run_tco_frontier_paired_replications.py run
+python -B scripts/score_tco_frontier_projection_local.py
+python -B scripts/report_tco_frontier_projection.py replication
 ```
 
 The pilot pairs each output with its seed-17 Full10 control from the broader study. A complete five-room pilot with lower mean time and peak allocation and at most 5% higher error in each direction earns the two registered replication seeds. The sibling stage must have scored its Full10 controls before the decision can be evaluated. Previously examined rooms supply development evidence. Confirmation uses a separately locked candidate and fresh public rooms. [Matched controls](../../../manifests/tco_frontier_v1_stage1_gpu.json)
