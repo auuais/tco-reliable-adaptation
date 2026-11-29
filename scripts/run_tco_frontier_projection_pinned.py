@@ -10,7 +10,7 @@ import run_tco_fixed_camera_local as gpu
 from tco_final_ln_protocol import ROOT,read,sha
 
 
-if __name__=="__main__":
+def pinned_comparator():
     path="scripts/tco_frontier_stage1_gpu.py"
     registration=read(ROOT/"manifests/tco_frontier_projection_v1.json")
     raw=subprocess.check_output(["git","show","c4dc575:"+path],cwd=ROOT)
@@ -22,11 +22,16 @@ if __name__=="__main__":
     mod=types.ModuleType("tco_frontier_stage1_gpu")
     mod.__file__=str(ROOT/path)
     exec(compile(raw,mod.__file__,"exec"),mod.__dict__)
-    sys.modules[mod.__name__]=mod
-    import tco_frontier_projection_stage as stage
     def runtime_sha(file):
         if Path(file).resolve()==(ROOT/path).resolve():
             return digest
         return sha(file)
+    return mod,runtime_sha
+
+
+if __name__=="__main__":
+    mod,runtime_sha=pinned_comparator()
+    sys.modules[mod.__name__]=mod
+    import tco_frontier_projection_stage as stage
     with patch.object(stage,"sha",runtime_sha),patch.object(gpu,"sha",runtime_sha):
         stage.main()
