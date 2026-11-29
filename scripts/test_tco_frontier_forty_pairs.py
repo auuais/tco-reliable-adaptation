@@ -6,6 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import score_tco_frontier_forty_pairs as stage
+import run_tco_frontier_40step_amended as amendment
 from report_tco_frontier_forty_pairs import ARMS,SEEDS,summarize
 from tco_final_ln_protocol import seal
 
@@ -23,7 +24,7 @@ def ledger():
 
 def output(job,failed=False):
     a=job['arm']==ARMS[1]; status='timeout' if failed else 'completed'
-    history=[dict(status=status,wall_seconds=123.)]
+    history=[dict(status=status,wall_seconds=123.,watchdog_seconds=3600 if job['room']=='A' and job['seed']==17 else 600)]
     if failed:
         return [dict(job,status=status,attempts=history,readout='native')]
     measurements=dict(accuracy_mm=9. if a else 10.,completeness_mm=20.5 if a else 20.,scene_seconds=10 if a else 20,
@@ -64,6 +65,22 @@ class FortyPairs(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'Mismatched'):
             summarize(reg,dict(rows=r+s),draws=10)
 
+    def test_mixed_opportunities_record_occupancy_and_common_deadline(self):
+        reg=ledger(); rows=[r for j in reg['jobs'][:10] for r in output(j)]
+        for r in rows:
+            if r['room']=='A' and r['arm']=='Full40':
+                r['attempts'][0]['wall_seconds']=701.
+        out=summarize(reg,dict(rows=rows),draws=20)['by_stage']['pilot']
+        self.assertEqual(out['matched_surfaces'],5)
+        self.assertEqual(len(out['matched_by_600s_seeds']),4)
+        self.assertTrue(out['attempt_costs']['Full40']['by_effective_watchdog']['3600']['completed'])
+        self.assertEqual(out['attempt_costs']['Full40']['by_effective_watchdog']['3600']['completed_by_600s_occupied'],0)
+        for r in rows:
+            if r['room']=='A' and r['arm']=='PackedStorage40':
+                r['attempts'][0]['watchdog_seconds']=600
+        with self.assertRaisesRegex(ValueError,'unequal deadlines'):
+            summarize(reg,dict(rows=rows),draws=20)
+
     def test_probe_reads_no_models_and_waits_for_the_last_permitted_attempt(self):
         reg=ledger();j=reg['jobs'][0]
         with tempfile.TemporaryDirectory() as folder,patch.object(stage.gpu,'PRIVATE',Path(folder)),patch.object(stage.gpu,'terminal_rows',side_effect=AssertionError('model receipt inspected prematurely')):
@@ -74,6 +91,19 @@ class FortyPairs(unittest.TestCase):
                 self.assertFalse(stage.terminal_only(j,reg['evaluation']))
                 seal(path/'terminal.json',dict(id=j['id'],attempt=n,status='timeout',stopped=True))
                 self.assertEqual(stage.terminal_only(j,reg['evaluation']),n==2)
+
+    def test_amended_worker_counts_container_setup_without_changing_job_or_model(self):
+        job={'id':'second'}; reg={'evaluation':{'watchdog_seconds':3600,'max_attempts':1,'retry_statuses':[]}}
+        calls=[]
+        def fake_worker(j,settings):
+            self.assertIs(j,job)
+            self.assertEqual(settings['evaluation']['watchdog_seconds'],600)
+            amendment.subprocess.check_output(amendment.base.gpu.DOCKER+['create','fixture'])
+            amendment.subprocess.run(amendment.base.gpu.DOCKER+['start','--attach','fixture'],timeout=600)
+            return 'completed'
+        with patch.object(amendment,'ORIGINAL_LAUNCH',fake_worker),patch.object(amendment.time,'monotonic',side_effect=[31.,43.5]),patch.object(amendment.subprocess,'check_output',return_value=b'fixture'),patch.object(amendment.subprocess,'run',side_effect=lambda *a,**kw:calls.append(kw['timeout'])):
+            self.assertEqual(amendment.launch_short(job,reg,{'local_jobs':{'second':600}}),'completed')
+        self.assertEqual(calls,[587.5]); self.assertEqual(reg['evaluation']['watchdog_seconds'],3600)
 
 
 if __name__=='__main__':
