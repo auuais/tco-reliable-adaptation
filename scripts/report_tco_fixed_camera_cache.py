@@ -161,12 +161,15 @@ def archive_analysis(inventory, scored, draws=DRAWS):
                           status=dict(Counter(r["status"] for r in items)))
     windows={(room_key(r),tuple(r["frames"]),r["input_sha256"],r["reference_sha256"]) for r in registered.values()}
     require(len(windows)==15,"Archive should describe fifteen distinct signed windows")
+    materialized={r["prediction_group"] for r in registered.values() if r["status"]=="completed"}
+    require(len(materialized)==inventory["distinct_predictions"],"Distinct archived prediction count changed")
     frozen={}
     for window in sorted({room_key(r) for r in scored["rows"] if r["arm"]=="ZERO"}):
         rr=[r for r in scored["rows"] if room_key(r)==window and r["arm"]=="ZERO" and r["status"]=="completed"]
         ident={(r["input_sha256"],r["scores"]["native"]["point_sha256"]) for r in rr}
         frozen[window]=dict(qualified_frozen_slots=len(rr),distinct_native_reconstructions=len(ident))
-    out=dict(coverage=counts,frozen_geometry=frozen,unique_windows=len(windows),original_registered=sum(n for n,_ in PRIOR_GROUP_COUNTS.values()),
+    out=dict(coverage=counts,frozen_geometry=frozen,unique_windows=len(windows),distinct_prediction_groups=len(materialized),
+             original_registered=sum(n for n,_ in PRIOR_GROUP_COUNTS.values()),
              original_saved_runs=sum(n for _,n in PRIOR_GROUP_COUNTS.values()),groups={})
     for era in ("historical","recent"):
         own=[r for r in scored["rows"] if r["registry"].startswith(era)]
@@ -506,7 +509,8 @@ def metric_text(table,metric):
 def md_archive(report):
     lines=["# Archived five-view readouts","",
            "Each window contributes one seed-median error ratio. Changes compare the candidate with the named control against the same reference surface. Parentheses give the one-sided 95% upper bound. All rooms were previously exposed.","",
-           f"The source registers contain {report['original_registered']} slots, {report['original_saved_runs']} previously delivered predictions, and {report['unique_windows']} unique five-view windows.","",
+           f"The source registers contain {report['original_registered']} slots and {report['original_saved_runs']} completed runs. "
+           f"They represent {report['distinct_prediction_groups']} distinct predictions across {report['unique_windows']} five-view windows.","",
            "| Register | Registered | Originally completed | Qualified now |",
            "| --- | ---: | ---: | ---: |"]
     for registry,c in report["coverage"].items():
