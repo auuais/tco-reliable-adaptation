@@ -2,6 +2,8 @@
 
 This study asks two questions. Can a cached ten-update adaptation recover the geometry of ordinary ten-update TCO and finish sooner? Can combining independent forty-update reconstructions improve the reconstructed surface? Every geometry score compares a reconstruction with the measured reference. Percent changes compare those ground-truth errors between methods. Smaller errors are better.
 
+The registered local study is complete. Narrow missed the stress quality margins, three-run fusion missed its development gate, and all six public ARKitScenes Training teachers exhausted their local runtime budgets. Neither track advanced to fresh evaluation. RunPod spend was $0. [Final verdict](VERDICT.md) · [Selection lock](nominees.json) · [Verified archive](archive_final.json)
+
 ## Accuracy at forty updates
 
 Combining three saved reconstructions increased accuracy error by **2.55%** and reduced completeness error by **0.58%**, relative to the mean of the three ordinary Full40 runs within each development room. Accuracy improved in Fire and worsened in Heads and Chess. The three solutions supplied visible depths at 94–96% of anchor pixels. Taking their median did not produce a more accurate surface across these rooms. The registered branch ended after development, before new-scene or longer-run comparisons. [Room-level results, coverage and controls](b_development_summary.md) · [Independent decision](b_development_independent.json)
@@ -58,7 +60,17 @@ python -B scripts/archive_tco_two_track.py stress_hybrid
 python -B -S scripts/summarize_tco_two_track_controls.py current --stages development alternative
 ```
 
-Commit the scores and decision. If `a_distillation_trigger.json` records `proceed: true`, run `python -B scripts/lock_tco_two_track_arkit.py Training` and commit the six-visit teacher roster before launching its local GPU jobs. Otherwise proceed to the nomination and comparable-time controls in the handoff. The operative budget remains the local RTX 3080 and USD 0 rental. [Full execution handoff](../../docs/TCO_TWO_TRACK_SOL_HANDOFF.md)
+### Teacher outcome and final replay
+
+The committed Training gate opened the following six-visit roster. The launcher retains exhausted attempts. With all twelve recorded timeouts, the closure replay produces the final Track A nomination decision without scoring missing endpoints. [Training roster](../../manifests/tco_two_track_v1_distillation_teachers.json) · [All teacher outcomes](a_distillation_teacher_audit.json) · [Execution handoff](../../docs/TCO_TWO_TRACK_SOL_HANDOFF.md)
+
+```powershell
+python -B -S scripts/close_tco_two_track_distillation.py audit-teachers
+python -B -S scripts/close_tco_two_track_distillation.py teachers
+python -B -S scripts/summarize_tco_two_track_controls.py current
+python -B -S scripts/lock_tco_two_track_nominees.py
+python -B -S scripts/archive_tco_two_track.py final
+```
 
 Run commands from the repository root in PowerShell. The registered Windows launcher uses the pinned offline Docker image on the physical 3080. Supply the separate five-view model and reference packets at the locations in the handoff. The model container sees only RGB and the permitted camera priors. The CPU scorer checks the model-output hash and uses the fixed ground-truth support.
 
