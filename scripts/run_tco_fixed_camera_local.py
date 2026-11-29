@@ -15,6 +15,7 @@ from run_tco_two_track_a_local import committed
 from tco_final_ln_protocol import IMAGE, ROOT, read, seal, sha
 
 WORKER = ROOT / "scripts/run_tco_fixed_camera.py"
+VJP_MANIFEST = MANIFEST.with_name(MANIFEST.stem + "_vjp.json")
 WEIGHTS = PREP.parents[1] / "checkpoints/VGGT-1B"
 ARCHIVE = PUBLIC / "archive_verification.json"
 PAUSE = PRIVATE / "PAUSE"
@@ -90,8 +91,19 @@ def launch(job, registration):
     argv[argv.index("--label") + 1] = f"tco.study={STUDY}"
     argv += mount(WEIGHTS, "/data/checkpoints/VGGT-1B")
     argv += mount(packet, "/inputs/room.npz") + mount(attempt, "/case", True)
+    extra = []
+    if job.get("gradient_fixture_mode") == "replay":
+        capture, = [j for j in registration["jobs"] if j.get("gradient_fixture_mode") == "capture"]
+        source_attempt, complete = terminal_rows(capture)[-1]
+        source_model = source_attempt / "model"
+        derivative = source_model / "renderer_signed_gradients.npz"
+        if complete["status"] != "completed" or sha(derivative) != read(
+                source_model / "complete.json")["renderer_signed_gradients_sha256"]:
+            raise ValueError("Shared signed VJPs differ from the frozen capture")
+        argv += mount(derivative, "/inputs/renderer_gradients.npz")
+        extra = ["--gradient-fixture", "/inputs/renderer_gradients.npz"]
     argv += [IMAGE, "python", "-B", "-u", f"scripts/{WORKER.name}", "--job", "/case/job.json",
-             "--inputs", "/inputs/room.npz", "--out", "/case/model"]
+             "--inputs", "/inputs/room.npz", "--out", "/case/model", *extra]
     deadline = policy["watchdog_seconds"]
     seal(attempt / "start.json", dict(id=identifier, name=name, utc=utc(), image=IMAGE, device=device(),
                                      git=checkout("rev-parse", "HEAD"), registration_sha256=sha(MANIFEST),
@@ -146,11 +158,19 @@ def launch(job, registration):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("batch", choices=("engineering", "pilot", "matrix", "mechanism", "fresh"))
+    parser.add_argument("batch", choices=("engineering", "vjp", "pilot", "matrix", "mechanism", "fresh"))
     parser.add_argument("--only", action="append", default=[])
     parser.add_argument("--status", action="store_true")
     options = parser.parse_args()
     reg = read(MANIFEST)
+    if options.batch == "vjp":
+        committed(VJP_MANIFEST)
+        supplemental = read(VJP_MANIFEST)
+        original = PUBLIC / "gpu_qualification_real_initial.json"
+        if (supplemental["registration_sha256"] != sha(MANIFEST)
+                or supplemental["initial_qualification_sha256"] != sha(original) or read(original)["passed"]):
+            raise ValueError("Signed-VJP recovery differs from its registered failure evidence")
+        reg["jobs"] = supplemental["jobs"]
     if options.batch == "fresh":
         fresh = MANIFEST.with_name(MANIFEST.stem + "_fresh.json")
         committed(fresh)
@@ -175,7 +195,8 @@ def main():
               *[ROOT / p for p in reg["pins"]])
     if not ARCHIVE.is_file() or read(ARCHIVE)["registration_sha256"] != sha(MANIFEST):
         raise ValueError("Finish the registered archive replay before starting the GPU")
-    if options.batch != "engineering":
+    engineering = options.batch in ("engineering", "vjp")
+    if not engineering:
         qualification = read(PUBLIC / "gpu_qualification.json")
         if not qualification["passed"] or qualification["worker_sha256"] != sha(WORKER):
             raise ValueError("Qualify the current worker before the clean run")
@@ -188,7 +209,7 @@ def main():
             status = launch(job, reg)
             if status in reg["evaluation"]["retry_statuses"] and not PAUSE.exists():
                 status = launch(job, reg)
-            if status == "provisioning" or options.batch == "engineering" and status != "completed":
+            if status == "provisioning" or engineering and status != "completed":
                 raise RuntimeError(f"Inspect {job['id']}: {status}")
 
 
