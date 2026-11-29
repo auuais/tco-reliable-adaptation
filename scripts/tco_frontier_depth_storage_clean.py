@@ -144,6 +144,8 @@ def decision(reg,batch,snapshot):
         methods[arm]=dict(advance=ok and arm in promoted,entered_gate=arm in promoted,comparisons=pairs,
                           paired_terminal_failures=censored,open_cases=pending)
     result=dict(batch=batch,methods=methods,registration_sha256=sha(REGISTER),evidence={str(src.relative_to(ROOT)):sha(src) for src,_,_ in sources},rental_compute_usd=0)
+    if snapshot:
+        result["status"]="interim snapshot; missing matched ordinary or packed scores cannot count as an advance or a rejection"
     if not snapshot and any(methods[arm]["open_cases"] for arm in promoted):
         raise ValueError("Use an intermediate snapshot until promoted arms have paired ordinary and packed controls")
     dest=PUBLIC/(snapshot or batch+"_decision.json")
