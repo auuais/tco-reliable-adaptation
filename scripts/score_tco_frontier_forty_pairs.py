@@ -16,6 +16,7 @@ from run_tco_two_track_a_local import committed
 from tco_final_ln_protocol import ROOT,read,seal,sha
 from tco_frontier_depth_storage_clean import quiescent
 from tco_frontier_stage1_gpu import PACKETS
+from run_tco_frontier_40step_amended import POLICY, verified_policy
 
 
 REGISTER=ROOT/'manifests/tco_frontier_40step_jobs.json'
@@ -53,20 +54,22 @@ def terminal_only(job,policy):
     return last['status'] not in policy['retry_statuses'] or len(locations)==policy['max_attempts']
 
 
-def public_job(job,rows):
+def public_job(job,rows,limits):
     attempts=gpu.terminal_rows(job)
     folder,last=attempts[-1]
     history=[]
     for path,t in attempts:
         start=read(path/'start.json')
         if (start['registration_sha256']!=sha(REGISTER) or start['worker_sha256']!=job['model_worker_sha256']
-                or start['timeout_seconds']!=3600 or t['rental_compute_usd']!=0 or start['rental_compute_usd']!=0
+                or start['timeout_seconds']!=limits[job['id']] or t['rental_compute_usd']!=0 or start['rental_compute_usd']!=0
                 or 'NVIDIA GeForce RTX 3080' not in start['device']):
             raise ValueError('Model worker did not use the committed local forty-step run')
         history.append(dict(status=t['status'],attempt=t['attempt'],wall_seconds=t['wall_seconds'],terminal_sha256=sha(path/'terminal.json'),
                             start_sha256=sha(path/'start.json'),watchdog_seconds=start['timeout_seconds'],worker_sha256=start['worker_sha256']))
     merged=dict(id=job['id'],attempts=history,input_file_sha256=job['input_file_sha256'],reference_file_sha256=job['reference_file_sha256'],
-                paired_preset_sha256=job['paired_preset_sha256'],original_10_id=job['original_10_id'])
+                paired_preset_sha256=job['paired_preset_sha256'],original_10_id=job['original_10_id'],
+                effective_watchdog_seconds=limits[job['id']],deadline_amendment_sha256=sha(POLICY),
+                completed_by_600s_occupied=last['status']=='completed' and sum(a['wall_seconds'] for a in history)<=600)
     if not rows or any(r['status']!=last['status'] for r in rows):
         raise ValueError('Private output and published score status disagree')
     if last['status']!='completed':
@@ -107,7 +110,7 @@ def public_job(job,rows):
     return result
 
 
-def score_one_more(reg,prior,jobs):
+def score_one_more(reg,prior,jobs,limits):
     # Previous scores can be reused. Retain their immutable model and score identities.
     ids={r['id'] for r in prior['rows']}|{j['id'] for j in jobs}
     selected=[j for j in reg['jobs'] if j['id'] in ids]
@@ -143,7 +146,7 @@ def score_one_more(reg,prior,jobs):
         table[r['id']].append(r)
     if set(table)!=ids:
         raise ValueError('Scorer returned a missing or unregistered case')
-    out=[r for j in selected for r in public_job(j,table[j['id']])]
+    out=[r for j in selected for r in public_job(j,table[j['id']],limits)]
     old={(r['id'],r['readout']):r for r in prior['rows']}
     for row in out:
         key=row['id'],row['readout']
@@ -151,7 +154,7 @@ def score_one_more(reg,prior,jobs):
             for field in ('status','attempts','model_receipt_sha256','predictions_sha256','readouts_sha256','score_sha256','accuracy_mm','completeness_mm'):
                 if old[key].get(field)!=row.get(field):
                     raise ValueError('Previously published observation changed: '+str(key))
-    return dict(study=reg['study'],registration_sha256=sha(REGISTER),rows=out,rental_compute_usd=0)
+    return dict(study=reg['study'],registration_sha256=sha(REGISTER),deadline_amendment_sha256=sha(POLICY),rows=out,rental_compute_usd=0)
 
 
 def write_milestone(reg,scored):
@@ -169,7 +172,7 @@ def write_milestone(reg,scored):
 
 def run(action):
     committed(REGISTER,Path(__file__),ROOT/'scripts/report_tco_frontier_forty_pairs.py')
-    reg=read(REGISTER); groups=registered_pairs(reg)
+    reg,amendment=verified_policy(); groups=registered_pairs(reg)
     prior=read(PUBLIC/'gpu_rows.json') if (PUBLIC/'gpu_rows.json').is_file() else {'rows':[]}
     if prior['rows'] and prior['registration_sha256']!=sha(REGISTER):
         raise ValueError('Prior release has a different registration')
@@ -181,7 +184,7 @@ def run(action):
         with locking.host_lock():
             quiescent()
             for group in work:
-                prior=score_one_more(reg,prior,list(group.values()));write_milestone(reg,prior)
+                prior=score_one_more(reg,prior,list(group.values()),amendment['local_jobs']);write_milestone(reg,prior)
 
 
 if __name__=='__main__':

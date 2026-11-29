@@ -74,7 +74,8 @@ def main(through, upload):
         pending = sum(disposition(j) == "pending" for j in pair)
         if pending:
             print(f"Running pair {n}/15: {pair[0]['room']}, seed {pair[0]['seed']}", flush=True)
-            run_script("run_tco_frontier_40step.py", "run", "--batch", pair[0]["batch"], "--limit", str(pending))
+            launcher = "run_tco_frontier_40step.py" if n == 1 else "run_tco_frontier_40step_amended.py"
+            run_script(launcher, "run", "--batch", pair[0]["batch"], "--limit", str(pending))
         if any(disposition(j) == "pending" for j in pair):
             if (PRIVATE / "PAUSE").is_file():
                 return
