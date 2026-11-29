@@ -6,6 +6,7 @@ from statistics import mean, median
 from report_tco_fixed_camera_cache import require, room_key, signature
 from tco_final_ln_protocol import read, seal, sha
 from tco_frontier_projection_stage import PUBLIC, REGISTER, screen
+from tco_frontier_score_snapshot import snapshot
 
 
 def summarize(pairs):
@@ -65,14 +66,17 @@ if __name__=='__main__':
     args=parser.parse_args()
     control=screen.PUBLIC/'stage1_gpu/gpu_rows.json'
     candidate=PUBLIC/'gpu_rows.json'
-    result=analyze(read(control),read(candidate),[17] if args.batch=='pilot' else list(screen.SEEDS))
+    suffix='_available_pairs' if args.allow_missing else ''
+    target=PUBLIC/('timing_'+args.batch+suffix+'.json')
+    prior=read(target) if target.exists() else {}
+    ctl,ch=snapshot(control,prior.get('control_sha256'))
+    packed,ph=snapshot(candidate,prior.get('candidate_sha256'))
+    result=analyze(ctl,packed,[17] if args.batch=='pilot' else list(screen.SEEDS))
     if result['missing'] and not args.allow_missing:
         raise SystemExit(f"Missing {len(result['missing'])} registered pairs for {args.batch}")
-    result.update(control_sha256=sha(control),candidate_sha256=sha(candidate))
-    suffix=''
+    result.update(control_sha256=ch,candidate_sha256=ph)
     if args.allow_missing:
         result.update(complete_coverage=not result['missing'],conditional_on_both_methods_producing_a_surface=True)
-        suffix='_available_pairs'
-    seal(PUBLIC/('timing_'+args.batch+suffix+'.json'),result)
+    seal(target,result)
     for k in ('all','both_retry_free','any_retry_or_prior_failure'):
         print(k,result[k])

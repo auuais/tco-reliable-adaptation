@@ -5,6 +5,7 @@ from pathlib import Path
 from report_tco_fixed_camera_cache import ERRORS, RESOURCES, add, comparison, room_key
 from tco_final_ln_protocol import read, seal, sha
 from tco_frontier_projection_stage import PUBLIC, REGISTER, screen
+from tco_frontier_score_snapshot import snapshot
 
 
 def analyze(control, candidate, batch):
@@ -58,14 +59,17 @@ def main():
     args=parser.parse_args()
     control=screen.PUBLIC/"stage1_gpu/gpu_rows.json"
     candidate=PUBLIC/"gpu_rows.json"
-    result=analyze(read(control),read(candidate),args.batch)
-    result.update(control_rows_sha256=sha(control),candidate_rows_sha256=sha(candidate),registration_sha256=sha(REGISTER))
     if args.snapshot:
         if Path(args.snapshot).name!=args.snapshot or not args.snapshot.endswith(".json"):
             parser.error("--snapshot must be a JSON basename")
-        seal(PUBLIC/args.snapshot,result)
-    elif result["completed_rooms"]==result["required_rooms"]:
-        seal(PUBLIC/(args.batch+"_decision.json"),result)
+    target=PUBLIC/(args.snapshot or (args.batch+"_decision.json"))
+    prior=read(target) if target.exists() else {}
+    c,ch=snapshot(control,prior.get('control_rows_sha256'))
+    p,ph=snapshot(candidate,prior.get('candidate_rows_sha256'))
+    result=analyze(c,p,args.batch)
+    result.update(control_rows_sha256=ch,candidate_rows_sha256=ph,registration_sha256=sha(REGISTER))
+    if args.snapshot or result["completed_rooms"]==result["required_rooms"]:
+        seal(target,result)
     for r,v in result["by_method"]["PackedDirect10"]["supplied"]["per_room"].items():
         print(r, {k:round(v[k]["ratio"],5) for k in ERRORS+RESOURCES})
     print(result["completed_rooms"],"complete rooms; gates",result["metrics"])

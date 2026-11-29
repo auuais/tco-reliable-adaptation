@@ -4,6 +4,7 @@ from collections import defaultdict
 from report_tco_fixed_camera_cache import ERRORS, RESOURCES, add, comparison, room_key, signature
 from tco_final_ln_protocol import read, seal, sha
 from tco_frontier_projection_stage import PUBLIC, REGISTER, screen
+from tco_frontier_score_snapshot import snapshot
 
 
 def analysis(controls,candidates):
@@ -49,7 +50,11 @@ def analysis(controls,candidates):
 if __name__=='__main__':
     controls=screen.PUBLIC/'stage1_gpu/gpu_rows.json'
     candidate=PUBLIC/'gpu_rows.json'
-    result=analysis(read(controls),read(candidate))
-    result.update(control_sha256=sha(controls),candidate_sha256=sha(candidate))
-    seal(PUBLIC/'replication_deadline_availability.json',result)
+    target=PUBLIC/'replication_deadline_availability.json'
+    prior=read(target) if target.exists() else {}
+    c,ch=snapshot(controls,prior.get('control_sha256'))
+    p,ph=snapshot(candidate,prior.get('candidate_sha256'))
+    result=analysis(c,p)
+    result.update(control_sha256=ch,candidate_sha256=ph)
+    seal(target,result)
     print(result['completion_per_arm'],result['matched_observed_pairs'],'of',result['original_registered_pairs'],'matched pairs')
