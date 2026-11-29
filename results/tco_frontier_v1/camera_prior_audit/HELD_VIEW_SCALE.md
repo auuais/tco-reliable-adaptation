@@ -1,0 +1,19 @@
+# Courtyard scale transfer between views
+
+**A depth multiplier fitted on other views transfers better when the donor and target are in the same Courtyard overlap group.** The existing reference-depth overlap audit identified the groups `[0, 5, 10]` and `[15, 20]` from cross-view visibility before this comparison. The split gave the lowest held-view mean absolute error among all ten possible three-and-two-view partitions for frozen VGGT and both forty-update arms at seeds 17 and 117. [Reference overlap](../reference_camera/README.md) · [Sealed fold-level results](held_view_scale_07.json)
+
+| Courtyard output | Seed | Other four views | Other views in overlap group | Range across nine other partitions |
+|---|---:|---:|---:|---:|
+| Frozen VGGT | Same prediction across seeds | 1,136 mm | 318 mm | 693–1,356 mm |
+| Full40 | 17 | 1,748 mm | 136 mm | 1,092–2,101 mm |
+| PackedStorage40 | 17 | 2,475 mm | 159 mm | 1,936–3,361 mm |
+| Full40 | 117 | 424 mm | 237 mm | 276–560 mm |
+| PackedStorage40 | 117 | 492 mm | 298 mm | 348–663 mm |
+
+Each row averages the five errors in millimetres with equal weight per target view. For the global fit, each of the other four views donates 2,000 sampled valid reference pixels. For a same-group fit, the group of three contributes two donor views and the group of two contributes one. Each alternative partition has the same group sizes and donor counts. The scalar is `exp(median(log(reference depth / raw depth)))` on the donor samples. The target contributes zero fit pixels. Scoring uses every valid pixel from its original reference mask. There are 77,863 Courtyard evaluation pixels overall. This is a leave-one-view-out test of reference-fitted scale, and each model had all five RGB views available during adaptation. [Sampling and per-fold scales](held_view_scale_07.json)
+
+At seed 17, the Courtyard PackedStorage40 overlap-group fits use multipliers of 7.48–7.59 for the first three views and 13.16–13.23 for the last two. Full40 uses 8.56–8.61 and 12.04–12.22. At seed 117 the difference between groups is smaller for both methods, but same-group transfer still reduces the held-view error. PackedStorage40's residual MAE stays above Full40 at both seeds under the overlap-group policy. The improvement implicates different depth scales across the two groups alongside remaining depth differences. It does not establish which adaptation operations produced them. [Per-frame error, scale and donor distributions](held_view_scale_07.json)
+
+The same first-three versus last-two index split is a negative control on Electro. It follows neither of that scene's observed reference overlap components. Full40's error went from 135 to 159 mm and 143 to 164 mm at seeds 17 and 117. PackedStorage40 went from 116 to 136 mm and 139 to 160 mm. On Chess, all five views form one observed component. The arbitrary split gives 73 to 73 mm for frozen VGGT and 79 to 78 mm for the one available packed seed. Standard Full40 timed out on Chess at this milestone, so these rows do not compare the two forty-update methods there. [Controls and coverage](held_view_scale_07.json)
+
+The grouping is tested after seeing the importance of Courtyard in the parent study. The partition ranks are descriptive, and the reference-based scale requires labelled donor views. The experiment is evidence of scale transfer structure in these exposed inputs. It does not evaluate a deployable selector or independently verify calibration. Seed 1017 was unreleased in this snapshot. Run `python -B scripts/audit_tco_frontier_held_view_scale.py --pairs 7` to replay this exact snapshot, or supply a later committed milestone when seed 1017 scores become available. This replay runs below normal CPU priority with one numerical thread. [Replay](../../../scripts/audit_tco_frontier_held_view_scale.py)
