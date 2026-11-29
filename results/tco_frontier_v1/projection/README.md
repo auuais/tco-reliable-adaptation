@@ -29,11 +29,11 @@ Run these from the repository root. The engineering comparison uses shared deter
 
 ```powershell
 python -B scripts/check_tco_frontier_projection_cpu.py
-python -B scripts/tco_frontier_projection_stage.py status
-python -B scripts/tco_frontier_projection_stage.py run --batch engineering
-python -B scripts/tco_frontier_projection_stage.py qualify
-python -B scripts/tco_frontier_projection_stage.py run --batch pilot
-python -B scripts/tco_frontier_projection_stage.py score
+python -B scripts/run_tco_frontier_projection_pinned.py status
+python -B scripts/run_tco_frontier_projection_pinned.py run --batch engineering
+python -B scripts/run_tco_frontier_projection_pinned.py qualify
+python -B scripts/run_tco_frontier_projection_pinned.py run --batch pilot
+python -B scripts/score_tco_frontier_projection_local.py
 python -B scripts/report_tco_frontier_projection.py pilot
 ```
 
