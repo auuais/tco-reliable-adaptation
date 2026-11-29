@@ -71,8 +71,10 @@ def validate_case(job, directory, terminal):
     arm=job["arm"]
     stages=[208]+[192]*9 if arm=="Narrow" else [192 if "Cache" in arm else 384]*job["steps"]
     need(receipt["active_counts"]==stages,"Incorrect number of trainable adapter tensors")
-    if arm=="PackedDirect10":
+    if arm in ("PackedDirect10","PackedCamera10"):
         need(receipt["projection_policy"]["fp32_factors_reinitialized"]==384,"Packed full adapter fidelity failed")
+    if arm=="PackedCamera10":
+        need(receipt["factorial"]["camera_checkpoint"],"Registered camera checkpoint missing")
     if arm.startswith("Balanced"):
         from tco_frontier_source_schedule import balanced_sources
         need([v[0] for v in receipt["view_permutations"]]==balanced_sources(job["seed"]),"Balanced source schedule changed")

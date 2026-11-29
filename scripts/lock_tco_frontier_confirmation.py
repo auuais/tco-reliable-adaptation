@@ -24,12 +24,14 @@ BASE = "scripts/run_tco_fixed_camera.py"
 WORKERS = {"Full4":BASE,"Full5":BASE,"Full10":BASE,"ZERO":BASE,"Cache10":BASE,
            "Narrow":"scripts/run_tco_frontier_gpu_model.py",
            "PackedDirect10":"scripts/run_tco_frontier_projection_model.py",
+           "PackedCamera10":"scripts/run_tco_frontier_projection_factorial.py",
            "BalancedCache10":"scripts/run_tco_frontier_balanced_model.py",
            "BalancedFull10":"scripts/run_tco_frontier_balanced_model.py"}
 STEPS = {arm:(0 if arm=="ZERO" else 4 if arm=="Full4" else 5 if arm=="Full5" else 10) for arm in WORKERS}
 SCREENS = {
     "stage1":(screen.LEDGER,screen.PUBLIC/"stage1_gpu/gpu_rows.json",("Cache10","Narrow")),
     "projection":(ROOT/"manifests/tco_frontier_projection_v1.json",screen.PUBLIC/"projection/gpu_rows.json",("PackedDirect10",)),
+    "camera":(ROOT/"manifests/tco_frontier_projection_factorial_v1.json",screen.PUBLIC/"projection_factorial/gpu_rows.json",("PackedCamera10",)),
     "balanced":(ROOT/"manifests/tco_frontier_balanced_jobs_v1.json",screen.PUBLIC/"balanced/gpu_rows.json",("BalancedCache10",))}
 ARCHIVE = ROOT/"results/tco_fixed_camera_cache10_v1/gpu_rows.json"
 COHORTS = {d:screen.PUBLIC/f"fresh_{d}_packets.json" for d in ("arkit","hypersim")}
@@ -46,7 +48,7 @@ def relative(file):
 
 
 def index_rows(plan, evidence, index):
-    jobs = {j["id"]:j for j in plan["jobs"] if j["phase"]!="engineering"}
+    jobs = {j["id"]:j for j in plan["jobs"] if j["phase"]!="engineering" and j["batch"]!="timing"}
     rows = evidence["rows"]
     need({r["id"] for r in rows}==set(jobs),"Exposed source lost registered cases")
     for row in rows:
@@ -154,11 +156,15 @@ def exposed():
         registered.update({a:source for a in arms})
         provenance.update({relative(plan_file):sha(plan_file),relative(rows_file):sha(rows_file),**plan["pins"]})
     methods,frontier,selected=summarize_candidates(index,registered,room_seeds)
-    if "PackedDirect10" in registered:
+    if {"PackedDirect10","PackedCamera10"} & set(registered):
         for tag in ("cpu_qualification","gpu_qualification"):
             f=screen.PUBLIC/"projection"/(tag+".json")
             need(read(f)["passed"],"Packed gradient-identity qualification missing")
             provenance[relative(f)]=sha(f)
+    if "PackedCamera10" in registered:
+        f=screen.PUBLIC/"projection_factorial/gpu_qualification.json"
+        need(read(f)["passed"],"Checkpointed-camera signed-gradient qualification missing")
+        provenance[relative(f)]=sha(f)
     return dict(methods=methods,pareto=frontier,selected=selected,unreleased=available,
                 time_control=timing(index,selected,read(ARCHIVE)) if selected else None,sources=provenance)
 
