@@ -50,14 +50,19 @@ def distribution(values):
 
 
 def run(stage):
-    if stage=="fresh":
-        from lock_tco_frontier_confirmation import ROSTER, locked
-        from run_tco_frontier_confirmation import GLOBAL_SEAL
+    if stage in ("fresh","fresh-completion"):
+        if stage=="fresh-completion":
+            from tco_frontier_completion_fresh import ROSTER, SEAL as GLOBAL_SEAL, locked
+            folder="completion_fresh"
+        else:
+            from lock_tco_frontier_confirmation import ROSTER, locked
+            from run_tco_frontier_confirmation import GLOBAL_SEAL
+            folder="confirmation"
         locked()
-        if not GLOBAL_SEAL.is_file():
+        if not GLOBAL_SEAL.is_file() or read(GLOBAL_SEAL)["roster_sha256"]!=sha(ROSTER):
             raise ValueError("Wait for the global fresh prediction manifest")
-        paths=[("confirmation",ROSTER,None)]
-        output=PUBLIC/"confirmation/attempt_cost.json"
+        paths=[(folder,ROSTER,None)]
+        output=PUBLIC/folder/"attempt_cost.json"
     else:
         paths=[("stage1_gpu",LEDGER,"Full10"),("projection",PROJECTION,"PackedDirect10"),
                ("depth_storage",STORAGE,"PackedStorage10")]
@@ -99,5 +104,5 @@ def run(stage):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("stage",choices=("pilot","replication","fresh"))
+    p.add_argument("stage",choices=("pilot","replication","fresh","fresh-completion"))
     run(p.parse_args().stage)
