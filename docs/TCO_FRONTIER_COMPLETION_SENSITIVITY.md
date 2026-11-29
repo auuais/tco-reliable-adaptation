@@ -32,7 +32,7 @@ The report shows the fixed cutoff, original completed-block sensitivity, trigger
 
 ## Separate fresh confirmation
 
-If no fixed-cutoff candidate can qualify because an ordinary Full10 surface is missing, the separate protocol can use a fully observed conditional study to select a candidate. The two original 5% limits, full optimizer scope and both resource gains apply. The reserved six ARKitScenes visits and six Hypersim scene groups must still be scientifically untouched. One method may use those cohorts once. The new registry, outputs, case folders and verdict are isolated from the original fresh path. Obtain the project lead’s confirmation before nomination or launching a fresh model.
+If no fixed-cutoff candidate can qualify because an ordinary Full10 surface is missing, the separate protocol can use a fully observed conditional study to select a candidate. The two original 5% limits, full optimizer scope and both resource gains apply. The reserved six ARKitScenes visits and six Hypersim scene groups must still be scientifically untouched. One method may use those cohorts once. The new registry, outputs, case folders and verdict are isolated from the original fresh path. After the registered exposed comparisons finish, the lead records the eligibility decision, commits the nominee and roster, and launches the authorized local confirmation.
 
 ```powershell
 python -B scripts/tco_frontier_completion_fresh.py preview
