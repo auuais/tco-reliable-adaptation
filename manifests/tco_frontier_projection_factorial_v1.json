@@ -1,0 +1,1262 @@
+{
+  "arithmetic": "Full10, Direct10 and PackedCamera10 at identical deterministic two-update Office states must match all 384 gradients each update, all final factors and full prediction arrays. Check real reactivation of the camera closure twice. Registered Packed10/PackedDirect10 parity already passed.",
+  "contrasts": [
+    "Direct10 / Full10 isolates the direct parameter-flag restore with FP32 masters.",
+    "Packed10 / Full10 isolates BF16 base storage with ordinary restoration.",
+    "PackedDirect10 / Direct10 isolates storage after removing the unnecessary Python traversal.",
+    "PackedCamera10 / PackedDirect10 isolates camera checkpointing at full scope."
+  ],
+  "evaluation": {
+    "max_attempts": 2,
+    "retry_statuses": [
+      "timeout",
+      "interrupted",
+      "provisioning"
+    ],
+    "watchdog_seconds": 1200
+  },
+  "jobs": [
+    {
+      "arm": "Full10",
+      "batch": "engineering",
+      "cohort": "exposed",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "eng_office17_Full10",
+      "input_file_sha256": "eb4a6304c58008c93ce47c1a0324c239b4f35315d182bf6e4a88388a4cd5fded",
+      "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+      "phase": "engineering",
+      "profile": "fixed",
+      "qualification_saved_on_cpu": true,
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "d2b74ead2939a1200682b7ccfb6e4c2ed62da52b4dea517b20f4bb5a0a9a5e81",
+      "reference_sha256": "06d96b488457568546ec992d39ce6da98836d2f30988b8f89120666378033d7c",
+      "room": "office/seq-02",
+      "seed": 17,
+      "slug": "office__seq-02",
+      "steps": 2
+    },
+    {
+      "arm": "Direct10",
+      "batch": "engineering",
+      "cohort": "exposed",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "eng_office17_Direct10",
+      "input_file_sha256": "eb4a6304c58008c93ce47c1a0324c239b4f35315d182bf6e4a88388a4cd5fded",
+      "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+      "phase": "engineering",
+      "profile": "fixed",
+      "qualification_saved_on_cpu": true,
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "d2b74ead2939a1200682b7ccfb6e4c2ed62da52b4dea517b20f4bb5a0a9a5e81",
+      "reference_sha256": "06d96b488457568546ec992d39ce6da98836d2f30988b8f89120666378033d7c",
+      "room": "office/seq-02",
+      "seed": 17,
+      "slug": "office__seq-02",
+      "steps": 2
+    },
+    {
+      "arm": "PackedCamera10",
+      "batch": "engineering",
+      "cohort": "exposed",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "eng_office17_PackedCamera10",
+      "input_file_sha256": "eb4a6304c58008c93ce47c1a0324c239b4f35315d182bf6e4a88388a4cd5fded",
+      "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+      "phase": "engineering",
+      "profile": "fixed",
+      "qualification_saved_on_cpu": true,
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "d2b74ead2939a1200682b7ccfb6e4c2ed62da52b4dea517b20f4bb5a0a9a5e81",
+      "reference_sha256": "06d96b488457568546ec992d39ce6da98836d2f30988b8f89120666378033d7c",
+      "room": "office/seq-02",
+      "seed": 17,
+      "slug": "office__seq-02",
+      "steps": 2
+    },
+    {
+      "arm": "Direct10",
+      "batch": "timing",
+      "cohort": "exposed",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "time_courtyard_61_Direct10",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 61,
+      "slug": "courtyard",
+      "steps": 10
+    },
+    {
+      "arm": "PackedCamera10",
+      "batch": "timing",
+      "cohort": "exposed",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "time_courtyard_61_PackedCamera10",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 61,
+      "slug": "courtyard",
+      "steps": 10
+    },
+    {
+      "arm": "Full10",
+      "batch": "timing",
+      "cohort": "exposed",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "time_courtyard_61_Full10",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 61,
+      "slug": "courtyard",
+      "steps": 10
+    },
+    {
+      "arm": "Packed10",
+      "batch": "timing",
+      "cohort": "exposed",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "time_courtyard_61_Packed10",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 61,
+      "slug": "courtyard",
+      "steps": 10
+    },
+    {
+      "arm": "PackedDirect10",
+      "batch": "timing",
+      "cohort": "exposed",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "time_courtyard_61_PackedDirect10",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 61,
+      "slug": "courtyard",
+      "steps": 10
+    },
+    {
+      "arm": "PackedCamera10",
+      "batch": "timing",
+      "cohort": "exposed",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "time_courtyard_62_PackedCamera10",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 62,
+      "slug": "courtyard",
+      "steps": 10
+    },
+    {
+      "arm": "Full10",
+      "batch": "timing",
+      "cohort": "exposed",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "time_courtyard_62_Full10",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 62,
+      "slug": "courtyard",
+      "steps": 10
+    },
+    {
+      "arm": "Packed10",
+      "batch": "timing",
+      "cohort": "exposed",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "time_courtyard_62_Packed10",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 62,
+      "slug": "courtyard",
+      "steps": 10
+    },
+    {
+      "arm": "PackedDirect10",
+      "batch": "timing",
+      "cohort": "exposed",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "time_courtyard_62_PackedDirect10",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 62,
+      "slug": "courtyard",
+      "steps": 10
+    },
+    {
+      "arm": "Direct10",
+      "batch": "timing",
+      "cohort": "exposed",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "time_courtyard_62_Direct10",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 62,
+      "slug": "courtyard",
+      "steps": 10
+    },
+    {
+      "arm": "Full10",
+      "batch": "timing",
+      "cohort": "exposed",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "time_courtyard_63_Full10",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 63,
+      "slug": "courtyard",
+      "steps": 10
+    },
+    {
+      "arm": "Packed10",
+      "batch": "timing",
+      "cohort": "exposed",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "time_courtyard_63_Packed10",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 63,
+      "slug": "courtyard",
+      "steps": 10
+    },
+    {
+      "arm": "PackedDirect10",
+      "batch": "timing",
+      "cohort": "exposed",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "time_courtyard_63_PackedDirect10",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 63,
+      "slug": "courtyard",
+      "steps": 10
+    },
+    {
+      "arm": "Direct10",
+      "batch": "timing",
+      "cohort": "exposed",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "time_courtyard_63_Direct10",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 63,
+      "slug": "courtyard",
+      "steps": 10
+    },
+    {
+      "arm": "PackedCamera10",
+      "batch": "timing",
+      "cohort": "exposed",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "time_courtyard_63_PackedCamera10",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 63,
+      "slug": "courtyard",
+      "steps": 10
+    },
+    {
+      "arm": "Packed10",
+      "batch": "timing",
+      "cohort": "exposed",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "time_courtyard_64_Packed10",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 64,
+      "slug": "courtyard",
+      "steps": 10
+    },
+    {
+      "arm": "PackedDirect10",
+      "batch": "timing",
+      "cohort": "exposed",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "time_courtyard_64_PackedDirect10",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 64,
+      "slug": "courtyard",
+      "steps": 10
+    },
+    {
+      "arm": "Direct10",
+      "batch": "timing",
+      "cohort": "exposed",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "time_courtyard_64_Direct10",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 64,
+      "slug": "courtyard",
+      "steps": 10
+    },
+    {
+      "arm": "PackedCamera10",
+      "batch": "timing",
+      "cohort": "exposed",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "time_courtyard_64_PackedCamera10",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 64,
+      "slug": "courtyard",
+      "steps": 10
+    },
+    {
+      "arm": "Full10",
+      "batch": "timing",
+      "cohort": "exposed",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "time_courtyard_64_Full10",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 64,
+      "slug": "courtyard",
+      "steps": 10
+    },
+    {
+      "arm": "PackedDirect10",
+      "batch": "timing",
+      "cohort": "exposed",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "time_courtyard_65_PackedDirect10",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 65,
+      "slug": "courtyard",
+      "steps": 10
+    },
+    {
+      "arm": "Direct10",
+      "batch": "timing",
+      "cohort": "exposed",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "time_courtyard_65_Direct10",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 65,
+      "slug": "courtyard",
+      "steps": 10
+    },
+    {
+      "arm": "PackedCamera10",
+      "batch": "timing",
+      "cohort": "exposed",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "time_courtyard_65_PackedCamera10",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 65,
+      "slug": "courtyard",
+      "steps": 10
+    },
+    {
+      "arm": "Full10",
+      "batch": "timing",
+      "cohort": "exposed",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "time_courtyard_65_Full10",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 65,
+      "slug": "courtyard",
+      "steps": 10
+    },
+    {
+      "arm": "Packed10",
+      "batch": "timing",
+      "cohort": "exposed",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "time_courtyard_65_Packed10",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 65,
+      "slug": "courtyard",
+      "steps": 10
+    },
+    {
+      "arm": "PackedCamera10",
+      "batch": "pilot",
+      "cohort": "exposed",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "camera_g_office__seq-02_17_Full10",
+      "input_file_sha256": "eb4a6304c58008c93ce47c1a0324c239b4f35315d182bf6e4a88388a4cd5fded",
+      "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "d2b74ead2939a1200682b7ccfb6e4c2ed62da52b4dea517b20f4bb5a0a9a5e81",
+      "reference_sha256": "06d96b488457568546ec992d39ce6da98836d2f30988b8f89120666378033d7c",
+      "room": "office/seq-02",
+      "seed": 17,
+      "slug": "office__seq-02",
+      "steps": 10
+    },
+    {
+      "arm": "PackedCamera10",
+      "batch": "pilot",
+      "cohort": "exposed",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "camera_g_chess__seq-03_17_Full10",
+      "input_file_sha256": "b9fbb64088abc80a05559f31d7b48d06fd279e47be4986ddc348198ca80e234a",
+      "input_sha256": "b3e20cd11ae3ce16f119f2b8ef81dd54ce23bea6e80e584cd833811a72b9bcf2",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "85c40690206762f60a3c25e7f87e366ddacdb2215c94f3ad5381d36c4671dd0e",
+      "reference_sha256": "8efdc6bd1ce9dc112fdece2512e8d5dfffeb42c14522866ee0017219b7747629",
+      "room": "chess/seq-03",
+      "seed": 17,
+      "slug": "chess__seq-03",
+      "steps": 10
+    },
+    {
+      "arm": "PackedCamera10",
+      "batch": "pilot",
+      "cohort": "exposed",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "camera_g_fire__seq-03_17_Full10",
+      "input_file_sha256": "0d2422e8cc677f0d5e1ab12d73a4a4a261d29a36341f92afd4fea7567efddd8d",
+      "input_sha256": "60846479353bbf98f84bce5974e21f2f2cfdfb1ad05cb8478ed1f4141c3da88f",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "d97c78ef012b92bb7aa415b0e6398b6e45512524b2b234ca3454b76b85f276b4",
+      "reference_sha256": "c9b28f19dd0fa1c725c7d7c4b8cc9e76dbe330912c8359808d74e6d04f3858ec",
+      "room": "fire/seq-03",
+      "seed": 17,
+      "slug": "fire__seq-03",
+      "steps": 10
+    },
+    {
+      "arm": "PackedCamera10",
+      "batch": "pilot",
+      "cohort": "exposed",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "camera_g_courtyard_17_Full10",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 17,
+      "slug": "courtyard",
+      "steps": 10
+    },
+    {
+      "arm": "PackedCamera10",
+      "batch": "pilot",
+      "cohort": "exposed",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "camera_g_electro_17_Full10",
+      "input_file_sha256": "a4aab587f449c0b11226a40f01865f94bf72814c5bdcfe688c28205c3359a79f",
+      "input_sha256": "c82ac821e30538e7fc76b96c0ad50eff18af1e0526ebd28cd08a4b7f7e1df33a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "6932544517b349d8d66adcf46587805df15f0736a9890e09f4a0c18b5996da2f",
+      "reference_sha256": "acb473a6f48ff2aa9fdfed8444273a989bf929cd3f141a8144c57f50831db3cc",
+      "room": "electro",
+      "seed": 17,
+      "slug": "electro",
+      "steps": 10
+    },
+    {
+      "arm": "PackedCamera10",
+      "batch": "replicate",
+      "cohort": "exposed",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "camera_g_office__seq-02_117_Full10",
+      "input_file_sha256": "eb4a6304c58008c93ce47c1a0324c239b4f35315d182bf6e4a88388a4cd5fded",
+      "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "d2b74ead2939a1200682b7ccfb6e4c2ed62da52b4dea517b20f4bb5a0a9a5e81",
+      "reference_sha256": "06d96b488457568546ec992d39ce6da98836d2f30988b8f89120666378033d7c",
+      "room": "office/seq-02",
+      "seed": 117,
+      "slug": "office__seq-02",
+      "steps": 10
+    },
+    {
+      "arm": "PackedCamera10",
+      "batch": "replicate",
+      "cohort": "exposed",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "camera_g_chess__seq-03_117_Full10",
+      "input_file_sha256": "b9fbb64088abc80a05559f31d7b48d06fd279e47be4986ddc348198ca80e234a",
+      "input_sha256": "b3e20cd11ae3ce16f119f2b8ef81dd54ce23bea6e80e584cd833811a72b9bcf2",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "85c40690206762f60a3c25e7f87e366ddacdb2215c94f3ad5381d36c4671dd0e",
+      "reference_sha256": "8efdc6bd1ce9dc112fdece2512e8d5dfffeb42c14522866ee0017219b7747629",
+      "room": "chess/seq-03",
+      "seed": 117,
+      "slug": "chess__seq-03",
+      "steps": 10
+    },
+    {
+      "arm": "PackedCamera10",
+      "batch": "replicate",
+      "cohort": "exposed",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "camera_g_fire__seq-03_117_Full10",
+      "input_file_sha256": "0d2422e8cc677f0d5e1ab12d73a4a4a261d29a36341f92afd4fea7567efddd8d",
+      "input_sha256": "60846479353bbf98f84bce5974e21f2f2cfdfb1ad05cb8478ed1f4141c3da88f",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "d97c78ef012b92bb7aa415b0e6398b6e45512524b2b234ca3454b76b85f276b4",
+      "reference_sha256": "c9b28f19dd0fa1c725c7d7c4b8cc9e76dbe330912c8359808d74e6d04f3858ec",
+      "room": "fire/seq-03",
+      "seed": 117,
+      "slug": "fire__seq-03",
+      "steps": 10
+    },
+    {
+      "arm": "PackedCamera10",
+      "batch": "replicate",
+      "cohort": "exposed",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "camera_g_courtyard_117_Full10",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 117,
+      "slug": "courtyard",
+      "steps": 10
+    },
+    {
+      "arm": "PackedCamera10",
+      "batch": "replicate",
+      "cohort": "exposed",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "camera_g_electro_117_Full10",
+      "input_file_sha256": "a4aab587f449c0b11226a40f01865f94bf72814c5bdcfe688c28205c3359a79f",
+      "input_sha256": "c82ac821e30538e7fc76b96c0ad50eff18af1e0526ebd28cd08a4b7f7e1df33a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "6932544517b349d8d66adcf46587805df15f0736a9890e09f4a0c18b5996da2f",
+      "reference_sha256": "acb473a6f48ff2aa9fdfed8444273a989bf929cd3f141a8144c57f50831db3cc",
+      "room": "electro",
+      "seed": 117,
+      "slug": "electro",
+      "steps": 10
+    },
+    {
+      "arm": "PackedCamera10",
+      "batch": "replicate",
+      "cohort": "exposed",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "camera_g_office__seq-02_1017_Full10",
+      "input_file_sha256": "eb4a6304c58008c93ce47c1a0324c239b4f35315d182bf6e4a88388a4cd5fded",
+      "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "d2b74ead2939a1200682b7ccfb6e4c2ed62da52b4dea517b20f4bb5a0a9a5e81",
+      "reference_sha256": "06d96b488457568546ec992d39ce6da98836d2f30988b8f89120666378033d7c",
+      "room": "office/seq-02",
+      "seed": 1017,
+      "slug": "office__seq-02",
+      "steps": 10
+    },
+    {
+      "arm": "PackedCamera10",
+      "batch": "replicate",
+      "cohort": "exposed",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "camera_g_chess__seq-03_1017_Full10",
+      "input_file_sha256": "b9fbb64088abc80a05559f31d7b48d06fd279e47be4986ddc348198ca80e234a",
+      "input_sha256": "b3e20cd11ae3ce16f119f2b8ef81dd54ce23bea6e80e584cd833811a72b9bcf2",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "85c40690206762f60a3c25e7f87e366ddacdb2215c94f3ad5381d36c4671dd0e",
+      "reference_sha256": "8efdc6bd1ce9dc112fdece2512e8d5dfffeb42c14522866ee0017219b7747629",
+      "room": "chess/seq-03",
+      "seed": 1017,
+      "slug": "chess__seq-03",
+      "steps": 10
+    },
+    {
+      "arm": "PackedCamera10",
+      "batch": "replicate",
+      "cohort": "exposed",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "camera_g_fire__seq-03_1017_Full10",
+      "input_file_sha256": "0d2422e8cc677f0d5e1ab12d73a4a4a261d29a36341f92afd4fea7567efddd8d",
+      "input_sha256": "60846479353bbf98f84bce5974e21f2f2cfdfb1ad05cb8478ed1f4141c3da88f",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "d97c78ef012b92bb7aa415b0e6398b6e45512524b2b234ca3454b76b85f276b4",
+      "reference_sha256": "c9b28f19dd0fa1c725c7d7c4b8cc9e76dbe330912c8359808d74e6d04f3858ec",
+      "room": "fire/seq-03",
+      "seed": 1017,
+      "slug": "fire__seq-03",
+      "steps": 10
+    },
+    {
+      "arm": "PackedCamera10",
+      "batch": "replicate",
+      "cohort": "exposed",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "camera_g_courtyard_1017_Full10",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 1017,
+      "slug": "courtyard",
+      "steps": 10
+    },
+    {
+      "arm": "PackedCamera10",
+      "batch": "replicate",
+      "cohort": "exposed",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "camera_g_electro_1017_Full10",
+      "input_file_sha256": "a4aab587f449c0b11226a40f01865f94bf72814c5bdcfe688c28205c3359a79f",
+      "input_sha256": "c82ac821e30538e7fc76b96c0ad50eff18af1e0526ebd28cd08a4b7f7e1df33a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "6932544517b349d8d66adcf46587805df15f0736a9890e09f4a0c18b5996da2f",
+      "reference_sha256": "acb473a6f48ff2aa9fdfed8444273a989bf929cd3f141a8144c57f50831db3cc",
+      "room": "electro",
+      "seed": 1017,
+      "slug": "electro",
+      "steps": 10
+    }
+  ],
+  "pins": {
+    "scripts/run_tco_fixed_camera.py": "c9de11aa68b5f3a038f12098964074eaeb950202fca5250617b22e0ebff4f6d6",
+    "scripts/run_tco_frontier_projection_factorial.py": "14dfb70081fad2a2bfceba984e7b84366e5b94c6a8a93bb04de0ace272191c83",
+    "scripts/run_tco_frontier_projection_model.py": "5d40b9e84876e7de019b33b4976cd17b1d4790ec2a3275694802cba8245f529d",
+    "scripts/run_tco_two_track_a.py": "691a711b5649966340287f84d3b079fb506e5583d6d3aa811c14d106b1c181ea",
+    "scripts/tco_courtyard_camera.py": "535a57af67bc5ff686b331c5e835fd25a346248ad00412f30c9ceb4642dcbd50",
+    "scripts/tco_frontier_projection.py": "b1174063668add8ff4f445abab21d90717f3fc1bb3e4f736594d5c2b771c6874",
+    "scripts/tco_frontier_projection_factorial_stage.py": "713c9ed9709bcd8ba0dae58498dd9b28f6095187f0855f357896007ae7a22f0f",
+    "scripts/tco_two_track_hybrid.py": "ea0caad7592469d437f21b09f5d5937baa129862a4d025cbda2fe58075139edb"
+  },
+  "registration_sha256": "4265820105213da91f1e4340da691097130b6fd056616f560afd120fb89a5aff",
+  "rental_compute_usd": 0,
+  "runtime": {
+    "cap_mib": 8960,
+    "checkpoint_sha256": "f164acf60724910d8fe1578bb499d800850c7bb0948db7555c413f9fbe60467e",
+    "docker_image": "sha256:541dd1e09a32b8da7851929e73810882415aa30967b0ae2acd5473c9cf5ec3f1",
+    "gpu": "NVIDIA GeForce RTX 3080",
+    "nominal_memory_mib": 10240,
+    "upstream_commit": "65387333877723cf99086f7f29089379dd50c59a",
+    "upstream_modified_files": {
+      "utils/interfaces.py": "1189694107cc247b8bf13580df294a44019d3042571c3c24dc4e1b19f71248e6"
+    },
+    "worker_runtime": {
+      "allocator": "garbage_collection_threshold:0.75,expandable_segments:True",
+      "cuda": "12.8",
+      "fraction": 0.8750427266956394,
+      "gpu": "NVIDIA GeForce RTX 3080",
+      "gsplat_sha256": "339c0272e544d6a166814cf49e2d21f500eaf9018e69585f1fcaadb5ed3c940e",
+      "torch": "2.7.1+cu128"
+    }
+  },
+  "screen": "After qualification, compare real geometry at five shared exposed rooms, one baseline seed then remaining two. Use identical supplied cameras in primary output and report native endpoints. Aim to improve both errors or remain within +5% of full10 each while reducing scene time and allocated peak. For claiming that packing speeds the optimized full method, require a measured gain relative to Direct10. Intermediate outcomes do not open fresh rooms.",
+  "sequencing": "The first timing block can measure the engineering risk independently of surface-scoring throughput. Lock the remaining four timing seeds in advance. Complete them if one candidate reduces both time and allocated peak against Full10 in the first block. The camera branch first screens all five pilot rooms if the first timing block shows a lower peak than PackedDirect10 and a lower time than Full10. Publish early stops and measured tradeoffs.",
+  "study": "tco_frontier_projection_factorial_v1",
+  "timing": "Five-view ETH3D Courtyard showed zero native allocator retries in prior checks. Run five treatments with five paired seeds in a rotated randomized order. Start with the complete first block. Require no other active Docker workload during each fresh process. Record driver, visible memory, allocation retries, placement/conversion, scene time, GPU peaks, host timing and missing endpoints. Report complete-pair and zero-retry-pair estimates separately. This is an exposed engineering time/peak study."
+}
