@@ -18,4 +18,6 @@ python -B -S scripts/report_tco_fixed_camera_cache.py gpu
 python -B scripts/archive_tco_fixed_camera.py
 ```
 
+The real three-way qualification recorded renderer-gradient drift and failed its initial strict equivalence check. The unchanged results are in [the initial audit](gpu_qualification_real_initial.json). The [supplemental registration](../../manifests/tco_fixed_camera_cache10_v1_vjp.json) repeated the uncached run, then supplied the exact signed depth, confidence and scale gradients from that run to all three implementations. It passed with identical LoRA gradients and fixed-rig point maps. To reproduce the supplemental check after the initial audit, use `python -B scripts/run_tco_fixed_camera_local.py vjp` and `python -B scripts/qualify_tco_fixed_camera_vjp.py verify`. The timed methods train through the actual renderer.
+
 Add `--status` to the local launcher to check a batch. The model receives only one read-only RGB/camera packet. The CPU scorer separately verifies hashed outputs before loading the evaluation reference. The launcher keeps immutable attempts and supports a case-boundary pause with `reports/tco_fixed_camera_cache10_v1/PAUSE`. Archive and full-resolution prediction files are retained on the workstation and mirrored to its second disk. RunPod spend is USD 0.

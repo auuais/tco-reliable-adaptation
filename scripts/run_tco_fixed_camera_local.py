@@ -186,6 +186,10 @@ def main():
     if options.status:
         counts = Counter()
         for job in jobs:
+            existing = attempts(job)
+            if existing and not (existing[-1] / "terminal.json").is_file():
+                counts["unsealed_attempt"] += 1
+                continue
             rows = terminal_rows(job)
             counts[rows[-1][1]["status"] if rows else "pending"] += 1
         print(dict(counts))
