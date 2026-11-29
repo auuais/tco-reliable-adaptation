@@ -1,4 +1,5 @@
 """Trace the Courtyard depth multiplier to camera baselines using only saved poses."""
+import argparse
 from itertools import combinations
 from statistics import median
 
@@ -49,7 +50,7 @@ def summarize(result, final, supplied, initial):
                 predicted_baseline_change_pct=(100 * (final / initial - 1)).tolist())
 
 
-def run():
+def run(all_controls=False):
     packet = PACKETS / "model/courtyard.npz"
     frames = [0, 5, 10, 15, 20]
     with np.load(packet, allow_pickle=False) as data:
@@ -84,6 +85,15 @@ def run():
     seal(PUBLIC / "courtyard_baseline_controls.json", dict(arm="Full10", rows=controls,
          candidate_trace_sha256=sha(PUBLIC / "courtyard_baselines.json"),
          coverage="First two completed ordinary seeds at audit time. The complete registered geometry comparison runs separately."))
+    if all_controls:
+        result, final = load_model(ROOT / "reports/tco_frontier_v1/stage1_gpu/cases/g_courtyard_1017_Full10/attempt01/model",
+                                   packet, frames)
+        if result["seed"] != 1017 or result["arm"] != "Full10":
+            raise ValueError("A different third ordinary run was selected")
+        controls.append(summarize(result, final, supplied, initial))
+        seal(PUBLIC / "courtyard_baseline_controls_all.json", dict(arm="Full10", rows=controls,
+             original_two_seed_trace_sha256=sha(PUBLIC / "courtyard_baseline_controls.json"),
+             matched_surfaces_sha256=sha(PUBLIC / "scale_choice/courtyard_standard_surfaces.json")))
     for name, rows in (("PackedStorage10", observations), ("Full10", controls)):
         for row in rows:
             print(name, row["seed"], round(row["final_to_initial_multiplier"], 5),
@@ -91,4 +101,6 @@ def run():
 
 
 if __name__ == "__main__":
-    run()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--all-controls", action="store_true")
+    run(parser.parse_args().all_controls)
