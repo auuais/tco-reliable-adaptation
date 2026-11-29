@@ -18,3 +18,17 @@ Both geometry errors are distances to or from the registered ground-truth surfac
 **Why only the combined arm advances.** Plain source storage saved 7.32% of the whole-model peak on average, but increased both supplied-camera errors, by 20.00% and 18.26%. Relative to ordinary native-camera outputs, its four per-room changes were within ±1.34%. Camera choice changes how a depth prediction places points into the common scene. The pilot cannot assign the difference to a particular numerical operation. Native-batch replay qualified the local signed gradients, and the end-to-end test measured the full adaptation trajectory and geometry readout. The two results address different questions.
 
 The advances and closures follow the original gate using equally weighted room error ratios. The two additional registered seeds would measure repeatability on the same five rooms. Independent generalization requires the separately sealed ARKitScenes and Hypersim cohorts. RunPod spending was $0. [Signed pilot decision](pilot_decision.json) · [Per-case resources and source masks](pilot_resource_receipts.json) · [Release-time score rows](https://github.com/auuais/tco-reliable-adaptation/blob/02fe3bd/results/tco_frontier_v1/depth_storage/gpu_rows.json) · [Gradient qualification](qualification.md)
+
+## Five-room extension at the first seed
+
+| Room | Accuracy error change | Completeness error change | Peak saved | Compound time | Ordinary/compound speed |
+|---|---:|---:|---:|---:|---:|
+| Chess | +2.45% | +8.30% | 1,760 MiB | 23.45 s | 5.81× |
+| Courtyard | −8.19% | −15.63% | 1,695 MiB | 21.62 s | 1.43× |
+| Electro | +13.83% | +9.00% | 1,695 MiB | 20.59 s | 1.37× |
+| Fire | +2.31% | +2.40% | 1,760 MiB | 22.35 s | 1.47× |
+| Office | −2.35% | +1.47% | 1,760 MiB | 23.30 s | 8.07× |
+
+The compound’s mean error changes across five rooms were **+1.61% for accuracy and +1.11% for completeness**, and its mean peak reduction was **22.02%**. Three rooms passed both error limits individually. Chess missed on completeness, and Electro missed on both. All fifty source forecasts in the compounded runs matched the gradient support, across both image sizes. Relative to ordinary native TCO, the compound with supplied cameras lowered the five-room errors by 13.14% and 19.31% at this seed. Relative to packed projections alone with the same supplied readout, it changed errors by +1.67% and −0.15%.
+
+Both methods had zero allocator retries on Courtyard and Electro. Each of the other ordinary controls experienced allocation pressure. The ordinary Chess control also timed out once before its successful retry; the times in the table compare successful scene measurements. Each combined run had zero retries. The next registered step evaluates seeds 117 and 1017 on the same five inputs using the existing ordinary and packed controls. [Signed five-room decision](extension_decision.json) · [Extension resource receipts](extension_resource_receipts.json) · [Release-time score rows](https://github.com/auuais/tco-reliable-adaptation/blob/6e01ddf/results/tco_frontier_v1/depth_storage/gpu_rows.json)
