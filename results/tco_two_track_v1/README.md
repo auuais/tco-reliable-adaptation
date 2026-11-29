@@ -12,6 +12,12 @@ The fastest development candidate, **Narrow**, allows only stage pair 11 and the
 
 Against the existing Cache10 baseline, Narrow took about 2% less time, used 2.40% more peak memory and changed the two errors by −0.52% and +0.14%. Its engineering check reproduced all 737 signed comparisons exactly. The registered next comparison uses Office and Courtyard, three seeds each, with ordinary Full10 and Cache10 as controls. [Engineering check](a_narrow_engineering.json) · [Stress roster](../../manifests/tco_two_track_v1_stress_hybrid.json)
 
+### Office and Courtyard stress result
+
+All 18 stress predictions were scored. Narrow held the Courtyard errors within the two point margins. On Office, its accuracy error increased from **28.120 to 34.201 mm** (+21.63%) and its completeness error increased from **34.219 to 41.033 mm** (+19.91%). Across the two scenes, its error ratios rose **11.01%** and **9.74%**, with a **1.37× speedup** and **21.80% less peak allocation**. Against Cache10, Narrow ran at nearly the same speed, reduced mean accuracy error by 3.45%, and increased completeness error by 0.65%. The Office result prevented Narrow from qualifying. The registered six-visit Training pilot tests whether a learned suffix initialization can recover the lost geometry with the cheaper graph. A separately launched evaluator independently checked one stress reconstruction for each arm on each dataset. [Stress results](a_hybrid_selection_stress.md) · [Independent evaluation](a_stress_hybrid_rescore_coverage.json) · [Training gate](a_distillation_trigger.json)
+
+On the three development windows, Narrow had 6.94% lower accuracy error and 12.24% lower completeness error than archived image-only VGGT, and 3.50% and 5.16% lower errors than archived TCO 40. These are descriptive quality comparisons for the same windows. In the current TCO 40 rerun, three of nine controls timed out twice, leaving the current full-length speed and quality comparison incomplete. [Archived geometry comparisons](a_comparator_development_alternative_with_prior.json)
+
 Refresh1 lets all transformer stages adapt on the first update, then freezes the first twelve stage pairs and reuses their outputs for the remaining nine. The uncached twin follows the same parameter and optimizer schedule and recomputes those outputs. Full10 updates all stages ten times. Cache10 updates only the last twelve stage pairs ten times. Full40 supplies the full-length quality and resource reference.
 
 Over all **nine room/seed pairs**, Refresh1 used 53.94% less scene time than Full10. Its mean within-room accuracy error ratio improved by 0.82%, and its completeness error ratio improved by 2.72%. It passed all three development point thresholds. The upper bounds for the error ratios were 1.0442 and 1.0542, so these three rooms cannot establish the requested 1% and 3% tolerances on new scenes. Relative to Cache10, the early update improved the measured errors by 0.24% and 0.77% while adding 9.55% time and 29.54% peak live allocation. The matched uncached twin isolated a 26.17% time reduction from feature reuse. All 36 ten-update runs and six of nine Full40 runs completed. The registered alternative restricts the early update to one additional stage pair to test whether the peak cost can be recovered. [Full development results](a_development_summary.md)
@@ -37,14 +43,13 @@ A previous local study also saw native Chess seed 42 take 1,032.22 s and 88.72 s
 
 ## Local reproduction
 
-### Resume after the weekly reserve
+### Stress checkpoint and replay
 
-All 18 registered Office and Courtyard stress runs finished on their first attempt. Each saved prediction has ten actual optimizer updates and a verified second-disk copy. The local GPU and scoring queues exited at the user's 5% weekly reserve. The Office and Courtyard ground-truth scores and their selection decision remain pending. The fusion branch closed on its development result. Total RunPod spend is USD 0. [Stress inference checkpoint](a_stress_inference_checkpoint.json) · [Alternative backup](archive_alternative.json)
+All 18 registered Office and Courtyard stress runs finished on their first attempt. Each saved prediction has ten actual optimizer updates and a verified second-disk copy. The initial run paused at a 5% weekly reserve. The resumed session scored the saved predictions and opened the Training branch. The fusion branch closed on its development result. Total RunPod spend is USD 0. [Stress inference checkpoint](a_stress_inference_checkpoint.json) · [Stress backup](archive_stress_hybrid.json)
 
-On explicit resumption, check the weekly allowance and use the following PowerShell commands from the repository root. The first command removes the empty private queue-pause marker. The saved stress predictions supply the CPU scorer. Run each subsequent command only after the preceding one succeeds.
+Use the following PowerShell commands from the repository root to replay stress scoring. The saved stress predictions supply the CPU scorer. Run each subsequent command after the preceding one succeeds.
 
 ```powershell
-if (Test-Path -LiteralPath 'reports/tco_two_track_v1/operator_pause') { Remove-Item -LiteralPath 'reports/tco_two_track_v1/operator_pause' }
 python -B scripts/score_tco_two_track_a.py stress_hybrid
 python -B -S scripts/plan_tco_two_track_a_followup.py distillation-gate
 python -B -S scripts/report_tco_two_track_hybrid_selection.py stress --out results/tco_two_track_v1/a_hybrid_selection_stress.md
