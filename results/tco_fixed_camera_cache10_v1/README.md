@@ -5,6 +5,8 @@ Read the [execution handoff](../../docs/TCO_FIXED_CAMERA_CACHE10_SOL_HANDOFF.md)
 Use the [archive runner](../../scripts/run_tco_fixed_camera_archive.py) first. Use the following commands from the repository root after archive verification.
 
 ```powershell
+python -B -u scripts/run_tco_fixed_camera_archive.py run
+python -B -S scripts/report_tco_fixed_camera_cache.py archive
 python -B scripts/qualify_tco_fixed_camera.py fixture
 python -B scripts/run_tco_fixed_camera_local.py engineering
 python -B scripts/qualify_tco_fixed_camera.py verify
@@ -12,6 +14,7 @@ python -B scripts/run_tco_fixed_camera_local.py pilot
 python -B scripts/run_tco_fixed_camera_local.py matrix
 python -B scripts/run_tco_fixed_camera_local.py mechanism
 python -B scripts/score_tco_fixed_camera.py
+python -B -S scripts/report_tco_fixed_camera_cache.py gpu
 python -B scripts/archive_tco_fixed_camera.py
 ```
 

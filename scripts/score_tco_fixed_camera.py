@@ -171,16 +171,17 @@ def launch(tasks, independent):
             subprocess.run(DOCKER + ["rm", "-f", name], timeout=30, capture_output=True)
 
 
-def release(include_engineering=False):
-    jobs = read(MANIFEST)["jobs"]
-    fresh = MANIFEST.with_name(MANIFEST.stem + "_fresh.json")
-    if fresh.is_file():
-        jobs = jobs + read(fresh)["jobs"]
+def release(fresh=False):
+    if fresh:
+        roster = read(MANIFEST.with_name(MANIFEST.stem + "_fresh.json"))
+        if roster["registration_sha256"] != sha(MANIFEST):
+            raise ValueError("Fresh cohort registration differs")
+        jobs = roster["jobs"]
+    else:
+        jobs = [job for job in read(MANIFEST)["jobs"] if job["phase"] != "engineering"]
     rows, tasks = [], []
     by_arm = {}
     for job in jobs:
-        if not include_engineering and job["phase"] == "engineering":
-            continue
         attempts = terminal_rows(job)
         latest = attempts[-1][1] if attempts else {}
         path = attempts[-1][0] if attempts else None
@@ -226,7 +227,7 @@ def release(include_engineering=False):
 
     # Intermediate releases are snapshots of the immutable job and score records.
     record = dict(study=STUDY, registration_sha256=sha(MANIFEST), rows=rows, rental_compute_usd=0)
-    target = PUBLIC / "gpu_rows.json"
+    target = PUBLIC / ("fresh_rows.json" if fresh else "gpu_rows.json")
     target.parent.mkdir(parents=True, exist_ok=True)
     staging = target.with_suffix(".tmp")
     staging.write_text(json.dumps(record, sort_keys=True, indent=2, allow_nan=False) + "\n", encoding="utf-8")
@@ -238,8 +239,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--inside", action="store_true")
     parser.add_argument("--independent", action="store_true")
+    parser.add_argument("--fresh", action="store_true")
     arguments = parser.parse_args()
     if arguments.inside:
         inside(arguments.independent)
     else:
-        release()
+        release(arguments.fresh)

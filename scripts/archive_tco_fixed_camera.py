@@ -38,12 +38,14 @@ def archive():
         files[relative.as_posix()] = dict(bytes=source.stat().st_size, sha256=digest)
     if not files or not (PUBLIC / "gpu_rows.json").is_file():
         raise RuntimeError("GPU evidence and its compact score rows must exist")
+    score_digests = {name: sha(PUBLIC / name) for name in ("gpu_rows.json", "fresh_rows.json")
+                     if (PUBLIC / name).is_file()}
     snapshot = dict(rental_compute_usd=0, files=files, registration_sha256=sha(MANIFEST),
-                    gpu_rows_sha256=sha(PUBLIC / "gpu_rows.json"))
-    key = snapshot["gpu_rows_sha256"][:16]
+                    released_score_sha256=score_digests)
+    key = list(score_digests.values())[-1][:16]
     name = f"gpu_{key}.json"
     seal(MIRROR / "snapshots" / name, snapshot)
-    receipt = dict(snapshot_sha256=sha(MIRROR / "snapshots" / name), gpu_rows_sha256=snapshot["gpu_rows_sha256"],
+    receipt = dict(snapshot_sha256=sha(MIRROR / "snapshots" / name), released_score_sha256=score_digests,
                    files=len(files), bytes=sum(row["bytes"] for row in files.values()),
                    registration_sha256=sha(MANIFEST), rental_compute_usd=0, verified_disks=["C:", "E:"])
     seal(PUBLIC / f"gpu_archive_{key}.json", receipt)
