@@ -1,0 +1,13 @@
+{
+  "study": "tco_frontier_v1",
+  "dataset": "ARKitScenes raw",
+  "split": "Validation",
+  "distinct_sites": 6,
+  "publisher_revision": "474aaa83d7b1c9080619d8485de2d7c885c01fc5",
+  "publisher_split_sha256": "5a817c0ee8150cea1de4fa9d6399880eaa646c2b62326c3314e674d201536c57",
+  "exposure_anchor": "505ec088a5860726eb8d40115ddbd5dcfdb6c2fd",
+  "selection": "Enumerate public Validation visits and member videos by ascending numeric ID. Exclude earlier project exposures including all delivered training, bridge and validation records. Group visits sharing a published site or laser scan. Exclude missing public assets, invalid publisher membership, or unavailable registered windows. Keep six distinct site groups and distinct five-image inputs. Seal the six windows before decoding any reference pixels. Surface overlap, depth quality, scores and model predictions are never intake criteria.",
+  "window": "Use the first ascending synchronized timestamp and first allowed stride among 1,2,4,8 on the matched time grid. Require five distinct poses within 5 ms of RGB, calibration within 1 ms, observed adjacent grid gaps at most 350 ms and endpoint displacement 0.05 to 0.75 m. Check depth member availability by filename alone. Bind archive byte size and ETag, timestamp and trajectory hash and original selected member names. A subsequent reference integrity failure is reported on the locked roster, never replaced for score reasons.",
+  "packets": "Reuse the existing validated 518-wide ARKitScenes loader. Model archives contain images, cropped intrinsics and world-to-camera poses only. Reference archives contain synchronized native mobile LiDAR points and validity masks only. Independently read back and hash named arrays, ordered RGB sources and packet files. No score, rendering or fit is part of this input preparation.",
+  "endpoint": "Before opening any confirmation score, lock one common candidate, matched Full10, calibration/readout policy, seed list, time-budget comparator and any additional controls. Reference packets enter only the separate scorer. Compare both mean error ratios with 1.05; report paired uncertainty, full end-to-end time and peak memory. Compute is local and preparation costs USD 0 on RunPod."
+}
