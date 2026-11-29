@@ -1,5 +1,7 @@
 # Outlier research handoff — design only
 
+**Deferred by user (30 November 2026): all forty-step testing and the forty-step follow-up design below are abandoned for the active work. Preserve these historical reports. Prioritize ten updates and the winning method under [the current ten-step handoff](TCO_TEN_STEP_SOL_HANDOFF.md). This document authorizes no run.**
+
 The lead plans, monitors the quota/reserve and interprets evidence. GPT-6.1 SOL executes the frozen implementation and publishes verified results. The run steward owns completion and publication of the existing serial controller. No new rental is authorized. This note documents a follow-up design; it does not approve a run or alter any signed protocol. Preserve the existing 1% weekly quota guard.
 
 Current evidence is one Courtyard scene at two seeds. Both methods improve the same retained three-frame target with changed context, but PackedStorage40 misses the 5% same-window error criterion against Full40 at seed 17. See [achieved context results](../results/tco_frontier_v1/connected_context/RESULTS.md), [registration and existing commands](TCO_COURTYARD_CONTEXT.md), [frozen-depth correction](../results/tco_frontier_v1/forty_step/frozen_depth_anchor/RESULTS.md) and [centered-SIFT correction](../results/tco_frontier_v1/forty_step/sift_view_scale/SURFACE_RESULTS.md). These findings establish neither connectivity alone nor method generalization.
