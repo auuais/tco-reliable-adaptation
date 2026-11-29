@@ -1,0 +1,165 @@
+{
+  "conditions": {
+    "DepthCheckpoint10": "Storage10",
+    "PackedDepthCheckpoint10": "PackedStorage10"
+  },
+  "design": "Five views, seed 17, ten actual full-scope optimizer updates, native depth chunk size eight yielding one batch of five. Compare checkpointed vanilla and checkpointed packed frozen projections against their respective source-storage deployments and ordinary controls. All eight camera/geometry readouts are measured on the same packets. The older dense native checkpoint implementation is reused unchanged.",
+  "endpoints": "Ground-truth accuracy/completeness in mm, same-readout and released native geometry; scene/cold times with allocator retries; peak allocated and reserved bytes; exact call count for one full-five-view recomputation at each of ten updates. Report each case and paired differences separately per packing treatment.",
+  "evaluation": {
+    "max_attempts": 2,
+    "retry_statuses": [
+      "timeout",
+      "interrupted",
+      "provisioning"
+    ],
+    "watchdog_seconds": 1200
+  },
+  "gate": "Each checkpoint arm runs only when its corresponding previously registered native-storage arm passes the signed Office/Courtyard point quality and real-resource gate. Pre-existing nomination/confirmation and candidate screening work has GPU priority. This engineering control cannot select a nominee or change the storage promotion decision.",
+  "jobs": [
+    {
+      "arm": "PackedDepthCheckpoint10",
+      "batch": "pilot",
+      "cohort": "exposed",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "dck_courtyard_17_PackedDepthCheckpoint10",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 17,
+      "slug": "courtyard",
+      "steps": 10
+    },
+    {
+      "arm": "DepthCheckpoint10",
+      "batch": "pilot",
+      "cohort": "exposed",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "dck_office__seq-02_17_DepthCheckpoint10",
+      "input_file_sha256": "eb4a6304c58008c93ce47c1a0324c239b4f35315d182bf6e4a88388a4cd5fded",
+      "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "d2b74ead2939a1200682b7ccfb6e4c2ed62da52b4dea517b20f4bb5a0a9a5e81",
+      "reference_sha256": "06d96b488457568546ec992d39ce6da98836d2f30988b8f89120666378033d7c",
+      "room": "office/seq-02",
+      "seed": 17,
+      "slug": "office__seq-02",
+      "steps": 10
+    },
+    {
+      "arm": "DepthCheckpoint10",
+      "batch": "pilot",
+      "cohort": "exposed",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "dck_courtyard_17_DepthCheckpoint10",
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        350,
+        518
+      ],
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "reference_sha256": "878e11275262424aae48c8e745ea5bc33c01d3a83aa3086df645ebc50b846e80",
+      "room": "courtyard",
+      "seed": 17,
+      "slug": "courtyard",
+      "steps": 10
+    },
+    {
+      "arm": "PackedDepthCheckpoint10",
+      "batch": "pilot",
+      "cohort": "exposed",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "dck_office__seq-02_17_PackedDepthCheckpoint10",
+      "input_file_sha256": "eb4a6304c58008c93ce47c1a0324c239b4f35315d182bf6e4a88388a4cd5fded",
+      "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+      "phase": "clean",
+      "profile": "clean",
+      "raster": [
+        392,
+        518
+      ],
+      "reference_file_sha256": "d2b74ead2939a1200682b7ccfb6e4c2ed62da52b4dea517b20f4bb5a0a9a5e81",
+      "reference_sha256": "06d96b488457568546ec992d39ce6da98836d2f30988b8f89120666378033d7c",
+      "room": "office/seq-02",
+      "seed": 17,
+      "slug": "office__seq-02",
+      "steps": 10
+    }
+  ],
+  "original_checkpoint_fixture_sha256": "576fb60f2c155d26f38090470a9114c0454c03f6d881eb86c5a9b51e0143e714",
+  "pins": {
+    "scripts/run_tco_fixed_camera.py": "c9de11aa68b5f3a038f12098964074eaeb950202fca5250617b22e0ebff4f6d6",
+    "scripts/run_tco_fixed_camera_local.py": "6d1e4a79d3e3691c2bc9a80a599f36c1413f420cf40d5f680ab21ae7bb5ab9f0",
+    "scripts/run_tco_frontier_depth_checkpoint.py": "e1ccad9c33708198edb50f4c5e454ce54ca9dd544a9bf18f2d02841e3ebf7084",
+    "scripts/score_tco_fixed_camera.py": "34fa44d8f93c55b11aa4226f8d2f1a7e66525faf174936284b90d6c940083208",
+    "scripts/tco_frontier_depth_checkpoint_stage.py": "367e0a6e8e4e48b78c6c081784652ce5ab6ea0aebf6be5089a602a9a49598c56",
+    "scripts/tco_frontier_projection.py": "b1174063668add8ff4f445abab21d90717f3fc1bb3e4f736594d5c2b771c6874",
+    "scripts/tco_full40_recompute.py": "dfe662510132e3da00d1b39a8db246a84a851a48f37726f002dca94d15afdfa2"
+  },
+  "rental_compute_usd": 0,
+  "runtime": {
+    "cap_mib": 8960,
+    "checkpoint_sha256": "f164acf60724910d8fe1578bb499d800850c7bb0948db7555c413f9fbe60467e",
+    "docker_image": "sha256:541dd1e09a32b8da7851929e73810882415aa30967b0ae2acd5473c9cf5ec3f1",
+    "gpu": "NVIDIA GeForce RTX 3080",
+    "nominal_memory_mib": 10240,
+    "upstream_commit": "65387333877723cf99086f7f29089379dd50c59a",
+    "upstream_modified_files": {
+      "utils/interfaces.py": "1189694107cc247b8bf13580df294a44019d3042571c3c24dc4e1b19f71248e6"
+    },
+    "worker_runtime": {
+      "allocator": "garbage_collection_threshold:0.75,expandable_segments:True",
+      "cuda": "12.8",
+      "fraction": 0.8750427266956394,
+      "gpu": "NVIDIA GeForce RTX 3080",
+      "gsplat_sha256": "339c0272e544d6a166814cf49e2d21f500eaf9018e69585f1fcaadb5ed3c940e",
+      "torch": "2.7.1+cu128"
+    }
+  },
+  "signed_storage_replay_sha256": "f3f22805e80d9b5d8719b36101e88cc65957756884fafa581ca0062132d1a721",
+  "storage_registration_sha256": "246749c825e9d869f75b85fc035a4d3a25759cbe8dcf03ee397f3375aac868f2",
+  "study": "tco_frontier_depth_checkpoint_control_v1"
+}
