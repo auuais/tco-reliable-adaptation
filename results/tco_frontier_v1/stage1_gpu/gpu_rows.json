@@ -425,28 +425,6 @@
       "steps": 10
     },
     {
-      "arm": "Full10",
-      "batch": "replicate",
-      "cohort": "exposed",
-      "dataset": "7scenes",
-      "frames": [
-        0,
-        200,
-        400,
-        600,
-        800
-      ],
-      "id": "g_fire__seq-03_1017_Full10",
-      "input_sha256": "60846479353bbf98f84bce5974e21f2f2cfdfb1ad05cb8478ed1f4141c3da88f",
-      "phase": "clean",
-      "readout": "native",
-      "reference_sha256": "c9b28f19dd0fa1c725c7d7c4b8cc9e76dbe330912c8359808d74e6d04f3858ec",
-      "room": "fire/seq-03",
-      "seed": 1017,
-      "status": "running",
-      "steps": 10
-    },
-    {
       "arm": "Cache10",
       "batch": "replicate",
       "cohort": "exposed",
@@ -547,28 +525,6 @@
         20
       ],
       "id": "g_electro_1017_Cache10",
-      "input_sha256": "c82ac821e30538e7fc76b96c0ad50eff18af1e0526ebd28cd08a4b7f7e1df33a",
-      "phase": "clean",
-      "readout": "native",
-      "reference_sha256": "acb473a6f48ff2aa9fdfed8444273a989bf929cd3f141a8144c57f50831db3cc",
-      "room": "electro",
-      "seed": 1017,
-      "status": "pending",
-      "steps": 10
-    },
-    {
-      "arm": "Full10",
-      "batch": "replicate",
-      "cohort": "exposed",
-      "dataset": "eth3d",
-      "frames": [
-        0,
-        5,
-        10,
-        15,
-        20
-      ],
-      "id": "g_electro_1017_Full10",
       "input_sha256": "c82ac821e30538e7fc76b96c0ad50eff18af1e0526ebd28cd08a4b7f7e1df33a",
       "phase": "clean",
       "readout": "native",
@@ -8165,6 +8121,449 @@
       ]
     },
     {
+      "accuracy_mm": 15.498419229114273,
+      "allocation_retries": 5,
+      "arm": "Full10",
+      "attempts": [
+        {
+          "status": "completed",
+          "terminal_sha256": "0ed85847a7094b217412c8899f9563bd203006d9588f90a5f8bc0e5474bba503",
+          "wall_seconds": 203.11000000033528
+        }
+      ],
+      "batch": "replicate",
+      "cache": {
+        "builds": 0,
+        "bytes": 0,
+        "hits": 0,
+        "prefix_stages": 0
+      },
+      "cohort": "exposed",
+      "cold_seconds": 188.05208879499696,
+      "completed_adam_updates": 10,
+      "completeness_mm": 18.36617830550592,
+      "confidence_per_view": [
+        9.129107620830974,
+        6.8657638050909915,
+        7.154122366891287,
+        7.240056804226543,
+        8.666295085423744
+      ],
+      "dataset": "7scenes",
+      "emitted_points": 1015280,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "g_fire__seq-03_1017_Full10",
+      "initial_scale": {
+        "pairs": 10,
+        "scale": 1.8200745582580566,
+        "scale_range": [
+          1.7947752475738525,
+          1.947994589805603
+        ]
+      },
+      "input_sha256": "60846479353bbf98f84bce5974e21f2f2cfdfb1ad05cb8478ed1f4141c3da88f",
+      "model_receipt_sha256": "33cf1df5b535b2ed41cd68b5f5715d6a8c6c490e4998e123f731ebfc9c661e04",
+      "oom_count": 0,
+      "peak_allocated_bytes": 8398735872,
+      "peak_reserved_bytes": 9223274496,
+      "phase": "clean",
+      "predictions_sha256": "e3e3f08e067ea0009f0773816759fd545e4bcd8459489ac42885e4c481d19c46",
+      "protocol": "upstream_Umeyama_then_rigid_ICP_0.1m_then_nearest_neighbor",
+      "readout": "native",
+      "readouts_sha256": "89b3f5fc1860d962c905418d9b87856570e9c6a1998a86dbd9712fc63ea90722",
+      "reference_sha256": "c9b28f19dd0fa1c725c7d7c4b8cc9e76dbe330912c8359808d74e6d04f3858ec",
+      "rental_compute_usd": 0,
+      "room": "fire/seq-03",
+      "scalar_gradient_trajectory": [],
+      "scalar_trajectory": [],
+      "scene_seconds": 163.67996248597046,
+      "score_sha256": "40c6f15a1657b6e0d70f5398e8f3f994dcfb8467defd7351a80d52e331d9ad54",
+      "scoring_seconds": 23.899226575973444,
+      "seed": 1017,
+      "status": "completed",
+      "steps": 10,
+      "valid_fraction_per_view": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "valid_points": 697344,
+      "view_permutations": [
+        [
+          1,
+          3,
+          2,
+          4,
+          0
+        ],
+        [
+          4,
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          1,
+          2,
+          3,
+          0
+        ],
+        [
+          0,
+          3,
+          4,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          4,
+          3,
+          1
+        ],
+        [
+          3,
+          4,
+          1,
+          2,
+          0
+        ],
+        [
+          3,
+          1,
+          4,
+          2,
+          0
+        ],
+        [
+          4,
+          1,
+          2,
+          0,
+          3
+        ],
+        [
+          1,
+          3,
+          4,
+          2,
+          0
+        ],
+        [
+          0,
+          2,
+          1,
+          4,
+          3
+        ]
+      ]
+    },
+    {
+      "accuracy_mm": 16.018970534924232,
+      "allocation_retries": 5,
+      "arm": "Full10",
+      "attempts": [
+        {
+          "status": "completed",
+          "terminal_sha256": "0ed85847a7094b217412c8899f9563bd203006d9588f90a5f8bc0e5474bba503",
+          "wall_seconds": 203.11000000033528
+        }
+      ],
+      "batch": "replicate",
+      "cache": {
+        "builds": 0,
+        "bytes": 0,
+        "hits": 0,
+        "prefix_stages": 0
+      },
+      "cohort": "exposed",
+      "cold_seconds": 188.09324065601686,
+      "completed_adam_updates": 10,
+      "completeness_mm": 16.88606221703245,
+      "confidence_per_view": [
+        9.129107620830974,
+        6.8657638050909915,
+        7.154122366891287,
+        7.240056804226543,
+        8.666295085423744
+      ],
+      "dataset": "7scenes",
+      "emitted_points": 1015280,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "g_fire__seq-03_1017_Full10",
+      "initial_scale": {
+        "pairs": 10,
+        "scale": 1.8200745582580566,
+        "scale_range": [
+          1.7947752475738525,
+          1.947994589805603
+        ]
+      },
+      "input_sha256": "60846479353bbf98f84bce5974e21f2f2cfdfb1ad05cb8478ed1f4141c3da88f",
+      "model_receipt_sha256": "33cf1df5b535b2ed41cd68b5f5715d6a8c6c490e4998e123f731ebfc9c661e04",
+      "oom_count": 0,
+      "peak_allocated_bytes": 8398735872,
+      "peak_reserved_bytes": 9223274496,
+      "phase": "clean",
+      "predictions_sha256": "e3e3f08e067ea0009f0773816759fd545e4bcd8459489ac42885e4c481d19c46",
+      "protocol": "upstream_Umeyama_then_rigid_ICP_0.1m_then_nearest_neighbor",
+      "readout": "supplied",
+      "readouts_sha256": "89b3f5fc1860d962c905418d9b87856570e9c6a1998a86dbd9712fc63ea90722",
+      "reference_sha256": "c9b28f19dd0fa1c725c7d7c4b8cc9e76dbe330912c8359808d74e6d04f3858ec",
+      "rental_compute_usd": 0,
+      "room": "fire/seq-03",
+      "scalar_gradient_trajectory": [],
+      "scalar_trajectory": [],
+      "scene_seconds": 163.72111434699036,
+      "score_sha256": "40c6f15a1657b6e0d70f5398e8f3f994dcfb8467defd7351a80d52e331d9ad54",
+      "scoring_seconds": 23.80489942798158,
+      "seed": 1017,
+      "status": "completed",
+      "steps": 10,
+      "valid_fraction_per_view": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "valid_points": 697344,
+      "view_permutations": [
+        [
+          1,
+          3,
+          2,
+          4,
+          0
+        ],
+        [
+          4,
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          1,
+          2,
+          3,
+          0
+        ],
+        [
+          0,
+          3,
+          4,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          4,
+          3,
+          1
+        ],
+        [
+          3,
+          4,
+          1,
+          2,
+          0
+        ],
+        [
+          3,
+          1,
+          4,
+          2,
+          0
+        ],
+        [
+          4,
+          1,
+          2,
+          0,
+          3
+        ],
+        [
+          1,
+          3,
+          4,
+          2,
+          0
+        ],
+        [
+          0,
+          2,
+          1,
+          4,
+          3
+        ]
+      ]
+    },
+    {
+      "accuracy_mm": 15.407493024116462,
+      "allocation_retries": 5,
+      "arm": "Full10",
+      "attempts": [
+        {
+          "status": "completed",
+          "terminal_sha256": "0ed85847a7094b217412c8899f9563bd203006d9588f90a5f8bc0e5474bba503",
+          "wall_seconds": 203.11000000033528
+        }
+      ],
+      "batch": "replicate",
+      "cache": {
+        "builds": 0,
+        "bytes": 0,
+        "hits": 0,
+        "prefix_stages": 0
+      },
+      "cohort": "exposed",
+      "completed_adam_updates": 10,
+      "completeness_mm": 16.514138096903373,
+      "confidence_per_view": [
+        9.129107620830974,
+        6.8657638050909915,
+        7.154122366891287,
+        7.240056804226543,
+        8.666295085423744
+      ],
+      "dataset": "7scenes",
+      "emitted_points": 1015280,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "g_fire__seq-03_1017_Full10",
+      "initial_scale": {
+        "pairs": 10,
+        "scale": 1.8200745582580566,
+        "scale_range": [
+          1.7947752475738525,
+          1.947994589805603
+        ]
+      },
+      "input_sha256": "60846479353bbf98f84bce5974e21f2f2cfdfb1ad05cb8478ed1f4141c3da88f",
+      "model_receipt_sha256": "33cf1df5b535b2ed41cd68b5f5715d6a8c6c490e4998e123f731ebfc9c661e04",
+      "oom_count": 0,
+      "phase": "clean",
+      "predictions_sha256": "e3e3f08e067ea0009f0773816759fd545e4bcd8459489ac42885e4c481d19c46",
+      "protocol": "upstream_Umeyama_then_rigid_ICP_0.1m_then_nearest_neighbor",
+      "readout": "shared_s0",
+      "readouts_sha256": "89b3f5fc1860d962c905418d9b87856570e9c6a1998a86dbd9712fc63ea90722",
+      "reference_sha256": "c9b28f19dd0fa1c725c7d7c4b8cc9e76dbe330912c8359808d74e6d04f3858ec",
+      "rental_compute_usd": 0,
+      "room": "fire/seq-03",
+      "scalar_gradient_trajectory": [],
+      "scalar_trajectory": [],
+      "score_sha256": "40c6f15a1657b6e0d70f5398e8f3f994dcfb8467defd7351a80d52e331d9ad54",
+      "scoring_seconds": 23.70303525700001,
+      "seed": 1017,
+      "status": "completed",
+      "steps": 10,
+      "valid_fraction_per_view": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "valid_points": 697344,
+      "view_permutations": [
+        [
+          1,
+          3,
+          2,
+          4,
+          0
+        ],
+        [
+          4,
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          1,
+          2,
+          3,
+          0
+        ],
+        [
+          0,
+          3,
+          4,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          4,
+          3,
+          1
+        ],
+        [
+          3,
+          4,
+          1,
+          2,
+          0
+        ],
+        [
+          3,
+          1,
+          4,
+          2,
+          0
+        ],
+        [
+          4,
+          1,
+          2,
+          0,
+          3
+        ],
+        [
+          1,
+          3,
+          4,
+          2,
+          0
+        ],
+        [
+          0,
+          2,
+          1,
+          4,
+          3
+        ]
+      ]
+    },
+    {
       "accuracy_mm": 1460.964377606929,
       "allocation_retries": 0,
       "arm": "Full10",
@@ -8534,6 +8933,449 @@
         1.0
       ],
       "valid_points": 77863,
+      "view_permutations": [
+        [
+          1,
+          3,
+          2,
+          4,
+          0
+        ],
+        [
+          4,
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          1,
+          2,
+          3,
+          0
+        ],
+        [
+          0,
+          3,
+          4,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          4,
+          3,
+          1
+        ],
+        [
+          3,
+          4,
+          1,
+          2,
+          0
+        ],
+        [
+          3,
+          1,
+          4,
+          2,
+          0
+        ],
+        [
+          4,
+          1,
+          2,
+          0,
+          3
+        ],
+        [
+          1,
+          3,
+          4,
+          2,
+          0
+        ],
+        [
+          0,
+          2,
+          1,
+          4,
+          3
+        ]
+      ]
+    },
+    {
+      "accuracy_mm": 105.28603599829364,
+      "allocation_retries": 0,
+      "arm": "Full10",
+      "attempts": [
+        {
+          "status": "completed",
+          "terminal_sha256": "3f4b773a654ff930858f04e61f3c5332e3e9449e5f1736b5b5be3cc2d069c37a",
+          "wall_seconds": 69.53100000042468
+        }
+      ],
+      "batch": "replicate",
+      "cache": {
+        "builds": 0,
+        "bytes": 0,
+        "hits": 0,
+        "prefix_stages": 0
+      },
+      "cohort": "exposed",
+      "cold_seconds": 53.391712329990696,
+      "completed_adam_updates": 10,
+      "completeness_mm": 90.60154229226798,
+      "confidence_per_view": [
+        6.5845732775322325,
+        4.785948419368405,
+        1.0946888834701607,
+        6.0492569012702395,
+        4.276929144537127
+      ],
+      "dataset": "eth3d",
+      "emitted_points": 906500,
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "g_electro_1017_Full10",
+      "initial_scale": {
+        "pairs": 10,
+        "scale": 10.464154243469238,
+        "scale_range": [
+          1.2517861127853394,
+          12.896543502807617
+        ]
+      },
+      "input_sha256": "c82ac821e30538e7fc76b96c0ad50eff18af1e0526ebd28cd08a4b7f7e1df33a",
+      "model_receipt_sha256": "38ec2e8392f36b700741b63c4da03b7c7d1df29ed373230b6731a20a36c2483c",
+      "oom_count": 0,
+      "peak_allocated_bytes": 8054538752,
+      "peak_reserved_bytes": 8883535872,
+      "phase": "clean",
+      "predictions_sha256": "2d5797cf99c2381f6e1c7f2f386f95ac2075bad9d423bec3b5367e535a1d385b",
+      "protocol": "upstream_Umeyama_then_rigid_ICP_0.1m_then_nearest_neighbor",
+      "readout": "native",
+      "readouts_sha256": "3d0c34ee60042a59d8b270fd31bcb79088519dfda74fed02a99a97921ad43799",
+      "reference_sha256": "acb473a6f48ff2aa9fdfed8444273a989bf929cd3f141a8144c57f50831db3cc",
+      "rental_compute_usd": 0,
+      "room": "electro",
+      "scalar_gradient_trajectory": [],
+      "scalar_trajectory": [],
+      "scene_seconds": 28.333177374035586,
+      "score_sha256": "e37d6f607358a2dfdb551c3c3ac19affae4aea65935ce350211da47b54a00c09",
+      "scoring_seconds": 6.9264003580319695,
+      "seed": 1017,
+      "status": "completed",
+      "steps": 10,
+      "valid_fraction_per_view": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "valid_points": 269035,
+      "view_permutations": [
+        [
+          1,
+          3,
+          2,
+          4,
+          0
+        ],
+        [
+          4,
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          1,
+          2,
+          3,
+          0
+        ],
+        [
+          0,
+          3,
+          4,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          4,
+          3,
+          1
+        ],
+        [
+          3,
+          4,
+          1,
+          2,
+          0
+        ],
+        [
+          3,
+          1,
+          4,
+          2,
+          0
+        ],
+        [
+          4,
+          1,
+          2,
+          0,
+          3
+        ],
+        [
+          1,
+          3,
+          4,
+          2,
+          0
+        ],
+        [
+          0,
+          2,
+          1,
+          4,
+          3
+        ]
+      ]
+    },
+    {
+      "accuracy_mm": 82.90187492956161,
+      "allocation_retries": 0,
+      "arm": "Full10",
+      "attempts": [
+        {
+          "status": "completed",
+          "terminal_sha256": "3f4b773a654ff930858f04e61f3c5332e3e9449e5f1736b5b5be3cc2d069c37a",
+          "wall_seconds": 69.53100000042468
+        }
+      ],
+      "batch": "replicate",
+      "cache": {
+        "builds": 0,
+        "bytes": 0,
+        "hits": 0,
+        "prefix_stages": 0
+      },
+      "cohort": "exposed",
+      "cold_seconds": 53.41862019896507,
+      "completed_adam_updates": 10,
+      "completeness_mm": 70.212088403107,
+      "confidence_per_view": [
+        6.5845732775322325,
+        4.785948419368405,
+        1.0946888834701607,
+        6.0492569012702395,
+        4.276929144537127
+      ],
+      "dataset": "eth3d",
+      "emitted_points": 906500,
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "g_electro_1017_Full10",
+      "initial_scale": {
+        "pairs": 10,
+        "scale": 10.464154243469238,
+        "scale_range": [
+          1.2517861127853394,
+          12.896543502807617
+        ]
+      },
+      "input_sha256": "c82ac821e30538e7fc76b96c0ad50eff18af1e0526ebd28cd08a4b7f7e1df33a",
+      "model_receipt_sha256": "38ec2e8392f36b700741b63c4da03b7c7d1df29ed373230b6731a20a36c2483c",
+      "oom_count": 0,
+      "peak_allocated_bytes": 8054538752,
+      "peak_reserved_bytes": 8883535872,
+      "phase": "clean",
+      "predictions_sha256": "2d5797cf99c2381f6e1c7f2f386f95ac2075bad9d423bec3b5367e535a1d385b",
+      "protocol": "upstream_Umeyama_then_rigid_ICP_0.1m_then_nearest_neighbor",
+      "readout": "supplied",
+      "readouts_sha256": "3d0c34ee60042a59d8b270fd31bcb79088519dfda74fed02a99a97921ad43799",
+      "reference_sha256": "acb473a6f48ff2aa9fdfed8444273a989bf929cd3f141a8144c57f50831db3cc",
+      "rental_compute_usd": 0,
+      "room": "electro",
+      "scalar_gradient_trajectory": [],
+      "scalar_trajectory": [],
+      "scene_seconds": 28.360085243009962,
+      "score_sha256": "e37d6f607358a2dfdb551c3c3ac19affae4aea65935ce350211da47b54a00c09",
+      "scoring_seconds": 5.856009142997209,
+      "seed": 1017,
+      "status": "completed",
+      "steps": 10,
+      "valid_fraction_per_view": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "valid_points": 269035,
+      "view_permutations": [
+        [
+          1,
+          3,
+          2,
+          4,
+          0
+        ],
+        [
+          4,
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          1,
+          2,
+          3,
+          0
+        ],
+        [
+          0,
+          3,
+          4,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          4,
+          3,
+          1
+        ],
+        [
+          3,
+          4,
+          1,
+          2,
+          0
+        ],
+        [
+          3,
+          1,
+          4,
+          2,
+          0
+        ],
+        [
+          4,
+          1,
+          2,
+          0,
+          3
+        ],
+        [
+          1,
+          3,
+          4,
+          2,
+          0
+        ],
+        [
+          0,
+          2,
+          1,
+          4,
+          3
+        ]
+      ]
+    },
+    {
+      "accuracy_mm": 150.18169005811805,
+      "allocation_retries": 0,
+      "arm": "Full10",
+      "attempts": [
+        {
+          "status": "completed",
+          "terminal_sha256": "3f4b773a654ff930858f04e61f3c5332e3e9449e5f1736b5b5be3cc2d069c37a",
+          "wall_seconds": 69.53100000042468
+        }
+      ],
+      "batch": "replicate",
+      "cache": {
+        "builds": 0,
+        "bytes": 0,
+        "hits": 0,
+        "prefix_stages": 0
+      },
+      "cohort": "exposed",
+      "completed_adam_updates": 10,
+      "completeness_mm": 108.4790032757769,
+      "confidence_per_view": [
+        6.5845732775322325,
+        4.785948419368405,
+        1.0946888834701607,
+        6.0492569012702395,
+        4.276929144537127
+      ],
+      "dataset": "eth3d",
+      "emitted_points": 906500,
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "g_electro_1017_Full10",
+      "initial_scale": {
+        "pairs": 10,
+        "scale": 10.464154243469238,
+        "scale_range": [
+          1.2517861127853394,
+          12.896543502807617
+        ]
+      },
+      "input_sha256": "c82ac821e30538e7fc76b96c0ad50eff18af1e0526ebd28cd08a4b7f7e1df33a",
+      "model_receipt_sha256": "38ec2e8392f36b700741b63c4da03b7c7d1df29ed373230b6731a20a36c2483c",
+      "oom_count": 0,
+      "phase": "clean",
+      "predictions_sha256": "2d5797cf99c2381f6e1c7f2f386f95ac2075bad9d423bec3b5367e535a1d385b",
+      "protocol": "upstream_Umeyama_then_rigid_ICP_0.1m_then_nearest_neighbor",
+      "readout": "shared_s0",
+      "readouts_sha256": "3d0c34ee60042a59d8b270fd31bcb79088519dfda74fed02a99a97921ad43799",
+      "reference_sha256": "acb473a6f48ff2aa9fdfed8444273a989bf929cd3f141a8144c57f50831db3cc",
+      "rental_compute_usd": 0,
+      "room": "electro",
+      "scalar_gradient_trajectory": [],
+      "scalar_trajectory": [],
+      "score_sha256": "e37d6f607358a2dfdb551c3c3ac19affae4aea65935ce350211da47b54a00c09",
+      "scoring_seconds": 8.767897162993904,
+      "seed": 1017,
+      "status": "completed",
+      "steps": 10,
+      "valid_fraction_per_view": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "valid_points": 269035,
       "view_permutations": [
         [
           1,
