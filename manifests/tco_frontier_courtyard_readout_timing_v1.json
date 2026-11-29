@@ -1,0 +1,48 @@
+{
+  "arm": "PackedStorage10",
+  "checks": "Before and after timing each branch, check the scalar against its signed live-run scalar within 1e-6 absolute + 1e-6 relative and every emitted point coordinate against its signed readout within 2e-6 metres absolute + 2e-6 relative. Record bitwise equality, max absolute error and support; withhold timing interpretation on any failure.",
+  "hardware": "One local RTX 3080; no overlapping research GPU/CPU job or cloud bootstrap, no checkpoint or reference surface.",
+  "image": "sha256:541dd1e09a32b8da7851929e73810882415aa30967b0ae2acd5473c9cf5ec3f1",
+  "measure": "Use the saved FP32 final depth, supplied intrinsics and W2C, signed final predicted rig, and historical frozen rig checked against the original starting scale. Restore all three cases to CUDA before the timing block. Both paths call the original homogeneous, gauge and cloud functions, including the CPU copy of all world points. No adaptive updates or camera-choice rule is timed.",
+  "order": "One process, four unmeasured branch calls per seed across two balanced warm-up rounds. Then 18 paired rounds per seed (nine final-first and nine starting-first), rotating which seed is first. Synchronize CUDA immediately before and after each wall timer. No per-tick probes or memory resets. Every round is retained.",
+  "pins": {
+    "manifests/tco_frontier_depth_storage_v1.json": "246749c825e9d869f75b85fc035a4d3a25759cbe8dcf03ee397f3375aac868f2",
+    "results/tco_frontier_v1/scale_choice/choices.json": "724cfcf748b029cb3b097ccaa63bf3911eef03f0c515fb352fb32e9e38846567",
+    "scripts/bench_tco_frontier_scale_readout.py": "cabce80c3daf60fbfcf88388ae874e14fb7eee144b39740169347bfcbab0a988",
+    "scripts/run_tco_fixed_camera.py": "c9de11aa68b5f3a038f12098964074eaeb950202fca5250617b22e0ebff4f6d6",
+    "scripts/tco_fixed_camera_policy.py": "8ab21c80805a2db5f62555b189b153281225209722a2a058dfe076b5807c986a",
+    "scripts/tco_one_percent_geometry.py": "3e1dcb7a0fba979fce73adfc68d3155a63dc5eedebd8a87b2fc22cee9bf601ca"
+  },
+  "rental_compute_usd": 0,
+  "room": "courtyard",
+  "seeds": [
+    17,
+    117,
+    1017
+  ],
+  "sources": {
+    "1017": {
+      "complete": "5b031a3d16ba1e116def8e4fa99dbe75a1d45a26b41c624719666b38d0f85945",
+      "frozen": "e8f03594f2bb788a7c475d3a973d61efbb7f6b7463b96371fa618e1044b8c972",
+      "input": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "prediction": "0d38c6dc0bd48cd4ee840af3ac24426f7e5d0af9e11b7eb0f61f4ef210fb4871",
+      "readout": "bfd0cb1f72df9cd4392154197cecbd1afab01f02a93e7ed31462e7eee10ba666"
+    },
+    "117": {
+      "complete": "83fffaf392a7853302d2d4de1c82bea6c8a0a90b2c94ecbca9680c36f057716b",
+      "frozen": "e8f03594f2bb788a7c475d3a973d61efbb7f6b7463b96371fa618e1044b8c972",
+      "input": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "prediction": "74761790f2ce4494ab6d9b564e2265f90141c2f564d0e26985a983b1d4e837ac",
+      "readout": "87a5cbf93d4b08b3f55ae3609f5b018d3e3c1260e0f0326998a9fa6da673ef20"
+    },
+    "17": {
+      "complete": "2a8598423d4f23c56636c84db72346113fb0675d68c904bda4b25e03c576e91f",
+      "frozen": "e8f03594f2bb788a7c475d3a973d61efbb7f6b7463b96371fa618e1044b8c972",
+      "input": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "prediction": "2882045426538322f70628696d88950bced422343d9fcc02a338d6d80570d2df",
+      "readout": "2cc3e916c41474b18f203107f7638c0674f6b761de2eecc01d0b65fd59df0371"
+    }
+  },
+  "summary": "Report all 108 raw durations, per-seed medians and IQRs, median paired differences, and each signed historical shared-model time plus its own median branch time. The additive values are estimates from separate runs. Scope is warm readout replay on one scene without resident adaptation model/optimizer; it cannot establish a full-run speedup, memory benefit, or selector overhead.",
+  "upstream_geometry_sha256": "66101567220e29ac31b3d20811b02c60b22178f42f41c6117611b37fc1d34471"
+}
