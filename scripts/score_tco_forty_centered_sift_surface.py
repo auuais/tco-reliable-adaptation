@@ -1,8 +1,13 @@
 """Score the four presealed per-view RGB factors with the registered supplied-final world-cloud readout."""
 import argparse
 import hashlib
+import os
 import subprocess
 from pathlib import Path
+
+if __name__=="__main__":
+    for setting in ("OPENBLAS_NUM_THREADS","MKL_NUM_THREADS","OMP_NUM_THREADS","NUMEXPR_NUM_THREADS"):
+        os.environ[setting]="1"
 
 from audit_tco_frontier_forty_axial_depth import quiet_cpu
 
