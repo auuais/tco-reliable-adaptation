@@ -1,0 +1,15 @@
+{
+  "study": "tco_frontier_v1",
+  "publisher": "https://github.com/apple-aiml-research/ml-hypersim",
+  "revision": "3463c5c4a75f3cbfc65ed31cfd6e87204b3a2254",
+  "metadata": {
+    "evermotion_dataset/analysis/metadata_images_split_scene_v1.csv": "47b7cce12f4659ffa31cf05e8fbf2aee3d69e1929d07b5ea25506603b69d5ce6",
+    "contrib/mikeroberts3000/metadata_camera_parameters.csv": "0b40e0884ba2458e7bdcdbb27de46a4ec6eacbfbbb4ef0d70188d78098cebdc9",
+    "code/python/tools/dataset_download_images.py": "0cb9a22b818cbf14c6022a24729c735d2276e455883d5b907aaf11a198e11486"
+  },
+  "exposure_anchor": "505ec088a5860726eb8d40115ddbd5dcfdb6c2fd",
+  "restriction": "Package inputs on local CPU ahead of nominee selection. Never evaluate a model on these windows until one recipe and the matched comparators are frozen. Report this synthetic cohort separately from the six independent real ARKitScenes visits.",
+  "selection": "Use the published scene-level split, one train scene for the geometry bridge followed by six untouched test scenes. Sort by scene and camera-track ID. For added diversity allow at most one ai_NNN prefix group across the bridge and test cohort. Exclude every scene identifier appearing in earlier manifests, results, raw evidence and research notes, and previously published camera or split conflicts. Use only camera calibration, motion, publisher frame-member availability and RGB duplication for roster selection. For increasing first integer frame index choose first permissible exact stride 1,2,4,8, with all adjacent camera centre displacements greater than 1e-6 metre and an endpoint baseline of 0.05 to 0.75 metres. No frame or scene replacement after reference inspection.",
+  "checks": "Use the project's registered Hypersim geometry and independent position bridge unchanged. For the fixed five training frames require at least 1000 supported released world positions and 99% valid position coverage, quantization-corrected median and 95th-percentile 3D differences up to 2 and 10 mm, and median and 95th-percentile native reprojection errors up to 0.5 and 2 pixels. A failed training bridge closes synthetic evaluation. Seal the six test windows before decoding their reference pixels. Never inspect a model prediction or loss during staged preparation.",
+  "origins": "Hypersim, Roberts et al., ICCV 2021. Dataset license CC BY-SA 3.0 Unported. Publish compact receipts and derived aggregate results only, retain original and resized data privately. ARKitScenes, Baruch et al., 2021. For the mobile cohort use Apple's stated dataset terms at https://github.com/apple-aiml-research/ARKitScenes/blob/474aaa83d7b1c9080619d8485de2d7c885c01fc5/LICENSE."
+}
