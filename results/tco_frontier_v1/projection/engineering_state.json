@@ -1,0 +1,177 @@
+{
+  "cases": [
+    {
+      "active_counts": [
+        384,
+        384
+      ],
+      "adam_state_counts": {
+        "prefix_2": 192,
+        "suffix_2": 192
+      },
+      "arm": "Full10",
+      "completed_adam_updates": 2,
+      "fixed_signed_gradients_sha256": "debb4de545f678b3508b8c6e71e5c52048b9d1f1b0978bce1250237b110f2cce",
+      "id": "engineering_office__seq-02_17_Full10",
+      "losses": [
+        0.605740487575531,
+        0.5663571953773499
+      ],
+      "output_sha256": "7b593f7ac38930a288eb19b1d54c3e3c1dcd0897074b66d7b5aa19efaf082e32",
+      "projection_policy": {
+        "pack_and_install_cpu_seconds": 1.500011421740055e-06,
+        "representative_projection_calls": {
+          "first_frame_qkv/before_LoRA/no_grad/trainable_base/torch.float32/torch.bfloat16/amp": 1,
+          "first_frame_qkv/with_LoRA/grad/frozen_base/torch.float32/torch.bfloat16/amp": 4,
+          "first_frame_qkv/with_LoRA/no_grad/frozen_base/torch.float32/torch.bfloat16/amp": 1,
+          "last_global_fc2/before_LoRA/no_grad/trainable_base/torch.float32/torch.bfloat16/amp": 1,
+          "last_global_fc2/with_LoRA/grad/frozen_base/torch.float32/torch.bfloat16/amp": 4,
+          "last_global_fc2/with_LoRA/no_grad/frozen_base/torch.float32/torch.bfloat16/amp": 1
+        }
+      },
+      "runtime": {
+        "allocator": "garbage_collection_threshold:0.75,expandable_segments:True",
+        "cuda": "12.8",
+        "fraction": 0.8750427266956394,
+        "gpu": "NVIDIA GeForce RTX 3080",
+        "gsplat_sha256": "339c0272e544d6a166814cf49e2d21f500eaf9018e69585f1fcaadb5ed3c940e",
+        "torch": "2.7.1+cu128"
+      },
+      "view_permutations": [
+        [
+          2,
+          4,
+          3,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          4,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "active_counts": [
+        384,
+        384
+      ],
+      "adam_state_counts": {
+        "prefix_2": 192,
+        "suffix_2": 192
+      },
+      "arm": "Packed10",
+      "completed_adam_updates": 2,
+      "fixed_signed_gradients_sha256": "debb4de545f678b3508b8c6e71e5c52048b9d1f1b0978bce1250237b110f2cce",
+      "id": "engineering_office__seq-02_17_Packed10",
+      "losses": [
+        0.605740487575531,
+        0.5663571953773499
+      ],
+      "output_sha256": "7b593f7ac38930a288eb19b1d54c3e3c1dcd0897074b66d7b5aa19efaf082e32",
+      "projection_policy": {
+        "fp32_factors_reinitialized": 384,
+        "frozen_linear_elements": 604422144,
+        "pack_and_install_cpu_seconds": 0.5417930930270813,
+        "packed_projection_modules": 192,
+        "persistent_weight_bytes_saved": 1208844288,
+        "representative_projection_calls": {
+          "first_frame_qkv/before_LoRA/no_grad/frozen_base/torch.bfloat16/torch.bfloat16/amp": 1,
+          "first_frame_qkv/with_LoRA/grad/frozen_base/torch.bfloat16/torch.bfloat16/amp": 4,
+          "first_frame_qkv/with_LoRA/no_grad/frozen_base/torch.bfloat16/torch.bfloat16/amp": 1,
+          "last_global_fc2/before_LoRA/no_grad/frozen_base/torch.bfloat16/torch.bfloat16/amp": 1,
+          "last_global_fc2/with_LoRA/grad/frozen_base/torch.bfloat16/torch.bfloat16/amp": 4,
+          "last_global_fc2/with_LoRA/no_grad/frozen_base/torch.bfloat16/torch.bfloat16/amp": 1
+        }
+      },
+      "runtime": {
+        "allocator": "garbage_collection_threshold:0.75,expandable_segments:True",
+        "cuda": "12.8",
+        "fraction": 0.8750427266956394,
+        "gpu": "NVIDIA GeForce RTX 3080",
+        "gsplat_sha256": "339c0272e544d6a166814cf49e2d21f500eaf9018e69585f1fcaadb5ed3c940e",
+        "torch": "2.7.1+cu128"
+      },
+      "view_permutations": [
+        [
+          2,
+          4,
+          3,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          4,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "active_counts": [
+        384,
+        384
+      ],
+      "adam_state_counts": {
+        "prefix_2": 192,
+        "suffix_2": 192
+      },
+      "arm": "PackedDirect10",
+      "completed_adam_updates": 2,
+      "fixed_signed_gradients_sha256": "debb4de545f678b3508b8c6e71e5c52048b9d1f1b0978bce1250237b110f2cce",
+      "id": "engineering_office__seq-02_17_PackedDirect10",
+      "losses": [
+        0.605740487575531,
+        0.5663571953773499
+      ],
+      "output_sha256": "7b593f7ac38930a288eb19b1d54c3e3c1dcd0897074b66d7b5aa19efaf082e32",
+      "projection_policy": {
+        "fp32_factors_reinitialized": 384,
+        "frozen_linear_elements": 604422144,
+        "pack_and_install_cpu_seconds": 0.5026329369866289,
+        "packed_projection_modules": 192,
+        "persistent_weight_bytes_saved": 1208844288,
+        "representative_projection_calls": {
+          "first_frame_qkv/before_LoRA/no_grad/frozen_base/torch.bfloat16/torch.bfloat16/amp": 1,
+          "first_frame_qkv/with_LoRA/grad/frozen_base/torch.bfloat16/torch.bfloat16/amp": 4,
+          "first_frame_qkv/with_LoRA/no_grad/frozen_base/torch.bfloat16/torch.bfloat16/amp": 1,
+          "last_global_fc2/before_LoRA/no_grad/frozen_base/torch.bfloat16/torch.bfloat16/amp": 1,
+          "last_global_fc2/with_LoRA/grad/frozen_base/torch.bfloat16/torch.bfloat16/amp": 4,
+          "last_global_fc2/with_LoRA/no_grad/frozen_base/torch.bfloat16/torch.bfloat16/amp": 1
+        }
+      },
+      "runtime": {
+        "allocator": "garbage_collection_threshold:0.75,expandable_segments:True",
+        "cuda": "12.8",
+        "fraction": 0.8750427266956394,
+        "gpu": "NVIDIA GeForce RTX 3080",
+        "gsplat_sha256": "339c0272e544d6a166814cf49e2d21f500eaf9018e69585f1fcaadb5ed3c940e",
+        "torch": "2.7.1+cu128"
+      },
+      "view_permutations": [
+        [
+          2,
+          4,
+          3,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          4,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "qualification_sha256": "c64686084a4e5663eef68e755d327256625b7f37346150449e7c43c20ace1839",
+  "registration_sha256": "4265820105213da91f1e4340da691097130b6fd056616f560afd120fb89a5aff",
+  "scope": "Two deterministic probe-gradient updates. Performance is measured only by separate production jobs."
+}
