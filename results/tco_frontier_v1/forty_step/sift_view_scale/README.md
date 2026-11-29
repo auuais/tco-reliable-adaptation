@@ -1,0 +1,18 @@
+# Can image matches correct depth scale separately for each view?
+
+An RGB-only correction cut one large Courtyard axial-depth error by **72%**. The same rule increased error in the other three runs. These are same-pixel depth errors measured before any 3D surface alignment. Each comparison uses the same 2,000 valid ground-truth pixels in each of five views. The packed model takes 40 updates in every row. [Registered estimator and four-case roster](../../../../manifests/tco_forty_centered_sift_depth_v1.json) · [Sealed image-only factors](model_only_factors.json) · [Axial-depth scores](axial_scores.json)
+
+| Scene | Seed | Supplied final scale, original → corrected axial MAE (mm) | Change | Original → corrected mean absolute relative error | Supplied starting scale, original → corrected axial MAE (mm) |
+|---|---:|---:|---:|---:|---:|
+| Courtyard | 17 | 2,442.65 → 685.62 | −71.9% | 24.04% → 9.56% | 2,054.48 → 3,061.68 |
+| Courtyard | 117 | 1,087.95 → 1,785.55 | +64.1% | 16.68% → 22.72% | 379.77 → 499.66 |
+| Electro | 17 | 110.68 → 170.18 | +53.8% | 1.61% → 2.56% | 2,222.76 → 2,324.33 |
+| Electro | 117 | 155.25 → 221.36 | +42.6% | 2.21% → 3.27% | 1,938.01 → 2,047.42 |
+
+For Courtyard, 105 triangulated correspondences linked frames 0 and 5, 22 linked 5 and 10, and 24 linked 15 and 20. There was no qualifying match between the two groups. At seed 17, the estimated relative multipliers for frames 15 and 20 were **1.79 and 1.75**. At the final camera scale those factors brought those frames' combined MAE from 5,489 to 924 mm. Frames 0, 5 and 10 became slightly worse (412 to 527 mm). At seed 117 the same last-two-frame factors were smaller, **1.17 and 1.12**, but increased that group's MAE from 1,184 to 2,951 mm. The supplied metric cameras put the two disconnected groups into one world coordinate frame. The accepted SIFT observations cannot themselves validate the relative placement of those two groups. [Per-frame support, factors and raster coverage](model_only_factors.json)
+
+Electro had three qualifying image pairs, including 38 correspondences between frames 0 and 15. Its frame 10 had zero qualifying measurements and retained a multiplier of exactly 1. The corrections on supported views were sufficient to worsen overall axial depth in both seeds. The method uses the median log triangulated-to-model depth ratio for each supported view and subtracts the median across supported views. This preserves the central scale across views. It does not estimate the model's overall metric depth scale. [Scored groups and individual frames](axial_scores.json)
+
+The four runs use exposed inputs. Their results support testing independent ways of measuring scale and identifying unreliable cases. They do not establish a general improvement or grant a test-time rule access to ground-truth depth. Earlier SIFT work tested one global scale on historical ten-update models. The earlier camera-selection screen estimated per-view factors on frozen-model depths while varying the camera rig. This four-case test kept the measured rig and global readout fixed and used the adapted depth from the same 40-update model throughout. [Earlier global-scale test](../../descriptor/feasibility.json) · [Earlier frozen-camera screen](../../../../scripts/screen_track_cameras.py)
+
+To reproduce with the installed Windows interpreters, run `python -B scripts/test_tco_forty_centered_sift_depth.py fit` (Python 3.9 with OpenCV 4.8.0) and then `py -3.15 -B scripts/test_tco_forty_centered_sift_depth.py score`. The score command checks that the fitted factors were committed first. The estimator has a synthetic no-geometry, incomplete-support and scale-recovery check available with `check`.
