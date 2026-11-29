@@ -55,6 +55,13 @@ def run(reg,batch,arm,room,seed):
             previous=gpu.terminal_rows(j)
             if previous and previous[-1][1]["status"]=="completed":
                 continue
+            if previous:
+                previous_status=previous[-1][1]["status"]
+                if previous_status=="oom" or (previous_status=="timeout" and len(previous)>=reg["evaluation"]["max_attempts"]):
+                    print("Preserved terminal deployment failure",j["id"],previous_status,flush=True)
+                    continue
+                if previous_status not in reg["evaluation"]["retry_statuses"]:
+                    raise RuntimeError("Inspect existing failed case: "+j["id"])
             for a in range(len(previous),reg["evaluation"]["max_attempts"]):
                 services=quiescent()
                 seal(PRIVATE/"quiet"/(j["id"]+f"_{a+1}.json"),dict(other_services=services,registration_sha256=sha(REGISTER)))
@@ -65,6 +72,9 @@ def run(reg,batch,arm,room,seed):
             if not attempts:
                 raise RuntimeError("Registered job has no terminal receipt: "+j["id"])
             record=attempts[-1]
+            if record[1]["status"] in ("oom","timeout"):
+                print("Preserved terminal deployment failure",j["id"],record[1]["status"],flush=True)
+                continue
             if record[1]["status"]!="completed":
                 raise RuntimeError("Inspect the failed native DPT clean case: "+j["id"])
             v=read(record[0]/"model/complete.json")
@@ -91,13 +101,18 @@ def decision(reg,batch,snapshot):
         promoted={a for a in ARMS if previous["methods"][a]["advance"]}
     room_seeds={room_key(j):expected_seeds for j in reg["jobs"] if j["room"] in targets}
     index={}
+    failed={}
     sources=[(controls,first.LEDGER,{"Full10"}),(packed,PACKED_REGISTER,{"PackedDirect10"}),(preds,REGISTER,set(ARMS))]
     for source,ledger,arms in sources:
         payload=read(source)
-        records={j["id"]:j for j in read(ledger)["jobs"]}
+        plan=read(ledger)
+        records={j["id"]:j for j in plan["jobs"]}
         if payload["registration_sha256"]!=sha(ledger):
             raise ValueError("Changed model registration")
         for r in payload["rows"]:
+            if r["arm"] in arms and r.get("terminal_sha256") and (r["status"]=="oom" or (
+                    r["status"]=="timeout" and r.get("attempt",0)>=plan["evaluation"]["max_attempts"])):
+                failed[(room_key(r),r["arm"],r["seed"])]=dict(status=r["status"],id=r["id"],terminal_sha256=r["terminal_sha256"])
             if r["status"]!="completed" or r["arm"] not in arms or r["readout"] not in ("supplied","native"):
                 continue
             j=records[r["id"]]
@@ -122,9 +137,13 @@ def decision(reg,batch,snapshot):
         main=pairs["Full10/supplied"]
         ok=main["complete_coverage"] and all(main["metrics"][k]["ratio"]<=1.05 for k in METRICS[:2]) and any(
              main["metrics"][k]["ratio"]<1 for k in METRICS[2:])
-        methods[arm]=dict(advance=ok and arm in promoted,entered_gate=arm in promoted,comparisons=pairs)
+        missing={(room,endpoint.split("/")[0],seed) for c in pairs.values() for room,endpoint,seed in c["missing"]}
+        censored=[failed[k] for k in sorted(missing) if k in failed]
+        pending=[list(k) for k in sorted(missing) if k not in failed]
+        methods[arm]=dict(advance=ok and arm in promoted,entered_gate=arm in promoted,comparisons=pairs,
+                          paired_terminal_failures=censored,open_cases=pending)
     result=dict(batch=batch,methods=methods,registration_sha256=sha(REGISTER),evidence={str(src.relative_to(ROOT)):sha(src) for src,_,_ in sources},rental_compute_usd=0)
-    if not snapshot and any(not pair["complete_coverage"] for arm in promoted for pair in methods[arm]["comparisons"].values()):
+    if not snapshot and any(methods[arm]["open_cases"] for arm in promoted):
         raise ValueError("Use an intermediate snapshot until promoted arms have paired ordinary and packed controls")
     dest=PUBLIC/(snapshot or batch+"_decision.json")
     if dest.parent!=PUBLIC or dest.suffix!=".json":
