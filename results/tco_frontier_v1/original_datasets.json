@@ -1,0 +1,660 @@
+{
+  "confidence": "Descriptive one-sided 95% bounds from 10,000 paired room and seed draws on the available development pairs. Three standard 7-Scenes seeds have no surface; their errors are unknown.",
+  "methods": {
+    "PackedDirect10": {
+      "availability_sha256": "065475e2474ec46a687d1223a7de62444974e901394342363e1019a68e277a77",
+      "datasets": {
+        "7scenes": {
+          "matched_pairs": 6,
+          "matched_seeds": {
+            "7scenes/chess/seq-03": [
+              17,
+              117,
+              1017
+            ],
+            "7scenes/fire/seq-03": [
+              17,
+              1017
+            ],
+            "7scenes/office/seq-02": [
+              17
+            ]
+          },
+          "readouts": {
+            "native": {
+              "metrics": {
+                "accuracy_mm": {
+                  "equal_room_candidate": 18.609483665329783,
+                  "equal_room_control": 19.028342458774926,
+                  "leave_one_room_out": {
+                    "7scenes/chess/seq-03": 0.9738960144889788,
+                    "7scenes/fire/seq-03": 0.9748823117490433,
+                    "7scenes/office/seq-02": 1.0035265836324503
+                  },
+                  "losses": 2,
+                  "lower_95": 0.9552940400087344,
+                  "percent_change": -1.5898363376509184,
+                  "ratio": 0.9841016366234908,
+                  "ties": 0,
+                  "upper_95": 1.012201131000845,
+                  "wins": 1,
+                  "worst_room": "7scenes/chess/seq-03"
+                },
+                "completeness_mm": {
+                  "equal_room_candidate": 23.259194149094053,
+                  "equal_room_control": 23.83098905845363,
+                  "leave_one_room_out": {
+                    "7scenes/chess/seq-03": 0.9678858460804296,
+                    "7scenes/fire/seq-03": 0.9759165120040092,
+                    "7scenes/office/seq-02": 1.0056784227003597
+                  },
+                  "losses": 1,
+                  "lower_95": 0.9531538761815055,
+                  "percent_change": -1.6839739738400472,
+                  "ratio": 0.9831602602615995,
+                  "ties": 0,
+                  "upper_95": 1.0206716952440775,
+                  "wins": 2,
+                  "worst_room": "7scenes/chess/seq-03"
+                },
+                "peak_allocated_bytes": {
+                  "equal_room_candidate": 7189891584.0,
+                  "equal_room_control": 8398735872.0,
+                  "leave_one_room_out": {
+                    "7scenes/chess/seq-03": 0.8560683052279228,
+                    "7scenes/fire/seq-03": 0.8560683052279228,
+                    "7scenes/office/seq-02": 0.8560683052279228
+                  },
+                  "losses": 0,
+                  "lower_95": 0.8560683052279229,
+                  "percent_change": -14.393169477207724,
+                  "ratio": 0.8560683052279228,
+                  "ties": 0,
+                  "upper_95": 0.8560683052279229,
+                  "wins": 3,
+                  "worst_room": "7scenes/office/seq-02"
+                },
+                "scene_seconds": {
+                  "equal_room_candidate": 24.44520684715826,
+                  "equal_room_control": 178.54471785014417,
+                  "leave_one_room_out": {
+                    "7scenes/chess/seq-03": 0.18694993536332025,
+                    "7scenes/fire/seq-03": 0.1140352436163661,
+                    "7scenes/office/seq-02": 0.17392269878201017
+                  },
+                  "losses": 0,
+                  "lower_95": 0.09310095720290627,
+                  "percent_change": -84.16973740794344,
+                  "ratio": 0.1583026259205655,
+                  "ties": 0,
+                  "upper_95": 0.38191030890814437,
+                  "wins": 3,
+                  "worst_room": "7scenes/fire/seq-03"
+                }
+              },
+              "rooms_improving_both": 1
+            },
+            "supplied": {
+              "metrics": {
+                "accuracy_mm": {
+                  "equal_room_candidate": 18.455885753954124,
+                  "equal_room_control": 18.184220401758456,
+                  "leave_one_room_out": {
+                    "7scenes/chess/seq-03": 1.0234617561709003,
+                    "7scenes/fire/seq-03": 1.0080053591962799,
+                    "7scenes/office/seq-02": 1.0129460825583352
+                  },
+                  "losses": 2,
+                  "lower_95": 0.9989390951349112,
+                  "percent_change": 1.480439930850519,
+                  "ratio": 1.0148043993085052,
+                  "ties": 0,
+                  "upper_95": 1.0318933013429883,
+                  "wins": 1,
+                  "worst_room": "7scenes/fire/seq-03"
+                },
+                "completeness_mm": {
+                  "equal_room_candidate": 21.19420630250633,
+                  "equal_room_control": 20.48822074733785,
+                  "leave_one_room_out": {
+                    "7scenes/chess/seq-03": 1.0395548597045228,
+                    "7scenes/fire/seq-03": 1.0410829535455588,
+                    "7scenes/office/seq-02": 1.010385920041744
+                  },
+                  "losses": 3,
+                  "lower_95": 0.9911576049433141,
+                  "percent_change": 3.0341244430608594,
+                  "ratio": 1.0303412444306086,
+                  "ties": 0,
+                  "upper_95": 1.0642972320620905,
+                  "wins": 0,
+                  "worst_room": "7scenes/office/seq-02"
+                },
+                "peak_allocated_bytes": {
+                  "equal_room_candidate": 7189891584.0,
+                  "equal_room_control": 8398735872.0,
+                  "leave_one_room_out": {
+                    "7scenes/chess/seq-03": 0.8560683052279228,
+                    "7scenes/fire/seq-03": 0.8560683052279228,
+                    "7scenes/office/seq-02": 0.8560683052279228
+                  },
+                  "losses": 0,
+                  "lower_95": 0.8560683052279229,
+                  "percent_change": -14.393169477207724,
+                  "ratio": 0.8560683052279228,
+                  "ties": 0,
+                  "upper_95": 0.8560683052279229,
+                  "wins": 3,
+                  "worst_room": "7scenes/office/seq-02"
+                },
+                "scene_seconds": {
+                  "equal_room_candidate": 24.472298478668865,
+                  "equal_room_control": 178.57791939235176,
+                  "leave_one_room_out": {
+                    "7scenes/chess/seq-03": 0.18710269469784446,
+                    "7scenes/fire/seq-03": 0.11414443181279922,
+                    "7scenes/office/seq-02": 0.17406434121762743
+                  },
+                  "losses": 0,
+                  "lower_95": 0.0931837767137129,
+                  "percent_change": -84.15628440905762,
+                  "ratio": 0.1584371559094237,
+                  "ties": 0,
+                  "upper_95": 0.3820801590867382,
+                  "wins": 3,
+                  "worst_room": "7scenes/fire/seq-03"
+                }
+              },
+              "rooms_improving_both": 0
+            }
+          },
+          "registered_pairs": 9
+        },
+        "eth3d": {
+          "matched_pairs": 6,
+          "matched_seeds": {
+            "eth3d/courtyard": [
+              17,
+              117,
+              1017
+            ],
+            "eth3d/electro": [
+              17,
+              117,
+              1017
+            ]
+          },
+          "readouts": {
+            "native": {
+              "metrics": {
+                "accuracy_mm": {
+                  "equal_room_candidate": 826.8128151280539,
+                  "equal_room_control": 785.4420080683843,
+                  "leave_one_room_out": {
+                    "eth3d/courtyard": 1.0640375216476499,
+                    "eth3d/electro": 1.0520279417027365
+                  },
+                  "losses": 2,
+                  "lower_95": 0.9513430743355905,
+                  "percent_change": 5.803273167519318,
+                  "ratio": 1.0580327316751932,
+                  "ties": 0,
+                  "upper_95": 1.2115255610007574,
+                  "wins": 0,
+                  "worst_room": "eth3d/electro"
+                },
+                "completeness_mm": {
+                  "equal_room_candidate": 728.6099621310681,
+                  "equal_room_control": 686.3123870355281,
+                  "leave_one_room_out": {
+                    "eth3d/courtyard": 1.0316222009399703,
+                    "eth3d/electro": 1.0633234534968679
+                  },
+                  "losses": 2,
+                  "lower_95": 0.9255283868377471,
+                  "percent_change": 4.747282721841906,
+                  "ratio": 1.047472827218419,
+                  "ties": 0,
+                  "upper_95": 1.2247442589777515,
+                  "wins": 0,
+                  "worst_room": "eth3d/courtyard"
+                },
+                "peak_allocated_bytes": {
+                  "equal_room_candidate": 6845694464,
+                  "equal_room_control": 8054538752,
+                  "leave_one_room_out": {
+                    "eth3d/courtyard": 0.8499176271639596,
+                    "eth3d/electro": 0.8499176271639596
+                  },
+                  "losses": 0,
+                  "lower_95": 0.8499176271639596,
+                  "percent_change": -15.008237283604043,
+                  "ratio": 0.8499176271639596,
+                  "ties": 0,
+                  "upper_95": 0.8499176271639596,
+                  "wins": 2,
+                  "worst_room": "eth3d/courtyard"
+                },
+                "scene_seconds": {
+                  "equal_room_candidate": 23.129983402002836,
+                  "equal_room_control": 29.639681154018035,
+                  "leave_one_room_out": {
+                    "eth3d/courtyard": 0.8677556342308876,
+                    "eth3d/electro": 0.7003671873688818
+                  },
+                  "losses": 0,
+                  "lower_95": 0.7003671873688818,
+                  "percent_change": -21.593858920011535,
+                  "ratio": 0.7840614107998847,
+                  "ties": 0,
+                  "upper_95": 0.870807573456271,
+                  "wins": 2,
+                  "worst_room": "eth3d/electro"
+                }
+              },
+              "rooms_improving_both": 0
+            },
+            "supplied": {
+              "metrics": {
+                "accuracy_mm": {
+                  "equal_room_candidate": 227.7407467947752,
+                  "equal_room_control": 248.17177097326262,
+                  "leave_one_room_out": {
+                    "eth3d/courtyard": 1.053285058113026,
+                    "eth3d/electro": 0.8888892984897894
+                  },
+                  "losses": 1,
+                  "lower_95": 0.8350093689610667,
+                  "percent_change": -2.891282169859233,
+                  "ratio": 0.9710871783014077,
+                  "ties": 0,
+                  "upper_95": 1.078723710716942,
+                  "wins": 1,
+                  "worst_room": "eth3d/electro"
+                },
+                "completeness_mm": {
+                  "equal_room_candidate": 184.10579287336472,
+                  "equal_room_control": 211.71519223981988,
+                  "leave_one_room_out": {
+                    "eth3d/courtyard": 1.0314030240505314,
+                    "eth3d/electro": 0.8357312047116995
+                  },
+                  "losses": 1,
+                  "lower_95": 0.8016968805458271,
+                  "percent_change": -6.64328856188845,
+                  "ratio": 0.9335671143811155,
+                  "ties": 0,
+                  "upper_95": 1.0607727975332029,
+                  "wins": 1,
+                  "worst_room": "eth3d/electro"
+                },
+                "peak_allocated_bytes": {
+                  "equal_room_candidate": 6845694464,
+                  "equal_room_control": 8054538752,
+                  "leave_one_room_out": {
+                    "eth3d/courtyard": 0.8499176271639596,
+                    "eth3d/electro": 0.8499176271639596
+                  },
+                  "losses": 0,
+                  "lower_95": 0.8499176271639596,
+                  "percent_change": -15.008237283604043,
+                  "ratio": 0.8499176271639596,
+                  "ties": 0,
+                  "upper_95": 0.8499176271639596,
+                  "wins": 2,
+                  "worst_room": "eth3d/courtyard"
+                },
+                "scene_seconds": {
+                  "equal_room_candidate": 23.17638714099303,
+                  "equal_room_control": 29.669539269496454,
+                  "leave_one_room_out": {
+                    "eth3d/courtyard": 0.8681118812591865,
+                    "eth3d/electro": 0.7015414323300143
+                  },
+                  "losses": 0,
+                  "lower_95": 0.7015414323300143,
+                  "percent_change": -21.51733432053996,
+                  "ratio": 0.7848266567946004,
+                  "ties": 0,
+                  "upper_95": 0.8710487394954417,
+                  "wins": 2,
+                  "worst_room": "eth3d/electro"
+                }
+              },
+              "rooms_improving_both": 1
+            }
+          },
+          "registered_pairs": 6
+        }
+      }
+    },
+    "PackedStorage10": {
+      "availability_sha256": "de36f5b75d5cb97a70856d2c7768a43bba5155df24dec4ebd58cf8ec576ff2fd",
+      "datasets": {
+        "7scenes": {
+          "matched_pairs": 6,
+          "matched_seeds": {
+            "7scenes/chess/seq-03": [
+              17,
+              117,
+              1017
+            ],
+            "7scenes/fire/seq-03": [
+              17,
+              1017
+            ],
+            "7scenes/office/seq-02": [
+              17
+            ]
+          },
+          "readouts": {
+            "native": {
+              "metrics": {
+                "accuracy_mm": {
+                  "equal_room_candidate": 18.640758575935468,
+                  "equal_room_control": 19.028342458774926,
+                  "leave_one_room_out": {
+                    "7scenes/chess/seq-03": 0.9640873354574592,
+                    "7scenes/fire/seq-03": 0.9848492776278215,
+                    "7scenes/office/seq-02": 1.0134154133428914
+                  },
+                  "losses": 1,
+                  "lower_95": 0.9544383062037095,
+                  "percent_change": -1.254932452394264,
+                  "ratio": 0.9874506754760574,
+                  "ties": 0,
+                  "upper_95": 1.020463183093038,
+                  "wins": 2,
+                  "worst_room": "7scenes/chess/seq-03"
+                },
+                "completeness_mm": {
+                  "equal_room_candidate": 23.191385218754398,
+                  "equal_room_control": 23.83098905845363,
+                  "leave_one_room_out": {
+                    "7scenes/chess/seq-03": 0.9508123554586421,
+                    "7scenes/fire/seq-03": 0.9843544408126796,
+                    "7scenes/office/seq-02": 1.005241548255863
+                  },
+                  "losses": 1,
+                  "lower_95": 0.9427976762626669,
+                  "percent_change": -1.9863885157605066,
+                  "ratio": 0.9801361148423949,
+                  "ties": 0,
+                  "upper_95": 1.02178366470726,
+                  "wins": 2,
+                  "worst_room": "7scenes/chess/seq-03"
+                },
+                "peak_allocated_bytes": {
+                  "equal_room_candidate": 6552828416.0,
+                  "equal_room_control": 8398735872.0,
+                  "leave_one_room_out": {
+                    "7scenes/chess/seq-03": 0.78021603677835,
+                    "7scenes/fire/seq-03": 0.78021603677835,
+                    "7scenes/office/seq-02": 0.78021603677835
+                  },
+                  "losses": 0,
+                  "lower_95": 0.78021603677835,
+                  "percent_change": -21.978396322164993,
+                  "ratio": 0.78021603677835,
+                  "ties": 0,
+                  "upper_95": 0.78021603677835,
+                  "wins": 3,
+                  "worst_room": "7scenes/chess/seq-03"
+                },
+                "scene_seconds": {
+                  "equal_room_candidate": 22.84182988568985,
+                  "equal_room_control": 178.54471785014417,
+                  "leave_one_room_out": {
+                    "7scenes/chess/seq-03": 0.1765977663228941,
+                    "7scenes/fire/seq-03": 0.10743599043154795,
+                    "7scenes/office/seq-02": 0.16020024628981866
+                  },
+                  "losses": 0,
+                  "lower_95": 0.08333654776508041,
+                  "percent_change": -85.19219989852465,
+                  "ratio": 0.14807800101475357,
+                  "ties": 0,
+                  "upper_95": 0.34422161723015093,
+                  "wins": 3,
+                  "worst_room": "7scenes/fire/seq-03"
+                }
+              },
+              "rooms_improving_both": 2
+            },
+            "supplied": {
+              "metrics": {
+                "accuracy_mm": {
+                  "equal_room_candidate": 18.135176102230428,
+                  "equal_room_control": 18.184220401758456,
+                  "leave_one_room_out": {
+                    "7scenes/chess/seq-03": 0.9870973063316417,
+                    "7scenes/fire/seq-03": 1.0005183609427846,
+                    "7scenes/office/seq-02": 1.0111286496009577
+                  },
+                  "losses": 1,
+                  "lower_95": 0.9764870176734686,
+                  "percent_change": -0.04185610415387009,
+                  "ratio": 0.9995814389584613,
+                  "ties": 0,
+                  "upper_95": 1.0195915804062565,
+                  "wins": 2,
+                  "worst_room": "7scenes/chess/seq-03"
+                },
+                "completeness_mm": {
+                  "equal_room_candidate": 21.20631188938791,
+                  "equal_room_control": 20.48822074733785,
+                  "leave_one_room_out": {
+                    "7scenes/chess/seq-03": 1.0109238644386465,
+                    "7scenes/fire/seq-03": 1.0488491303593492,
+                    "7scenes/office/seq-02": 1.045114989181311
+                  },
+                  "losses": 3,
+                  "lower_95": 1.0066974541386173,
+                  "percent_change": 3.496266132643555,
+                  "ratio": 1.0349626613264356,
+                  "ties": 0,
+                  "upper_95": 1.0602461719402374,
+                  "wins": 0,
+                  "worst_room": "7scenes/chess/seq-03"
+                },
+                "peak_allocated_bytes": {
+                  "equal_room_candidate": 6552828416.0,
+                  "equal_room_control": 8398735872.0,
+                  "leave_one_room_out": {
+                    "7scenes/chess/seq-03": 0.78021603677835,
+                    "7scenes/fire/seq-03": 0.78021603677835,
+                    "7scenes/office/seq-02": 0.78021603677835
+                  },
+                  "losses": 0,
+                  "lower_95": 0.78021603677835,
+                  "percent_change": -21.978396322164993,
+                  "ratio": 0.78021603677835,
+                  "ties": 0,
+                  "upper_95": 0.78021603677835,
+                  "wins": 3,
+                  "worst_room": "7scenes/chess/seq-03"
+                },
+                "scene_seconds": {
+                  "equal_room_candidate": 22.856715241330676,
+                  "equal_room_control": 178.57791939235176,
+                  "leave_one_room_out": {
+                    "7scenes/chess/seq-03": 0.1766379650220391,
+                    "7scenes/fire/seq-03": 0.10750132500812615,
+                    "7scenes/office/seq-02": 0.16023809021553223
+                  },
+                  "losses": 0,
+                  "lower_95": 0.08338978138964069,
+                  "percent_change": -85.18742065847675,
+                  "ratio": 0.1481257934152325,
+                  "ties": 0,
+                  "upper_95": 0.34406217014681073,
+                  "wins": 3,
+                  "worst_room": "7scenes/fire/seq-03"
+                }
+              },
+              "rooms_improving_both": 0
+            }
+          },
+          "registered_pairs": 9
+        },
+        "eth3d": {
+          "matched_pairs": 6,
+          "matched_seeds": {
+            "eth3d/courtyard": [
+              17,
+              117,
+              1017
+            ],
+            "eth3d/electro": [
+              17,
+              117,
+              1017
+            ]
+          },
+          "readouts": {
+            "native": {
+              "metrics": {
+                "accuracy_mm": {
+                  "equal_room_candidate": 816.9629602319509,
+                  "equal_room_control": 785.4420080683843,
+                  "leave_one_room_out": {
+                    "eth3d/courtyard": 1.0595688606790115,
+                    "eth3d/electro": 1.0390299974666946
+                  },
+                  "losses": 2,
+                  "lower_95": 0.9634695327175489,
+                  "percent_change": 4.929942907285301,
+                  "ratio": 1.049299429072853,
+                  "ties": 0,
+                  "upper_95": 1.1151252117487984,
+                  "wins": 0,
+                  "worst_room": "eth3d/electro"
+                },
+                "completeness_mm": {
+                  "equal_room_candidate": 712.1260664249688,
+                  "equal_room_control": 686.3123870355281,
+                  "leave_one_room_out": {
+                    "eth3d/courtyard": 1.0083781203517153,
+                    "eth3d/electro": 1.039261715013352
+                  },
+                  "losses": 2,
+                  "lower_95": 0.9772677887296237,
+                  "percent_change": 2.3819917682533553,
+                  "ratio": 1.0238199176825336,
+                  "ties": 0,
+                  "upper_95": 1.0615252316223032,
+                  "wins": 0,
+                  "worst_room": "eth3d/courtyard"
+                },
+                "peak_allocated_bytes": {
+                  "equal_room_candidate": 6276868608,
+                  "equal_room_control": 8054538752,
+                  "leave_one_room_out": {
+                    "eth3d/courtyard": 0.7792958481255563,
+                    "eth3d/electro": 0.7792958481255563
+                  },
+                  "losses": 0,
+                  "lower_95": 0.7792958481255563,
+                  "percent_change": -22.070415187444368,
+                  "ratio": 0.7792958481255563,
+                  "ties": 0,
+                  "upper_95": 0.7792958481255563,
+                  "wins": 2,
+                  "worst_room": "eth3d/electro"
+                },
+                "scene_seconds": {
+                  "equal_room_candidate": 21.256715392519254,
+                  "equal_room_control": 29.639681154018035,
+                  "leave_one_room_out": {
+                    "eth3d/courtyard": 0.7379060056349835,
+                    "eth3d/electro": 0.6981865159823865
+                  },
+                  "losses": 0,
+                  "lower_95": 0.6782202863008061,
+                  "percent_change": -28.195373919131494,
+                  "ratio": 0.718046260808685,
+                  "ties": 0,
+                  "upper_95": 0.7915404585853567,
+                  "wins": 2,
+                  "worst_room": "eth3d/electro"
+                }
+              },
+              "rooms_improving_both": 0
+            },
+            "supplied": {
+              "metrics": {
+                "accuracy_mm": {
+                  "equal_room_candidate": 234.018094028497,
+                  "equal_room_control": 248.17177097326262,
+                  "leave_one_room_out": {
+                    "eth3d/courtyard": 1.0667548571935674,
+                    "eth3d/electro": 0.9166935214890006
+                  },
+                  "losses": 1,
+                  "lower_95": 0.8569125453617257,
+                  "percent_change": -0.8275810658715965,
+                  "ratio": 0.991724189341284,
+                  "ties": 0,
+                  "upper_95": 1.128291012291215,
+                  "wins": 1,
+                  "worst_room": "eth3d/electro"
+                },
+                "completeness_mm": {
+                  "equal_room_candidate": 181.64127596623973,
+                  "equal_room_control": 211.71519223981988,
+                  "leave_one_room_out": {
+                    "eth3d/courtyard": 1.0447068616813628,
+                    "eth3d/electro": 0.8188705939440148
+                  },
+                  "losses": 1,
+                  "lower_95": 0.8078517952678389,
+                  "percent_change": -6.821127218731116,
+                  "ratio": 0.9317887278126888,
+                  "ties": 0,
+                  "upper_95": 1.089993305308476,
+                  "wins": 1,
+                  "worst_room": "eth3d/electro"
+                },
+                "peak_allocated_bytes": {
+                  "equal_room_candidate": 6276868608,
+                  "equal_room_control": 8054538752,
+                  "leave_one_room_out": {
+                    "eth3d/courtyard": 0.7792958481255563,
+                    "eth3d/electro": 0.7792958481255563
+                  },
+                  "losses": 0,
+                  "lower_95": 0.7792958481255563,
+                  "percent_change": -22.070415187444368,
+                  "ratio": 0.7792958481255563,
+                  "ties": 0,
+                  "upper_95": 0.7792958481255563,
+                  "wins": 2,
+                  "worst_room": "eth3d/electro"
+                },
+                "scene_seconds": {
+                  "equal_room_candidate": 21.27459675751743,
+                  "equal_room_control": 29.669539269496454,
+                  "leave_one_room_out": {
+                    "eth3d/courtyard": 0.7378281403509365,
+                    "eth3d/electro": 0.6980318680269967
+                  },
+                  "losses": 0,
+                  "lower_95": 0.6781421663155294,
+                  "percent_change": -28.206999581103343,
+                  "ratio": 0.7179300041889666,
+                  "ties": 0,
+                  "upper_95": 0.7914517770289575,
+                  "wins": 2,
+                  "worst_room": "eth3d/electro"
+                }
+              },
+              "rooms_improving_both": 1
+            }
+          },
+          "registered_pairs": 6
+        }
+      }
+    }
+  },
+  "rental_compute_usd": 0
+}

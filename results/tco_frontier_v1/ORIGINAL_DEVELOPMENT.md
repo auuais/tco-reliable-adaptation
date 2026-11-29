@@ -25,6 +25,17 @@ The mean changes favor the combined method. Its completeness upper bound exceeds
 
 Chess completeness rose **8.30%** and Electro accuracy rose **6.68%** against standard TCO. The previously reported +4.37% Chess completeness increase used frozen VGGT as its comparator. Across the five matched room summaries, absolute mean accuracy error moved from 110.18 to 104.49 mm, and completeness from 96.98 to 85.38 mm. The percentage table averages room-specific improvements so large outdoor distances do not dominate. [Frozen VGGT comparison](compound_vs_frozen.json) · [Full Courtyard paired study](COURTYARD.md)
 
+## How much does Courtyard affect the result?
+
+Removing Courtyard from the five-room calculation changes the combined method’s average accuracy error from −0.36% to **+1.64%** and its completeness error from −0.63% to **+3.74%**. Both four-room point estimates still fall within the 5% allowance. Omitting any one room gives accuracy changes between −2.11% and +1.64% and completeness changes between −2.86% and +3.74%. These checks reuse the same development inputs. [All leave-one-room-out estimates](depth_storage/replication_deadline_availability.json)
+
+| Development dataset | Paired seeds available | Accuracy error change (95% upper) | Completeness error change (95% upper) | Peak live saving |
+|---|---:|---:|---:|---:|
+| 7-Scenes, three rooms | 6/9 | −0.04% (+1.96%) | +3.50% (+6.02%) | 21.98% |
+| ETH3D, two scenes | 6/6 | −0.83% (+12.83%) | −6.82% (+9.00%) | 22.07% |
+
+The completeness gain is concentrated in ETH3D, where Courtyard contributes most of it. The wide ETH3D bounds reflect the two-scene sample and variation across seeds. All three missing standard surfaces belong to 7-Scenes. The dataset summaries cover both native and supplied cameras and preserve each room’s paired seed count. [Dataset results and uncertainty](original_datasets.json)
+
 ## What counts toward the time saving
 
 Six of the twelve completed standard jobs recorded CUDA allocation retries. On the other **six pairs**, all from Courtyard and Electro, the combined method was **1.39× faster** (28.21% less scene time) and used **22.07% less peak live memory**. Starting the clock before checkpoint loading yielded **24.13% less elapsed time** for the combined method on these six pairs. Across all twelve delivered pairs, peak memory reserved by the allocator fell 16.39%. The registered scene timer starts with the model already loaded on the CPU and ends when the requested point cloud is available on the CPU. [Paired warm and cold timing, live and reserved memory](cold_resources_original.json)
