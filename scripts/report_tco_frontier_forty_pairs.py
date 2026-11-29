@@ -1,0 +1,65 @@
+"""Analyze immutable, terminal equal-40-update pairs against standard TCO."""
+from collections import defaultdict
+
+from report_tco_fixed_camera_cache import ERRORS,RESOURCES,add,comparison,room_key,signature
+
+
+ARMS=('Full40','PackedStorage40')
+SEEDS=(17,117,1017)
+METRICS=ERRORS+RESOURCES
+
+
+def summarize(register,scored,*,draws=10_000):
+    index={}; groups=defaultdict(dict); details=[]
+    rooms={room_key(j) for j in register['jobs'] if j['arm'] in ARMS}
+    if len(rooms)!=5:
+        raise ValueError('Expected five registered rooms')
+    for obs in scored['rows']:
+        room=room_key(obs); key=(room,obs['seed']); arm=obs['arm']
+        state=groups[key].setdefault(arm,dict(status=obs['status'],attempts=obs['attempts'],endpoints={}))
+        if state['status']!=obs['status'] or state['attempts']!=obs['attempts']:
+            raise ValueError('Conflicting terminal resource receipts')
+        if obs['status']=='completed' and obs['readout'] in ('native','supplied'):
+            add(index,obs,obs['readout'])
+            state['endpoints'][obs['readout']]=obs
+    for (room,seed),group in sorted(groups.items()):
+        if set(group)!=set(ARMS):
+            raise ValueError('An unpaired result may not be published')
+        entry=dict(room=room,seed=seed,dataset=room.split('/')[0],arms={},comparisons={})
+        for arm,item in group.items():
+            values=dict(status=item['status'],attempts=item['attempts'],wall_seconds=sum(a['wall_seconds'] for a in item['attempts']),endpoints={})
+            for end,r in item['endpoints'].items():
+                values['endpoints'][end]={m:r[m] for m in METRICS}
+                values.update(valid_points=r['valid_points'],input_sha256=r['input_sha256'],reference_sha256=r['reference_sha256'],
+                              frames=r['frames'],completed_adam_updates=r['completed_adam_updates'],allocation_retries=r['allocation_retries'],
+                              oom_count=r['oom_count'],source_order=r['source_order'],model_receipt_sha256=r['model_receipt_sha256'])
+            if item['status']=='completed' and set(values['endpoints'])!={'native','supplied'}:
+                raise ValueError('Missing one of the two scored surface readouts')
+            entry['arms'][arm]=values
+        if all(group[arm]['status']=='completed' for arm in ARMS):
+            for endpoint in ('native','supplied'):
+                a=group[ARMS[1]]['endpoints'][endpoint]; b=group[ARMS[0]]['endpoints'][endpoint]
+                if signature(a)!=signature(b) or a['view_permutations']!=b['view_permutations'] or a['source_order']!=b['source_order']:
+                    raise ValueError('Mismatched fixed frames, evaluation support, or 40-step renderer-source schedule')
+                entry['comparisons'][endpoint]={m:dict(candidate=a[m],control=b[m],ratio=a[m]/b[m],percent_change=100*(a[m]/b[m]-1)) for m in METRICS}
+        details.append(entry)
+    stages={}
+    for stage,seeds in (('pilot',SEEDS[:1]),('three_seeds',SEEDS)):
+        registered={r:list(seeds) for r in sorted(rooms)}
+        available={r:[s for s in seeds if (r,'Full40/supplied',s) in index and (r,'PackedStorage40/supplied',s) in index] for r in sorted(rooms)}
+        available={r:ss for r,ss in available.items() if ss}
+        complete={}; available_comparisons={}
+        for endpoint in ('native','supplied'):
+            a='PackedStorage40/'+endpoint; b='Full40/'+endpoint
+            complete[endpoint]=comparison(index,registered,a,b,metrics=METRICS,draws=draws)
+            available_comparisons[endpoint]=comparison(index,available,a,b,metrics=METRICS,draws=draws)
+        p=complete['supplied']; required=len(rooms)*len(seeds); terminal=sum(s in seeds for _,s in groups)
+        gate=None
+        if p['complete_coverage']:
+            gate=all(p['metrics'][m]['ratio']<=1.05 for m in ERRORS) and all(p['metrics'][m]['ratio']<1 for m in ('scene_seconds','peak_allocated_bytes'))
+        stages[stage]=dict(comparisons=complete,available_comparisons=available_comparisons,
+                           registered_pairs=required,terminal_pairs=terminal,matched_surfaces=sum(map(len,available.values())),
+                           available_paired_seeds=available,all_slots_terminal=terminal==required,quality_resource_point_gate=gate)
+    return dict(pair_details=details,by_stage=stages,registered_seeds=list(SEEDS),bootstrap_draws=draws,
+                point_rule='Within each room divide the candidate median by the ordinary median across matched seeds, then average ratios across rooms. Supplied-camera point gate requires complete surface coverage, both directional error ratios at most 1.05, scene seconds and peak allocated ratios below 1. The pilot gate is descriptive and all three seeds remain registered.',
+                uncertainty='Paired room and seed bootstrap; complete-stage and available-pair estimates are distinguished. Fewer than five complete pilot rooms and fewer than fifteen complete final pairs are interim or censored evidence.',rental_compute_usd=0)
