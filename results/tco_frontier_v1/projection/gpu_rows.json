@@ -4,72 +4,6 @@
   "rows": [
     {
       "arm": "PackedDirect10",
-      "batch": "pilot",
-      "cohort": "exposed",
-      "dataset": "7scenes",
-      "frames": [
-        0,
-        200,
-        400,
-        600,
-        800
-      ],
-      "id": "pilot_chess__seq-03_17_PackedDirect10",
-      "input_sha256": "b3e20cd11ae3ce16f119f2b8ef81dd54ce23bea6e80e584cd833811a72b9bcf2",
-      "phase": "clean",
-      "readout": "native",
-      "reference_sha256": "8efdc6bd1ce9dc112fdece2512e8d5dfffeb42c14522866ee0017219b7747629",
-      "room": "chess/seq-03",
-      "seed": 17,
-      "status": "pending",
-      "steps": 10
-    },
-    {
-      "arm": "PackedDirect10",
-      "batch": "pilot",
-      "cohort": "exposed",
-      "dataset": "7scenes",
-      "frames": [
-        0,
-        200,
-        400,
-        600,
-        800
-      ],
-      "id": "pilot_fire__seq-03_17_PackedDirect10",
-      "input_sha256": "60846479353bbf98f84bce5974e21f2f2cfdfb1ad05cb8478ed1f4141c3da88f",
-      "phase": "clean",
-      "readout": "native",
-      "reference_sha256": "c9b28f19dd0fa1c725c7d7c4b8cc9e76dbe330912c8359808d74e6d04f3858ec",
-      "room": "fire/seq-03",
-      "seed": 17,
-      "status": "pending",
-      "steps": 10
-    },
-    {
-      "arm": "PackedDirect10",
-      "batch": "pilot",
-      "cohort": "exposed",
-      "dataset": "eth3d",
-      "frames": [
-        0,
-        5,
-        10,
-        15,
-        20
-      ],
-      "id": "pilot_electro_17_PackedDirect10",
-      "input_sha256": "c82ac821e30538e7fc76b96c0ad50eff18af1e0526ebd28cd08a4b7f7e1df33a",
-      "phase": "clean",
-      "readout": "native",
-      "reference_sha256": "acb473a6f48ff2aa9fdfed8444273a989bf929cd3f141a8144c57f50831db3cc",
-      "room": "electro",
-      "seed": 17,
-      "status": "pending",
-      "steps": 10
-    },
-    {
-      "arm": "PackedDirect10",
       "batch": "replication",
       "cohort": "exposed",
       "dataset": "7scenes",
@@ -1181,6 +1115,892 @@
       ]
     },
     {
+      "accuracy_mm": 16.911637707706227,
+      "allocation_retries": 0,
+      "arm": "PackedDirect10",
+      "attempts": [
+        {
+          "status": "completed",
+          "terminal_sha256": "ba51d4cd9310139eaed941dd50f1648e7af789160301f4d0fb0c360b71c52242",
+          "wall_seconds": 66.95299999974668
+        }
+      ],
+      "batch": "pilot",
+      "cache": {
+        "builds": 0,
+        "bytes": 0,
+        "hits": 0,
+        "prefix_stages": 0
+      },
+      "cohort": "exposed",
+      "cold_seconds": 50.942960010957904,
+      "completed_adam_updates": 10,
+      "completeness_mm": 22.013056508488884,
+      "confidence_per_view": [
+        5.414961553533542,
+        6.480332911168371,
+        6.376010654712412,
+        4.788656265430605,
+        4.528917318912589
+      ],
+      "dataset": "7scenes",
+      "emitted_points": 1015280,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "pilot_chess__seq-03_17_PackedDirect10",
+      "initial_scale": {
+        "pairs": 10,
+        "scale": 2.497342348098755,
+        "scale_range": [
+          2.3931427001953125,
+          2.6357314586639404
+        ]
+      },
+      "input_sha256": "b3e20cd11ae3ce16f119f2b8ef81dd54ce23bea6e80e584cd833811a72b9bcf2",
+      "model_receipt_sha256": "f75de08477d0672b53782c74ad4cc26e1988658cac9561d087440bedc440216d",
+      "oom_count": 0,
+      "peak_allocated_bytes": 7189891584,
+      "peak_reserved_bytes": 8088715264,
+      "phase": "clean",
+      "predictions_sha256": "ac5a80a1863f88d66a970ad9330078d94e7f1d13da81f59a8942cd52d9f52126",
+      "protocol": "upstream_Umeyama_then_rigid_ICP_0.1m_then_nearest_neighbor",
+      "readout": "native",
+      "readouts_sha256": "2f32bdcac2e9f2c5b01aaa2f195a2659322f136d14c8c806202772815ebd3e9c",
+      "reference_sha256": "8efdc6bd1ce9dc112fdece2512e8d5dfffeb42c14522866ee0017219b7747629",
+      "rental_compute_usd": 0,
+      "room": "chess/seq-03",
+      "scalar_gradient_trajectory": [],
+      "scalar_trajectory": [],
+      "scene_seconds": 24.47636629297631,
+      "score_sha256": "08fd21c29c460ee622d825a01183d1a69871212e8e6cace727a1492ca886bac5",
+      "scoring_seconds": 27.53287196700694,
+      "seed": 17,
+      "status": "completed",
+      "steps": 10,
+      "valid_fraction_per_view": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "valid_points": 716290,
+      "view_permutations": [
+        [
+          2,
+          4,
+          3,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          4,
+          2,
+          3
+        ],
+        [
+          3,
+          2,
+          4,
+          1,
+          0
+        ],
+        [
+          4,
+          2,
+          0,
+          1,
+          3
+        ],
+        [
+          1,
+          2,
+          4,
+          0,
+          3
+        ],
+        [
+          3,
+          4,
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          3,
+          4,
+          2
+        ],
+        [
+          1,
+          4,
+          3,
+          0,
+          2
+        ],
+        [
+          2,
+          4,
+          3,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "accuracy_mm": 16.875626115215812,
+      "allocation_retries": 0,
+      "arm": "PackedDirect10",
+      "attempts": [
+        {
+          "status": "completed",
+          "terminal_sha256": "ba51d4cd9310139eaed941dd50f1648e7af789160301f4d0fb0c360b71c52242",
+          "wall_seconds": 66.95299999974668
+        }
+      ],
+      "batch": "pilot",
+      "cache": {
+        "builds": 0,
+        "bytes": 0,
+        "hits": 0,
+        "prefix_stages": 0
+      },
+      "cohort": "exposed",
+      "cold_seconds": 50.97185956593603,
+      "completed_adam_updates": 10,
+      "completeness_mm": 21.134738541140653,
+      "confidence_per_view": [
+        5.414961553533542,
+        6.480332911168371,
+        6.376010654712412,
+        4.788656265430605,
+        4.528917318912589
+      ],
+      "dataset": "7scenes",
+      "emitted_points": 1015280,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "pilot_chess__seq-03_17_PackedDirect10",
+      "initial_scale": {
+        "pairs": 10,
+        "scale": 2.497342348098755,
+        "scale_range": [
+          2.3931427001953125,
+          2.6357314586639404
+        ]
+      },
+      "input_sha256": "b3e20cd11ae3ce16f119f2b8ef81dd54ce23bea6e80e584cd833811a72b9bcf2",
+      "model_receipt_sha256": "f75de08477d0672b53782c74ad4cc26e1988658cac9561d087440bedc440216d",
+      "oom_count": 0,
+      "peak_allocated_bytes": 7189891584,
+      "peak_reserved_bytes": 8088715264,
+      "phase": "clean",
+      "predictions_sha256": "ac5a80a1863f88d66a970ad9330078d94e7f1d13da81f59a8942cd52d9f52126",
+      "protocol": "upstream_Umeyama_then_rigid_ICP_0.1m_then_nearest_neighbor",
+      "readout": "supplied",
+      "readouts_sha256": "2f32bdcac2e9f2c5b01aaa2f195a2659322f136d14c8c806202772815ebd3e9c",
+      "reference_sha256": "8efdc6bd1ce9dc112fdece2512e8d5dfffeb42c14522866ee0017219b7747629",
+      "rental_compute_usd": 0,
+      "room": "chess/seq-03",
+      "scalar_gradient_trajectory": [],
+      "scalar_trajectory": [],
+      "scene_seconds": 24.505265847954433,
+      "score_sha256": "08fd21c29c460ee622d825a01183d1a69871212e8e6cace727a1492ca886bac5",
+      "scoring_seconds": 27.352226187998895,
+      "seed": 17,
+      "status": "completed",
+      "steps": 10,
+      "valid_fraction_per_view": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "valid_points": 716290,
+      "view_permutations": [
+        [
+          2,
+          4,
+          3,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          4,
+          2,
+          3
+        ],
+        [
+          3,
+          2,
+          4,
+          1,
+          0
+        ],
+        [
+          4,
+          2,
+          0,
+          1,
+          3
+        ],
+        [
+          1,
+          2,
+          4,
+          0,
+          3
+        ],
+        [
+          3,
+          4,
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          3,
+          4,
+          2
+        ],
+        [
+          1,
+          4,
+          3,
+          0,
+          2
+        ],
+        [
+          2,
+          4,
+          3,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "accuracy_mm": 16.867218173986824,
+      "allocation_retries": 0,
+      "arm": "PackedDirect10",
+      "attempts": [
+        {
+          "status": "completed",
+          "terminal_sha256": "ba51d4cd9310139eaed941dd50f1648e7af789160301f4d0fb0c360b71c52242",
+          "wall_seconds": 66.95299999974668
+        }
+      ],
+      "batch": "pilot",
+      "cache": {
+        "builds": 0,
+        "bytes": 0,
+        "hits": 0,
+        "prefix_stages": 0
+      },
+      "cohort": "exposed",
+      "completed_adam_updates": 10,
+      "completeness_mm": 21.135994880990893,
+      "confidence_per_view": [
+        5.414961553533542,
+        6.480332911168371,
+        6.376010654712412,
+        4.788656265430605,
+        4.528917318912589
+      ],
+      "dataset": "7scenes",
+      "emitted_points": 1015280,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "pilot_chess__seq-03_17_PackedDirect10",
+      "initial_scale": {
+        "pairs": 10,
+        "scale": 2.497342348098755,
+        "scale_range": [
+          2.3931427001953125,
+          2.6357314586639404
+        ]
+      },
+      "input_sha256": "b3e20cd11ae3ce16f119f2b8ef81dd54ce23bea6e80e584cd833811a72b9bcf2",
+      "model_receipt_sha256": "f75de08477d0672b53782c74ad4cc26e1988658cac9561d087440bedc440216d",
+      "oom_count": 0,
+      "phase": "clean",
+      "predictions_sha256": "ac5a80a1863f88d66a970ad9330078d94e7f1d13da81f59a8942cd52d9f52126",
+      "protocol": "upstream_Umeyama_then_rigid_ICP_0.1m_then_nearest_neighbor",
+      "readout": "shared_s0",
+      "readouts_sha256": "2f32bdcac2e9f2c5b01aaa2f195a2659322f136d14c8c806202772815ebd3e9c",
+      "reference_sha256": "8efdc6bd1ce9dc112fdece2512e8d5dfffeb42c14522866ee0017219b7747629",
+      "rental_compute_usd": 0,
+      "room": "chess/seq-03",
+      "scalar_gradient_trajectory": [],
+      "scalar_trajectory": [],
+      "score_sha256": "08fd21c29c460ee622d825a01183d1a69871212e8e6cace727a1492ca886bac5",
+      "scoring_seconds": 22.87610653898446,
+      "seed": 17,
+      "status": "completed",
+      "steps": 10,
+      "valid_fraction_per_view": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "valid_points": 716290,
+      "view_permutations": [
+        [
+          2,
+          4,
+          3,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          4,
+          2,
+          3
+        ],
+        [
+          3,
+          2,
+          4,
+          1,
+          0
+        ],
+        [
+          4,
+          2,
+          0,
+          1,
+          3
+        ],
+        [
+          1,
+          2,
+          4,
+          0,
+          3
+        ],
+        [
+          3,
+          4,
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          3,
+          4,
+          2
+        ],
+        [
+          1,
+          4,
+          3,
+          0,
+          2
+        ],
+        [
+          2,
+          4,
+          3,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "accuracy_mm": 15.558608052019528,
+      "allocation_retries": 0,
+      "arm": "PackedDirect10",
+      "attempts": [
+        {
+          "status": "completed",
+          "terminal_sha256": "d9a454a052ba7fc200cc7a9181cd7aef52f6f93157823b4a3b05a41bd18ae332",
+          "wall_seconds": 69.64000000059605
+        }
+      ],
+      "batch": "pilot",
+      "cache": {
+        "builds": 0,
+        "bytes": 0,
+        "hits": 0,
+        "prefix_stages": 0
+      },
+      "cohort": "exposed",
+      "cold_seconds": 51.718737328017596,
+      "completed_adam_updates": 10,
+      "completeness_mm": 18.313773916991217,
+      "confidence_per_view": [
+        9.404183952050793,
+        7.069167115521641,
+        7.33666549765672,
+        7.450083614296853,
+        8.719514501603461
+      ],
+      "dataset": "7scenes",
+      "emitted_points": 1015280,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "pilot_fire__seq-03_17_PackedDirect10",
+      "initial_scale": {
+        "pairs": 10,
+        "scale": 1.8200745582580566,
+        "scale_range": [
+          1.7947752475738525,
+          1.947994589805603
+        ]
+      },
+      "input_sha256": "60846479353bbf98f84bce5974e21f2f2cfdfb1ad05cb8478ed1f4141c3da88f",
+      "model_receipt_sha256": "04a5ba9f30905e878bf6f7552663304750a4bde89728ed079488cf98277ca40d",
+      "oom_count": 0,
+      "peak_allocated_bytes": 7189891584,
+      "peak_reserved_bytes": 8088715264,
+      "phase": "clean",
+      "predictions_sha256": "6b428893531ed7c5b650810955075fd0d94031728d944661364e1706ac37143b",
+      "protocol": "upstream_Umeyama_then_rigid_ICP_0.1m_then_nearest_neighbor",
+      "readout": "native",
+      "readouts_sha256": "b5d60f9f23298ec30355fe7770beed50bf237ff216e76558afd4c5294e19a034",
+      "reference_sha256": "c9b28f19dd0fa1c725c7d7c4b8cc9e76dbe330912c8359808d74e6d04f3858ec",
+      "rental_compute_usd": 0,
+      "room": "fire/seq-03",
+      "scalar_gradient_trajectory": [],
+      "scalar_trajectory": [],
+      "scene_seconds": 25.38326590700308,
+      "score_sha256": "676b40dc89f3fa178599dc250dfffa8b9122655e4ac57add7952448ba8b0f918",
+      "scoring_seconds": 27.759354541020002,
+      "seed": 17,
+      "status": "completed",
+      "steps": 10,
+      "valid_fraction_per_view": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "valid_points": 697344,
+      "view_permutations": [
+        [
+          2,
+          4,
+          3,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          4,
+          2,
+          3
+        ],
+        [
+          3,
+          2,
+          4,
+          1,
+          0
+        ],
+        [
+          4,
+          2,
+          0,
+          1,
+          3
+        ],
+        [
+          1,
+          2,
+          4,
+          0,
+          3
+        ],
+        [
+          3,
+          4,
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          3,
+          4,
+          2
+        ],
+        [
+          1,
+          4,
+          3,
+          0,
+          2
+        ],
+        [
+          2,
+          4,
+          3,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "accuracy_mm": 15.556343467022867,
+      "allocation_retries": 0,
+      "arm": "PackedDirect10",
+      "attempts": [
+        {
+          "status": "completed",
+          "terminal_sha256": "d9a454a052ba7fc200cc7a9181cd7aef52f6f93157823b4a3b05a41bd18ae332",
+          "wall_seconds": 69.64000000059605
+        }
+      ],
+      "batch": "pilot",
+      "cache": {
+        "builds": 0,
+        "bytes": 0,
+        "hits": 0,
+        "prefix_stages": 0
+      },
+      "cohort": "exposed",
+      "cold_seconds": 51.74666962196352,
+      "completed_adam_updates": 10,
+      "completeness_mm": 16.812683906032657,
+      "confidence_per_view": [
+        9.404183952050793,
+        7.069167115521641,
+        7.33666549765672,
+        7.450083614296853,
+        8.719514501603461
+      ],
+      "dataset": "7scenes",
+      "emitted_points": 1015280,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "pilot_fire__seq-03_17_PackedDirect10",
+      "initial_scale": {
+        "pairs": 10,
+        "scale": 1.8200745582580566,
+        "scale_range": [
+          1.7947752475738525,
+          1.947994589805603
+        ]
+      },
+      "input_sha256": "60846479353bbf98f84bce5974e21f2f2cfdfb1ad05cb8478ed1f4141c3da88f",
+      "model_receipt_sha256": "04a5ba9f30905e878bf6f7552663304750a4bde89728ed079488cf98277ca40d",
+      "oom_count": 0,
+      "peak_allocated_bytes": 7189891584,
+      "peak_reserved_bytes": 8088715264,
+      "phase": "clean",
+      "predictions_sha256": "6b428893531ed7c5b650810955075fd0d94031728d944661364e1706ac37143b",
+      "protocol": "upstream_Umeyama_then_rigid_ICP_0.1m_then_nearest_neighbor",
+      "readout": "supplied",
+      "readouts_sha256": "b5d60f9f23298ec30355fe7770beed50bf237ff216e76558afd4c5294e19a034",
+      "reference_sha256": "c9b28f19dd0fa1c725c7d7c4b8cc9e76dbe330912c8359808d74e6d04f3858ec",
+      "rental_compute_usd": 0,
+      "room": "fire/seq-03",
+      "scalar_gradient_trajectory": [],
+      "scalar_trajectory": [],
+      "scene_seconds": 25.411198200949002,
+      "score_sha256": "676b40dc89f3fa178599dc250dfffa8b9122655e4ac57add7952448ba8b0f918",
+      "scoring_seconds": 25.905293346964754,
+      "seed": 17,
+      "status": "completed",
+      "steps": 10,
+      "valid_fraction_per_view": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "valid_points": 697344,
+      "view_permutations": [
+        [
+          2,
+          4,
+          3,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          4,
+          2,
+          3
+        ],
+        [
+          3,
+          2,
+          4,
+          1,
+          0
+        ],
+        [
+          4,
+          2,
+          0,
+          1,
+          3
+        ],
+        [
+          1,
+          2,
+          4,
+          0,
+          3
+        ],
+        [
+          3,
+          4,
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          3,
+          4,
+          2
+        ],
+        [
+          1,
+          4,
+          3,
+          0,
+          2
+        ],
+        [
+          2,
+          4,
+          3,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "accuracy_mm": 15.33892721291937,
+      "allocation_retries": 0,
+      "arm": "PackedDirect10",
+      "attempts": [
+        {
+          "status": "completed",
+          "terminal_sha256": "d9a454a052ba7fc200cc7a9181cd7aef52f6f93157823b4a3b05a41bd18ae332",
+          "wall_seconds": 69.64000000059605
+        }
+      ],
+      "batch": "pilot",
+      "cache": {
+        "builds": 0,
+        "bytes": 0,
+        "hits": 0,
+        "prefix_stages": 0
+      },
+      "cohort": "exposed",
+      "completed_adam_updates": 10,
+      "completeness_mm": 16.6736247649736,
+      "confidence_per_view": [
+        9.404183952050793,
+        7.069167115521641,
+        7.33666549765672,
+        7.450083614296853,
+        8.719514501603461
+      ],
+      "dataset": "7scenes",
+      "emitted_points": 1015280,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "id": "pilot_fire__seq-03_17_PackedDirect10",
+      "initial_scale": {
+        "pairs": 10,
+        "scale": 1.8200745582580566,
+        "scale_range": [
+          1.7947752475738525,
+          1.947994589805603
+        ]
+      },
+      "input_sha256": "60846479353bbf98f84bce5974e21f2f2cfdfb1ad05cb8478ed1f4141c3da88f",
+      "model_receipt_sha256": "04a5ba9f30905e878bf6f7552663304750a4bde89728ed079488cf98277ca40d",
+      "oom_count": 0,
+      "phase": "clean",
+      "predictions_sha256": "6b428893531ed7c5b650810955075fd0d94031728d944661364e1706ac37143b",
+      "protocol": "upstream_Umeyama_then_rigid_ICP_0.1m_then_nearest_neighbor",
+      "readout": "shared_s0",
+      "readouts_sha256": "b5d60f9f23298ec30355fe7770beed50bf237ff216e76558afd4c5294e19a034",
+      "reference_sha256": "c9b28f19dd0fa1c725c7d7c4b8cc9e76dbe330912c8359808d74e6d04f3858ec",
+      "rental_compute_usd": 0,
+      "room": "fire/seq-03",
+      "scalar_gradient_trajectory": [],
+      "scalar_trajectory": [],
+      "score_sha256": "676b40dc89f3fa178599dc250dfffa8b9122655e4ac57add7952448ba8b0f918",
+      "scoring_seconds": 25.059800999006256,
+      "seed": 17,
+      "status": "completed",
+      "steps": 10,
+      "valid_fraction_per_view": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "valid_points": 697344,
+      "view_permutations": [
+        [
+          2,
+          4,
+          3,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          4,
+          2,
+          3
+        ],
+        [
+          3,
+          2,
+          4,
+          1,
+          0
+        ],
+        [
+          4,
+          2,
+          0,
+          1,
+          3
+        ],
+        [
+          1,
+          2,
+          4,
+          0,
+          3
+        ],
+        [
+          3,
+          4,
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          3,
+          4,
+          2
+        ],
+        [
+          1,
+          4,
+          3,
+          0,
+          2
+        ],
+        [
+          2,
+          4,
+          3,
+          0,
+          1
+        ]
+      ]
+    },
+    {
       "accuracy_mm": 1634.630383362775,
       "allocation_retries": 0,
       "arm": "Packed10",
@@ -1999,6 +2819,449 @@
         1.0
       ],
       "valid_points": 77863,
+      "view_permutations": [
+        [
+          2,
+          4,
+          3,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          4,
+          2,
+          3
+        ],
+        [
+          3,
+          2,
+          4,
+          1,
+          0
+        ],
+        [
+          4,
+          2,
+          0,
+          1,
+          3
+        ],
+        [
+          1,
+          2,
+          4,
+          0,
+          3
+        ],
+        [
+          3,
+          4,
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          3,
+          4,
+          2
+        ],
+        [
+          1,
+          4,
+          3,
+          0,
+          2
+        ],
+        [
+          2,
+          4,
+          3,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "accuracy_mm": 114.24413651945349,
+      "allocation_retries": 0,
+      "arm": "PackedDirect10",
+      "attempts": [
+        {
+          "status": "completed",
+          "terminal_sha256": "1701777c7e7e9462ea34f369cf3bdd842ea0853c78930bb0ed04951f9011a32e",
+          "wall_seconds": 70.375
+        }
+      ],
+      "batch": "pilot",
+      "cache": {
+        "builds": 0,
+        "bytes": 0,
+        "hits": 0,
+        "prefix_stages": 0
+      },
+      "cohort": "exposed",
+      "cold_seconds": 53.085122259974014,
+      "completed_adam_updates": 10,
+      "completeness_mm": 99.59515553920524,
+      "confidence_per_view": [
+        6.959320016279447,
+        4.788657760196671,
+        1.2006124948179662,
+        6.478022995129252,
+        4.438587850828034
+      ],
+      "dataset": "eth3d",
+      "emitted_points": 906500,
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "pilot_electro_17_PackedDirect10",
+      "initial_scale": {
+        "pairs": 10,
+        "scale": 10.464154243469238,
+        "scale_range": [
+          1.2517861127853394,
+          12.896543502807617
+        ]
+      },
+      "input_sha256": "c82ac821e30538e7fc76b96c0ad50eff18af1e0526ebd28cd08a4b7f7e1df33a",
+      "model_receipt_sha256": "78f4fbc4d5f4200b73a23e5f2d5365292d185bca84208bb03af0423a7fc859bb",
+      "oom_count": 0,
+      "peak_allocated_bytes": 6845694464,
+      "peak_reserved_bytes": 7644119040,
+      "phase": "clean",
+      "predictions_sha256": "67b31d302502440b07044ab441138ff63757216e15b8cc75cc493b1333dccec7",
+      "protocol": "upstream_Umeyama_then_rigid_ICP_0.1m_then_nearest_neighbor",
+      "readout": "native",
+      "readouts_sha256": "09033dad5c4793bcc432437e9dbacb7a1c54dad2e23a44dd547296459cee146c",
+      "reference_sha256": "acb473a6f48ff2aa9fdfed8444273a989bf929cd3f141a8144c57f50831db3cc",
+      "rental_compute_usd": 0,
+      "room": "electro",
+      "scalar_gradient_trajectory": [],
+      "scalar_trajectory": [],
+      "scene_seconds": 24.586274301982485,
+      "score_sha256": "15287769abbcda1a1189f8f1133c62a021449a8b7f534f791300dffd99907fea",
+      "scoring_seconds": 9.421489633037709,
+      "seed": 17,
+      "status": "completed",
+      "steps": 10,
+      "valid_fraction_per_view": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "valid_points": 269035,
+      "view_permutations": [
+        [
+          2,
+          4,
+          3,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          4,
+          2,
+          3
+        ],
+        [
+          3,
+          2,
+          4,
+          1,
+          0
+        ],
+        [
+          4,
+          2,
+          0,
+          1,
+          3
+        ],
+        [
+          1,
+          2,
+          4,
+          0,
+          3
+        ],
+        [
+          3,
+          4,
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          3,
+          4,
+          2
+        ],
+        [
+          1,
+          4,
+          3,
+          0,
+          2
+        ],
+        [
+          2,
+          4,
+          3,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "accuracy_mm": 92.88306730027494,
+      "allocation_retries": 0,
+      "arm": "PackedDirect10",
+      "attempts": [
+        {
+          "status": "completed",
+          "terminal_sha256": "1701777c7e7e9462ea34f369cf3bdd842ea0853c78930bb0ed04951f9011a32e",
+          "wall_seconds": 70.375
+        }
+      ],
+      "batch": "pilot",
+      "cache": {
+        "builds": 0,
+        "bytes": 0,
+        "hits": 0,
+        "prefix_stages": 0
+      },
+      "cohort": "exposed",
+      "cold_seconds": 53.1185749109718,
+      "completed_adam_updates": 10,
+      "completeness_mm": 77.7267597985536,
+      "confidence_per_view": [
+        6.959320016279447,
+        4.788657760196671,
+        1.2006124948179662,
+        6.478022995129252,
+        4.438587850828034
+      ],
+      "dataset": "eth3d",
+      "emitted_points": 906500,
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "pilot_electro_17_PackedDirect10",
+      "initial_scale": {
+        "pairs": 10,
+        "scale": 10.464154243469238,
+        "scale_range": [
+          1.2517861127853394,
+          12.896543502807617
+        ]
+      },
+      "input_sha256": "c82ac821e30538e7fc76b96c0ad50eff18af1e0526ebd28cd08a4b7f7e1df33a",
+      "model_receipt_sha256": "78f4fbc4d5f4200b73a23e5f2d5365292d185bca84208bb03af0423a7fc859bb",
+      "oom_count": 0,
+      "peak_allocated_bytes": 6845694464,
+      "peak_reserved_bytes": 7644119040,
+      "phase": "clean",
+      "predictions_sha256": "67b31d302502440b07044ab441138ff63757216e15b8cc75cc493b1333dccec7",
+      "protocol": "upstream_Umeyama_then_rigid_ICP_0.1m_then_nearest_neighbor",
+      "readout": "supplied",
+      "readouts_sha256": "09033dad5c4793bcc432437e9dbacb7a1c54dad2e23a44dd547296459cee146c",
+      "reference_sha256": "acb473a6f48ff2aa9fdfed8444273a989bf929cd3f141a8144c57f50831db3cc",
+      "rental_compute_usd": 0,
+      "room": "electro",
+      "scalar_gradient_trajectory": [],
+      "scalar_trajectory": [],
+      "scene_seconds": 24.619726952980272,
+      "score_sha256": "15287769abbcda1a1189f8f1133c62a021449a8b7f534f791300dffd99907fea",
+      "scoring_seconds": 9.128681455971673,
+      "seed": 17,
+      "status": "completed",
+      "steps": 10,
+      "valid_fraction_per_view": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "valid_points": 269035,
+      "view_permutations": [
+        [
+          2,
+          4,
+          3,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          4,
+          2,
+          3
+        ],
+        [
+          3,
+          2,
+          4,
+          1,
+          0
+        ],
+        [
+          4,
+          2,
+          0,
+          1,
+          3
+        ],
+        [
+          1,
+          2,
+          4,
+          0,
+          3
+        ],
+        [
+          3,
+          4,
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          3,
+          4,
+          2
+        ],
+        [
+          1,
+          4,
+          3,
+          0,
+          2
+        ],
+        [
+          2,
+          4,
+          3,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "accuracy_mm": 157.87382032662168,
+      "allocation_retries": 0,
+      "arm": "PackedDirect10",
+      "attempts": [
+        {
+          "status": "completed",
+          "terminal_sha256": "1701777c7e7e9462ea34f369cf3bdd842ea0853c78930bb0ed04951f9011a32e",
+          "wall_seconds": 70.375
+        }
+      ],
+      "batch": "pilot",
+      "cache": {
+        "builds": 0,
+        "bytes": 0,
+        "hits": 0,
+        "prefix_stages": 0
+      },
+      "cohort": "exposed",
+      "completed_adam_updates": 10,
+      "completeness_mm": 116.76634819380317,
+      "confidence_per_view": [
+        6.959320016279447,
+        4.788657760196671,
+        1.2006124948179662,
+        6.478022995129252,
+        4.438587850828034
+      ],
+      "dataset": "eth3d",
+      "emitted_points": 906500,
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "id": "pilot_electro_17_PackedDirect10",
+      "initial_scale": {
+        "pairs": 10,
+        "scale": 10.464154243469238,
+        "scale_range": [
+          1.2517861127853394,
+          12.896543502807617
+        ]
+      },
+      "input_sha256": "c82ac821e30538e7fc76b96c0ad50eff18af1e0526ebd28cd08a4b7f7e1df33a",
+      "model_receipt_sha256": "78f4fbc4d5f4200b73a23e5f2d5365292d185bca84208bb03af0423a7fc859bb",
+      "oom_count": 0,
+      "phase": "clean",
+      "predictions_sha256": "67b31d302502440b07044ab441138ff63757216e15b8cc75cc493b1333dccec7",
+      "protocol": "upstream_Umeyama_then_rigid_ICP_0.1m_then_nearest_neighbor",
+      "readout": "shared_s0",
+      "readouts_sha256": "09033dad5c4793bcc432437e9dbacb7a1c54dad2e23a44dd547296459cee146c",
+      "reference_sha256": "acb473a6f48ff2aa9fdfed8444273a989bf929cd3f141a8144c57f50831db3cc",
+      "rental_compute_usd": 0,
+      "room": "electro",
+      "scalar_gradient_trajectory": [],
+      "scalar_trajectory": [],
+      "score_sha256": "15287769abbcda1a1189f8f1133c62a021449a8b7f534f791300dffd99907fea",
+      "scoring_seconds": 10.133997083001304,
+      "seed": 17,
+      "status": "completed",
+      "steps": 10,
+      "valid_fraction_per_view": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "valid_points": 269035,
       "view_permutations": [
         [
           2,
