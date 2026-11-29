@@ -40,7 +40,7 @@ def receipt(root,job):
     return row,r["view_permutations"]
 
 
-def report(batch):
+def report(batch,candidates_only=False):
     study=read(REGISTER)
     indexing={}
     for root,p,arms in ((first.PRIVATE,first.LEDGER,{"Full10"}),(projection.PRIVATE,projection.REGISTER,{"PackedDirect10"}),
@@ -53,7 +53,7 @@ def report(batch):
     for room,seed in sorted({(j["room"],j["seed"]) for j in source}):
         cases={}
         order=None
-        for a in ("Full10","PackedDirect10",*ARMS):
+        for a in ARMS if candidates_only else ("Full10","PackedDirect10",*ARMS):
             root,job=indexing[(room,seed,a)]
             pair=receipt(root,job)
             if pair:
@@ -74,16 +74,20 @@ def report(batch):
                 native_peak_mib_saved=(b["peak_allocated"]-c["peak_allocated"])/2**20,
                 both_zero_allocator_retries=c["allocation_retries"]==b["allocation_retries"]==0)
         results.append(dict(room=room,seed=seed,methods=cases,paired=compare))
-    return dict(batch=batch,registration_sha256=sha(REGISTER),gpu_signed_qualification_sha256=sha(PUBLIC/"gpu_qualification.json"),
+    out=dict(batch=batch,registration_sha256=sha(REGISTER),gpu_signed_qualification_sha256=sha(PUBLIC/"gpu_qualification.json"),
                 controls={a:sha(p) for a,p in (("Full10",first.LEDGER),("PackedDirect10",projection.REGISTER))},rooms=results,rental_compute_usd=0)
+    if candidates_only:
+        out["scope"]="sealed storage arms while matched comparator generation continues"
+    return out
 
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("batch",choices=("pilot","extension","replication"))
     p.add_argument("--output",help="Immutable local JSON snapshot basename")
+    p.add_argument("--candidates-only",action="store_true",help="Emit completed storage cases without opening in-progress comparator attempts")
     args=p.parse_args()
-    result=report(args.batch)
+    result=report(args.batch,args.candidates_only)
     if args.output:
         dest=PUBLIC/args.output
         if dest.parent!=PUBLIC or dest.suffix!=".json":
