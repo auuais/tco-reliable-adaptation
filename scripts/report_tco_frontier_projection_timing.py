@@ -61,13 +61,18 @@ def analyze(control, candidate, seeds):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('batch', choices=('pilot','replication'))
+    parser.add_argument('--allow-missing',action='store_true',help='Publish conditional timing for available pairs and the full missing-pair inventory under a separate filename.')
     args=parser.parse_args()
     control=screen.PUBLIC/'stage1_gpu/gpu_rows.json'
     candidate=PUBLIC/'gpu_rows.json'
     result=analyze(read(control),read(candidate),[17] if args.batch=='pilot' else list(screen.SEEDS))
-    if result['missing']:
+    if result['missing'] and not args.allow_missing:
         raise SystemExit(f"Missing {len(result['missing'])} registered pairs for {args.batch}")
     result.update(control_sha256=sha(control),candidate_sha256=sha(candidate))
-    seal(PUBLIC/('timing_'+args.batch+'.json'),result)
+    suffix=''
+    if args.allow_missing:
+        result.update(complete_coverage=not result['missing'],conditional_on_both_methods_producing_a_surface=True)
+        suffix='_available_pairs'
+    seal(PUBLIC/('timing_'+args.batch+suffix+'.json'),result)
     for k in ('all','both_retry_free','any_retry_or_prior_failure'):
         print(k,result[k])

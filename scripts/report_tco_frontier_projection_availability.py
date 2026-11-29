@@ -1,0 +1,55 @@
+"""Separate deadline success from conditional accuracy in the fixed exposed projection study."""
+from collections import defaultdict
+
+from report_tco_fixed_camera_cache import ERRORS, RESOURCES, add, comparison, room_key, signature
+from tco_final_ln_protocol import read, seal, sha
+from tco_frontier_projection_stage import PUBLIC, REGISTER, screen
+
+
+def analysis(controls,candidates):
+    if controls['registration_sha256']!=sha(screen.LEDGER) or candidates['registration_sha256']!=sha(REGISTER):
+        raise ValueError('Unrecognized registration hash')
+    rooms=sorted({room_key(j) for j in read(screen.LEDGER)['jobs']})
+    slots={(r,s) for r in rooms for s in screen.SEEDS}
+    rows={}; index={}
+    for arm,source in (('PackedDirect10',candidates),('Full10',controls)):
+        status={}
+        for row in source['rows']:
+            if row['arm']!=arm or row['phase']!='clean' or row['readout'] not in ('native','supplied'):
+                continue
+            key=(room_key(row),row['seed'])
+            if key not in slots or (key in status and status[key]!=row['status']):
+                raise ValueError('Unexpected slot or competing terminal statuses')
+            status[key]=row['status']
+            if row['status']=='completed':
+                add(index,row,row['readout'])
+        if set(status)!=slots or any(v=='pending' for v in status.values()):
+            raise ValueError('Wait for a terminal outcome in every registered slot')
+        rows[arm]=status
+    available=defaultdict(list); missing=[]
+    for room,seed in sorted(slots):
+        k=room,seed
+        if all(rows[a][k]=='completed' for a in rows):
+            a=index[(room,'PackedDirect10/supplied',seed)]; b=index[(room,'Full10/supplied',seed)]
+            if signature(a)!=signature(b) or a['view_permutations']!=b['view_permutations']:
+                raise ValueError('Matched inputs, scoring support or view order differs')
+            available[room].append(seed)
+        else:
+            missing.append(dict(room=room,seed=seed,outcomes={arm:v[k] for arm,v in rows.items()}))
+    summaries={}
+    for endpoint in ('native','supplied'):
+        summaries[endpoint]=comparison(index,available,'PackedDirect10/'+endpoint,'Full10/'+endpoint,metrics=ERRORS+RESOURCES)
+    return dict(original_registered_pairs=len(slots),matched_observed_pairs=sum(map(len,available.values())),
+                all_registered_pairs_have_geometry=not missing,missing=missing,
+                completion_per_arm={k:sum(status=='completed' for status in v.values()) for k,v in rows.items()},
+                conditional_estimates=summaries,per_room_observed_seeds=dict(available),rental_compute_usd=0,
+                interpretation='The quality and timing comparisons use only pairs where both methods returned surfaces under the original deadline. Within each room medians use its available matched seeds. Missing ordinary or candidate surfaces are visible and never contribute a fabricated accuracy error. A conditional quality estimate does not pass the complete-coverage gate.')
+
+
+if __name__=='__main__':
+    controls=screen.PUBLIC/'stage1_gpu/gpu_rows.json'
+    candidate=PUBLIC/'gpu_rows.json'
+    result=analysis(read(controls),read(candidate))
+    result.update(control_sha256=sha(controls),candidate_sha256=sha(candidate))
+    seal(PUBLIC/'replication_deadline_availability.json',result)
+    print(result['completion_per_arm'],result['matched_observed_pairs'],'of',result['original_registered_pairs'],'matched pairs')
