@@ -1,0 +1,14 @@
+{
+  "study": "tco_frontier_v1",
+  "stage": "conditional_source_sampling",
+  "evidence": "results/tco_frontier_v1/exposed_source_coverage.json",
+  "trigger": "Use if the ordinary cached or Narrow recipe still exhibits a reproducible exposed loss, or to seek improved accuracy once an efficient full-depth backbone qualifies. No fresh scores may be used to choose a schedule.",
+  "primary_scientific_contrast": "Cache10, permuting source views without replacement in each block of five updates, versus ordinary Cache10 using its independent source draws. Measure against standard Full10 with the original source schedule and Full10 with the identical balanced schedule.",
+  "design": "Use the stage1 GPU input packets, same crop, calibration, LoRA initialization and optimizer. Ordinary arms use their sealed stage1 rows. Each arm receives 10 real updates, one source and five targets per update. Keep all ten original RNG draws, swap the desired source and the first item in each target permutation, leaving target membership and all other labels unchanged. Compute two independent five-view shuffles with Python Random(0x54434F + seed). Reset on each scene. Give identical balanced source/target permutations to both balanced arms.",
+  "pilot_rooms": ["office/seq-02", "chess/seq-03", "fire/seq-03", "electro"],
+  "seeds": [17, 117, 1017],
+  "sequence": "Run the four rooms at first seed, then the two replication seeds if any candidate plausibly reduces an accuracy or completeness loss while keeping resource gains. Include the difficult and successful rooms in any expanded comparison. Report stopped and missing arms. An additional Packed10 version requires its own qualification and prospective register.",
+  "measurement": "Primary readout is supplied calibration in all arms. Report native readout, fixed mask/point support, actual source orders, paired seed deltas and aggregate room-median ratios, synchronized deployment time and memory. A small screen cannot establish generalization. Do not select a schedule from reference depths or assign different schedules to specific rooms.",
+  "limits": {"accuracy_ratio": 1.05, "completeness_ratio": 1.05},
+  "rental_usd": 0
+}
