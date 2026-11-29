@@ -8,6 +8,21 @@ PackedDirect10 additionally retains each frozen parameter reference while TCO sa
 
 The checkpoint has 604,422,144 eligible FP32 elements. Their BF16 representation occupies **1.126 GiB less**. Eight checkpoint submatrices passed all **208** CPU comparisons across two signed updates, covering predictions, input derivatives, LoRA derivatives, Adam moments, steps and updated factors. All eight deliberately perturbed operands changed the output. Actual peak GPU memory and geometry require the separate model runs. [CPU checks](cpu_qualification.json)
 
+## First two exposed windows
+
+In the actual GPU qualification, each candidate matched all 768 signed adapter gradients across two updates, all 384 final factors and all five output arrays exactly. Both the first and the last sampled projection ran under BF16 autocast throughout. The clean cases below used the ordinary rendering loss and one matched seed, 17. Lower values are better in every column. [GPU qualification](gpu_qualification.json) · [Observed weight and autocast state](engineering_state.json)
+
+| Five-view window | Method | Accuracy, mm | Completeness, mm | Scene time, s | Peak live GPU memory, MiB | Allocator retries |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Office | Full10 | 22.14 | 24.63 | 188.09 | 8,009.66 | 2 |
+| Office | Packed10 | 24.72 | 24.88 | 32.54 | 6,856.81 | 0 |
+| Office | PackedDirect10 | 22.55 | 26.36 | 23.92 | 6,856.81 | 0 |
+| Courtyard | Full10 | 408.79 | 339.86 | 30.98 | 7,681.41 | 0 |
+| Courtyard | Packed10 | 350.18 | 279.58 | 26.25 | 6,528.56 | 0 |
+| Courtyard | PackedDirect10 | 363.94 | 292.64 | 21.73 | 6,528.56 | 0 |
+
+All six rows use supplied cameras at readout. On Courtyard, PackedDirect10 ran **1.43× faster**, used **15.0% less peak allocated memory**, and lowered accuracy and completeness errors by **10.97% and 13.89%**. Office shows the variability that makes further rooms and seeds necessary. Its PackedDirect10 accuracy error was within 5%, while completeness increased **7.03%**. The slow Office baseline encountered allocator retries. The Courtyard timings were collected in an exposed screen with concurrent low-priority CPU work. The prespecified quiescent timing comparison includes FP32 with direct restoration as an additional control. [Independent scoring](first_two_rooms.json) · [Office resources](resources_office__seq-02_17.json) · [Courtyard resources](resources_courtyard_17.json) · [Timing design](../../../manifests/tco_frontier_projection_factorial_v1.json)
+
 ## Replay
 
 Run these from the repository root. The engineering comparison uses shared deterministic probe gradients. The production experiment uses gradients from the actual rendering objective.
