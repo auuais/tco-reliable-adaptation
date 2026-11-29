@@ -10,6 +10,8 @@ The frozen VGGT control gives another view of the effect. Across the same five r
 
 Using all three registered compound seeds per room, the packed-plus-storage model averaged **10.71% lower accuracy error and 10.88% lower completeness error than frozen VGGT** on these five exposed rooms. Office improved by 43.77% and 31.28% and Electro by 16.18% and 19.48%. Chess completeness rose 4.37% and Courtyard accuracy rose 10.14%. The one-sided 95% upper changes over rooms and seeds were +2.53% for accuracy and −0.59% for completeness. Every arm used the same supplied-camera output convention, evaluation support and surface alignment. [Three-seed results against frozen VGGT](compound_vs_frozen.json)
 
+Courtyard's accuracy regression depends on the scale that places estimated depth along each supplied camera ray. With the three optimized depth predictions held fixed, substituting the scale estimated before adaptation improved both distances at every seed. Median accuracy error fell from 375.33 to 340.70 mm, almost exactly frozen VGGT's 340.77 mm. Median completeness fell from 286.73 to 250.35 mm, versus 302.13 mm for frozen VGGT. On Electro the identical substitution increased the compound errors by 67.91% and 47.19%. All five rooms remain in the main table. Their raw mean accuracy distances were 104.64 mm for frozen VGGT and 104.48 mm for the optimized model. Averaging the per-room percentage changes gives rooms with very different physical scales equal influence. [Every seed, both scales and all five rooms](courtyard_scale.json)
+
 ## What has been measured
 
 | Exposed room, seed 17, supplied cameras at output | Accuracy error (mm) | Completeness error (mm) | Time (s) | Peak live GPU (MiB) | Allocator retries |
