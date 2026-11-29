@@ -1,5 +1,6 @@
 """Run a controlled local full-scope TCO timing block and a camera-memory ablation."""
 import argparse
+import json
 import random
 import subprocess
 from unittest.mock import patch
@@ -43,7 +44,7 @@ def register():
     seal(REGISTER,dict(study=STUDY,registration_sha256=sha(base.REGISTER),jobs=jobs,runtime=parent["runtime"],
         evaluation=parent["evaluation"],pins={k:sha(ROOT/k) for k in PINS},rental_compute_usd=0,
         arithmetic="Full10, Direct10 and PackedCamera10 at identical deterministic two-update Office states must match all 384 gradients each update, all final factors and full prediction arrays. Check real reactivation of the camera closure twice. Registered Packed10/PackedDirect10 parity already passed.",
-        timing="Five-view ETH3D Courtyard showed zero native allocator retries in prior checks. Run five treatments with five paired seeds in a rotated randomized order. Start with the complete first block. Require no other active Docker workload during each fresh process. Record driver, visible memory, allocation retries, placement/conversion, scene time, GPU peaks, host timing and missing endpoints. Report complete-pair and zero-retry-pair estimates separately. This is an exposed engineering time/peak study.",
+        timing="Five-view ETH3D Courtyard showed zero native allocator retries in prior checks. Run five treatments with five paired seeds in a rotated randomized order. Start with the complete first block. Require no other active research container during each fresh process. Two existing RustDesk desktop services are persistent workstation infrastructure; check their identities and absence of GPU devices and log their CPU use before each trial. Record driver, visible memory, allocation retries, placement/conversion, scene time, GPU peaks, host timing and missing endpoints. Report complete-pair and zero-retry-pair estimates separately. This is an exposed engineering time/peak study.",
         contrasts=["Direct10 / Full10 isolates the direct parameter-flag restore with FP32 masters.",
                    "Packed10 / Full10 isolates BF16 base storage with ordinary restoration.",
                    "PackedDirect10 / Direct10 isolates storage after removing the unnecessary Python traversal.",
@@ -56,8 +57,20 @@ def quiet():
     # Other containers with State.Running=True but paused have no scheduled CPU/GPU work.
     running=subprocess.check_output(DOCKER+["ps","--filter","status=running","--format","{{.Names}}"],
                                     text=True,timeout=20).splitlines()
-    if running:
-        raise RuntimeError("Quiescent timing block deferred while other containers are running: "+", ".join(running))
+    infrastructure=[]
+    for name in running:
+        if name in ("hbbs","hbbr"):
+            info=json.loads(subprocess.check_output(DOCKER+["inspect",name],text=True,timeout=15))[0]
+            if (info["Config"]["Image"]=="rustdesk/rustdesk-server:latest" and
+                    not info["HostConfig"].get("DeviceRequests")):
+                infrastructure.append(name)
+    competing=sorted(set(running)-set(infrastructure))
+    if competing:
+        raise RuntimeError("Quiescent timing block deferred while other containers are running: "+", ".join(competing))
+    if not infrastructure:
+        return []
+    return subprocess.check_output(DOCKER+["stats","--no-stream","--format","{{.Name}} {{.CPUPerc}} {{.MemUsage}}",
+                                  *infrastructure],text=True,timeout=30).splitlines()
 
 
 def run(args,reg):
@@ -80,11 +93,18 @@ def run(args,reg):
             if (PRIVATE/"PAUSE").exists():
                 break
             if args.batch=="timing":
-                quiet()
+                if gpu.terminal_rows(j) and gpu.terminal_rows(j)[-1][1]["status"]=="completed":
+                    continue
+                snapshot=quiet()
+                attempt=len(gpu.terminal_rows(j))+1
+                seal(PRIVATE/"timing_host"/f"{j['id']}_{attempt}.json",dict(background=snapshot,
+                     no_active_research_container=True,registration_sha256=sha(REGISTER)))
             status=gpu.launch(j,reg)
             if status in reg["evaluation"]["retry_statuses"]:
                 if args.batch=="timing":
-                    quiet()
+                    retry_state=quiet()
+                    seal(PRIVATE/"timing_host"/f"{j['id']}_{attempt+1}.json",dict(background=retry_state,
+                         no_active_research_container=True,registration_sha256=sha(REGISTER)))
                 status=gpu.launch(j,reg)
             if status!="completed":
                 raise RuntimeError(j["id"]+" failed: "+status)
