@@ -195,7 +195,8 @@ def make_jobs(cohorts,selected,timed):
 
 def pins():
     paths=[POLICY,DESIGN,ARCHIVE,*COHORTS.values(),*AUDITS.values(),Path(__file__),ROOT/"scripts/run_tco_frontier_confirmation.py",
-           ROOT/"scripts/report_tco_frontier_confirmation.py",ROOT/"scripts/run_experiment.py",ROOT/"scripts/score_tco_fixed_camera.py",
+           ROOT/"scripts/report_tco_frontier_confirmation.py",ROOT/"scripts/score_tco_frontier_confirmation_independent.py",
+           ROOT/"scripts/run_experiment.py",ROOT/"scripts/score_tco_fixed_camera.py",
            ROOT/"scripts/run_tco_fixed_camera_local.py",ROOT/"scripts/report_tco_fixed_camera_cache.py",
            ROOT/"scripts/replay_tco_final_ln.py",ROOT/"scripts/run_tco_final_ln_local.py",ROOT/"scripts/tco_two_track_hybrid.py",
            ROOT/"scripts/tco_frozen_prefix.py",ROOT/"scripts/tco_final_ln_protocol.py",ROOT/"scripts/tco_fixed_camera_policy.py",

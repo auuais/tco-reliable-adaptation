@@ -1,7 +1,10 @@
 """Guard the paired fresh decisions, bootstrap uncertainty and prediction seal."""
 from pathlib import Path
+from importlib.util import find_spec
+import sys
 from tempfile import TemporaryDirectory
-from unittest import TestCase, main
+from types import SimpleNamespace
+from unittest import TestCase, main, skipUnless
 from unittest.mock import patch
 
 import lock_tco_frontier_confirmation as plan
@@ -96,6 +99,35 @@ class Confirmation(TestCase):
         changed["view_permutations"][0]=[4,3,2,1,0]
         with self.assertRaisesRegex(ValueError,"schedules"):
             report.analyze(reg,scores,draws=10)
+
+    @skipUnless(find_spec("open3d") and find_spec("scipy"), "Both registered neighbor-query libraries required")
+    def test_independent_geometry_directions_against_primary_queries(self):
+        import numpy as np
+        import open3d as o3d
+        from scipy.spatial import cKDTree
+        from score_tco_frontier_confirmation_independent import independent_metric
+
+        with patch.object(sys,"path",[str(plan.ROOT/"third_party/TCO"),*sys.path]):
+            from evaluation.mv_recon.utils import umeyama
+        rng=np.random.default_rng(8)
+        truth=rng.normal(0,.15,(5,8,8,3)).astype(np.float32)
+        pred=truth.copy()
+        pred[:,0:3]=pred[:,3:4]
+        mask=np.ones(truth.shape[:-1],dtype=bool)
+        mask[::2,1,::2]=False
+        with patch.dict(sys.modules,{"run_experiment":SimpleNamespace(umeyama=umeyama)}):
+            result=independent_metric(pred,None,truth,mask,7)
+        scale,R,t=umeyama(pred[mask].T,truth[mask].T)
+        aligned=(scale*np.einsum("nhwj,ij->nhwi",pred,R)+t.T)[mask]
+        candidate,ref=o3d.geometry.PointCloud(),o3d.geometry.PointCloud()
+        candidate.points=o3d.utility.Vector3dVector(aligned)
+        ref.points=o3d.utility.Vector3dVector(truth[mask])
+        reg=o3d.pipelines.registration
+        candidate.transform(reg.registration_icp(candidate,ref,.1,np.eye(4),reg.TransformationEstimationPointToPoint()).transformation)
+        x,y=np.asarray(candidate.points),np.asarray(ref.points)
+        expected=[1000*cKDTree(y).query(x)[0].mean(),1000*cKDTree(x).query(y)[0].mean()]
+        self.assertGreater(abs(expected[0]-expected[1]),.1)
+        self.assertTrue(np.allclose([result["accuracy_mm"],result["completeness_mm"]],expected,rtol=1e-11))
 
 
 if __name__=="__main__":

@@ -10,6 +10,7 @@ from run_profiled_d0_local import DOCKER, docker_json
 from run_profiled_d1_local import host_lock
 import run_tco_fixed_camera_local as gpu
 import score_tco_fixed_camera as scoring
+from score_tco_frontier_confirmation_independent import launch as launch_independent
 
 
 GLOBAL_SEAL = PUBLIC/"sealed_model_predictions.json"
@@ -142,7 +143,7 @@ def score(reg):
          patch.object(run_tco_final_ln_local,"mount",safe_mount):
         # Called only after the complete two-cohort prediction manifest is in Git.
         scoring.launch(tasks,False)
-        scoring.launch(list(independent.values()),True)
+    launch_independent(list(independent.values()),PRIVATE,PREP)
     checked={t["job"]["id"] for t in independent.values()}
     rows=[]
     for j in reg["jobs"]:
@@ -170,6 +171,7 @@ def score(reg):
                 delta=max(abs(obs[k]-other[k]) for k in ("accuracy_mm","completeness_mm"))
                 need(delta<=.0001 and obs["valid_points"]==other["valid_points"],"Independent CPU scoring mismatch")
                 obs["independent_rescore_max_abs_mm"]=delta
+                obs["independent_rescore_protocol"]=other["protocol"]
             rows.append(obs)
     seal(ROWS,dict(study=STUDY,predictions_sha256=sha(GLOBAL_SEAL),nominee_sha256=sha(NOMINEE),
                    roster_sha256=sha(ROSTER),scorer_sha256=sha(scorer),rows=rows,rental_compute_usd=0))
