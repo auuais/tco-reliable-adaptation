@@ -297,6 +297,9 @@ jobs:
           if [ -f results/tco_frontier_v1/cold_resources_original.json ]; then
             python -B scripts/report_tco_frontier_cold_resources.py original
           fi
+          if [ -f results/tco_frontier_v1/depth_storage/replication_deadline_availability.json ]; then
+            python -B scripts/report_tco_frontier_projection_availability.py --compound
+          fi
       - name: Exercise immutable profiled evidence backup fixtures
         run: python scripts/test_archive_profiled_evidence.py
       - name: Replay the five-view LoRA and LayerNorm comparison
