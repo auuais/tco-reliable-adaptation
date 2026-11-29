@@ -2,6 +2,7 @@
 import argparse
 from concurrent.futures import ProcessPoolExecutor
 import json
+import math
 from multiprocessing import get_context
 from pathlib import Path
 import subprocess
@@ -29,6 +30,9 @@ def metric(points, images, surface, mask, seed):
                           Path(folder))
     if scores["valid_points"] != int(mask.sum()):
         raise ValueError("Evaluation support changed")
+    if not all(math.isfinite(scores[key]) and scores[key] > 0
+               for key in ("accuracy_mean_m", "completeness_mean_m")):
+        raise ValueError("Invalid directed surface distance")
     return dict(accuracy_mm=1000 * scores["accuracy_mean_m"],
                 completeness_mm=1000 * scores["completeness_mean_m"],
                 valid_points=scores["valid_points"], emitted_points=int(mask.size),
@@ -83,7 +87,11 @@ def score(task):
                 model_receipt_sha256=task["receipt_sha256"], predictions_sha256=receipt["predictions_sha256"],
                 readouts_sha256=receipt["readouts_sha256"], rental_compute_usd=0,
                 completed_adam_updates=receipt["completed_adam_updates"],
-                view_permutations=receipt["view_permutations"], cache=receipt["cache"])
+                view_permutations=receipt["view_permutations"], cache=receipt["cache"],
+                initial_scale=receipt["initial_scale"], scalar_trajectory=receipt["scalar_trajectory"],
+                scalar_gradient_trajectory=receipt["scalar_gradient_trajectory"],
+                valid_fraction_per_view=receipt["valid_fraction_per_view"],
+                confidence_per_view=receipt["confidence_per_view"])
     resource_keys = ("scene_seconds", "peak_allocated", "peak_reserved")
 
     rows = []
@@ -173,8 +181,10 @@ def launch(tasks, independent):
 
 def release(fresh=False):
     if fresh:
-        roster = read(MANIFEST.with_name(MANIFEST.stem + "_fresh.json"))
-        if roster["registration_sha256"] != sha(MANIFEST):
+        roster_path = MANIFEST.with_name(MANIFEST.stem + "_fresh.json")
+        nominee_path = PUBLIC / "fresh_nominee.json"
+        roster = read(roster_path)
+        if roster["registration_sha256"] != sha(MANIFEST) or roster["nominee_sha256"] != sha(nominee_path):
             raise ValueError("Fresh cohort registration differs")
         jobs = roster["jobs"]
     else:
@@ -205,12 +215,22 @@ def release(fresh=False):
     launch(tasks, independent=False)
     launch(list(by_arm.values()), independent=True)
     repeats = {task["job"]["id"] for task in by_arm.values()}
+    orders = {}
     for task in tasks:
         identifier = task["job"]["id"]
         location = PRIVATE / "scores" / "first" / (identifier + ".json")
         first = read(location)
         if first["receipt_sha256"] != task["receipt_sha256"]:
             raise ValueError("Score does not correspond to the completed attempt")
+        job = task["job"]
+        key = (job["dataset"], job["room"], job["seed"])
+        order = first["rows"][0]["view_permutations"]
+        previous = orders.get(key, [])
+        overlap = min(len(previous), len(order))
+        if len(order) != job["steps"] or previous[:overlap] != order[:overlap]:
+            raise ValueError(f"Seeded paired view order differs for {identifier}")
+        if len(order) > len(previous):
+            orders[key] = order
         if identifier in repeats:
             other = read(PRIVATE / "scores" / "independent" / location.name)
             audited = {row["readout"]: row for row in other["rows"]}
@@ -227,6 +247,8 @@ def release(fresh=False):
 
     # Intermediate releases are snapshots of the immutable job and score records.
     record = dict(study=STUDY, registration_sha256=sha(MANIFEST), rows=rows, rental_compute_usd=0)
+    if fresh:
+        record.update(fresh_manifest_sha256=sha(roster_path), nominee_sha256=sha(nominee_path))
     target = PUBLIC / ("fresh_rows.json" if fresh else "gpu_rows.json")
     target.parent.mkdir(parents=True, exist_ok=True)
     staging = target.with_suffix(".tmp")
