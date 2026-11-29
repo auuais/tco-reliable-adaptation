@@ -1,6 +1,7 @@
 """Run and score registered native-source-storage deployment arms on exposed rooms."""
 import argparse
 from functools import partial
+from pathlib import Path
 import subprocess
 from unittest.mock import patch
 
@@ -154,7 +155,7 @@ def decision(reg,batch,snapshot):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("action",choices=("run","score","decide"))
+    p.add_argument("action",choices=("run","score","decide","archive"))
     p.add_argument("--batch",choices=("pilot","extension","replication"),default="pilot")
     p.add_argument("--arm",choices=ARMS)
     p.add_argument("--room",choices=first.ROOMS)
@@ -170,5 +171,14 @@ if __name__=="__main__":
         with patch.object(gpu,"PRIVATE",PRIVATE),patch.multiple(scoring,MANIFEST=REGISTER,PRIVATE=PRIVATE,
                    PUBLIC=PUBLIC,STUDY=STUDY,PREP=first.PACKETS,launch=dispatch):
             scoring.release()
+    elif args.action=="archive":
+        import archive_tco_fixed_camera as archive
+        for attempt in (PRIVATE/"cases").glob("*/attempt*"):
+            if not (attempt/"terminal.json").is_file():
+                raise ValueError("Unsealed case: "+str(attempt))
+        mirror=Path("E:/ResearchData/TCO/research_results/tco_frontier_v1/depth_storage")
+        with patch.multiple(archive,PRIVATE=PRIVATE,PUBLIC=PUBLIC,MANIFEST=REGISTER,MIRROR=mirror,
+                            STAGES=("cases","scores","scoring","quiet","qualification")):
+            archive.archive()
     else:
         decision(reg,args.batch,args.snapshot)
