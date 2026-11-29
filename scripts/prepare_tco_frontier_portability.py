@@ -82,7 +82,11 @@ def main():
     if sha(binary)!=KERNEL:
         raise ValueError("Different compiled SM86 renderer")
     # The container receives no device, reference surface, checkpoint or network.
-    subprocess.run(cpu+[*mount(bundle,"/bundle"),IMAGE,"-B","/bundle/scripts/"+WORKER.name,"--bundle","/bundle","--check-import"],check=True)
+    smoke=("import sys; from pathlib import Path; sys.path.insert(0,'/bundle/scripts'); "
+           "from run_tco_frontier_portability import renderer; renderer(Path('/bundle/gsplat_cuda.so')); "
+           "import run_tco_fixed_camera, run_tco_frontier_depth_storage_model; "
+           "print('Both production workers and the signed renderer loaded without a GPU or reference mount')")
+    subprocess.run(cpu+[*mount(bundle,"/bundle"),IMAGE,"-B","-c",smoke],check=True)
     entries={p.relative_to(bundle).as_posix():sha(p) for p in sorted(bundle.rglob("*")) if p.is_file()}
     tar=DIR/"model_only.tar.gz"
     if not tar.exists():
@@ -93,10 +97,10 @@ def main():
         import hashlib
         if {m.name:hashlib.sha256(check.extractfile(m).read()).hexdigest() for m in check if m.isfile()}!=entries:
             raise ValueError("Transfer archive differs from its contents")
-    seal(DIR/"transfer.json",dict(archive_sha256=sha(tar),bytes=tar.stat().st_size(),files=entries,
+    seal(DIR/"transfer.json",dict(archive_sha256=sha(tar),bytes=tar.stat().st_size,files=entries,
          upstream_commit=runtime["upstream_commit"],checkpoint_sha256=runtime["checkpoint_sha256"],
          protocol_sha256=sha(PLAN),compute_rental_usd=0))
-    print(len(entries),"files",tar.stat().st_size(),"bytes. Portable inputs and CPU import verified.")
+    print(len(entries),"files",tar.stat().st_size,"bytes. Portable inputs and CPU import verified.")
 
 
 if __name__=="__main__":
