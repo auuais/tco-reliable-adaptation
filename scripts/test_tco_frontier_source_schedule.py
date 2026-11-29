@@ -1,6 +1,7 @@
 from itertools import permutations
 from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 import torch
 from tco_frontier_source_schedule import balanced_renderer, balanced_sources, set_source
@@ -36,6 +37,22 @@ class SourceScheduleTest(unittest.TestCase):
         self.assertEqual([x[0].item() for x in observed], sources)
         for actual, original, src in zip(observed, random_orders, sources):
             self.assertTrue(torch.equal(actual, set_source(original, src)))
+
+    def test_nested_tco_observer_records_deployed_order(self):
+        module = SimpleNamespace(compute_tco_losses=lambda: torch.randperm(5))
+        recorded = []
+        with balanced_renderer(torch, module, 117):
+            native_draw = torch.randperm
+
+            def observer(*args, **kwargs):
+                order = native_draw(*args, **kwargs)
+                recorded.append(order.tolist())
+                return order
+
+            for _ in range(10):
+                with patch.object(torch, "randperm", observer):
+                    self.assertEqual(module.compute_tco_losses().tolist(), recorded[-1])
+        self.assertEqual([order[0] for order in recorded], balanced_sources(117))
 
 
 if __name__ == "__main__":

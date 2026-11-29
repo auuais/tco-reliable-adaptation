@@ -22,7 +22,7 @@ def set_source(order, source):
 def balanced_renderer(torch, tco_module, seed):
     """Keep the original CUDA RNG draws and let the existing worker record the actual returned orders."""
     native_perm, native_loss = torch.randperm, tco_module.compute_tco_losses
-    sources = balanced_sources(seed)
+    sources = []
     used = []
     in_loss = False
 
@@ -31,6 +31,8 @@ def balanced_renderer(torch, tco_module, seed):
         value = native_perm(*args, **kwargs)
         if not in_loss:
             return value
+        if not sources:
+            sources.extend(balanced_sources(seed))
         if value.ndim != 1 or value.numel() != 5 or len(used) >= len(sources):
             raise ValueError("Unexpected renderer random permutation")
         desired = sources[len(used)]
@@ -54,5 +56,5 @@ def balanced_renderer(torch, tco_module, seed):
 
     with patch.object(torch, "randperm", draw), patch.object(tco_module, "compute_tco_losses", loss):
         yield used
-    if used != sources:
+    if len(used) != 10 or used != sources:
         raise ValueError("Did not complete the registered two source cycles")
