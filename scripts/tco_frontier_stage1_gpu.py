@@ -75,6 +75,7 @@ def main():
     parser.add_argument("command", choices=("register", "run", "score", "score-low", "status", "archive"))
     parser.add_argument("--batch", choices=("pilot", "replicate"))
     parser.add_argument("--room", choices=ROOMS)
+    parser.add_argument("--arm", choices=ARMS)
     args = parser.parse_args()
     if args.command == "register":
         register()
@@ -88,7 +89,7 @@ def main():
             archiving.archive()
         return
     jobs = [j for j in registration["jobs"] if (args.batch is None or args.batch == j["batch"])
-            and (args.room is None or args.room == j["room"])]
+            and (args.room is None or args.room == j["room"]) and (args.arm is None or args.arm == j["arm"])]
     # The validated prior launcher/scorer use these locations as their configuration.
     with patch.multiple(gpu, MANIFEST=LEDGER, PRIVATE=PRIVATE, STUDY=STUDY, PREP=PACKETS, WORKER=WORKER):
         if args.command == "status":
@@ -99,7 +100,7 @@ def main():
                 print(job["id"], result)
             return
         if args.command in ("score", "score-low"):
-            if args.room or args.batch:
+            if args.room or args.batch or args.arm:
                 parser.error("Scoring snapshots include every registered case.")
             scorer = scoring.launch
             if args.command == "score-low":
