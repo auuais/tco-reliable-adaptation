@@ -35,6 +35,33 @@ def example():
 
 
 class Confirmation(TestCase):
+    def test_historical_projection_helper_cannot_replace_live_workers(self):
+        path=plan.PROJECTION_CONTROL_HELPER
+        historical=plan.read(plan.SCREENS["projection"][0])["pins"][path]
+        current=plan.sha(plan.ROOT/path)
+        deployed=plan.WORKERS["PackedDirect10"]
+        self.assertNotEqual(current,historical)
+        projection=plan.source_dependencies("projection",{path:historical,deployed:plan.sha(plan.ROOT/deployed)})
+        self.assertEqual(projection[path]["commit"],plan.PROJECTION_CONTROL_REV)
+        self.assertEqual(projection[path]["origin"],"git_blob")
+        ordinary=plan.source_dependencies("stage1",{path:current})
+        self.assertEqual(plan.live_dependencies({"stage1":ordinary,"projection":projection})[path],current)
+        with self.assertRaisesRegex(ValueError,"Live exposed worker"):
+            plan.source_dependencies("stage1",{path:historical})
+        with self.assertRaisesRegex(ValueError,"Live exposed worker"):
+            plan.source_dependencies("projection",{deployed:"0"*64})
+        with self.assertRaisesRegex(ValueError,"Invalid historical"):
+            plan.source_dependencies("projection",{path:current})
+        true_read=plan.subprocess.check_output
+        def corrupt_blob(args,*a,**kw):
+            if args[1:3]==["cat-file","blob"]:
+                return b"test changed archive bytes"
+            return true_read(args,*a,**kw)
+        with patch.object(plan.subprocess,"check_output",side_effect=corrupt_blob),self.assertRaisesRegex(ValueError,"Invalid historical"):
+            plan.source_dependencies("projection",{path:historical})
+        with self.assertRaisesRegex(ValueError,"Conflicting live"):
+            plan.live_dependencies({"one":ordinary,"two":{path:dict(origin="working_tree",sha256="0"*64)}})
+
     def test_pareto_practical_priority_and_near_time_tie(self):
         eligible={"a":[1.03,1.02,.8,.77],"b":[1.00,1.01,.82,.72],
                   "very_fast":[1.02,1.01,.6,.9],"dominated":[1.05,1.03,.85,.78]}

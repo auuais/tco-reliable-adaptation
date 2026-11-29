@@ -1,8 +1,10 @@
 """Replay exposed eligibility and lock the deployed method and both fresh queues."""
 import argparse
+import hashlib
 from pathlib import Path
 import random
 from statistics import mean, median
+import subprocess
 
 from report_tco_fixed_camera_cache import ERRORS, add, comparison, room_key
 from run_tco_two_track_a_local import committed
@@ -39,6 +41,8 @@ SCREENS = {
 ARCHIVE = ROOT/"results/tco_fixed_camera_cache10_v1/gpu_rows.json"
 COHORTS = {d:screen.PUBLIC/f"fresh_{d}_packets.json" for d in ("arkit","hypersim")}
 AUDITS = {d:screen.PUBLIC/f"fresh_{d}_geometry_audit.json" for d in COHORTS}
+PROJECTION_CONTROL_HELPER="scripts/tco_frontier_stage1_gpu.py"
+PROJECTION_CONTROL_REV="c4dc5759b884b1be8fae306f467cd744892c4a5b"
 
 
 def need(value, message):
@@ -48,6 +52,37 @@ def need(value, message):
 
 def relative(file):
     return file.relative_to(ROOT).as_posix()
+
+
+def source_dependencies(source, signed):
+    """Verify exact source-specific code before using any exposed scores."""
+    records={}
+    for path,want in signed.items():
+        if source=="projection" and path==PROJECTION_CONTROL_HELPER:
+            # Projection actually ran its original host-side registration helper from Git.
+            # This exception names a single path in a single study. Its deployed worker
+            # and the helpers for all other studies must match the working tree.
+            from run_tco_frontier_projection_pinned import pinned_comparator
+            _,historical_sha=pinned_comparator()
+            spec=PROJECTION_CONTROL_REV+":"+path
+            blob=subprocess.check_output(["git","rev-parse","--verify",spec],cwd=ROOT,text=True).strip()
+            raw=subprocess.check_output(["git","cat-file","blob",blob],cwd=ROOT)
+            need(historical_sha(ROOT/path)==want==hashlib.sha256(raw).hexdigest(),"Invalid historical projection helper pin: "+path)
+            records[path]=dict(origin="git_blob",commit=PROJECTION_CONTROL_REV,blob=blob,sha256=want)
+        else:
+            need(sha(ROOT/path)==want,"Live exposed worker changed: "+source+"/"+path)
+            records[path]=dict(origin="working_tree",sha256=want)
+    return records
+
+
+def live_dependencies(attested):
+    flat={}
+    for evidence in attested.values():
+        for path,rec in evidence.items():
+            if rec["origin"]=="working_tree":
+                need(path not in flat or flat[path]==rec["sha256"],"Conflicting live hashes: "+path)
+                flat[path]=rec["sha256"]
+    return flat
 
 
 def index_rows(plan, evidence, index):
@@ -142,7 +177,7 @@ def timing(index,selected,report):
 
 def exposed():
     need(read(POLICY)["seed_triplet"]==list(SEEDS)==read(DESIGN)["seed_triplet"],"Fresh seeding policy changed")
-    index, registered, available, provenance = {}, {}, {}, {}
+    index, registered, available, provenance, attestations = {}, {}, {}, {}, {}
     baseline = read(screen.LEDGER)
     room_seeds={room_key(j):list(screen.SEEDS) for j in baseline["jobs"]}
     need(len(room_seeds)==5,"Five exposed rooms required")
@@ -153,11 +188,10 @@ def exposed():
             continue
         rows=read(rows_file)
         need(rows["registration_sha256"]==sha(plan_file) and rows["rental_compute_usd"]==0,"Inconsistent source/scores")
-        for path,value in plan["pins"].items():
-            need(sha(ROOT/path)==value,"Exposed worker changed: "+path)
+        attestations[source]=source_dependencies(source,plan["pins"])
         index_rows(plan,rows,index)
         registered.update({a:source for a in arms})
-        provenance.update({relative(plan_file):sha(plan_file),relative(rows_file):sha(rows_file),**plan["pins"]})
+        provenance.update({relative(plan_file):sha(plan_file),relative(rows_file):sha(rows_file)})
     methods,frontier,selected=summarize_candidates(index,registered,room_seeds)
     if {"PackedDirect10","PackedCamera10","PackedStorage10"} & set(registered):
         for tag in ("cpu_qualification","gpu_qualification"):
@@ -179,7 +213,8 @@ def exposed():
                      "Changed real-gradient replay or native-storage qualification")
             provenance[relative(f)]=sha(f)
     return dict(methods=methods,pareto=frontier,selected=selected,unreleased=available,
-                time_control=timing(index,selected,read(ARCHIVE)) if selected else None,sources=provenance)
+                time_control=timing(index,selected,read(ARCHIVE)) if selected else None,sources=provenance,
+                exposed_code_by_study=attestations)
 
 
 def make_jobs(cohorts,selected,timed):
@@ -219,7 +254,9 @@ def pins():
            ROOT/"scripts/run_tco_fixed_camera_local.py",ROOT/"scripts/report_tco_fixed_camera_cache.py",
            ROOT/"scripts/replay_tco_final_ln.py",ROOT/"scripts/run_tco_final_ln_local.py",ROOT/"scripts/tco_two_track_hybrid.py",
            ROOT/"scripts/tco_frozen_prefix.py",ROOT/"scripts/tco_final_ln_protocol.py",ROOT/"scripts/tco_fixed_camera_policy.py",
-           ROOT/"scripts/tco_frontier_source_schedule.py",*[ROOT/p for p in set(WORKERS.values())]]
+           ROOT/"scripts/tco_frontier_source_schedule.py",ROOT/"scripts/run_tco_frontier_projection_pinned.py",
+           ROOT/"scripts/tco_frontier_projection.py",ROOT/"scripts/tco_frontier_depth_vjp.py",ROOT/"scripts/tco_frontier_depth_storage.py",
+           *[ROOT/p for p in set(WORKERS.values())]]
     return {relative(p):sha(p) for p in paths}
 
 
@@ -238,6 +275,9 @@ def nominate(persist):
             if source=="stage1":
                 need(all(r["status"] not in ("pending","running") for r in rows),"Exposed screen unfinished")
     evidence={**pins(),**selection["sources"]}
+    for path,h in live_dependencies(selection["exposed_code_by_study"]).items():
+        need(path not in evidence or evidence[path]==h,"Live nomination and fresh-worker pins conflict: "+path)
+        evidence[path]=h
     committed(*[ROOT/n for n in evidence])
     payload=dict(study=STUDY,selection=selection,pins=evidence,quality_limits=[1.05,1.05],rental_compute_usd=0)
     seal(NOMINEE,payload)
@@ -256,6 +296,10 @@ def locked():
          "Frozen nominee and roster differ")
     for file,h in r["pins"].items():
         need(sha(ROOT/file)==h,"Pinned dependency changed: "+file)
+    for source,old in n["selection"]["exposed_code_by_study"].items():
+        planfile=SCREENS[source][0]
+        need(sha(planfile)==r["pins"][relative(planfile)] and source_dependencies(source,read(planfile)["pins"])==old,
+             "Exposed code evidence changed for "+source)
     rooms={k:read(v)["rooms"] for k,v in COHORTS.items()}
     need(r["rooms"]==rooms and r["jobs"]==make_jobs(rooms,r["selected"],r["time_control"]),"Fresh job list changed")
     return r
