@@ -46,7 +46,7 @@ def report(batch):
     for root,p,arms in ((first.PRIVATE,first.LEDGER,{"Full10"}),(projection.PRIVATE,projection.REGISTER,{"PackedDirect10"}),
                         (PRIVATE,REGISTER,set(ARMS))):
         for job in read(p)["jobs"]:
-            if job["arm"] in arms:
+            if job["arm"] in arms and job["steps"]==10 and job["phase"]=="clean":
                 indexing[(job["room"],job["seed"],job["arm"])]=(root,job)
     source=[j for j in study["jobs"] if j["batch"]==batch]
     results=[]
