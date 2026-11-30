@@ -8,11 +8,13 @@ from report_tco_fixed_camera_cache import ERRORS, require
 from tco_final_ln_protocol import IMAGE, ROOT, read, seal, sha
 
 
-ARMS = ("Full10", "PackedStorage10")
-ROOMS = ("courtyard", "electro")
-SEED = 17
+BLOCKS = {
+    "chess/seq-03": (117, ("PackedDirect10", "PackedStorage10")),
+    "electro": (17, ("Full10", "PackedDirect10")),
+}
 SOURCE = ROOT / "reports/tco_fixed_camera_cache10_v1/archive/packets"
 LOCAL = PRIVATE / "ten_outlier_controls"
+POLICY = PUBLIC / "ten_outlier_controls/CROSSED_PROTOCOL.md"
 
 
 def launch(room, geometry_only):
@@ -22,21 +24,22 @@ def launch(room, geometry_only):
     from run_tco_frontier_confirmation import observe_quiet
     from run_tco_two_track_a_local import committed
 
-    committed(Path(__file__).resolve(), PUBLIC / "ten_outlier_controls/audit.json")
+    committed(Path(__file__).resolve(), POLICY, PUBLIC / "ten_outlier_controls/audit.json")
     cases, _ = evidence()
-    chosen = [cases[room, SEED, arm] for arm in ARMS]
+    seed, arms = BLOCKS[room]
+    chosen = [cases[room, seed, arm] for arm in arms]
     require(all(c["status"] == "completed" for c in chosen), "Both signed ten-update predictions are required")
     j = chosen[0]["job"]
     slug = j["slug"]
     stage = "geometry" if geometry_only else "surface"
-    key = f"{slug}_{SEED}_{stage}"
+    key = f"{slug}_{seed}_{stage}"
     plan = LOCAL / "plans" / (key + ".json")
     output = LOCAL / "crossed_readouts"
     sources = {arm: {"receipt": sha(c["receipt_path"]), "readouts": c["rows"]["native"]["readouts_sha256"],
               "predictions": c["rows"]["native"]["predictions_sha256"], "errors": {
                   name: {field: values[field] for field in ERRORS} for name, values in c["rows"].items()}}
-               for arm, c in zip(ARMS, chosen)}
-    seal(plan, dict(job=j, key=key, sources=sources, geometry_only=geometry_only,
+               for arm, c in zip(arms, chosen)}
+    seal(plan, dict(job=j, key=key, sources=sources, geometry_only=geometry_only, policy_sha256=sha(POLICY),
                     theory="Own depth fixed. Cross final multipliers on the supplied rig and cross metric camera rigs at fixed depth multiplier."))
     output.mkdir(parents=True, exist_ok=True)
     if (output / (key + ".json")).is_file():
@@ -48,7 +51,7 @@ def launch(room, geometry_only):
                     "MKL_NUM_THREADS=1", "-w", "/workspace"]
     for name in ("scripts", "third_party/TCO", "configs"):
         cmd += mount(ROOT / name, "/workspace/" + name)
-    for arm, case in zip(ARMS, chosen):
+    for arm, case in zip(arms, chosen):
         for filename in ("complete.json", "prediction.npz", "readouts.npz"):
             cmd += mount(case["receipt_path"].with_name(filename), f"/saved/{arm}/{filename}")
     cmd += mount(SOURCE / "model" / (slug + ".npz"), "/model.npz")
@@ -58,7 +61,7 @@ def launch(room, geometry_only):
     with host_lock():
         observe_quiet()
         subprocess.run(cmd + [IMAGE, "python", "-B", "scripts/replay_tco_ten_outlier_readouts.py", "--worker"],
-                       cwd=ROOT, timeout=1000, check=True)
+                       cwd=ROOT, timeout=220, check=True)
     print(output / (key + ".json"))
 
 
@@ -74,7 +77,8 @@ def worker():
     plan_file = Path("/plan.json")
     plan = read(plan_file)
     control = plan["job"]
-    require(not torch.cuda.is_available() and control["room"] in ROOMS and control["steps"] == 10 and control["seed"] == SEED,
+    seed, arms = BLOCKS[control["room"]]
+    require(not torch.cuda.is_available() and control["steps"] == 10 and control["seed"] == seed,
             "Cross-readout replay requires CPU and an archived ten-update block")
     supplied_file = Path("/model.npz")
     require(sha(supplied_file) == control["input_file_sha256"], "Wrong archived model packet")
@@ -108,7 +112,7 @@ def worker():
             final=final, initial=receipt["initial_scale"]["scale"], readout_file=folder / "readouts.npz")
 
     tested = {}
-    for arm, donor in (ARMS, ARMS[::-1]):
+    for arm, donor in (arms, arms[::-1]):
         own, alternate = saved[arm], saved[donor]
         z = own["depth"].float()
         controls = {
@@ -133,7 +137,7 @@ def worker():
                 np.testing.assert_allclose(generated, saved_points, rtol=1e-5, atol=2e-5)
                 identities[name] = dict(cpu_gpu_max_abs_coordinate=float(np.max(np.abs(generated - saved_points))))
             # One original endpoint per scene validates both directed distances at the registered alignment.
-            if reference.exists() and arm == ARMS[0]:
+            if reference.exists() and arm == arms[0]:
                 reproduced = independent_metric(original["canonical_supplied"], images, truth, mask, control["seed"])
                 expected = plan["sources"][arm]["errors"]["supplied"]
                 delta = max(abs(reproduced[k] - expected[k]) for k in ERRORS)
@@ -150,12 +154,13 @@ def worker():
                            identity_checks=identities, alternatives=generated,
                            own_camera_error_mm=plan["sources"][arm]["errors"]["native"])
     seal(Path("/out") / (plan["key"] + ".json"), dict(plan_sha256=sha(plan_file), room=control["room"], seed=control["seed"],
-         archived_source_hashes=plan["sources"], results=tested, geometry_only=plan["geometry_only"]))
+         archived_source_hashes=plan["sources"], results=tested, geometry_only=plan["geometry_only"],
+         policy_sha256=plan["policy_sha256"]))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--room", choices=ROOMS)
+    parser.add_argument("--room", choices=BLOCKS)
     parser.add_argument("--geometry-only", action="store_true")
     parser.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
