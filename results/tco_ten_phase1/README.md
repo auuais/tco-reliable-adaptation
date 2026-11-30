@@ -82,7 +82,7 @@ The observed supplied upper bound exceeded +5% for completeness.
 | Full10 | 17/18 | 33.59 |
 | PackedStorage10 | 18/18 | 17.01 |
 
-Supplied site-level flags include arkitscenes/arkit/382321/41125696 accuracy_mm +10.72%, arkitscenes/arkit/382321/41125696 completeness_mm +7.22%.
+Supplied site-level flags include ARKitScenes 382321, video 41125696 (accuracy +10.72%, completeness +7.22%).
 
 ### Hypersim test
 
@@ -115,7 +115,7 @@ The observed supplied upper bound exceeded +5% for accuracy and completeness.
 | Full10 | 14/18 | 75.96 |
 | PackedStorage10 | 18/18 | 17.24 |
 
-Supplied site-level flags include hypersim/hypersim/ai_010_003/cam_00 accuracy_mm +6.31%, hypersim/hypersim/ai_010_003/cam_00 completeness_mm +6.99%, hypersim/hypersim/ai_011_007/cam_00 accuracy_mm +7.48%.
+Supplied site-level flags include Hypersim ai_010_003, cam_00 (accuracy +6.31%, completeness +6.99%) and Hypersim ai_011_007, cam_00 (accuracy +7.48%).
 
 Each dataset has its own decision. The supplied-camera quality gate uses the point estimates and one-sided 95% upper bounds against +5%. The resource gate requires ratios below 1 for warm time and peak live allocation. Native cameras are secondary. The delivery count includes only sealed completions within each case’s one 600 s occupied opportunity. Unscored and unmatched cases do not enter metric ratios.
 

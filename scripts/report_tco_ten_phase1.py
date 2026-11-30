@@ -47,6 +47,16 @@ def ratio_text(metric):
     return f'{metric["ratio"]:.3f} ({metric["upper_95"]:.3f})'
 
 
+def display_site(site):
+    if site.startswith("arkitscenes/arkit/"):
+        visit, video = site.removeprefix("arkitscenes/arkit/").split("/")
+        return f"ARKitScenes {visit}, video {video}"
+    if site.startswith("hypersim/hypersim/"):
+        scene, camera = site.removeprefix("hypersim/hypersim/").split("/")
+        return f"Hypersim {scene}, {camera}"
+    return site
+
+
 def extended_upper(result):
     """Use the existing paired room/seed bootstrap on the observed extended pairs."""
     rooms = {}
@@ -228,8 +238,12 @@ def fresh_results(lines, publication, diagnostics=False):
                          f'{cost["occupied_seconds"]/60:.2f} |')
         flags = [flag for flag in cohort["outliers"] if flag["seed"] is None and flag["endpoint"] == "supplied"]
         if flags:
-            flagged = ", ".join(f'{flag["room"]} {flag["field"]} {relative(flag["ratio"])}' for flag in flags)
-            lines.extend(["", "Supplied site-level flags include " + flagged + "."])
+            by_site = {}
+            for flag in flags:
+                field = flag["field"].removesuffix("_mm").replace("_", " ")
+                by_site.setdefault(flag["room"], []).append(f'{field} {relative(flag["ratio"])}')
+            flagged = [f'{display_site(site)} ({", ".join(values)})' for site, values in by_site.items()]
+            lines.extend(["", "Supplied site-level flags include " + " and ".join(flagged) + "."])
         lines.append("")
         if all(field in metrics for field in ERRORS):
             label = f'{exposure["name"]}, supplied ({supplied["observed_pairs"]}/{supplied["registered_pairs"]})'
