@@ -19,9 +19,30 @@ CAP_MIB = 20480
 DEADLINE = 210
 NAMESPACE = "rtx3090_timeout"
 DEVICE_NAMESPACES = {DEVICE: NAMESPACE, DEVICE_TI: "rtx3090ti_timeout"}
+PORTABLE_NAMESPACE = "cuda_recovery_timeout"
 
 
-def run_model(args, bundle, job, out, device, namespace):
+def warm_recovery(device, capability, cap):
+    import torch
+
+    if (os.environ.get("PYTORCH_CUDA_ALLOC_CONF") != portable.ALLOCATOR or torch.cuda.device_count() != 1
+            or torch.cuda.get_device_name() != device or torch.cuda.get_device_capability() != capability):
+        raise ValueError("GPU or native allocator differs from the selected coverage")
+    capacity = torch.cuda.get_device_properties(0).total_memory
+    if capacity < 24_000_000_000:
+        raise ValueError("Recovery requires at least 24 GB physical memory")
+    fraction = cap / capacity
+    torch.cuda.set_per_process_memory_fraction(fraction)
+    if abs(torch.cuda.get_per_process_memory_fraction() - fraction) > 1e-7:
+        raise ValueError("Common absolute allocator cap failed")
+    probe = torch.ones((256, 256), device="cuda")
+    (probe @ probe).sum().item()
+    del probe
+    torch.cuda.empty_cache()
+    return fraction
+
+
+def run_model(args, bundle, job, out, device, namespace, capability):
     wrappers = portable.renderer(bundle / "gsplat_cuda.so")
     import run_tco_fixed_camera as native
 
@@ -39,10 +60,12 @@ def run_model(args, bundle, job, out, device, namespace):
                         local_timeout_registration=sha(bundle / "cases.json"),
                         compiled_renderer_sha256=portable.KERNEL, gsplat_python_sha256=wrappers,
                         checkpoint_sha256=portable.WEIGHTS)
+            if namespace == PORTABLE_NAMESPACE:
+                data["runtime"] = dict(data["runtime"], compute_capability=list(capability))
         return write(path, data)
 
-    with patch.multiple(portable, CAP=cap, DEVICES=(device,)), patch.multiple(
-            native, CHECKPOINT=str(args.checkpoint), CAP=cap, warm_local=portable.warm, write_new=annotate):
+    with patch.multiple(native, CHECKPOINT=str(args.checkpoint), CAP=cap,
+                        warm_local=lambda: warm_recovery(device, capability, cap), write_new=annotate):
         native.run(job, bundle / "model" / (job["slug"] + ".npz"), out)
 
 
@@ -62,13 +85,16 @@ def main():
     check_lease(args.lease_dir, args.pod_id, args.deadline)
     study = read(bundle / "cases.json")
     device = study["cloud_gpu"]
-    namespace = DEVICE_NAMESPACES[device]
+    capability = tuple(study.get("gpu_sm", (8, 6)))
+    if capability not in ((8, 6), (8, 9)):
+        raise ValueError("No verified renderer binary for the selected architecture")
+    namespace = PORTABLE_NAMESPACE if "gpu_sm" in study else DEVICE_NAMESPACES[device]
     job, = (case["job"] for case in study["cases"] if case["job"]["id"] == args.case)
     if job["arm"] != "Full10" or job["steps"] != 10 or job["profile"] != "clean":
         raise ValueError("Only registered standard ten-update cases are allowed")
     out = args.out / f"{job['id']}_cap{CAP_MIB}"
     if args.child:
-        run_model(args, bundle, job, out, device, namespace)
+        run_model(args, bundle, job, out, device, namespace, capability)
         return
 
     if args.deadline - time.time() < DEADLINE + 90:

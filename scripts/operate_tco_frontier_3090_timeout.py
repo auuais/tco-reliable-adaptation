@@ -44,7 +44,8 @@ def verify_archive(archive, case, device="NVIDIA GeForce RTX 3090", namespace="r
 def main(*, private=PRIVATE, default=DEFAULT, worker="run_tco_frontier_3090_timeout.py", fixed_timeout=None,
          validate_transfer=None, max_hourly_usd=.50, max_session_minutes=45, max_session_usd=None,
          device="NVIDIA GeForce RTX 3090", namespace="rtx3090_timeout", bootstrap_archive=DEPLOY,
-         bootstrap_hash=BOOT_HASH, bootstrap_script="bootstrap.py", bootstrap_gpu="RTX3090"):
+         bootstrap_hash=BOOT_HASH, bootstrap_script="bootstrap.py", bootstrap_gpu="RTX3090",
+         compute_capability=(8, 6), renderer_probe=False, provider_pinned=False):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--host", required=True)
     parser.add_argument("--port", type=int, required=True)
@@ -81,7 +82,8 @@ def main(*, private=PRIVATE, default=DEFAULT, worker="run_tco_frontier_3090_time
     here = private / "sessions" / tag
     here.mkdir(parents=True)
     remote = "root@" + args.host
-    shell = ["-o", "StrictHostKeyChecking=yes", "-o", "BatchMode=yes", "-o", "ConnectTimeout=7",
+    host_check = "accept-new" if provider_pinned else "yes"
+    shell = ["-o", "StrictHostKeyChecking=" + host_check, "-o", "BatchMode=yes", "-o", "ConnectTimeout=7",
              "-o", "ServerAliveInterval=8", "-o", "ServerAliveCountMax=3", "-o", "IdentitiesOnly=yes",
              "-i", str(args.identity)]
     ssh = ["ssh", "-p", str(args.port), *shell, remote]
@@ -90,6 +92,7 @@ def main(*, private=PRIVATE, default=DEFAULT, worker="run_tco_frontier_3090_time
     lease = None
     collected = []
     stop_sent = False
+    smoke_hash = None
 
     def left(maximum, reserve=0):
         remaining = min(maximum, args.deadline - time.time() - reserve)
@@ -142,7 +145,7 @@ def main(*, private=PRIVATE, default=DEFAULT, worker="run_tco_frontier_3090_time
         check = ("import sys,torch;from pathlib import Path;"
                  f"sys.path.insert(0,'{base}/bundle/scripts');import run_tco_frontier_portability as p;"
                  f"p.renderer(Path('{base}/bundle/gsplat_cuda.so'));import run_tco_fixed_camera;"
-                 f"assert torch.cuda.get_device_capability()==(8,6) and torch.cuda.get_device_name()=={device!r}")
+                 f"assert torch.cuda.get_device_capability()=={compute_capability!r} and torch.cuda.get_device_name()=={device!r}")
         envs = ["bash " + PILOT + "/deploy/env.sh", "/opt/conda/bin/python"]
         checkpoint = None
         for path in (PILOT + "/checkpoint", "/workspace/tco-assets/checkpoints/VGGT-1B"):
@@ -166,6 +169,25 @@ def main(*, private=PRIVATE, default=DEFAULT, worker="run_tco_frontier_3090_time
             command("/opt/conda/bin/python -u " + PILOT + "/deploy/" + bootstrap_script + " --pod-id " + args.pod_id +
                     " --deadline " + str(args.deadline) + " --gpu-model " + bootstrap_gpu, left(600, 140))
             environment, checkpoint = envs[0], PILOT + "/checkpoint"
+        if renderer_probe:
+            probe = base + "/gpu_preflight.json"
+            check += (f";import json,runpy; path=Path({probe!r});"
+                      f"sys.argv=['probe_renderer.py','--output',str(path)];"
+                      f"runpy.run_path({base!r}+'/bundle/scripts/probe_renderer.py',run_name='__main__');"
+                      "total=torch.cuda.get_device_properties(0).total_memory;assert total>=24000000000;"
+                      "receipt=json.loads(path.read_text()); receipt.update(cuda_device_total=total,"
+                      "compute_capability=list(torch.cuda.get_device_capability()),renderer_sha256=p.KERNEL,"
+                      "gsplat_python_sha256=p.WRAPPERS); path.write_text(json.dumps(receipt,sort_keys=True)+'\\n')")
+            command(environment + " -B -c " + shlex.quote(check), left(80, 300))
+            expected = command("sha256sum " + probe, capture=True).stdout.split()[0]
+            local_probe = here / "gpu_preflight.json"
+            subprocess.run([*scp, remote + ":" + probe, str(local_probe)], check=True, timeout=left(25, 300))
+            smoke_hash = sha(local_probe)
+            evidence = read(local_probe)
+            if (smoke_hash != expected or evidence["status"] != "passed" or evidence["gpu"] != device
+                    or evidence["compute_capability"] != list(compute_capability)):
+                raise ValueError("Synchronized renderer evidence differs from authenticated device")
+            print("Signed renderer forward/backward verified", flush=True)
         for case in receipt["cases"]:
             if not re.fullmatch("[a-zA-Z0-9_-]+", case):
                 raise ValueError("Invalid case name")
@@ -197,6 +219,7 @@ def main(*, private=PRIVATE, default=DEFAULT, worker="run_tco_frontier_3090_time
                 # The pod-side lease handles provider-issued credentials and retries the shutdown request.
                 subprocess.run([*ssh, "touch " + lease + "/stop"], timeout=12, check=True)
                 stop_sent = True
+                print("Stop requested through provider-side lease", flush=True)
             except (OSError, subprocess.SubprocessError):
                 print("SSH stop signal failed. Verify provider stop now; the remote lease expires independently.", flush=True)
             finally:
@@ -207,6 +230,8 @@ def main(*, private=PRIVATE, default=DEFAULT, worker="run_tco_frontier_3090_time
             print("Lease handshake incomplete. Verify the specific pod's stop in the provider console.", flush=True)
         accounting = (dict(paid_start_epoch=args.paid_start_epoch, quoted_all_in_hourly_usd=args.all_in_hourly_usd,
                            hard_case_deadline_seconds=fixed_timeout, quoted_gpu=device) if fixed_timeout else {})
+        if renderer_probe:
+            accounting.update(quoted_compute_capability=list(compute_capability), gpu_preflight_sha256=smoke_hash)
         seal(here / "session.json", dict(pod_id=args.pod_id, deadline=args.deadline, requested_case_ids=receipt["cases"],
              collected=collected, transfer_sha256=receipt["archive_sha256"], weekly_reserve_percent=1,
              stop_signal_sent=stop_sent, provider_stopped_verified=False, actual_charge_usd=None, **accounting))

@@ -19,6 +19,8 @@ PRIVATE = fixed.PRIVATE / "rtx3090_recovery"
 POLICY = ROOT / "manifests/tco_ten_fresh_rtx3090_recovery_v1.json"
 POLICY_TI = ROOT / "manifests/tco_ten_fresh_rtx3090ti_recovery_v1.json"
 PRIVATE_TI = fixed.PRIVATE / "rtx3090ti_recovery"
+POLICY_CUDA = ROOT / "manifests/tco_ten_fresh_cuda_recovery_v1.json"
+PRIVATE_CUDA = fixed.PRIVATE / "cuda_recovery"
 PRIMARY_SEAL = fixed.PUBLIC / "sealed_model_predictions.json"
 WORKER = ROOT / "scripts/run_tco_ten_fresh_3090.py"
 
@@ -56,20 +58,19 @@ def recovery_cases(policy, roster, sealed):
     return out
 
 
-def prepare_ti_bootstrap(dest):
+def prepare_bootstrap(dest, script, archive, gate_test, token):
     with tarfile.open(DEPLOY) as original:
         files = {m.name: original.extractfile(m).read() for m in original if m.isfile() and m.name != "deploy/SHA256SUMS"}
     source = files["deploy/bootstrap.py"]
     gate = b'expected_token={"RTX3090":"3090","A40":"A40"}[sys.argv[2]]\nif not (torch.cuda.get_device_capability()==(8,6) and expected_token in gpu'
     selector = b'choices=["RTX3090","A40"]'
     fixed.old.need(source.count(gate) == source.count(selector) == 1, "Archived bootstrap GPU checks changed")
-    files["deploy/bootstrap_ti.py"] = source.replace(gate,
-        b'if not (torch.cuda.get_device_capability()==(8,6) and torch.cuda.get_device_name()=="NVIDIA GeForce RTX 3090 Ti"'
-        ).replace(selector, b'choices=["RTX3090TI"]')
-    compile(files["deploy/bootstrap_ti.py"], "bootstrap_ti.py", "exec")
+    key = "deploy/" + script
+    files[key] = source.replace(gate, gate_test.encode()).replace(selector, f'choices=["{token}"]'.encode())
+    compile(files[key], script, "exec")
     files["deploy/SHA256SUMS"] = "".join(f"{hashlib.sha256(data).hexdigest()}  {name}\n"
                                       for name, data in sorted(files.items())).encode()
-    path = dest / "bootstrap_ti.tar"
+    path = dest / archive
     if not path.exists():
         with tarfile.open(path, "x") as out:
             for name, data in sorted(files.items()):
@@ -78,7 +79,7 @@ def prepare_ti_bootstrap(dest):
                 out.addfile(member, io.BytesIO(data))
     with tarfile.open(path) as check:
         fixed.old.need({m.name: check.extractfile(m).read() for m in check if m.isfile()} == files,
-                       "Changed 3090 Ti bootstrap payload")
+                       "Changed GPU bootstrap payload")
     return path
 
 
@@ -86,8 +87,10 @@ def main(policy_path=POLICY, private=PRIVATE, device=DEVICE):
     prior.committed(policy_path, PRIMARY_SEAL, fixed.REGISTER)
     policy, roster = read(policy_path), read(fixed.REGISTER)
     cases = recovery_cases(policy, roster, read(PRIMARY_SEAL))
+    capability = policy.get("gpu_profiles", {}).get(device)
     fixed.old.need(policy["cap_mib"] == CAP_MIB and policy["deadline_seconds"] == DEADLINE
-                   and policy["gpu"] == device and sha(DEPLOY) == BOOT_HASH, "Changed rental configuration or bootstrap")
+                   and (policy.get("gpu") == device or capability in ([8, 6], [8, 9]))
+                   and sha(DEPLOY) == BOOT_HASH, "Changed rental configuration or bootstrap")
     members = {}
     for name, digest in read(prior.DIR / "transfer.json")["files"].items():
         if name.startswith(("third_party/TCO/", "configs/")) or name == "gsplat_cuda.so":
@@ -97,6 +100,8 @@ def main(policy_path=POLICY, private=PRIVATE, device=DEVICE):
     fixed.old.need(sha(members["gsplat_cuda.so"]) == KERNEL and roster["runtime"]["checkpoint_sha256"] == WEIGHTS,
                    "Changed renderer or checkpoint")
     sources = prior.local_imports(WORKER)
+    if capability:
+        sources.append(ROOT / "scripts/probe_renderer.py")
     prior.committed(*sources)
     for path in sources:
         name = path.relative_to(ROOT).as_posix()
@@ -115,6 +120,8 @@ def main(policy_path=POLICY, private=PRIVATE, device=DEVICE):
 
     study = dict(cases=cases, primary_cap_mib=CAP_MIB, cloud_gpu=device, default_model_watchdog_seconds=DEADLINE,
                  recovery_policy_sha256=sha(policy_path), primary_prediction_seal_sha256=sha(PRIMARY_SEAL))
+    hardware = dict(cloud_gpu=device, gpu_sm=capability) if capability else {}
+    study.update(hardware)
     case_bytes = encoded(study)
     hashes = {name: sha(path) for name, path in members.items()}
     hashes["cases.json"] = hashlib.sha256(case_bytes).hexdigest()
@@ -134,12 +141,19 @@ def main(policy_path=POLICY, private=PRIVATE, device=DEVICE):
     with tarfile.open(archive, "r:gz") as check:
         observed = {m.name: hashlib.sha256(check.extractfile(m).read()).hexdigest() for m in check if m.isfile()}
     fixed.old.need(observed == hashes, "Reopened model transport differs")
-    bootstrap = prepare_ti_bootstrap(dest) if device == DEVICE_TI else DEPLOY
+    bootstrap = DEPLOY
+    if capability:
+        gate = f"if not (torch.cuda.get_device_capability()=={tuple(capability)!r} and torch.cuda.get_device_name()=={device!r}"
+        bootstrap = prepare_bootstrap(dest, "bootstrap_cuda.py", "bootstrap_cuda.tar", gate, "CUDARECOVERY")
+    elif device == DEVICE_TI:
+        gate = 'if not (torch.cuda.get_device_capability()==(8,6) and torch.cuda.get_device_name()=="NVIDIA GeForce RTX 3090 Ti"'
+        bootstrap = prepare_bootstrap(dest, "bootstrap_ti.py", "bootstrap_ti.tar", gate, "RTX3090TI")
     receipt = dict(cases=policy["case_ids"], exact_model_sha256=WEIGHTS, archive_sha256=sha(archive),
                    bytes=archive.stat().st_size, nfiles=len(hashes), files_sha256=hashes["files.json"],
                    cases_sha256=hashes["cases.json"], renderer=KERNEL, recovery_policy_sha256=sha(policy_path),
                    primary_prediction_seal_sha256=sha(PRIMARY_SEAL), model_packet_bytes=inputs,
-                   bootstrap_sha256=sha(bootstrap), bootstrap_bytes=bootstrap.stat().st_size, rental_compute_usd=0)
+                   bootstrap_sha256=sha(bootstrap), bootstrap_bytes=bootstrap.stat().st_size,
+                   rental_compute_usd=0, **hardware)
     seal(dest / "transfer.json", receipt)
     print(dest)
     print(json.dumps(receipt, sort_keys=True))
