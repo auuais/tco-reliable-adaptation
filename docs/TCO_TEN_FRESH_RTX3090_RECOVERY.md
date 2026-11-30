@@ -21,3 +21,9 @@ The deadline must fall at most 38 minutes after paid start. At the $0.51 hourly 
 ## Returned evidence
 
 The collector saves the raw archives and session receipt under `reports/tco_ten_fresh_fixed_v1/rtx3090_recovery/sessions/<session>`. Verify provider stop independently, then import the returned evidence and score the native and final supplied readouts on the workstation. Retain any timeout, failure or uncollected case in the session ledger. Keep the recovery surface results under `results/tco_ten_fresh_fixed_v1/rtx3090_recovery/<session>`.
+
+## A40 and Ada recovery profiles
+
+The [CUDA recovery registration](../manifests/tco_ten_fresh_cuda_recovery_v1.json) uses the same five cases and keeps the returned geometry in a separate hardware namespace. Prepare the exact provider-confirmed device with `python -B scripts/prepare_tco_ten_fresh_cuda_recovery.py --gpu "NVIDIA A40"`, then use `scripts/operate_tco_ten_fresh_cuda_recovery.py` with the same collector arguments. The collector binds the named device, compute capability, visible memory and an on-device 2DGS forward and backward probe before admitting any model. It preserves the probe hash with its session receipt.
+
+The signed renderer contains 20 SM86 cubins. SM86 devices use those cubins directly. For SM89 devices the collector checks CUDA's Ampere-to-Ada binary compatibility with the same synchronized renderer probe. The A40 and SM89 profiles keep the 20 GiB allocation ceiling and the 210-second occupied opportunity. [NVIDIA Ada compatibility guide](https://docs.nvidia.com/cuda/ada-compatibility-guide/)
