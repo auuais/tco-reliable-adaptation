@@ -316,15 +316,16 @@ def add_deadline_sensitivity(lines):
 
 
 def add_recovery_sensitivity(lines):
-    from score_tco_ten_fresh_rtx3090_recovery import RECOVERY_GPU
+    from score_tco_ten_fresh_rtx3090_recovery import RECOVERY_GPU, bind_gpu
 
     points = []
     names = {"arkit": "ARKitScenes Validation", "hypersim": "Hypersim test"}
     ledgers = [(gpu, path) for gpu in RECOVERY_GPU.values()
                for path in sorted(gpu.public.glob("*/sensitivity.json"))]
-    for gpu, path in ledgers:
+    for profile, path in ledgers:
         evidence = read(path)
-        if evidence["gpu"] != gpu.device or evidence["hardware_namespace"] != gpu.namespace:
+        gpu = bind_gpu(profile, evidence["gpu"], evidence.get("compute_capability"))
+        if evidence["hardware_namespace"] != gpu.namespace:
             raise ValueError(f"Recovery hardware differs from the publication path {path}")
         lines.extend([f"### Supplemental {gpu.label} geometry", "",
             "These sensitivities extend the matched geometry pairs using only eligible Full10 recoveries. "

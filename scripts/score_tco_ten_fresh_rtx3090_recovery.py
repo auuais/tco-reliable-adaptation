@@ -13,10 +13,9 @@ import tarfile
 from tempfile import TemporaryDirectory
 from uuid import uuid4
 
-from run_tco_frontier_portability import KERNEL, WEIGHTS
+from run_tco_frontier_portability import ALLOCATOR, KERNEL, WEIGHTS, WRAPPERS
 from run_tco_two_track_a_local import committed
 from score_tco_frontier_3090_office import retained_members
-from score_tco_frontier_3090_timeout import validate_model as validate_legacy_model
 from tco_final_ln_protocol import IMAGE, ROOT, read, seal, sha
 
 
@@ -33,36 +32,53 @@ ARMS = ("Full10", "PackedStorage10")
 class RecoveryGPU:
     code: str
     label: str
+    bound_device: str = ""
+    bound_namespace: str = ""
+    compute_capability: tuple = ()
+
+    @property
+    def slug(self):
+        return "cuda_recovery" if self.code == "cuda" else f"rtx{self.code}_recovery"
 
     @property
     def device(self):
-        return f"NVIDIA GeForce {self.label}"
+        return self.bound_device or f"NVIDIA GeForce {self.label}"
 
     @property
     def namespace(self):
-        return f"rtx{self.code}_timeout"
+        return self.bound_namespace or f"rtx{self.code}_timeout"
 
     @property
     def registry(self):
-        return ROOT / "manifests" / f"tco_ten_fresh_rtx{self.code}_recovery_v1.json"
+        return ROOT / "manifests" / f"tco_ten_fresh_{self.slug}_v1.json"
 
     @property
     def private(self):
-        return ROOT / "reports" / STUDY / f"rtx{self.code}_recovery"
+        return ROOT / "reports" / STUDY / self.slug
 
     @property
     def public(self):
-        return ROOT / "results" / STUDY / f"rtx{self.code}_recovery"
+        return ROOT / "results" / STUDY / self.slug
 
 
 RTX3090 = RecoveryGPU("3090", "RTX 3090")
 RTX3090TI = RecoveryGPU("3090ti", "RTX 3090 Ti")
-RECOVERY_GPU = {g.code: g for g in (RTX3090, RTX3090TI)}
+CUDA = RecoveryGPU("cuda", "CUDA recovery", bound_namespace="cuda_recovery_timeout")
+RECOVERY_GPU = {g.code: g for g in (RTX3090, RTX3090TI, CUDA)}
 
 
 def need(condition, message):
     if not condition:
         raise ValueError(message)
+
+
+def bind_gpu(profile, device, capability=None):
+    if profile.code == CUDA.code:
+        need(re.fullmatch(r"[A-Za-z0-9 ._-]{3,80}", device) and capability in ([8, 6], [8, 9]),
+             "Invalid portable CUDA device identity or compute capability")
+        return RecoveryGPU(CUDA.code, device, device, CUDA.namespace, tuple(capability))
+    need(profile.device == device and not capability, "Recovery device identity differs")
+    return profile
 
 
 def timeout_jobs(reg, predictions):
@@ -113,11 +129,17 @@ def transport(session, gpu=RTX3090):
     need(identifiers == transfer["cases"] == session["requested_case_ids"] == policy["case_ids"]
          and len(identifiers) == len(requested)
          and set(identifiers) == requested.keys(), "Changed or duplicate recovery request")
+    device_authorized = policy.get("gpu") == gpu.device
+    if gpu.code == CUDA.code:
+        sm = list(gpu.compute_capability)
+        device_authorized = (policy["gpu_profiles"].get(gpu.device) == session["quoted_compute_capability"]
+                             == transfer["gpu_sm"] == design["gpu_sm"] == sm
+                             and transfer["cloud_gpu"] == design["cloud_gpu"] == gpu.device)
     need(source_hash == policy["primary_registration_sha256"]
          and seal_hash == policy["primary_prediction_seal_sha256"] == design["primary_prediction_seal_sha256"]
          == transfer["primary_prediction_seal_sha256"]
          and policy_hash == design["recovery_policy_sha256"] == transfer["recovery_policy_sha256"]
-         and policy["gpu"] == design["cloud_gpu"] == gpu.device
+         and device_authorized and design["cloud_gpu"] == gpu.device
          and policy["cap_mib"] == design["primary_cap_mib"] == CAP_MIB
          and policy["deadline_seconds"] == design["default_model_watchdog_seconds"] == DEADLINE,
          "Recovery policy, transport and case configuration differ")
@@ -131,13 +153,35 @@ def transport(session, gpu=RTX3090):
 
 
 def validate_model(model, job, transfer, gpu=RTX3090):
-    need(model["runtime"]["gpu"] == gpu.device and model["hardware_namespace"] == gpu.namespace,
+    runtime = model["runtime"]
+    cap = CAP_MIB * 2**20
+    total = model["cuda_device_total"]
+    need(runtime["gpu"] == gpu.device and model["hardware_namespace"] == gpu.namespace,
          "Model receipt does not match its device-specific recovery profile")
-    # Reuse the established runtime and optimizer checks after verifying the two hardware identity fields.
-    if gpu == RTX3090TI:
-        model = {**model, "runtime": {**model["runtime"], "gpu": RTX3090.device},
-                 "hardware_namespace": RTX3090.namespace}
-    validate_legacy_model(model, job, transfer)
+    if gpu in (RTX3090, RTX3090TI):
+        need(23 * 2**30 < total <= 25 * 2**30, "Unexpected rated-24-GB GeForce device memory")
+    else:
+        need(total >= 24_000_000_000, "Fallback GPU has less than 24 GB of visible device memory")
+        need(runtime["compute_capability"] == list(gpu.compute_capability), "Fallback CUDA capability differs")
+    need(job["steps"] == 10 and job["arm"] == "Full10" and all(model.get(k) == v for k, v in job.items())
+         and model["local_timeout_registration"] == transfer["cases_sha256"]
+         and model["cap_mib"] == CAP_MIB and model["cap_bytes"] == cap
+         and abs(runtime["fraction"] * total - cap) <= 2048 and model["rental_compute_usd"] is None
+         and runtime["torch"] == "2.7.1+cu128" and runtime["cuda"] == "12.8"
+         and runtime["allocator"] == ALLOCATOR and runtime["gsplat_sha256"] == model["compiled_renderer_sha256"] == KERNEL
+         and model["gsplat_python_sha256"] == WRAPPERS and model["checkpoint_sha256"] == WEIGHTS,
+         "Returned model settings, allocator cap, checkpoint or pinned renderer differ")
+    order, losses = model["view_permutations"], model["losses"]
+    need(model["completed_adam_updates"] == 10 and model["active_counts"] == [384] * 10
+         and model["adam_state_counts"] == {"prefix_10": 192, "suffix_10": 192}
+         and model["camera_head_calls"] == 12 and model["provided_renderer_calls"] == model["diagnostic_camera_calls"] == 0
+         and model["rank"] == 4 and model["alpha"] == 16 and model["lora_lr"] == .0003
+         and len(losses) == 10 and all(math.isfinite(value) for value in losses)
+         and len(order) == 10 and all(sorted(permutation) == list(range(5)) for permutation in order),
+         "Full-scope ten-update adaptation was not completed")
+    for field in ("initial_scale", "final_predicted_scale"):
+        scale = model[field]["scale"]
+        need(math.isfinite(scale) and scale > 0, "Missing or invalid camera-baseline depth multiplier")
 
 
 def receive(archive, collected, job, transfer, destination, gpu=RTX3090):
@@ -200,6 +244,10 @@ def import_session(tag, destination, gpu=RTX3090):
     (here / "imported").mkdir(exist_ok=True)
     session = read(session_file)
     transfer, transfer_hash, cases = transport(session, gpu)
+    preflight = None
+    if gpu.code == CUDA.code and (session["collected"] or session.get("gpu_preflight_sha256")):
+        preflight = sha(here / "gpu_preflight.json")
+        need(preflight == session["gpu_preflight_sha256"], "Hardware smoke result is missing or changed")
     collected = {row["case"]: row for row in session["collected"]}
     need(len(collected) == len(session["collected"]) and collected.keys() <= set(session["requested_case_ids"]),
          "Unexpected or duplicate collector receipt")
@@ -217,6 +265,7 @@ def import_session(tag, destination, gpu=RTX3090):
          transfer_receipt_sha256=transfer_hash, transport_sha256=transfer["archive_sha256"],
          cases_sha256=transfer["cases_sha256"], files_sha256=transfer["files_sha256"],
          recovery_registry_sha256=sha(gpu.registry), gpu=gpu.device, hardware_namespace=gpu.namespace,
+         compute_capability=list(gpu.compute_capability), gpu_preflight_sha256=preflight,
          primary_registry_sha256=sha(SOURCE), primary_prediction_seal_sha256=sha(PREDICTIONS)))
 
 
@@ -228,7 +277,8 @@ def score_returns(manifest, imported, prepared, output, gpu=RTX3090):
 
     need(not torch.cuda.is_available(), "Cloud recovery surfaces must be scored on isolated local CPU")
     returned = read(manifest)
-    need(returned["gpu"] == gpu.device and returned["hardware_namespace"] == gpu.namespace,
+    need(returned["gpu"] == gpu.device and returned["hardware_namespace"] == gpu.namespace
+         and returned["compute_capability"] == list(gpu.compute_capability),
          "Imported recovery belongs to another hardware profile")
     rows = []
     for case in returned["cases"]:
@@ -274,11 +324,12 @@ def score_returns(manifest, imported, prepared, output, gpu=RTX3090):
                    view_permutations=model["view_permutations"], raster=job["raster"],
                    start_depth_multiplier=model["initial_scale"]["scale"],
                    final_depth_multiplier=model["final_predicted_scale"]["scale"])
-    seal(output, dict(study=STUDY + f"/rtx{gpu.code}_recovery", rows=rows,
+    seal(output, dict(study=STUDY + f"/{gpu.slug}", rows=rows,
          returned_sha256=sha(manifest), scorer_sha256=sha(Path(__file__)),
          upstream_metric_sha256=sha(ROOT / "scripts/score_tco_fixed_camera.py"),
          primary_prediction_seal_sha256=returned["primary_prediction_seal_sha256"],
          cap_mib=CAP_MIB, hard_deadline_seconds=DEADLINE, gpu=gpu.device, hardware_namespace=gpu.namespace,
+         compute_capability=list(gpu.compute_capability),
          scope=f"{gpu.label} Full10 recovery. Geometry supports a separate mixed-device sensitivity. "
                "resource measurements apply only to this device and allowance. The original RTX 3080 timeout outcomes stand."))
 
@@ -348,7 +399,8 @@ def compare(destination, gpu=RTX3090):
          == cloud["primary_prediction_seal_sha256"] == sha(PREDICTIONS)
          and cloud["returned_sha256"] == sha(returned_file), "Primary and recovery artifact hashes differ")
     need(returned["gpu"] == cloud["gpu"] == gpu.device
-         and returned["hardware_namespace"] == cloud["hardware_namespace"] == gpu.namespace,
+         and returned["hardware_namespace"] == cloud["hardware_namespace"] == gpu.namespace
+         and returned["compute_capability"] == cloud["compute_capability"] == list(gpu.compute_capability),
          "Recovery artifacts mix hardware profiles")
     jobs = read(SOURCE)["jobs"]
     sealed = {r["id"]: r for r in read(PREDICTIONS)["cases"]}
@@ -399,7 +451,7 @@ def compare(destination, gpu=RTX3090):
     aggregates = {key: {ep: {scope: summarize(group) for scope, group in values.items()}
                         for ep, values in endpoints.items()} for key, endpoints in outcomes.items()}
     result = dict(original_occupied_deadlines=delivery, cohorts=aggregates, recovery_blocks=blocks,
-                  gpu=gpu.device, hardware_namespace=gpu.namespace,
+                  gpu=gpu.device, hardware_namespace=gpu.namespace, compute_capability=list(gpu.compute_capability),
                   roster_sha256=sha(SOURCE), prediction_seal_sha256=sha(PREDICTIONS),
                   local_score_ledger_sha256=sha(fresh_file), cloud_geometry_sha256=sha(cloud_file))
     seal(destination / "sensitivity.json", result)
@@ -473,16 +525,25 @@ def main():
     args = parser.parse_args()
     gpu = RECOVERY_GPU[args.gpu]
     if args.action == "inside":
-        score_returns(Path("/scores/returned.json"), Path("/imported"), Path("/fresh"), Path("/scores/surface.json"), gpu)
+        manifest = Path("/scores/returned.json")
+        returned = read(manifest)
+        gpu = bind_gpu(gpu, returned["gpu"], returned["compute_capability"])
+        score_returns(manifest, Path("/imported"), Path("/fresh"), Path("/scores/surface.json"), gpu)
         return
     need(re.fullmatch(r"[0-9a-f]{32}", args.session or ""), "Specify the collector session ID")
     committed(Path(__file__), SOURCE, PREDICTIONS, gpu.registry, ROOT / "scripts/score_tco_fixed_camera.py",
-              ROOT / "scripts/score_tco_frontier_3090_office.py", ROOT / "scripts/score_tco_frontier_3090_timeout.py")
+              ROOT / "scripts/score_tco_frontier_3090_office.py")
     destination = gpu.public / args.session
     if args.action == "import":
+        session = read(gpu.private / "sessions" / args.session / "session.json")
+        gpu = bind_gpu(gpu, session["quoted_gpu"], session.get("quoted_compute_capability"))
         import_session(args.session, destination, gpu)
-    elif args.action == "score":
-        committed(destination / "returned.json")
+        return
+    committed(destination / "returned.json")
+    returned = read(destination / "returned.json")
+    need(returned["recovery_registry_sha256"] == sha(gpu.registry), "Imported recovery registry differs")
+    gpu = bind_gpu(gpu, returned["gpu"], returned["compute_capability"])
+    if args.action == "score":
         launch(args.session, destination, gpu)
     else:
         committed(PREDICTIONS.with_name("fresh_rows.json"), destination / "returned.json", destination / "surface.json")

@@ -15,6 +15,23 @@ def digest(raw):
 
 
 class RecoveryTest(unittest.TestCase):
+    def model_receipt(self, gpu, total=24 * 2**30):
+        case = dict(steps=10, arm="Full10", id="synthetic")
+        transfer = dict(cases_sha256="synthetic cases")
+        cap = recovery.CAP_MIB * 2**20
+        model = dict(case, hardware_namespace=gpu.namespace, cuda_device_total=total, cap_bytes=cap,
+                     cap_mib=recovery.CAP_MIB, local_timeout_registration=transfer["cases_sha256"],
+                     rental_compute_usd=None, compiled_renderer_sha256=recovery.KERNEL,
+                     gsplat_python_sha256=recovery.WRAPPERS, checkpoint_sha256=recovery.WEIGHTS,
+                     completed_adam_updates=10, active_counts=[384]*10, losses=[1.0]*10,
+                     adam_state_counts={"prefix_10":192,"suffix_10":192}, camera_head_calls=12,
+                     provided_renderer_calls=0, diagnostic_camera_calls=0, rank=4, alpha=16, lora_lr=.0003,
+                     view_permutations=[list(range(5))]*10, initial_scale={"scale":1.}, final_predicted_scale={"scale":1.},
+                     runtime=dict(gpu=gpu.device, compute_capability=list(gpu.compute_capability),
+                                  fraction=cap/total, torch="2.7.1+cu128", cuda="12.8",
+                                  allocator=recovery.ALLOCATOR, gsplat_sha256=recovery.KERNEL))
+        return model, case, transfer
+
     def archive(self, root, status="completed", occupied=204.0, corrupt=False, gpu=recovery.RTX3090):
         job = {"id": "synthetic"}
         transfer = {"cases_sha256": "cases", "files_sha256": "files"}
@@ -56,14 +73,21 @@ class RecoveryTest(unittest.TestCase):
                 recovery.receive(*inputs, root / "ordinary")
             record = recovery.receive(*inputs, root / "ti", recovery.RTX3090TI)
             self.assertEqual(record["status"], "completed")
-        with patch.object(recovery, "validate_legacy_model") as common:
-            ti = recovery.RTX3090TI
-            model = dict(runtime=dict(gpu=ti.device), hardware_namespace=ti.namespace)
-            with self.assertRaisesRegex(ValueError, "device-specific"):
-                recovery.validate_model(model, {}, {}, recovery.RTX3090)
-            recovery.validate_model(model, {}, {}, ti)
-            common.assert_called_once()
-            self.assertEqual(model["runtime"]["gpu"], ti.device)
+        ti = recovery.RTX3090TI
+        inputs = self.model_receipt(ti)
+        with self.assertRaisesRegex(ValueError, "device-specific"):
+            recovery.validate_model(*inputs, recovery.RTX3090)
+        recovery.validate_model(*inputs, ti)
+
+    def test_other_gpu_requires_signed_device_and_enough_memory(self):
+        gpu = recovery.bind_gpu(recovery.CUDA, "NVIDIA A40", [8, 6])
+        recovery.validate_model(*self.model_receipt(gpu, total=48*2**30), gpu)
+        with self.assertRaisesRegex(ValueError, "less than 24 GB"):
+            recovery.validate_model(*self.model_receipt(gpu, total=20*2**30), gpu)
+        model, job, transfer = self.model_receipt(gpu, total=48*2**30)
+        model["runtime"]["compute_capability"] = [8, 9]
+        with self.assertRaisesRegex(ValueError, "capability"):
+            recovery.validate_model(model, job, transfer, gpu)
 
     def test_corrupt_member_cannot_publish_an_import(self):
         with TemporaryDirectory() as temporary, patch.object(recovery, "validate_model"):
