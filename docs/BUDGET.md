@@ -19,6 +19,8 @@ Use the RTX 3080 for CPU analysis, data preparation, synthetic geometry tests, s
 
 Prepare and test code, manifests, data and wheels before starting paid compute. Launch one job stream with fresh processes, a per-job timeout, a batch deadline and no automatic retries. Preserve a failed attempt under its original ID. Stop on the first unexpected failure; do not spend the remaining budget blindly. A process timeout does not stop provider billing: collect and checksum evidence, then explicitly stop the pod in the provider console and verify that state. Do writing, plotting and Git publication locally afterward.
 
+New TCO model runs default to a **210-second occupied deadline** on both local and rental hardware. Include case setup, the worker and teardown in that allowance. A new signed protocol may specify a different deadline when approved. Previously signed experiments retain their registered deadlines and outcomes.
+
 Keep one retained volume while frequent sessions need it. Verified local backups permit a later decision to remove storage, but deletion is a separate explicit action. Do not keep duplicate volumes or start extra GPUs speculatively.
 
 ## First tranche completed
