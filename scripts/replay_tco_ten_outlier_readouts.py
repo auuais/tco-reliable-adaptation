@@ -45,7 +45,8 @@ def launch(room, geometry_only):
     if (output / (key + ".json")).is_file():
         require(read(output / (key + ".json"))["plan_sha256"] == sha(plan), "Stale readout control")
         return
-    cmd = DOCKER + ["run", "--rm", "--name", "tco-ten-readout-" + key.lower().replace("_", "-"),
+    name = "tco-ten-readout-" + key.lower().replace("_", "-")
+    cmd = DOCKER + ["run", "--rm", "--name", name,
                     "--network", "none", "--pull", "never", "--cpus", "1", "--cpu-shares", "128", "--memory", "6g",
                     "-e", "CUDA_VISIBLE_DEVICES=", "-e", "OMP_NUM_THREADS=1", "-e", "OPENBLAS_NUM_THREADS=1", "-e",
                     "MKL_NUM_THREADS=1", "-w", "/workspace"]
@@ -60,8 +61,11 @@ def launch(room, geometry_only):
     cmd += mount(plan, "/plan.json") + mount(output, "/out", True)
     with host_lock():
         observe_quiet()
-        subprocess.run(cmd + [IMAGE, "python", "-B", "scripts/replay_tco_ten_outlier_readouts.py", "--worker"],
-                       cwd=ROOT, timeout=220, check=True)
+        try:
+            subprocess.run(cmd + [IMAGE, "python", "-B", "scripts/replay_tco_ten_outlier_readouts.py", "--worker"],
+                           cwd=ROOT, timeout=220, check=True)
+        finally:
+            subprocess.run(DOCKER + ["rm", "-f", name], capture_output=True, timeout=20)
     print(output / (key + ".json"))
 
 
