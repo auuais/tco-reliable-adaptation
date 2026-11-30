@@ -1,0 +1,419 @@
+"""Import and score the five sealed Full10 timeout recoveries in a separate namespace."""
+import argparse
+import hashlib
+import json
+import math
+from pathlib import Path
+import re
+import shutil
+from statistics import mean, median
+import subprocess
+import tarfile
+from tempfile import TemporaryDirectory
+from uuid import uuid4
+
+from run_tco_frontier_portability import KERNEL, WEIGHTS
+from run_tco_two_track_a_local import committed
+from score_tco_frontier_3090_office import retained_members
+from score_tco_frontier_3090_timeout import validate_model
+from tco_final_ln_protocol import IMAGE, ROOT, read, seal, sha
+
+
+STUDY = "tco_ten_fresh_fixed_v1"
+SOURCE = ROOT / "manifests" / (STUDY + ".json")
+PREDICTIONS = ROOT / "results" / STUDY / "sealed_model_predictions.json"
+REGISTRY = ROOT / "manifests/tco_ten_fresh_rtx3090_recovery_v1.json"
+PRIVATE = ROOT / "reports" / STUDY / "rtx3090_recovery"
+PUBLIC = ROOT / "results" / STUDY / "rtx3090_recovery"
+NAMESPACE = "rtx3090_timeout"
+DEVICE = "NVIDIA GeForce RTX 3090"
+CAP_MIB = 20480
+DEADLINE = 210
+ERRORS = ("accuracy_mm", "completeness_mm")
+ARMS = ("Full10", "PackedStorage10")
+
+
+def need(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def timeout_jobs(reg, predictions):
+    cases = {row["id"]: row for row in predictions["cases"]}
+    jobs = {job["id"]: job for job in reg["jobs"]}
+    need(len(cases) == len(predictions["cases"]) == len(jobs) == 72 and cases.keys() == jobs.keys(),
+         "Original sealed roster differs")
+    selected = {}
+    for identifier, job in jobs.items():
+        case = cases[identifier]
+        if case["status"] != "timeout":
+            continue
+        attempts = case["attempts"]
+        need(job["arm"] == "Full10" and job["steps"] == 10 and len(attempts) == 1
+             and attempts[0]["status"] == "timeout" and case["occupied"]["delivered_within_600s"] is False,
+             "Case is outside the five sealed Full10 timeouts")
+        selected[identifier] = (job, [dict(attempt=1, deadline_seconds=600,
+                    start_sha256=attempts[0]["start_sha256"], terminal_sha256=attempts[0]["terminal_sha256"])])
+    need(len(selected) == 5, "Expected exactly five local timeouts")
+    return selected
+
+
+def transport(session):
+    matches = [(path, read(path)) for path in PRIVATE.glob("*/transfer.json")]
+    matches = [(p, t) for p, t in matches if t["archive_sha256"] == session["transfer_sha256"]]
+    need(len(matches) == 1, "Expected one immutable local transport")
+    path, transfer = matches[0]
+    archive = path.parent / "model_only.tar.gz"
+    need(archive.stat().st_size == transfer["bytes"] and sha(archive) == transfer["archive_sha256"]
+         and transfer["exact_model_sha256"] == WEIGHTS
+         and transfer["renderer"] == KERNEL, "Transport archive, checkpoint or renderer changed")
+    with tarfile.open(archive) as tar:
+        records = {}
+        for key in ("cases", "files"):
+            raw = tar.extractfile(key + ".json").read()
+            need(hashlib.sha256(raw).hexdigest() == transfer[key + "_sha256"], "Transport manifest hash differs")
+            records[key] = json.loads(raw)
+    source_hash, seal_hash, policy_hash = sha(SOURCE), sha(PREDICTIONS), sha(REGISTRY)
+    policy = read(REGISTRY)
+    design = records["cases"]
+    predictions = read(PREDICTIONS)
+    need(source_hash == predictions["roster_sha256"] == predictions["nominee_sha256"], "Original model seal unbound")
+    requested = timeout_jobs(read(SOURCE), predictions)
+    cases = records["cases"]["cases"]
+    identifiers = [row["job"]["id"] for row in cases]
+    need(identifiers == transfer["cases"] == session["requested_case_ids"] == policy["case_ids"]
+         and len(identifiers) == len(requested)
+         and set(identifiers) == requested.keys(), "Changed or duplicate recovery request")
+    need(source_hash == policy["primary_registration_sha256"]
+         and seal_hash == policy["primary_prediction_seal_sha256"] == design["primary_prediction_seal_sha256"]
+         == transfer["primary_prediction_seal_sha256"]
+         and policy_hash == design["recovery_policy_sha256"] == transfer["recovery_policy_sha256"]
+         and policy["gpu"] == design["cloud_gpu"] == DEVICE
+         and policy["cap_mib"] == design["primary_cap_mib"] == CAP_MIB
+         and policy["deadline_seconds"] == design["default_model_watchdog_seconds"] == DEADLINE,
+         "Recovery policy, transport and case configuration differ")
+    for record in cases:
+        identifier = record["job"]["id"]
+        job, attempts = requested[identifier]
+        need(record["job"] == job and record["original_timeout_attempts"] == attempts
+             and record["original_registry_sha256"] == source_hash and record["primary_prediction_seal_sha256"] == seal_hash,
+             "Transport case does not bind the original timeout")
+    return transfer, sha(path), cases
+
+
+def receive(archive, collected, job, transfer, destination):
+    identifier = job["id"]
+    need(collected["case"] == identifier and archive.stat().st_size == collected["bytes"]
+         and sha(archive) == collected["archive_sha256"], "Returned archive hash or size differs")
+    with tarfile.open(archive) as tar:
+        entries = retained_members(tar)
+
+        def metadata(name):
+            raw = tar.extractfile(entries[name]).read()
+            return json.loads(raw), hashlib.sha256(raw).hexdigest()
+
+        start, start_hash = metadata("start.json")
+        end, end_hash = metadata("terminal.json")
+        occupied = end["occupied_seconds"]
+        elapsed = end["elapsed_wall_seconds"]
+        need(end == collected["terminal"] and end["id"] == start["id"] == identifier
+             and end["cap_mib"] == start["cap_mib"] == CAP_MIB
+             and end["hard_deadline_seconds"] == start["hard_deadline_seconds"] == DEADLINE
+             and start["hardware_namespace"] == NAMESPACE and start["local_timeout_only"] is True
+             and start["cases_sha256"] == transfer["cases_sha256"] and start["files_sha256"] == transfer["files_sha256"]
+             and 0 < end["timeout_seconds"] == start["timeout_seconds"] <= DEADLINE - 5
+             and math.isfinite(occupied) and math.isfinite(elapsed) and 0 < elapsed <= occupied
+             and end["overrun_seconds"] == max(0, occupied - DEADLINE),
+             "Returned start, terminal or occupied time differs")
+        status = end["status"]
+        remote = dict(status=status, archive_sha256=collected["archive_sha256"], start_sha256=start_hash,
+                      terminal_sha256=end_hash, occupied_seconds=occupied, cap_mib=CAP_MIB,
+                      hard_deadline_seconds=DEADLINE)
+        if status != "completed":
+            need(status in ("failed", "timeout") and end["complete_sha256"] is None
+                 and (occupied <= DEADLINE or status == "timeout"), "Invalid failure or overrun receipt")
+            return remote
+        model, model_hash = metadata("complete.json")
+        need(occupied <= DEADLINE and end["returncode"] == 0 and model_hash == end["complete_sha256"],
+             "Completed artifact is unbound or exceeded the deadline")
+        validate_model(model, job, transfer)
+        files = {"complete.json": model_hash, "prediction.npz": model["predictions_sha256"],
+                 "readouts.npz": model["readouts_sha256"]}
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        with TemporaryDirectory(dir=destination.parent) as temporary:
+            folder = Path(temporary) / "verified"
+            folder.mkdir()
+            for name, digest in files.items():
+                with (folder / name).open("xb") as output:
+                    shutil.copyfileobj(tar.extractfile(entries[name]), output)
+                need(sha(folder / name) == digest, "Returned artifact checksum differs")
+            if destination.exists():
+                need(all(sha(destination / name) == digest for name, digest in files.items()),
+                     "Previously imported artifact changed")
+            else:
+                folder.rename(destination)
+        return dict(remote, files_sha256=files)
+
+
+def import_session(tag, destination):
+    here = PRIVATE / "sessions" / tag
+    session_file = here / "session.json"
+    (here / "imported").mkdir(exist_ok=True)
+    session = read(session_file)
+    transfer, transfer_hash, cases = transport(session)
+    collected = {row["case"]: row for row in session["collected"]}
+    need(len(collected) == len(session["collected"]) and collected.keys() <= set(session["requested_case_ids"]),
+         "Unexpected or duplicate collector receipt")
+    rows = []
+    for record in cases:
+        job = record["job"]
+        identifier = job["id"]
+        remote = dict(status="no_collected_terminal")
+        if identifier in collected:
+            row = collected[identifier]
+            need(read(here / (identifier + ".json")) == row, "Conflicting collector receipt")
+            remote = receive(here / (identifier + ".tar"), row, job, transfer, here / "imported" / identifier)
+        rows.append(dict(record, remote=remote))
+    seal(destination / "returned.json", dict(cases=rows, session_sha256=sha(session_file),
+         transfer_receipt_sha256=transfer_hash, transport_sha256=transfer["archive_sha256"],
+         cases_sha256=transfer["cases_sha256"], files_sha256=transfer["files_sha256"], recovery_registry_sha256=sha(REGISTRY),
+         primary_registry_sha256=sha(SOURCE), primary_prediction_seal_sha256=sha(PREDICTIONS)))
+
+
+def score_returns(manifest, imported, prepared, output):
+    import numpy as np
+    import torch
+    from run_tco_frozen_prefix import signature
+    from score_tco_fixed_camera import metric
+
+    need(not torch.cuda.is_available(), "Cloud recovery surfaces must be scored on isolated local CPU")
+    returned = read(manifest)
+    rows = []
+    for case in returned["cases"]:
+        job, remote = case["job"], case["remote"]
+        row = {k: job[k] for k in ("id", "arm", "dataset", "room", "seed", "steps", "frames",
+                                  "input_sha256", "reference_sha256")}
+        row.update(status=remote["status"], original_status="timeout", readouts={})
+        rows.append(row)
+        if remote["status"] != "completed":
+            continue
+        folder = imported / job["id"]
+        need(all(sha(folder / name) == digest for name, digest in remote["files_sha256"].items()),
+             "Previously imported recovery bytes changed")
+        model = read(folder / "complete.json")
+        validate_model(model, job, returned)
+        packet = prepared / "model" / (job["slug"] + ".npz")
+        reference = prepared / "reference" / packet.name
+        need(sha(packet) == job["input_file_sha256"] and sha(reference) == job["reference_file_sha256"],
+             "Registered fresh packet hashes changed")
+        with np.load(packet, allow_pickle=False) as source, np.load(reference, allow_pickle=False) as truth:
+            images, surface, mask = source["images"], truth["pointclouds"], truth["valid_mask"]
+            need(signature(dict(rgb=images, poses=source["extrs"], intrinsics=source["intrs"])) == job["input_sha256"]
+                 and signature(dict(surface=surface, mask=mask)) == job["reference_sha256"]
+                 and mask.dtype == np.bool_ and mask.shape == surface.shape[:-1]
+                 and mask.reshape(5, -1).any(axis=1).all() and np.isfinite(surface[mask]).all()
+                 and images.shape == (5, 3, *job["raster"]), "Decoded fresh support differs")
+        with np.load(folder / "prediction.npz", allow_pickle=False) as p, np.load(folder / "readouts.npz", allow_pickle=False) as q:
+            need(signature(dict(p)) == model["output_sha256"] and signature(dict(q)) == model["readouts_array_sha256"]
+                 and np.array_equal(p["canonical"], q["canonical_native"]), "Returned point maps differ")
+            for endpoint in ("native", "supplied"):
+                result = metric(q["canonical_" + endpoint], images, surface, mask, job["seed"])
+                del result["scoring_seconds"]
+                row["readouts"][endpoint] = result
+        row.update(model_receipt_sha256=remote["files_sha256"]["complete.json"],
+                   view_permutations=model["view_permutations"], raster=job["raster"],
+                   start_depth_multiplier=model["initial_scale"]["scale"],
+                   final_depth_multiplier=model["final_predicted_scale"]["scale"])
+    seal(output, dict(study=STUDY + "/rtx3090_recovery", rows=rows,
+         returned_sha256=sha(manifest), scorer_sha256=sha(Path(__file__)),
+         upstream_metric_sha256=sha(ROOT / "scripts/score_tco_fixed_camera.py"),
+         primary_prediction_seal_sha256=returned["primary_prediction_seal_sha256"],
+         cap_mib=CAP_MIB, hard_deadline_seconds=DEADLINE,
+         scope="RTX 3090 Full10 recovery geometry only. The original RTX 3080 timeout outcomes remain as registered."))
+
+
+def launch(tag, destination):
+    import run_tco_ten_fresh_fixed as fresh
+    from run_profiled_d0_local import DOCKER
+    from run_profiled_d1_local import host_lock
+    from run_tco_final_ln_local import docker_base, mount
+    from tco_frontier_depth_storage_clean import quiescent
+
+    name = "tco-ten-fresh-3090-score-" + uuid4().hex[:12]
+    command = docker_base(name)
+    command[command.index("create")] = "run"
+    command.insert(command.index("run") + 1, "--rm")
+    command[command.index("--label") + 1] = "tco.study=ten_fresh_3090_recovery_cpu"
+    command += mount(PRIVATE / "sessions" / tag / "imported", "/imported")
+    command += mount(fresh.PREP / "model", "/fresh/model")
+    command += mount(fresh.PREP / "reference", "/fresh/reference")
+    command += mount(destination, "/scores", True)
+    with host_lock():
+        quiescent()
+        try:
+            subprocess.run(command + [IMAGE, "python", "-B", "scripts/" + Path(__file__).name, "inside"],
+                           check=True, timeout=1800)
+        finally:
+            subprocess.run(DOCKER + ["rm", "-f", name], timeout=30, capture_output=True)
+
+
+def occupied_delivery(jobs, cases):
+    return {
+        cohort: {
+            arm: {
+                str(deadline): sum(cases[j["id"]]["status"] == "completed"
+                                   and cases[j["id"]]["occupied"]["occupied_seconds"] <= deadline
+                                   for j in jobs if j["cohort"] == cohort and j["arm"] == arm)
+                for deadline in (210, 600)
+            }
+            for arm in ARMS
+        }
+        for cohort in ("arkit", "hypersim")
+    }
+
+
+def summarize(pairs):
+    if not pairs:
+        return dict(paired_blocks=0, sites=0, errors={})
+    rooms = {}
+    for job, full, packed in pairs:
+        rooms.setdefault(job["site_group"], []).append((full, packed))
+    errors = {}
+    for field in ERRORS:
+        medians = [
+            (median(a[field] for a, _ in pairs), median(b[field] for _, b in pairs)) for pairs in rooms.values()
+        ]
+        errors[field] = dict(full_mm=mean(a for a, _ in medians), packed_mm=mean(b for _, b in medians),
+                             ratio=mean(b/a for a, b in medians))
+    return dict(paired_blocks=len(pairs), sites=len(rooms), errors=errors)
+
+
+def compare(destination):
+    fresh_file = PREDICTIONS.with_name("fresh_rows.json")
+    returned_file, cloud_file = (destination / name for name in ("returned.json", "surface.json"))
+    primary, returned, cloud = map(read, (fresh_file, returned_file, cloud_file))
+    need(primary["predictions_sha256"] == returned["primary_prediction_seal_sha256"]
+         == cloud["primary_prediction_seal_sha256"] == sha(PREDICTIONS)
+         and cloud["returned_sha256"] == sha(returned_file), "Primary and recovery artifact hashes differ")
+    jobs = read(SOURCE)["jobs"]
+    sealed = {r["id"]: r for r in read(PREDICTIONS)["cases"]}
+    cloud_by_id = {r["id"]: r for r in cloud["rows"]}
+    primary_by_id = {(r["id"], r["readout"]): r for r in primary["rows"] if r["status"] == "completed"}
+    need(len(cloud_by_id) == len(cloud["rows"]) == 5
+         and cloud_by_id.keys() == timeout_jobs(read(SOURCE), read(PREDICTIONS)).keys(),
+         "Cloud score rows differ from the five sealed timeouts")
+    arms = {(j["dataset"], j["room"], j["seed"], j["arm"]): j for j in jobs}
+    delivery = occupied_delivery(jobs, sealed)
+    outcomes = {key: {ep: {"original": [], "augmented": []} for ep in ("supplied", "native")}
+                for key in ("arkit", "hypersim")}
+    blocks = []
+    for job in jobs:
+        if job["arm"] != "Full10":
+            continue
+        identifier = job["id"]
+        packed_job = arms[job["dataset"], job["room"], job["seed"], "PackedStorage10"]
+        recovered = cloud_by_id.get(identifier)
+        if recovered:
+            need(sealed[identifier]["status"] == "timeout", "Recovery substituted a delivered Full10 case")
+            block = dict(id=identifier, room=job["room"], cohort=job["cohort"], seed=job["seed"],
+                         remote_state=recovered["status"], readouts={})
+            blocks.append(block)
+        for endpoint in ("supplied", "native"):
+            full = primary_by_id.get((identifier, endpoint))
+            packed = primary_by_id.get((packed_job["id"], endpoint))
+            comparison = outcomes[job["cohort"]][endpoint]
+            if full and packed:
+                for scope in ("original", "augmented"):
+                    comparison[scope].append((job, full, packed))
+            if not recovered:
+                continue
+            score = recovered["readouts"].get(endpoint)
+            eligible = False
+            if score and packed:
+                eligible = all(recovered[field] == packed[field] for field in
+                    ("dataset", "room", "frames", "seed", "steps", "input_sha256", "reference_sha256", "view_permutations"))
+                eligible &= all(score[field] == packed[field] for field in ("valid_points", "emitted_points", "protocol"))
+                eligible &= recovered["raster"] == packed_job["raster"]
+            if eligible:
+                comparison["augmented"].append((job, score, packed))
+            block["readouts"][endpoint] = dict(eligible_pair=bool(eligible),
+                full3090={field: score[field] for field in ERRORS} if score else None,
+                packed3080={field: packed[field] for field in ERRORS} if packed else None)
+    aggregates = {key: {ep: {scope: summarize(group) for scope, group in values.items()}
+                        for ep, values in endpoints.items()} for key, endpoints in outcomes.items()}
+    result = dict(original_occupied_deadlines=delivery, cohorts=aggregates, recovery_blocks=blocks,
+                  roster_sha256=sha(SOURCE), prediction_seal_sha256=sha(PREDICTIONS),
+                  local_score_ledger_sha256=sha(fresh_file), cloud_geometry_sha256=sha(cloud_file))
+    seal(destination / "sensitivity.json", result)
+    (destination / "README.md").write_text(markdown(result), encoding="utf-8")
+
+
+def markdown(result):
+    names = {"arkit": "ARKitScenes Validation", "hypersim": "Hypersim test"}
+    lines = ["# Full10 RTX 3090 recovery sensitivity", "",
+        "The five original RTX 3080 Full10 timeouts remained timeouts in the frozen primary study. "
+        "The supplemental runs used an RTX 3090, a 20 GiB allocator cap and one prospective "
+        "210 s occupied opportunity per case. The mixed-device analysis measures surface geometry only.",
+        "", "## Original RTX 3080 delivery at two thresholds", "",
+        "The 210 s threshold is retrospective. All original jobs had registered 600 s opportunities.", "",
+        "| Dataset | Method | Within 210 s | Within 600 s |", "|---|---|---:|---:|"]
+    for key, methods in result["original_occupied_deadlines"].items():
+        for method, counts in methods.items():
+            lines.append(f'| {names[key]} | {method} | {counts["210"]}/18 | {counts["600"]}/18 |')
+    lines.extend(["", "## Recovered cases", "",
+        "Error cells give accuracy / completeness in mm. Eligible pairs share the registered inputs, "
+        "renderer view order and scoring support.", "",
+        "| Dataset | Site | Seed | Recovery state | Readout | Full10 RTX 3090 | PackedStorage10 RTX 3080 | Matched |",
+        "|---|---|---:|---|---|---:|---:|---|"])
+
+    def cell(score):
+        return "—" if score is None else " / ".join(f"{score[k]:.2f}" for k in ERRORS)
+
+    for b in result["recovery_blocks"]:
+        for ep, r in b["readouts"].items():
+            lines.append(f'| {names[b["cohort"]]} | {b["room"]} | {b["seed"]} | {b["remote_state"]} | {ep} | '
+                         f'{cell(r["full3090"])} | {cell(r["packed3080"])} | {"yes" if r["eligible_pair"] else "no"} |')
+    lines.extend(["", "## Descriptive geometry effects", "",
+        "| Dataset | Readout | Cohort | Pairs | Sites | Accuracy, Full → Packed (mm) | Change | Completeness, Full → Packed (mm) | Change |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|"])
+    for key, endpoints in result["cohorts"].items():
+        for ep, groups in endpoints.items():
+            for scope, r in groups.items():
+                label = "Original RTX 3080" if scope == "original" else "Include matched RTX 3090 recoveries"
+                cells = [names[key], ep, label, f'{r["paired_blocks"]}/18', f'{r["sites"]}/6']
+                for field in ERRORS:
+                    value = r["errors"].get(field)
+                    cells.extend([f'{value["full_mm"]:.2f} → {value["packed_mm"]:.2f}',
+                                  f'{100*(value["ratio"]-1):+.2f}%'] if value else ["—", "—"])
+                lines.append("| " + " | ".join(cells) + " |")
+    lines.extend(["", "Paired seed medians are computed within each site before taking equal-site means. "
+                  "Relative changes average site ratios. Recovery targets were selected by prior Full10 timeout, "
+                  "so these results are descriptive sensitivity points. [Original fresh verdict](../../fresh_verdict.md) · "
+                  "[Recovery ledger](surface.json) · [Sensitivity data](sensitivity.json)", ""])
+    return "\n".join(lines)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action", choices=("import", "score", "compare", "inside"))
+    parser.add_argument("--session")
+    args = parser.parse_args()
+    if args.action == "inside":
+        score_returns(Path("/scores/returned.json"), Path("/imported"), Path("/fresh"), Path("/scores/surface.json"))
+        return
+    need(re.fullmatch(r"[0-9a-f]{32}", args.session or ""), "Specify the collector session ID")
+    committed(Path(__file__), SOURCE, PREDICTIONS, REGISTRY, ROOT / "scripts/score_tco_fixed_camera.py",
+              ROOT / "scripts/score_tco_frontier_3090_office.py", ROOT / "scripts/score_tco_frontier_3090_timeout.py")
+    destination = PUBLIC / args.session
+    if args.action == "import":
+        import_session(args.session, destination)
+    elif args.action == "score":
+        committed(destination / "returned.json")
+        launch(args.session, destination)
+    else:
+        committed(PREDICTIONS.with_name("fresh_rows.json"), destination / "returned.json", destination / "surface.json")
+        compare(destination)
+
+
+if __name__ == "__main__":
+    main()
