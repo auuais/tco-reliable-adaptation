@@ -193,7 +193,8 @@ def score_returns(manifest, imported, prepared, output):
         job, remote = case["job"], case["remote"]
         row = {k: job[k] for k in ("id", "arm", "dataset", "room", "seed", "steps", "frames",
                                   "input_sha256", "reference_sha256")}
-        row.update(status=remote["status"], original_status="timeout", readouts={})
+        row.update(status=remote["status"], original_status="timeout", readouts={},
+                   remote_occupied_seconds=remote.get("occupied_seconds"), remote_resources={})
         rows.append(row)
         if remote["status"] != "completed":
             continue
@@ -220,6 +221,13 @@ def score_returns(manifest, imported, prepared, output):
                 result = metric(q["canonical_" + endpoint], images, surface, mask, job["seed"])
                 del result["scoring_seconds"]
                 row["readouts"][endpoint] = result
+                prefix = "supplied_" if endpoint == "supplied" else ""
+                scene, live, reserved = (model[prefix + k] for k in ("scene_seconds", "peak_allocated", "peak_reserved"))
+                cold = model["cold_seconds"] + (scene - model["scene_seconds"])
+                need(math.isfinite(scene) and math.isfinite(cold) and 0 < scene <= cold
+                     and 0 < live <= CAP_MIB * 2**20 and live <= reserved, "Invalid recovery resource receipt")
+                row["remote_resources"][endpoint] = dict(warm_seconds=scene, cold_seconds=cold,
+                     peak_allocated_bytes=live, peak_reserved_bytes=reserved)
         row.update(model_receipt_sha256=remote["files_sha256"]["complete.json"],
                    view_permutations=model["view_permutations"], raster=job["raster"],
                    start_depth_multiplier=model["initial_scale"]["scale"],
@@ -229,7 +237,8 @@ def score_returns(manifest, imported, prepared, output):
          upstream_metric_sha256=sha(ROOT / "scripts/score_tco_fixed_camera.py"),
          primary_prediction_seal_sha256=returned["primary_prediction_seal_sha256"],
          cap_mib=CAP_MIB, hard_deadline_seconds=DEADLINE,
-         scope="RTX 3090 Full10 recovery geometry only. The original RTX 3080 timeout outcomes remain as registered."))
+         scope="RTX 3090 Full10 recovery. Geometry supports a separate mixed-device sensitivity; "
+               "resource measurements apply only to this device and allowance. The original RTX 3080 timeout outcomes stand."))
 
 
 def launch(tag, destination):
@@ -316,7 +325,9 @@ def compare(destination):
         if recovered:
             need(sealed[identifier]["status"] == "timeout", "Recovery substituted a delivered Full10 case")
             block = dict(id=identifier, room=job["room"], cohort=job["cohort"], seed=job["seed"],
-                         remote_state=recovered["status"], readouts={})
+                         remote_state=recovered["status"], readouts={},
+                         remote_occupied_seconds=recovered["remote_occupied_seconds"],
+                         remote_resources=recovered["remote_resources"])
             blocks.append(block)
         for endpoint in ("supplied", "native"):
             full = primary_by_id.get((identifier, endpoint))
@@ -373,6 +384,20 @@ def markdown(result):
         for ep, r in b["readouts"].items():
             lines.append(f'| {names[b["cohort"]]} | {b["room"]} | {b["seed"]} | {b["remote_state"]} | {ep} | '
                          f'{cell(r["full3090"])} | {cell(r["packed3080"])} | {"yes" if r["eligible_pair"] else "no"} |')
+    lines.extend(["", "## RTX 3090 resources for the recovery runs", "",
+        "Warm and cold scene time use the study boundaries. Occupied time covers each case opportunity "
+        "on the RTX 3090. Peak memory values use GiB.", "",
+        "| Site | Seed | Recovery state | Supplied warm (s) | Supplied cold (s) | Peak live (GiB) | Peak reserved (GiB) | Occupied (s) |",
+        "|---|---:|---|---:|---:|---:|---:|---:|"])
+    for b in result["recovery_blocks"]:
+        supplied = b["remote_resources"].get("supplied")
+        values = ["—"] * 4
+        if supplied:
+            values = [f'{supplied["warm_seconds"]:.2f}', f'{supplied["cold_seconds"]:.2f}',
+                      f'{supplied["peak_allocated_bytes"]/2**30:.2f}', f'{supplied["peak_reserved_bytes"]/2**30:.2f}']
+        occupied = b["remote_occupied_seconds"]
+        cols = [b["room"], str(b["seed"]), b["remote_state"], *values, f"{occupied:.2f}" if occupied is not None else "—"]
+        lines.append("| " + " | ".join(cols) + " |")
     lines.extend(["", "## Descriptive geometry effects", "",
         "| Dataset | Readout | Cohort | Pairs | Sites | Accuracy, Full → Packed (mm) | Change | Completeness, Full → Packed (mm) | Change |",
         "|---|---|---|---:|---:|---:|---:|---:|---:|"])

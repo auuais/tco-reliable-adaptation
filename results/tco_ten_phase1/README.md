@@ -119,7 +119,11 @@ Supplied site-level flags include hypersim/hypersim/ai_010_003/cam_00 accuracy_m
 
 Each dataset has its own decision. The supplied-camera quality gate uses the point estimates and one-sided 95% upper bounds against +5%. The resource gate requires ratios below 1 for warm time and peak live allocation. Native cameras are secondary. The delivery count includes only sealed completions within each case’s one 600 s occupied opportunity. Unscored and unmatched cases do not enter metric ratios.
 
-[Fresh verdict and per-dataset results](../tco_ten_fresh_fixed_v1/fresh_verdict.md) · [Full joined score table](../tco_ten_fresh_fixed_v1/fresh_rows.json) · [Terminal and occupied-time receipts](../tco_ten_fresh_fixed_v1/sealed_model_predictions.json) · [Independent numerical audit](../../scripts/verify_tco_ten_phase1_fresh.py)
+[Fresh verdict and per-dataset results](../tco_ten_fresh_fixed_v1/fresh_verdict.md) · [Full joined score table](../tco_ten_fresh_fixed_v1/fresh_rows.json) · [Terminal and occupied-time receipts](../tco_ten_fresh_fixed_v1/sealed_model_predictions.json) · [Independent numerical audit](../../scripts/verify_tco_ten_phase1_fresh.py) · [Fresh outlier diagnostics](../tco_ten_fresh_fixed_v1/OUTLIERS.md)
+
+### Fresh outlier controls
+
+Removing ARKitScenes 382319 shifts the observed supplied averages to **+0.93% accuracy error** and **+0.38% completeness error**. At ARKitScenes 382321 seed 7, the accuracy gap changed with the common depth multiplier, while the completeness gap persisted under both common multipliers. The tested Hypersim gaps also persisted under both common multipliers, localizing those differences to the saved depth and its supplied readout. The upstream numerical mechanism remains unresolved. [Matched site and crossed readout controls](../tco_ten_fresh_fixed_v1/OUTLIERS.md)
 
 ### Retrospective RTX 3080 delivery at 210 s
 

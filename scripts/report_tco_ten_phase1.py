@@ -248,6 +248,14 @@ def fresh_results(lines, publication, diagnostics=False):
         "sealed completions within each case’s one 600 s occupied opportunity. "
         "Unscored and unmatched cases do not enter metric ratios.", "", links, "",
     ])
+    if diagnostics:
+        lines.extend(["### Fresh outlier controls", "",
+            "Removing ARKitScenes 382319 shifts the observed supplied averages to **+0.93% accuracy error** "
+            "and **+0.38% completeness error**. At ARKitScenes 382321 seed 7, the accuracy gap changed with "
+            "the common depth multiplier, while the completeness gap persisted under both common multipliers. "
+            "The tested Hypersim gaps also persisted under both common multipliers, localizing those differences "
+            "to the saved depth and its supplied readout. The upstream numerical mechanism remains unresolved. "
+            "[Matched site and crossed readout controls](../tco_ten_fresh_fixed_v1/OUTLIERS.md)", ""])
     return points
 
 
@@ -266,6 +274,32 @@ def add_deadline_sensitivity(lines):
         for arm, counts in arms.items():
             lines.append(f'| {names[key]} | {arm} | {counts["210"]}/18 | {counts["600"]}/18 |')
     lines.append("")
+
+
+def add_recovery_sensitivity(lines):
+    points = []
+    names = {"arkit": "ARKitScenes Validation", "hypersim": "Hypersim test"}
+    for path in sorted((FRESH / "rtx3090_recovery").glob("*/sensitivity.json")):
+        evidence = read(path)
+        lines.extend(["### Supplemental RTX 3090 geometry", "",
+            "These sensitivities extend the matched geometry pairs using only eligible Full10 recoveries. "
+            "Each recovery had a prospective 210 s deadline and a 20 GiB allocator cap. The original RTX 3080 "
+            "study and its decisions retain all five timeouts.", "",
+            "| Dataset | Readout | RTX 3080 pairs → with RTX 3090 recovery | Accuracy change | Completeness change |",
+            "|---|---|---:|---:|---:|"])
+        for key, endpoints in evidence["cohorts"].items():
+            for name, groups in endpoints.items():
+                base, recovered = groups["original"], groups["augmented"]
+                ratios = tuple(recovered["errors"][field]["ratio"] for field in ERRORS)
+                before, after = base["paired_blocks"], recovered["paired_blocks"]
+                lines.append(f"| {names[key]} | {name.capitalize()} | {before}/18 → {after}/18 | "
+                             f"{relative(ratios[0])} | {relative(ratios[1])} |")
+                if name == "supplied" and before < after:
+                    points.append((f"{names[key]} + RTX 3090 ({after}/18)", ratios, (None, None)))
+        lines.extend(["",
+            f"[Recovery coverage, absolute errors and RTX 3090 resources]"
+            f"(../tco_ten_fresh_fixed_v1/rtx3090_recovery/{path.parent.name}/README.md)", ""])
+    return points
 
 
 def plot_quality(points, path):
@@ -367,6 +401,7 @@ def main():
     points.extend(fresh_results(lines, publication, diagnostics=(FRESH / "OUTLIERS.md").exists()))
     if publication:
         add_deadline_sensitivity(lines)
+        points.extend(add_recovery_sensitivity(lines))
     lines.extend(["Reproduce with `python -B scripts/report_tco_ten_phase1.py`. "
                   "Use `--archive-only` to reproduce this report from exposed development data.", ""])
     plot_quality(points, args.output / "surface_error.png")
