@@ -160,7 +160,7 @@ def main(*, private=PRIVATE, default=DEFAULT, worker="run_tco_frontier_3090_time
             # Extract privately, then copy only missing identical deploy members into the legacy layout.
             command("mkdir " + base + "/deploytmp && tar -xf " + base + "/bootstrap.tar -C " + base +
                     "/deploytmp && cd " + base + "/deploytmp && sha256sum -c deploy/SHA256SUMS && mkdir -p " +
-                    PILOT + "/deploy && for f in deploy/*; do test "$f" = deploy/SHA256SUMS && continue; d=" + PILOT + "/$f; "
+                    PILOT + '/deploy && for f in deploy/*; do test "$f" = deploy/SHA256SUMS && continue; d=' + PILOT + "/$f; "
                     "if test -e \"$d\"; then cmp -s \"$f\" \"$d\" || exit 1; else cp \"$f\" \"$d\" || exit 1; fi; done")
             print("Preparing the pinned runtime and weights", flush=True)
             command("/opt/conda/bin/python -u " + PILOT + "/deploy/" + bootstrap_script + " --pod-id " + args.pod_id +
