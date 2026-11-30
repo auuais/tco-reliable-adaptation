@@ -1,4 +1,4 @@
-# Phase 1 · ten-update reconstruction · archive edition
+# Phase 1 · ten-update reconstruction
 
 Accuracy measures reconstructed surface to reference distance. Completeness measures reference to reconstructed surface distance. Both report millimetres after registered similarity alignment and rigid ICP. Relative effects average ratios of matched-seed medians across sites. Absolute summaries average site medians in millimetres.
 
@@ -49,6 +49,87 @@ Longer-deadline RTX 3080 adds the matched Fire117 and Office117 runs from the re
 
 ## Fresh datasets
 
-This edition contains archived results. ARKitScenes Validation and Hypersim test results are pending publication of the sealed paired scores and cohort verdicts.
+The study did not establish a pass on both fresh cohorts.
+
+### ARKitScenes Validation
+
+**Incomplete.** The frozen test requires complete paired scores and independent rescoring. 6 registered sites, seeds 7, 77 and 777. Reference surface source is mobile LiDAR. Six distinct publisher visits. Building independence is unknown.
+
+Gate decisions were accuracy mm incomplete, completeness mm incomplete, peak allocated bytes incomplete, scene seconds incomplete.
+
+| Readout | Scored pairs | Sites represented | Accuracy, Full → Packed (mm) | Change (95% upper) | Completeness, Full → Packed (mm) | Change (95% upper) |
+|---|---:|---:|---:|---:|---:|---:|
+| Supplied | 17/18 | 6/6 | 10.13 → 9.30 | -8.76% (+4.57%) | 15.02 → 14.32 | -9.75% (+5.68%) |
+| Native | 17/18 | 6/6 | 8.98 → 8.93 | +0.79% (+9.28%) | 14.76 → 14.77 | +2.11% (+4.52%) |
+
+| Resource | Supplied Packed/Full (95% upper) | Native Packed/Full (95% upper) |
+|---|---:|---:|
+| Warm scene seconds | 0.706 (0.830) | 0.707 (0.831) |
+| Cold scene seconds | 0.787 (0.909) | 0.788 (0.910) |
+| Peak live bytes | 0.780 (0.780) | 0.780 (0.780) |
+| Peak reserved bytes | 0.836 (0.842) | 0.836 (0.842) |
+| Warm seconds, retry-free matched pairs | — | — |
+| Matched completed case occupied seconds | 0.818 (0.936) | — |
+
+Supplied point estimates give 1.42× warm speedup and +21.98% peak live saving.
+
+There were zero matched supplied pairs without CUDA allocator retries.
+
+The observed supplied upper bound exceeded +5% for completeness.
+
+| Method | Delivered in 600 s | Occupied minutes across registered cases |
+|---|---:|---:|
+| Full10 | 17/18 | 33.59 |
+| PackedStorage10 | 18/18 | 17.01 |
+
+Supplied site-level flags include arkitscenes/arkit/382321/41125696 accuracy_mm +10.72%, arkitscenes/arkit/382321/41125696 completeness_mm +7.22%.
+
+### Hypersim test
+
+**Incomplete.** The frozen test requires complete paired scores and independent rescoring. 6 registered sites, seeds 7, 77 and 777. Reference surface source is publisher floating-point range. Six different publisher scene-ID prefixes. Loader qualification used a disjoint training scene.
+
+Gate decisions were accuracy mm incomplete, completeness mm incomplete, peak allocated bytes incomplete, scene seconds incomplete.
+
+| Readout | Scored pairs | Sites represented | Accuracy, Full → Packed (mm) | Change (95% upper) | Completeness, Full → Packed (mm) | Change (95% upper) |
+|---|---:|---:|---:|---:|---:|---:|
+| Supplied | 14/18 | 6/6 | 39.11 → 39.91 | +1.21% (+5.67%) | 26.50 → 27.49 | +1.92% (+5.34%) |
+| Native | 14/18 | 6/6 | 38.33 → 39.56 | +1.72% (+4.66%) | 26.03 → 26.98 | +1.12% (+4.28%) |
+
+| Resource | Supplied Packed/Full (95% upper) | Native Packed/Full (95% upper) |
+|---|---:|---:|
+| Warm scene seconds | 0.480 (0.718) | 0.480 (0.717) |
+| Cold scene seconds | 0.552 (0.782) | 0.552 (0.782) |
+| Peak live bytes | 0.780 (0.780) | 0.780 (0.780) |
+| Peak reserved bytes | 0.842 (0.844) | 0.842 (0.844) |
+| Warm seconds, retry-free matched pairs | — | — |
+| Matched completed case occupied seconds | 0.585 (0.806) | — |
+
+Supplied point estimates give 2.08× warm speedup and +21.98% peak live saving.
+
+There were zero matched supplied pairs without CUDA allocator retries.
+
+The observed supplied upper bound exceeded +5% for accuracy and completeness.
+
+| Method | Delivered in 600 s | Occupied minutes across registered cases |
+|---|---:|---:|
+| Full10 | 14/18 | 75.96 |
+| PackedStorage10 | 18/18 | 17.24 |
+
+Supplied site-level flags include hypersim/hypersim/ai_010_003/cam_00 accuracy_mm +6.31%, hypersim/hypersim/ai_010_003/cam_00 completeness_mm +6.99%, hypersim/hypersim/ai_011_007/cam_00 accuracy_mm +7.48%.
+
+Each dataset has its own decision. The supplied-camera quality gate uses the point estimates and one-sided 95% upper bounds against +5%. The resource gate requires ratios below 1 for warm time and peak live allocation. Native cameras are secondary. The delivery count includes only sealed completions within each case’s one 600 s occupied opportunity. Unscored and unmatched cases do not enter metric ratios.
+
+[Fresh verdict and per-dataset results](../tco_ten_fresh_fixed_v1/fresh_verdict.md) · [Full joined score table](../tco_ten_fresh_fixed_v1/fresh_rows.json) · [Terminal and occupied-time receipts](../tco_ten_fresh_fixed_v1/sealed_model_predictions.json) · [Independent numerical audit](../../scripts/verify_tco_ten_phase1_fresh.py)
+
+### Retrospective RTX 3080 delivery at 210 s
+
+The original registration gave each case one 600 s occupied opportunity. The 210 s column applies a shorter threshold after the fact to that same sealed ledger.
+
+| Dataset | Method | Delivered within 210 s | Delivered within 600 s |
+|---|---|---:|---:|
+| ARKitScenes Validation | Full10 | 16/18 | 17/18 |
+| ARKitScenes Validation | PackedStorage10 | 18/18 | 18/18 |
+| Hypersim test | Full10 | 10/18 | 14/18 |
+| Hypersim test | PackedStorage10 | 18/18 | 18/18 |
 
 Reproduce with `python -B scripts/report_tco_ten_phase1.py`. Use `--archive-only` to reproduce this report from exposed development data.

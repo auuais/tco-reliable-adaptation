@@ -161,12 +161,12 @@ def fresh_results(lines, publication, diagnostics=False):
     if publication["two_dataset_pass"]:
         lines.extend(["Both fresh cohorts met the registered quality and resource criteria.", ""])
     else:
-        lines.extend(["The registered criteria did not pass on both fresh cohorts.", ""])
+        lines.extend(["The study did not establish a pass on both fresh cohorts.", ""])
     explanations = {
         "pass": "Met both quality bounds and both resource point criteria.",
         "point_miss": "At least one registered point estimate missed its criterion.",
         "inconclusive": "The point estimates met the criteria. At least one quality upper bound exceeded +5%.",
-        "incomplete": "The registered coverage or independent rescore gates were incomplete.",
+        "incomplete": "The frozen test requires complete paired scores and independent rescoring.",
     }
     for key in ("arkit", "hypersim"):
         cohort = publication["cohorts"][key]
@@ -215,6 +215,12 @@ def fresh_results(lines, publication, diagnostics=False):
         if warm and live:
             lines.extend(["", f'Supplied point estimates give {1/warm["ratio"]:.2f}× warm speedup '
                           f'and {100*(1-live["ratio"]):+.2f}% peak live saving.'])
+        if not cohort["retry_free_warm"]["supplied"]["paired_seeds"]:
+            lines.extend(["", "There were zero matched supplied pairs without CUDA allocator retries."])
+        upper_misses = [field.removesuffix("_mm") for field in ERRORS
+                        if field in metrics and metrics[field]["upper_95"] > 1.05]
+        if upper_misses:
+            lines.extend(["", f'The observed supplied upper bound exceeded +5% for {" and ".join(upper_misses)}.'])
         lines.extend(["", "| Method | Delivered in 600 s | Occupied minutes across registered cases |", "|---|---:|---:|"])
         for arm in ("Full10", "PackedStorage10"):
             cost = cohort["cost"][arm]
@@ -243,6 +249,23 @@ def fresh_results(lines, publication, diagnostics=False):
         "Unscored and unmatched cases do not enter metric ratios.", "", links, "",
     ])
     return points
+
+
+def add_deadline_sensitivity(lines):
+    from score_tco_ten_fresh_rtx3090_recovery import SOURCE, PREDICTIONS, occupied_delivery
+
+    cases = {case["id"]: case for case in read(PREDICTIONS)["cases"]}
+    delivery = occupied_delivery(read(SOURCE)["jobs"], cases)
+    names = {"arkit": "ARKitScenes Validation", "hypersim": "Hypersim test"}
+    lines.extend(["### Retrospective RTX 3080 delivery at 210 s", "",
+                  "The original registration gave each case one 600 s occupied opportunity. The 210 s "
+                  "column applies a shorter threshold after the fact to that same sealed ledger.", "",
+                  "| Dataset | Method | Delivered within 210 s | Delivered within 600 s |",
+                  "|---|---|---:|---:|"])
+    for key, arms in delivery.items():
+        for arm, counts in arms.items():
+            lines.append(f'| {names[key]} | {arm} | {counts["210"]}/18 | {counts["600"]}/18 |')
+    lines.append("")
 
 
 def plot_quality(points, path):
@@ -342,6 +365,8 @@ def main():
     ]
     points = archived_results(lines, pareto, sensitivity, resources)
     points.extend(fresh_results(lines, publication, diagnostics=(FRESH / "OUTLIERS.md").exists()))
+    if publication:
+        add_deadline_sensitivity(lines)
     lines.extend(["Reproduce with `python -B scripts/report_tco_ten_phase1.py`. "
                   "Use `--archive-only` to reproduce this report from exposed development data.", ""])
     plot_quality(points, args.output / "surface_error.png")
