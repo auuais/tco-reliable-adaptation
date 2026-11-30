@@ -161,6 +161,30 @@ def archived_results(lines, pareto, sensitivity, resources):
     return points
 
 
+def fresh_site_table(lines, cohorts):
+    lines.extend(["### Fresh supplied-camera results by site", "",
+        "Each row uses the median over the matched seeds at that site. The dataset tables above give "
+        "the one-sided 95% upper bounds.", "",
+        "| Site | Seeds matched | Accuracy, Full → Packed (mm) | Completeness, Full → Packed (mm) | Warm speedup | Live peak saved |",
+        "|---|---:|---:|---:|---:|---:|"])
+    for key in ("arkit", "hypersim"):
+        score = cohorts[key]["scores"]["supplied"]
+        registered_per_site = score["registered_pairs"] // cohorts[key]["registered_sites"]
+        for site, seeds in sorted(score["observed_seeds"].items()):
+            cells = [display_site(site), f"{len(seeds)}/{registered_per_site}"]
+            metrics = score["per_room"].get(site)
+            if metrics:
+                for field in ERRORS:
+                    metric = metrics[field]
+                    cells.append(f'{metric["control"]:.2f} → {metric["candidate"]:.2f} ({relative(metric["ratio"])})')
+                cells.append(f'{1 / metrics["scene_seconds"]["ratio"]:.2f}×')
+                cells.append(f'{100 * (1 - metrics["peak_allocated_bytes"]["ratio"]):.2f}%')
+            else:
+                cells.extend(["—"] * 4)
+            lines.append("| " + " | ".join(cells) + " |")
+    lines.append("")
+
+
 def fresh_results(lines, publication, diagnostics=False):
     lines.extend(["## Fresh datasets", ""])
     if publication is None:
@@ -249,6 +273,7 @@ def fresh_results(lines, publication, diagnostics=False):
             label = f'{exposure["name"]}, supplied ({supplied["observed_pairs"]}/{supplied["registered_pairs"]})'
             points.append((label, tuple(metrics[field]["ratio"] for field in ERRORS),
                            tuple(metrics[field]["upper_95"] for field in ERRORS)))
+    fresh_site_table(lines, publication["cohorts"])
     links = ("[Fresh verdict and per-dataset results](../tco_ten_fresh_fixed_v1/fresh_verdict.md) · "
              "[Full joined score table](../tco_ten_fresh_fixed_v1/fresh_rows.json) · "
              "[Terminal and occupied-time receipts](../tco_ten_fresh_fixed_v1/sealed_model_predictions.json) · "

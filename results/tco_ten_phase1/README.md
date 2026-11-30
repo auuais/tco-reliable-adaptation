@@ -117,6 +117,25 @@ The observed supplied upper bound exceeded +5% for accuracy and completeness.
 
 Supplied site-level flags include Hypersim ai_010_003, cam_00 (accuracy +6.31%, completeness +6.99%) and Hypersim ai_011_007, cam_00 (accuracy +7.48%).
 
+### Fresh supplied-camera results by site
+
+Each row uses the median over the matched seeds at that site. The dataset tables above give the one-sided 95% upper bounds.
+
+| Site | Seeds matched | Accuracy, Full → Packed (mm) | Completeness, Full → Packed (mm) | Warm speedup | Live peak saved |
+|---|---:|---:|---:|---:|---:|
+| ARKitScenes 381879, video 41159519 | 2/3 | 24.71 → 24.55 (-0.64%) | 36.65 → 36.77 (+0.34%) | 9.14× | 21.98% |
+| ARKitScenes 381888, video 41159553 | 3/3 | 13.35 → 13.56 (+1.61%) | 29.19 → 29.13 (-0.23%) | 1.22× | 21.98% |
+| ARKitScenes 381893, video 41159503 | 3/3 | 8.58 → 8.47 (-1.24%) | 12.84 → 12.80 (-0.27%) | 1.16× | 21.98% |
+| ARKitScenes 382319, video 41125756 | 3/3 | 8.52 → 3.65 (-57.19%) | 7.05 → 2.79 (-60.39%) | 1.21× | 21.98% |
+| ARKitScenes 382320, video 41125718 | 3/3 | 3.87 → 3.64 (-5.80%) | 2.69 → 2.56 (-5.15%) | 1.25× | 21.98% |
+| ARKitScenes 382321, video 41125696 | 3/3 | 1.75 → 1.94 (+10.72%) | 1.72 → 1.84 (+7.22%) | 1.22× | 21.98% |
+| Hypersim ai_003_007, cam_00 | 2/3 | 36.59 → 33.03 (-9.73%) | 22.84 → 22.20 (-2.81%) | 1.18× | 21.98% |
+| Hypersim ai_005_001, cam_00 | 3/3 | 40.45 → 39.93 (-1.30%) | 22.16 → 21.87 (-1.31%) | 1.18× | 21.98% |
+| Hypersim ai_008_005, cam_00 | 2/3 | 17.54 → 17.80 (+1.53%) | 11.22 → 11.38 (+1.45%) | 8.56× | 21.98% |
+| Hypersim ai_010_003, cam_00 | 3/3 | 123.89 → 131.71 (+6.31%) | 89.44 → 95.69 (+6.99%) | 12.18× | 21.98% |
+| Hypersim ai_011_007, cam_00 | 2/3 | 7.96 → 8.55 (+7.48%) | 6.68 → 6.90 (+3.37%) | 6.28× | 21.98% |
+| Hypersim ai_013_010, cam_00 | 2/3 | 8.22 → 8.46 (+2.97%) | 6.64 → 6.90 (+3.82%) | 1.21× | 21.98% |
+
 Each dataset has its own decision. The supplied-camera quality gate uses the point estimates and one-sided 95% upper bounds against +5%. The resource gate requires ratios below 1 for warm time and peak live allocation. Native cameras are secondary. The delivery count includes only sealed completions within each case’s one 600 s occupied opportunity. Unscored and unmatched cases do not enter metric ratios.
 
 [Fresh verdict and per-dataset results](../tco_ten_fresh_fixed_v1/fresh_verdict.md) · [Full joined score table](../tco_ten_fresh_fixed_v1/fresh_rows.json) · [Terminal and occupied-time receipts](../tco_ten_fresh_fixed_v1/sealed_model_predictions.json) · [Independent numerical audit](../../scripts/verify_tco_ten_phase1_fresh.py) · [Fresh outlier diagnostics](../tco_ten_fresh_fixed_v1/OUTLIERS.md)
