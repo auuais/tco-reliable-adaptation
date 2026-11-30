@@ -60,9 +60,14 @@ def inspect_case(job, registration, directory, terminal):
         return outcome, None
 
     receipt = fresh.validate_case(job, directory, terminal)
+    cap_bytes = registration["runtime"]["cap_mib"] * 2**20
     need((receipt["rank"], receipt["alpha"], receipt["lora_lr"]) == (4, 16, 0.0003)
          and receipt["runtime"] == registration["runtime"]["worker_runtime"]
-         and all(0 < receipt[key] <= receipt["cap_bytes"] for key in ("peak_allocated", "supplied_peak_allocated")),
+         and receipt["cap_bytes"] == cap_bytes
+         and all(0 < receipt[prefix + "peak_allocated"] <= min(cap_bytes, receipt[prefix + "peak_reserved"])
+                 for prefix in ("", "supplied_"))
+         and all(math.isfinite(receipt[key]) and receipt[key] > 0
+                 for key in ("scene_seconds", "supplied_scene_seconds", "cold_seconds")),
          "Invalid model settings or allocation: " + identifier)
     return outcome, receipt
 
@@ -70,14 +75,16 @@ def inspect_case(job, registration, directory, terminal):
 def print_outcome(job, registration):
     (directory, terminal), = gpu.terminal_rows(job)
     occupied, receipt = inspect_case(job, registration, directory, terminal)
-    summary = dict(id=job["id"], status=terminal["status"], occupied_seconds=occupied["occupied_seconds"],
-                   delivered_within_600s=occupied["delivered_within_600s"])
+    summary = dict(id=job["id"], status=terminal["status"], process_attempt=terminal["attempt"],
+                   terminal_wall_seconds=terminal["wall_seconds"], occupied_seconds=occupied["occupied_seconds"],
+                   overrun_seconds=occupied["overrun_seconds"], delivered_within_600s=occupied["delivered_within_600s"])
     if receipt is not None:
         for key in ("completed_adam_updates", "scene_seconds", "supplied_scene_seconds", "cold_seconds",
                     "peak_allocated", "peak_reserved", "supplied_peak_allocated", "supplied_peak_reserved",
                     "allocation_retries", "oom_count"):
             summary[key] = receipt[key]
     print(json.dumps(summary, sort_keys=True), flush=True)
+    return receipt
 
 
 def run(registration, runtime, limit):
@@ -155,8 +162,9 @@ def main():
         if args.action == "run":
             run(registration, runtime, args.limit)
         elif args.action == "first-pair":
-            for job in registration["jobs"][:2]:
-                print_outcome(job, registration)
+            full, packed = [print_outcome(job, registration) for job in registration["jobs"][:2]]
+            if full is not None and packed is not None:
+                need(full["view_permutations"] == packed["view_permutations"], "First-pair source schedules differ")
         elif args.action == "seal":
             fresh.seal_predictions(registration)
         elif not PAUSE.exists() and not quota_snapshot()["at_reserve"]:
