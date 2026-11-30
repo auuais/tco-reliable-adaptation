@@ -246,14 +246,17 @@ def markdown(result):
         if retry["paired_seeds"]:
             lines.extend(["", f'The supplied warm-time ratio was {retry["equal_site_ratio"]:.3f} across '
                 f'{retry["paired_seeds"]} retry-free pairs in {retry["sites"]} sites.'])
-        site_flags = [f'{x["room"]} {x["field"].replace("_mm", "")} {pct(x["ratio"])}'
+        else:
+            lines.extend(["", "Zero matched pairs were retry-free in both arms. Warm-time ratios include allocation retries."])
+        site_flags = [f'{x["room"].split("/", 1)[1]} {x["field"].replace("_mm", "")} {pct(x["ratio"])}'
                       for x in cohort["outliers"] if x["seed"] is None and x["endpoint"] == "supplied" and x["field"] in ERRORS]
         if site_flags:
             lines.extend(["", "Supplied surface errors above +5% by site: " + ", ".join(site_flags) + "."])
         if cohort["coverage_flags"]:
             lines.extend(["", f'{len(cohort["coverage_flags"])} coverage or occupied-time flags appear in the result ledger.'])
         lines.append("")
-    lines.append("The quality decision uses the paired point estimates and one-sided 95% upper bounds against +5%. "
+    lines.append("Both datasets have missing surfaces. The paired estimates and their bounds apply to the observed pairs. "
+                 "The quality decision uses the paired point estimates and one-sided 95% upper bounds against +5%. "
                  "The resource decision uses the warm scene-time and peak live-allocation point estimates. "
                  "Each site contributes a matched-seed median. The relative effect gives sites equal weight. "
                  "Absolute distances average the site medians. [Prospective outlier rules](../../docs/TCO_TEN_OUTLIER_RULES.md)")
