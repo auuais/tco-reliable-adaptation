@@ -87,6 +87,12 @@ def print_outcome(job, registration):
     return receipt
 
 
+def check_first_pair(registration):
+    full, packed = [print_outcome(job, registration) for job in registration["jobs"][:2]]
+    if full is not None and packed is not None:
+        need(full["view_permutations"] == packed["view_permutations"], "First-pair source schedules differ")
+
+
 def run(registration, runtime, limit):
     def watch_active(done):
         while not done.wait(45):
@@ -96,6 +102,8 @@ def run(registration, runtime, limit):
     with fresh.host_lock():
         need(not fresh.GLOBAL_SEAL.exists() and not (fixed.PRIVATE / "scores").exists(),
              "The fresh model queue is closed after prediction sealing")
+        if limit > 2:
+            check_first_pair(registration)
         for job in registration["jobs"]:
             if PAUSE.exists() or limit == 0:
                 break
@@ -164,9 +172,7 @@ def main():
         if args.action == "run":
             run(registration, runtime, args.limit)
         elif args.action == "first-pair":
-            full, packed = [print_outcome(job, registration) for job in registration["jobs"][:2]]
-            if full is not None and packed is not None:
-                need(full["view_permutations"] == packed["view_permutations"], "First-pair source schedules differ")
+            check_first_pair(registration)
         elif args.action == "seal":
             fresh.seal_predictions(registration)
         elif not PAUSE.exists() and not quota_snapshot()["at_reserve"]:
