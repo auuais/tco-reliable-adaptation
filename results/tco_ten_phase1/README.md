@@ -155,4 +155,21 @@ The original registration gave each case one 600 s occupied opportunity. The 210
 | Hypersim test | Full10 | 10/18 | 14/18 |
 | Hypersim test | PackedStorage10 | 18/18 | 18/18 |
 
+### Supplemental NVIDIA A40 geometry
+
+These sensitivities extend the matched geometry pairs using only eligible Full10 recoveries. Each recovery had a prospective 210 s deadline and a 20 GiB allocator cap. The original RTX 3080 study and its decisions retain all five timeouts.
+
+The NVIDIA A40 delivered 5/5 selected Full10 cases in 41.53–45.33 occupied seconds per case.
+
+| Dataset | Readout | RTX 3080 pairs → with NVIDIA A40 recovery | Accuracy change | Completeness change |
+|---|---|---:|---:|---:|
+| ARKitScenes Validation | Supplied | 17/18 → 18/18 | -8.59% | -9.75% |
+| ARKitScenes Validation | Native | 17/18 → 18/18 | +1.03% | +2.10% |
+| Hypersim test | Supplied | 14/18 → 18/18 | +2.57% | +1.73% |
+| Hypersim test | Native | 14/18 → 18/18 | +1.43% | +1.09% |
+
+[Recovery coverage, absolute errors and NVIDIA A40 resources](../tco_ten_fresh_fixed_v1/cuda_recovery/0516ebb24052439e837c52b5649aab75/README.md)
+
+The provider confirmed stopped state, zero running rate and no persistent storage at 2026-11-30T17:26:04+00:00. The 897 s interval from paid start gives an estimated upper bound of USD 0.14776 at the quote of USD 0.59/h for the GPU and USD 0.003/h for the temporary disk. Actual billing was pending. [Operations receipt](../tco_ten_fresh_fixed_v1/cuda_recovery/0516ebb24052439e837c52b5649aab75/operations.json)
+
 Reproduce with `python -B scripts/report_tco_ten_phase1.py`. Use `--archive-only` to reproduce this report from exposed development data.

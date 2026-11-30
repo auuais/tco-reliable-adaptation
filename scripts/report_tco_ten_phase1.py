@@ -327,14 +327,21 @@ def add_recovery_sensitivity(lines):
         gpu = bind_gpu(profile, evidence["gpu"], evidence.get("compute_capability"))
         if evidence["hardware_namespace"] != gpu.namespace:
             raise ValueError(f"Recovery hardware differs from the publication path {path}")
+        block_rows = evidence["recovery_blocks"]
+        occupied = [block["remote_occupied_seconds"] for block in block_rows if block["remote_state"] == "completed"]
         lines.extend([f"### Supplemental {gpu.label} geometry", "",
             "These sensitivities extend the matched geometry pairs using only eligible Full10 recoveries. "
             "Each recovery had a prospective 210 s deadline and a 20 GiB allocator cap. The original RTX 3080 "
-            "study and its decisions retain all five timeouts.", "",
+            "study and its decisions retain all five timeouts.", ""])
+        if occupied:
+            lines.extend([f"The {gpu.label} delivered {len(occupied)}/{len(block_rows)} selected Full10 cases "
+                          f"in {min(occupied):.2f}–{max(occupied):.2f} occupied seconds per case.", ""])
+        lines.extend([
             f"| Dataset | Readout | RTX 3080 pairs → with {gpu.label} recovery | Accuracy change | Completeness change |",
             "|---|---|---:|---:|---:|"])
         for key, endpoints in evidence["cohorts"].items():
-            for name, groups in endpoints.items():
+            for name in ("supplied", "native"):
+                groups = endpoints[name]
                 base, recovered = groups["original"], groups["augmented"]
                 ratios = tuple(recovered["errors"][field]["ratio"] for field in ERRORS)
                 before, after = base["paired_blocks"], recovered["paired_blocks"]
@@ -345,6 +352,23 @@ def add_recovery_sensitivity(lines):
         lines.extend(["",
             f"[Recovery coverage, absolute errors and {gpu.label} resources]"
             f"(../tco_ten_fresh_fixed_v1/{gpu.public.name}/{path.parent.name}/README.md)", ""])
+        operations = path.with_name("operations.json")
+        if operations.is_file():
+            run = read(operations)
+            quote = run["quote_usd_per_hour"]
+            elapsed = run["elapsed_to_verified_stop_upper_bound_seconds"]
+            cost = run["estimated_quote_cost_usd"]
+            if (run["gpu"] != gpu.device or run["provider_observed_state"] != "stopped"
+                    or run["observed_running_rate_usd_per_hour"] != 0
+                    or run["persistent_storage_present"]):
+                raise ValueError(f"Unexpected provider operations evidence {operations}")
+            lines.extend([
+                f"The provider confirmed stopped state, zero running rate and no persistent storage at "
+                f"{run['provider_stop_verified_utc']}. The {elapsed} s interval from paid start "
+                f"gives an estimated upper bound of USD {cost:.5f} at the quote of USD {quote['gpu']:.2f}/h "
+                f"for the GPU and USD {quote['temporary_disk']:.3f}/h for the temporary disk. Actual billing was pending. "
+                f"[Operations receipt](../tco_ten_fresh_fixed_v1/{gpu.public.name}/{path.parent.name}/operations.json)", "",
+            ])
     return points
 
 
