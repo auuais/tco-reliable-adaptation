@@ -1,0 +1,9 @@
+# Ten-update fresh outlier review
+
+Apply these descriptive flags to the frozen Full10 and PackedStorage10 comparison after the global prediction seal and registered reference scoring. Keep all registered observations in the outcome ledger. The flags do not alter the registered decision thresholds or the candidate.
+
+- Flag accuracy or completeness above +5% for a same-seed pair and separately for the ratio of same-site paired-seed medians. Use supplied/supplied as the primary endpoint. Repeat for native/native and identify that endpoint in each flag.
+- Flag a time or resource regression at a candidate/control ratio of at least 1.00. Inspect warm scene time, cold time, peak live and reserved allocation, and worker occupancy separately. Apply the threshold to same-seed pairs and same-site medians. Show paired warm timing restricted to zero CUDA allocator retries in both arms.
+- Flag every missing surface, missing endpoint, and opportunity that exceeded 600 seconds. Preserve the reason and attempt count. Track valid reference pixels and emitted points by site. A mismatch in paired frame order, reference pixels, or render schedule fails the integrity check before ratios are computed.
+
+Give each cohort its own estimates. Use the median across the matched seeds within each site, then average site ratios. Resample sites and paired seeds hierarchically for 10,000 draws using seed 20261129. Report one-sided 95% upper ratios, absolute ground-truth error in millimetres, sample counts and observed-pair estimates when applicable. A missing site or seed precludes a full-cohort claim. Replay the original resource gate on the point ratios for warm time and live allocation and report their upper bounds alongside them. The two accuracy and completeness gates require both the point and upper ratio to meet 1.05. Native geometry is reported on its own matched endpoint.
