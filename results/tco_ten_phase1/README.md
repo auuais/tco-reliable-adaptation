@@ -8,7 +8,7 @@ The solid reference line is parity, and the dashed line marks +5%. Marks extendi
 
 ![Time and peak memory ratios on matched RTX 3080 pairs](resources.png)
 
-Time uses seconds and memory uses bytes before ratio formation. Ratios below 1 favor PackedStorage10.
+Time uses seconds and memory uses bytes before ratio formation. Ratios below 1 favor PackedStorage10. Lines end at the one-sided 95% upper bound.
 
 ## Exposed development rooms
 

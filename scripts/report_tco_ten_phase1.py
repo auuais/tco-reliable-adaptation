@@ -226,7 +226,7 @@ def fresh_results(lines, publication, diagnostics=False):
             lines.extend(["", "Supplied site-level flags include " + flagged + "."])
         lines.append("")
         if all(field in metrics for field in ERRORS):
-            label = f'{exposure["name"]} ({supplied["observed_pairs"]}/{supplied["registered_pairs"]})'
+            label = f'{exposure["name"]}, supplied ({supplied["observed_pairs"]}/{supplied["registered_pairs"]})'
             points.append((label, tuple(metrics[field]["ratio"] for field in ERRORS),
                            tuple(metrics[field]["upper_95"] for field in ERRORS)))
     links = ("[Fresh verdict and per-dataset results](../tco_ten_fresh_fixed_v1/fresh_verdict.md) · "
@@ -294,17 +294,21 @@ def plot_resources(resources, publication, path):
     labels = ("Warm time", "Cold time", "Peak live", "Peak reserved")
     colors = ("#126478", "#3552a1", "#973d40", "#845839")
     for j, (field, marker, label, color) in enumerate(zip(RESOURCE_FIELDS, markers, labels, colors)):
-        rendered = [(metrics[field]["ratio"], i + (j - 1.5) * .12)
+        rendered = [(metrics[field]["ratio"], i + (j - 1.5) * .12, metrics[field].get("upper_95"))
                     for i, (_, metrics) in enumerate(groups) if field in metrics]
         if rendered:
-            x, y = zip(*rendered)
+            x, y, _ = zip(*rendered)
             ax.scatter(x, y, s=48, marker=marker, label=label, color=color, zorder=3)
+            for point, offset, upper in rendered:
+                if upper is not None:
+                    ax.hlines(offset, point, upper, color=color, linewidth=1.5, zorder=2)
+                    ax.vlines(upper, offset - .035, offset + .035, color=color)
     ax.axvline(1, color="#525866", linewidth=.9)
     ax.set_yticks(range(len(groups)))
     ax.set_yticklabels([label for label, _ in groups])
     ax.set_ylim(len(groups) - .6, -.4)
     ax.set_xlabel("PackedStorage10 / matched Full10 ratio")
-    ax.set_title("Time and peak memory on the local RTX 3080", loc="left", pad=14)
+    ax.set_title("Time and peak memory with supplied cameras on RTX 3080", loc="left", pad=14)
     ax.grid(axis="x", color="#e7e9ed")
     ax.legend(loc="lower center", bbox_to_anchor=(.5, -.44), ncol=4, frameon=False)
     fig.savefig(path, dpi=220, bbox_inches="tight", pad_inches=.2)
@@ -333,7 +337,8 @@ def main():
         "The solid reference line is parity, and the dashed line marks +5%. Marks extending rightward "
         "show the one-sided 95% upper bounds where estimated.", "",
         "![Time and peak memory ratios on matched RTX 3080 pairs](resources.png)", "",
-        "Time uses seconds and memory uses bytes before ratio formation. Ratios below 1 favor PackedStorage10.", "",
+        "Time uses seconds and memory uses bytes before ratio formation. Ratios below 1 favor PackedStorage10. "
+        "Lines end at the one-sided 95% upper bound.", "",
     ]
     points = archived_results(lines, pareto, sensitivity, resources)
     points.extend(fresh_results(lines, publication, diagnostics=(FRESH / "OUTLIERS.md").exists()))
