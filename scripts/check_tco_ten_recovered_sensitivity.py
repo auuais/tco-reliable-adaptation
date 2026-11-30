@@ -32,6 +32,7 @@ def pairs(full, packed):
         assert all(a[x] == b[x] for x in ('valid_points', 'emitted_points', 'protocol'))
         grouped.setdefault('/'.join(k[:2]), []).append(k)
         blocks.append(dict(dataset=k[0], room=k[1], seed=k[2], full_id=a['id'], packed_id=b['id'],
+                           match={field: a[field] for field in ('input_sha256', 'reference_sha256', 'frames', 'valid_points')},
                            full={m: a[m] for m in METRICS}, packed={m: b[m] for m in METRICS}))
     rooms = {}
     for room, keys in grouped.items():
