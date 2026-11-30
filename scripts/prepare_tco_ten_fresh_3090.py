@@ -11,12 +11,14 @@ import prepare_tco_frontier_portability as prior
 import run_tco_ten_fresh_fixed as fixed
 from operate_tco_frontier_3090_timeout import BOOT_HASH, DEPLOY
 from run_tco_frontier_portability import KERNEL, WEIGHTS
-from run_tco_ten_fresh_3090 import CAP_MIB, DEADLINE, DEVICE
+from run_tco_ten_fresh_3090 import CAP_MIB, DEADLINE, DEVICE, DEVICE_TI
 from tco_final_ln_protocol import ROOT, read, seal, sha
 
 
 PRIVATE = fixed.PRIVATE / "rtx3090_recovery"
 POLICY = ROOT / "manifests/tco_ten_fresh_rtx3090_recovery_v1.json"
+POLICY_TI = ROOT / "manifests/tco_ten_fresh_rtx3090ti_recovery_v1.json"
+PRIVATE_TI = fixed.PRIVATE / "rtx3090ti_recovery"
 PRIMARY_SEAL = fixed.PUBLIC / "sealed_model_predictions.json"
 WORKER = ROOT / "scripts/run_tco_ten_fresh_3090.py"
 
@@ -54,12 +56,38 @@ def recovery_cases(policy, roster, sealed):
     return out
 
 
-def main():
-    prior.committed(POLICY, PRIMARY_SEAL, fixed.REGISTER)
-    policy, roster = read(POLICY), read(fixed.REGISTER)
+def prepare_ti_bootstrap(dest):
+    with tarfile.open(DEPLOY) as original:
+        files = {m.name: original.extractfile(m).read() for m in original if m.isfile() and m.name != "deploy/SHA256SUMS"}
+    source = files["deploy/bootstrap.py"]
+    gate = b'expected_token={"RTX3090":"3090","A40":"A40"}[sys.argv[2]]\nif not (torch.cuda.get_device_capability()==(8,6) and expected_token in gpu'
+    selector = b'choices=["RTX3090","A40"]'
+    fixed.old.need(source.count(gate) == source.count(selector) == 1, "Archived bootstrap GPU checks changed")
+    files["deploy/bootstrap_ti.py"] = source.replace(gate,
+        b'if not (torch.cuda.get_device_capability()==(8,6) and torch.cuda.get_device_name()=="NVIDIA GeForce RTX 3090 Ti"'
+        ).replace(selector, b'choices=["RTX3090TI"]')
+    compile(files["deploy/bootstrap_ti.py"], "bootstrap_ti.py", "exec")
+    files["deploy/SHA256SUMS"] = "".join(f"{hashlib.sha256(data).hexdigest()}  {name}\n"
+                                      for name, data in sorted(files.items())).encode()
+    path = dest / "bootstrap_ti.tar"
+    if not path.exists():
+        with tarfile.open(path, "x") as out:
+            for name, data in sorted(files.items()):
+                member = tarfile.TarInfo(name)
+                member.size = len(data)
+                out.addfile(member, io.BytesIO(data))
+    with tarfile.open(path) as check:
+        fixed.old.need({m.name: check.extractfile(m).read() for m in check if m.isfile()} == files,
+                       "Changed 3090 Ti bootstrap payload")
+    return path
+
+
+def main(policy_path=POLICY, private=PRIVATE, device=DEVICE):
+    prior.committed(policy_path, PRIMARY_SEAL, fixed.REGISTER)
+    policy, roster = read(policy_path), read(fixed.REGISTER)
     cases = recovery_cases(policy, roster, read(PRIMARY_SEAL))
     fixed.old.need(policy["cap_mib"] == CAP_MIB and policy["deadline_seconds"] == DEADLINE
-                   and policy["gpu"] == DEVICE and sha(DEPLOY) == BOOT_HASH, "Changed rental configuration or bootstrap")
+                   and policy["gpu"] == device and sha(DEPLOY) == BOOT_HASH, "Changed rental configuration or bootstrap")
     members = {}
     for name, digest in read(prior.DIR / "transfer.json")["files"].items():
         if name.startswith(("third_party/TCO/", "configs/")) or name == "gsplat_cuda.so":
@@ -85,14 +113,14 @@ def main():
         members["model/" + packet.name] = packet
         inputs[job["id"]] = packet.stat().st_size
 
-    study = dict(cases=cases, primary_cap_mib=CAP_MIB, cloud_gpu=DEVICE, default_model_watchdog_seconds=DEADLINE,
-                 recovery_policy_sha256=sha(POLICY), primary_prediction_seal_sha256=sha(PRIMARY_SEAL))
+    study = dict(cases=cases, primary_cap_mib=CAP_MIB, cloud_gpu=device, default_model_watchdog_seconds=DEADLINE,
+                 recovery_policy_sha256=sha(policy_path), primary_prediction_seal_sha256=sha(PRIMARY_SEAL))
     case_bytes = encoded(study)
     hashes = {name: sha(path) for name, path in members.items()}
     hashes["cases.json"] = hashlib.sha256(case_bytes).hexdigest()
     hash_bytes = encoded(hashes)
     hashes["files.json"] = hashlib.sha256(hash_bytes).hexdigest()
-    dest = PRIVATE / hashes["files.json"][:16]
+    dest = private / hashes["files.json"][:16]
     dest.mkdir(parents=True, exist_ok=True)
     archive = dest / "model_only.tar.gz"
     if not archive.exists():
@@ -106,11 +134,12 @@ def main():
     with tarfile.open(archive, "r:gz") as check:
         observed = {m.name: hashlib.sha256(check.extractfile(m).read()).hexdigest() for m in check if m.isfile()}
     fixed.old.need(observed == hashes, "Reopened model transport differs")
+    bootstrap = prepare_ti_bootstrap(dest) if device == DEVICE_TI else DEPLOY
     receipt = dict(cases=policy["case_ids"], exact_model_sha256=WEIGHTS, archive_sha256=sha(archive),
                    bytes=archive.stat().st_size, nfiles=len(hashes), files_sha256=hashes["files.json"],
-                   cases_sha256=hashes["cases.json"], renderer=KERNEL, recovery_policy_sha256=sha(POLICY),
+                   cases_sha256=hashes["cases.json"], renderer=KERNEL, recovery_policy_sha256=sha(policy_path),
                    primary_prediction_seal_sha256=sha(PRIMARY_SEAL), model_packet_bytes=inputs,
-                   bootstrap_sha256=BOOT_HASH, bootstrap_bytes=DEPLOY.stat().st_size, rental_compute_usd=0)
+                   bootstrap_sha256=sha(bootstrap), bootstrap_bytes=bootstrap.stat().st_size, rental_compute_usd=0)
     seal(dest / "transfer.json", receipt)
     print(dest)
     print(json.dumps(receipt, sort_keys=True))

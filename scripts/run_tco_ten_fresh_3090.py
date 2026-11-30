@@ -14,12 +14,14 @@ from tco_final_ln_protocol import read, seal, sha
 
 
 DEVICE = "NVIDIA GeForce RTX 3090"
+DEVICE_TI = "NVIDIA GeForce RTX 3090 Ti"
 CAP_MIB = 20480
 DEADLINE = 210
 NAMESPACE = "rtx3090_timeout"
+DEVICE_NAMESPACES = {DEVICE: NAMESPACE, DEVICE_TI: "rtx3090ti_timeout"}
 
 
-def run_model(args, bundle, job, out):
+def run_model(args, bundle, job, out, device, namespace):
     wrappers = portable.renderer(bundle / "gsplat_cuda.so")
     import run_tco_fixed_camera as native
 
@@ -32,14 +34,14 @@ def run_model(args, bundle, job, out):
                     or data["arm"] != "Full10" or data["cap_bytes"] != cap
                     or max(data["peak_allocated"], data["supplied_peak_allocated"]) > cap):
                 raise ValueError("Changed recovery scope or absolute allocation cap")
-            data = dict(data, cap_mib=CAP_MIB, rental_compute_usd=None, hardware_namespace=NAMESPACE,
+            data = dict(data, cap_mib=CAP_MIB, rental_compute_usd=None, hardware_namespace=namespace,
                         resource_accounting="See provider session receipt",
                         local_timeout_registration=sha(bundle / "cases.json"),
                         compiled_renderer_sha256=portable.KERNEL, gsplat_python_sha256=wrappers,
                         checkpoint_sha256=portable.WEIGHTS)
         return write(path, data)
 
-    with patch.multiple(portable, CAP=cap, DEVICES=(DEVICE,)), patch.multiple(
+    with patch.multiple(portable, CAP=cap, DEVICES=(device,)), patch.multiple(
             native, CHECKPOINT=str(args.checkpoint), CAP=cap, warm_local=portable.warm, write_new=annotate):
         native.run(job, bundle / "model" / (job["slug"] + ".npz"), out)
 
@@ -59,12 +61,14 @@ def main():
     bundle = Path(__file__).resolve().parents[1]
     check_lease(args.lease_dir, args.pod_id, args.deadline)
     study = read(bundle / "cases.json")
+    device = study["cloud_gpu"]
+    namespace = DEVICE_NAMESPACES[device]
     job, = (case["job"] for case in study["cases"] if case["job"]["id"] == args.case)
     if job["arm"] != "Full10" or job["steps"] != 10 or job["profile"] != "clean":
         raise ValueError("Only registered standard ten-update cases are allowed")
     out = args.out / f"{job['id']}_cap{CAP_MIB}"
     if args.child:
-        run_model(args, bundle, job, out)
+        run_model(args, bundle, job, out, device, namespace)
         return
 
     if args.deadline - time.time() < DEADLINE + 90:
@@ -82,7 +86,7 @@ def main():
     limits = dict(timeout_seconds=seconds, hard_deadline_seconds=DEADLINE, cap_mib=CAP_MIB)
     seal(out / "start.json", dict(id=job["id"], epoch=time.time(), **limits,
          cases_sha256=sha(bundle / "cases.json"), files_sha256=sha(bundle / "files.json"),
-         hardware_namespace=NAMESPACE, local_timeout_only=True))
+         hardware_namespace=namespace, local_timeout_only=True))
     env = dict(os.environ, PYTORCH_CUDA_ALLOC_CONF=portable.ALLOCATOR, OMP_NUM_THREADS="3",
                MKL_NUM_THREADS="3", OPENBLAS_NUM_THREADS="3", WANDB_MODE="disabled",
                HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", PYTHONDONTWRITEBYTECODE="1")

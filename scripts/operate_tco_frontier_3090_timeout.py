@@ -21,7 +21,7 @@ BOOT_HASH = "5f837909da79c2f5763e6c3549b455ddeaff5798e54f0e15d7aefefb340d0453"
 PILOT = "/workspace/tco-pilot"
 
 
-def verify_archive(archive, case):
+def verify_archive(archive, case, device="NVIDIA GeForce RTX 3090", namespace="rtx3090_timeout"):
     with tarfile.open(archive) as tar:
         entries = {m.name.removeprefix("./"): m for m in tar if m.isfile()}
         if any("/" in n or n in ("", "..") for n in entries):
@@ -33,7 +33,7 @@ def verify_archive(archive, case):
             data = tar.extractfile(entries["complete.json"]).read()
             model = json.loads(data)
             if (hashlib.sha256(data).hexdigest() != terminal["complete_sha256"] or model["id"] != case or
-                    model["hardware_namespace"] != "rtx3090_timeout" or model["runtime"]["gpu"] != "NVIDIA GeForce RTX 3090"):
+                    model["hardware_namespace"] != namespace or model["runtime"]["gpu"] != device):
                 raise ValueError("Completed output differs from cloud receipt")
             for name, digest in (("prediction.npz", model["predictions_sha256"]), ("readouts.npz", model["readouts_sha256"])):
                 if hashlib.sha256(tar.extractfile(entries[name]).read()).hexdigest() != digest:
@@ -42,7 +42,9 @@ def verify_archive(archive, case):
 
 
 def main(*, private=PRIVATE, default=DEFAULT, worker="run_tco_frontier_3090_timeout.py", fixed_timeout=None,
-         validate_transfer=None, max_hourly_usd=.50, max_session_minutes=45):
+         validate_transfer=None, max_hourly_usd=.50, max_session_minutes=45, max_session_usd=None,
+         device="NVIDIA GeForce RTX 3090", namespace="rtx3090_timeout", bootstrap_archive=DEPLOY,
+         bootstrap_hash=BOOT_HASH, bootstrap_script="bootstrap.py", bootstrap_gpu="RTX3090"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--host", required=True)
     parser.add_argument("--port", type=int, required=True)
@@ -64,11 +66,15 @@ def main(*, private=PRIVATE, default=DEFAULT, worker="run_tco_frontier_3090_time
                               and args.deadline <= args.paid_start_epoch + (max_session_minutes - 2) * 60):
         parser.error(f"Use the fixed per-case timeout, a quote at most ${max_hourly_usd:.2f}/h and a deadline "
                      f"within {max_session_minutes - 2} minutes of paid start")
+    if max_session_usd is not None and (args.deadline + 120 - args.paid_start_epoch) * args.all_in_hourly_usd / 3600 >= max_session_usd:
+        parser.error(f"Quoted lease including stop margin must cost less than ${max_session_usd:.2f}")
     receipt = read(args.transfer)
     if validate_transfer:
         validate_transfer(args.transfer, receipt)
     archive = args.transfer.parent / "model_only.tar.gz"
-    if sha(archive) != receipt["archive_sha256"] or sha(DEPLOY) != BOOT_HASH:
+    boot_archive = bootstrap_archive if bootstrap_script == "bootstrap.py" else args.transfer.parent / bootstrap_archive
+    boot_digest = bootstrap_hash if bootstrap_script == "bootstrap.py" else receipt["bootstrap_sha256"]
+    if sha(archive) != receipt["archive_sha256"] or sha(boot_archive) != boot_digest:
         raise ValueError("Model or bootstrap transport changed")
     tag = uuid4().hex
     base = "/workspace/tco-3090-" + tag
@@ -126,9 +132,9 @@ def main(*, private=PRIVATE, default=DEFAULT, worker="run_tco_frontier_3090_time
         if not lease:
             raise RuntimeError("No verified new lease; check and stop the specific pod in the console immediately")
         gpu_name = command("nvidia-smi --query-gpu=name --format=csv,noheader", capture=True).stdout.strip()
-        if gpu_name != "NVIDIA GeForce RTX 3090":
+        if gpu_name != device:
             raise RuntimeError("Unexpected pod GPU: " + gpu_name)
-        print("RTX 3090 and independent 1% weekly-reserve lease verified", flush=True)
+        print(gpu_name, "and independent 1% weekly-reserve lease verified", flush=True)
         command("mkdir -p /workspace && mkdir " + base + " && mkdir " + base + "/bundle")
         upload(archive, base + "/model.tar.gz", receipt["archive_sha256"])
         command("tar -xf " + base + "/model.tar.gz -C " + base + "/bundle")
@@ -136,7 +142,7 @@ def main(*, private=PRIVATE, default=DEFAULT, worker="run_tco_frontier_3090_time
         check = ("import sys,torch;from pathlib import Path;"
                  f"sys.path.insert(0,'{base}/bundle/scripts');import run_tco_frontier_portability as p;"
                  f"p.renderer(Path('{base}/bundle/gsplat_cuda.so'));import run_tco_fixed_camera;"
-                 "assert torch.cuda.get_device_capability()==(8,6)")
+                 f"assert torch.cuda.get_device_capability()==(8,6) and torch.cuda.get_device_name()=={device!r}")
         envs = ["bash " + PILOT + "/deploy/env.sh", "/opt/conda/bin/python"]
         checkpoint = None
         for path in (PILOT + "/checkpoint", "/workspace/tco-assets/checkpoints/VGGT-1B"):
@@ -150,15 +156,15 @@ def main(*, private=PRIVATE, default=DEFAULT, worker="run_tco_frontier_3090_time
                     environment = runner
                     break
         if not environment:
-            upload(DEPLOY, base + "/bootstrap.tar", BOOT_HASH)
+            upload(boot_archive, base + "/bootstrap.tar", boot_digest)
             # Extract privately, then copy only missing identical deploy members into the legacy layout.
             command("mkdir " + base + "/deploytmp && tar -xf " + base + "/bootstrap.tar -C " + base +
                     "/deploytmp && cd " + base + "/deploytmp && sha256sum -c deploy/SHA256SUMS && mkdir -p " +
-                    PILOT + "/deploy && for f in deploy/*; do d=" + PILOT + "/$f; "
+                    PILOT + "/deploy && for f in deploy/*; do test "$f" = deploy/SHA256SUMS && continue; d=" + PILOT + "/$f; "
                     "if test -e \"$d\"; then cmp -s \"$f\" \"$d\" || exit 1; else cp \"$f\" \"$d\" || exit 1; fi; done")
             print("Preparing the pinned runtime and weights", flush=True)
-            command("/opt/conda/bin/python -u " + PILOT + "/deploy/bootstrap.py --pod-id " + args.pod_id +
-                    " --deadline " + str(args.deadline) + " --gpu-model RTX3090", left(600, 140))
+            command("/opt/conda/bin/python -u " + PILOT + "/deploy/" + bootstrap_script + " --pod-id " + args.pod_id +
+                    " --deadline " + str(args.deadline) + " --gpu-model " + bootstrap_gpu, left(600, 140))
             environment, checkpoint = envs[0], PILOT + "/checkpoint"
         for case in receipt["cases"]:
             if not re.fullmatch("[a-zA-Z0-9_-]+", case):
@@ -178,7 +184,7 @@ def main(*, private=PRIVATE, default=DEFAULT, worker="run_tco_frontier_3090_time
             subprocess.run([*scp, remote + ":" + target, str(local)], check=True, timeout=left(120, 10))
             if sha(local) != expected:
                 raise ValueError("Downloaded archive checksum mismatch")
-            terminal = verify_archive(local, case)
+            terminal = verify_archive(local, case, device, namespace)
             record = dict(case=case, archive_sha256=expected, bytes=local.stat().st_size, terminal=terminal)
             collected.append(record)
             seal(here / (case + ".json"), record)
@@ -200,7 +206,7 @@ def main(*, private=PRIVATE, default=DEFAULT, worker="run_tco_frontier_3090_time
             # This guard can still finish arming and self-stop; never strand it by killing it before ready.
             print("Lease handshake incomplete. Verify the specific pod's stop in the provider console.", flush=True)
         accounting = (dict(paid_start_epoch=args.paid_start_epoch, quoted_all_in_hourly_usd=args.all_in_hourly_usd,
-                           hard_case_deadline_seconds=fixed_timeout) if fixed_timeout else {})
+                           hard_case_deadline_seconds=fixed_timeout, quoted_gpu=device) if fixed_timeout else {})
         seal(here / "session.json", dict(pod_id=args.pod_id, deadline=args.deadline, requested_case_ids=receipt["cases"],
              collected=collected, transfer_sha256=receipt["archive_sha256"], weekly_reserve_percent=1,
              stop_signal_sent=stop_sent, provider_stopped_verified=False, actual_charge_usd=None, **accounting))

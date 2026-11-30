@@ -7,11 +7,11 @@ from run_tco_two_track_a_local import committed
 from tco_final_ln_protocol import read, sha
 
 
-def validate_transfer(path, receipt):
-    committed(POLICY, PRIMARY_SEAL)
-    policy = read(POLICY)
-    if (path.resolve().parent.parent != PRIVATE.resolve()
-            or receipt["recovery_policy_sha256"] != sha(POLICY)
+def validate_transfer(path, receipt, policy_path=POLICY, private=PRIVATE):
+    committed(policy_path, PRIMARY_SEAL)
+    policy = read(policy_path)
+    if (path.resolve().parent.parent != private.resolve()
+            or receipt["recovery_policy_sha256"] != sha(policy_path)
             or receipt["primary_prediction_seal_sha256"] != sha(PRIMARY_SEAL)
             or receipt["cases"] != policy["case_ids"]):
         raise ValueError("Unexpected model-only recovery input")
