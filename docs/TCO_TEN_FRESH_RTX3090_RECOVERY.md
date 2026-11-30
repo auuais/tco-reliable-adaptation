@@ -8,7 +8,7 @@ Run `python -B scripts/prepare_tco_ten_fresh_3090.py` from the repository root. 
 
 ## Approved rental operation
 
-Record the provider's paid start and all-in running rate before admission. Use the verified SSH host key and existing local identity. The local collector attaches only to an already-running pod, arms the independent weekly reserve lease and checks for a physical RTX 3090. It stops admissions at 1% weekly reserve and requires enough lease time for a full case and collection. Each fresh process is limited to 210 occupied seconds, including per-case validation and cleanup. The collector returns each case separately with checksums and requests shutdown after collection. The lease also requests shutdown at the deadline or if its workstation heartbeat expires. Verify the stopped state and actual charges in the provider console.
+Record the provider's paid start and all-in running rate before admission. Use the verified SSH host key and existing local identity. For a changed endpoint, compare the offered fingerprint with the server's public host-key fingerprint obtained through the provider's authenticated console before trusting it. The local collector attaches only to an already-running pod, arms the independent weekly reserve lease and checks for a physical RTX 3090. It stops admissions at 1% weekly reserve and requires enough lease time for a full case and collection. Each fresh process is limited to 210 occupied seconds, including per-case validation and cleanup. The collector returns each case separately with checksums and requests shutdown after collection. The lease also requests shutdown at the deadline or if its workstation heartbeat expires. Verify the stopped state and actual charges in the provider console.
 
 ```powershell
 python -B -u scripts/operate_tco_ten_fresh_3090.py `
@@ -16,7 +16,7 @@ python -B -u scripts/operate_tco_ten_fresh_3090.py `
   --paid-start-epoch <PAID_START_UTC_EPOCH> --deadline <STOP_UTC_EPOCH> --all-in-hourly-usd <HOURLY_QUOTE>
 ```
 
-The deadline must fall at most 43 minutes after paid start. At $0.50 per hour, a 45-minute interval including two minutes for shutdown costs $0.375. Confirm the rate includes any running storage component and record any ongoing stopped-volume charge separately. A fresh runtime or 5 GB checkpoint download can consume the work interval. The lease still applies when setup takes longer than planned.
+The deadline must fall at most 38 minutes after paid start. At the $0.51 hourly ceiling, a 40-minute interval including two minutes for shutdown costs $0.34. Confirm the rate includes any running storage component and record any ongoing stopped-volume charge separately. A fresh runtime or 5 GB checkpoint download can consume the work interval. The lease still applies when setup takes longer than planned.
 
 ## Returned evidence
 

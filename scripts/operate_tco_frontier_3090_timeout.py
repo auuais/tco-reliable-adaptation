@@ -42,7 +42,7 @@ def verify_archive(archive, case):
 
 
 def main(*, private=PRIVATE, default=DEFAULT, worker="run_tco_frontier_3090_timeout.py", fixed_timeout=None,
-         validate_transfer=None):
+         validate_transfer=None, max_hourly_usd=.50, max_session_minutes=45):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--host", required=True)
     parser.add_argument("--port", type=int, required=True)
@@ -59,10 +59,11 @@ def main(*, private=PRIVATE, default=DEFAULT, worker="run_tco_frontier_3090_time
             re.fullmatch(r"[A-Za-z0-9]{4,64}", args.pod_id) and 1 <= args.port <= 65535 and
             1 <= args.timeout_seconds <= 600 and 150 < args.deadline - time.time() <= 45 * 60):
         parser.error("Use a verified SSH endpoint, a live deadline within 45 minutes and a valid model timeout")
-    if fixed_timeout and not (args.timeout_seconds == fixed_timeout and 0 < args.all_in_hourly_usd <= .50
+    if fixed_timeout and not (args.timeout_seconds == fixed_timeout and 0 < args.all_in_hourly_usd <= max_hourly_usd
                               and args.paid_start_epoch <= time.time()
-                              and args.deadline <= args.paid_start_epoch + 43 * 60):
-        parser.error("Use the fixed per-case timeout, a quote at most $0.50/h and a deadline within 43 minutes of paid start")
+                              and args.deadline <= args.paid_start_epoch + (max_session_minutes - 2) * 60):
+        parser.error(f"Use the fixed per-case timeout, a quote at most ${max_hourly_usd:.2f}/h and a deadline "
+                     f"within {max_session_minutes - 2} minutes of paid start")
     receipt = read(args.transfer)
     if validate_transfer:
         validate_transfer(args.transfer, receipt)

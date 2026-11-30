@@ -18,5 +18,7 @@ def validate_transfer(path, receipt):
 
 
 if __name__ == "__main__":
+    budget = read(POLICY)
     prior.main(private=PRIVATE, default=None, worker=WORKER.name, fixed_timeout=DEADLINE,
-               validate_transfer=validate_transfer)
+               validate_transfer=validate_transfer, max_hourly_usd=budget["max_all_in_hourly_usd"],
+               max_session_minutes=budget["max_session_minutes_including_stop_margin"])
