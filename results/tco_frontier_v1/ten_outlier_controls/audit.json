@@ -1,0 +1,3487 @@
+{
+  "exposed": true,
+  "office_latency": {
+    "original_stack_summaries": {
+      "all": {
+        "any_thread_in_quaternion": 1,
+        "attempts": 19,
+        "attempts_with_sample": 12,
+        "identifiable_main": 57,
+        "main_in_quaternion": 1,
+        "main_top_counts": {
+          "gsplat/rendering.py:1616 rasterization_2dgs": 2,
+          "third_party/TCO/base_models/vggt/vggt/layers/rope.py:177 forward": 2,
+          "third_party/TCO/utils/geometry.py:752 _sqrt_positive_part": 1,
+          "torch/autograd/graph.py:824 _engine_run_backward": 52
+        },
+        "samples": 57
+      },
+      "completed": {
+        "any_thread_in_quaternion": 0,
+        "attempts": 12,
+        "attempts_with_sample": 5,
+        "identifiable_main": 8,
+        "main_in_quaternion": 0,
+        "main_top_counts": {
+          "third_party/TCO/base_models/vggt/vggt/layers/rope.py:177 forward": 2,
+          "torch/autograd/graph.py:824 _engine_run_backward": 6
+        },
+        "samples": 8
+      },
+      "timeout": {
+        "any_thread_in_quaternion": 1,
+        "attempts": 7,
+        "attempts_with_sample": 7,
+        "identifiable_main": 49,
+        "main_in_quaternion": 1,
+        "main_top_counts": {
+          "gsplat/rendering.py:1616 rasterization_2dgs": 2,
+          "third_party/TCO/utils/geometry.py:752 _sqrt_positive_part": 1,
+          "torch/autograd/graph.py:824 _engine_run_backward": 46
+        },
+        "samples": 49
+      }
+    },
+    "sampled_adapter_windows": {
+      "Full10": {
+        "dedicated_mib": {
+          "max": 9855.14453125,
+          "median": 9827.37109375,
+          "min": 9827.359375
+        },
+        "nvidia_free_mib": {
+          "max": 235,
+          "median": 235,
+          "min": 207
+        },
+        "nvidia_gpu_utilization_pct": {
+          "max": 100,
+          "median": 100,
+          "min": 100
+        },
+        "nvidia_total_mib": {
+          "max": 10240,
+          "median": 10240,
+          "min": 10240
+        },
+        "nvidia_used_mib": {
+          "max": 9847,
+          "median": 9819,
+          "min": 9819
+        },
+        "paired_query_span_ms": {
+          "max": 125.0,
+          "median": 78.00000067800283,
+          "min": 61.99999991804361
+        },
+        "shared_mib": {
+          "max": 375.81640625,
+          "median": 370.96484375,
+          "min": 368.58203125
+        },
+        "total_committed_mib": {
+          "max": 12372.40625,
+          "median": 12344.3828125,
+          "min": 12344.37109375
+        }
+      },
+      "PackedDirect10": {
+        "dedicated_mib": {
+          "max": 8888.46875,
+          "median": 8790.564453125,
+          "min": 8507.64453125
+        },
+        "nvidia_free_mib": {
+          "max": 1554,
+          "median": 1271.5,
+          "min": 1173
+        },
+        "nvidia_gpu_utilization_pct": {
+          "max": 89,
+          "median": 85.5,
+          "min": 8
+        },
+        "nvidia_total_mib": {
+          "max": 10240,
+          "median": 10240.0,
+          "min": 10240
+        },
+        "nvidia_used_mib": {
+          "max": 8881,
+          "median": 8782.5,
+          "min": 8500
+        },
+        "paired_query_span_ms": {
+          "max": 139.99999966472387,
+          "median": 61.99999991804361,
+          "min": 61.99999991804361
+        },
+        "shared_mib": {
+          "max": 156.71875,
+          "median": 154.21484375,
+          "min": 153.42578125
+        },
+        "total_committed_mib": {
+          "max": 11198.9453125,
+          "median": 11102.189453125,
+          "min": 10818.24609375
+        }
+      }
+    },
+    "timeout_attempts": {
+      "1017": [
+        {
+          "attempt": 1,
+          "initial_device_and_load": "NVIDIA GeForce RTX 3080, 610.88, 10240, 9125, 9",
+          "logged_steps": 4,
+          "run_git": "0810146531d7a21facdfc4ca48b0c0018ced3c5f",
+          "status": "timeout",
+          "stdout_sha256": "b4361b936e1c43902c521a7aa7ceadb21844a0e3d53f2ac39c6ed2ce59ff1370",
+          "terminal_sha256": "c28b72cd6fb57b1a374a766cb4fb6f1afb7f99029afb0bd9ac9569d4e5422789"
+        },
+        {
+          "attempt": 2,
+          "initial_device_and_load": "NVIDIA GeForce RTX 3080, 610.88, 10240, 9134, 2",
+          "logged_steps": 4,
+          "run_git": "78be6780f486d298913f55df33bffb93a78d315f",
+          "status": "timeout",
+          "stdout_sha256": "7764625b19f770091db3ba27c1355e8fb22907c5ab7497d7a27272f8b249bfcc",
+          "terminal_sha256": "42f669e25422df61484dc73642ff9e81b251adad86f2f02c9ee4658434ee735a"
+        }
+      ],
+      "117": [
+        {
+          "attempt": 1,
+          "initial_device_and_load": "NVIDIA GeForce RTX 3080, 610.88, 10240, 9112, 13",
+          "logged_steps": 4,
+          "run_git": "6d2cbdebdc929dc32ac04ecf205611c65c08a7d2",
+          "status": "timeout",
+          "stdout_sha256": "01c29eb82dec4bfea7671f59f542d577e1ca1df8b3273c9e8961b02c7a36a764",
+          "terminal_sha256": "19176a48c7de8bd43268d4504ec9290fe0dd30d3ae0c766bfce68caefee97364"
+        },
+        {
+          "attempt": 2,
+          "initial_device_and_load": "NVIDIA GeForce RTX 3080, 610.88, 10240, 9166, 2",
+          "logged_steps": 4,
+          "run_git": "563a331775fc696099c1d2f524966527d99968d0",
+          "status": "timeout",
+          "stdout_sha256": "8109ca2578dc536ac4cfeaf612c2dac1c015ba17bd5808c7cbb79dde571bb4c7",
+          "terminal_sha256": "4f036f32fb01a4044c85ac8a2d7a8b9f91427bbba0ac78c6607856cd6ceed81a"
+        }
+      ]
+    }
+  },
+  "rental_compute_usd": 0,
+  "rooms": {
+    "chess/seq-03": {
+      "cases": {
+        "1017": {
+          "Full10": {
+            "allocation_retries": 4,
+            "cold_seconds": 665.86309084401,
+            "emitted_points": 1015280,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 2.6035213470458984,
+              "scale_range": [
+                2.497133255004883,
+                2.6412198543548584
+              ]
+            },
+            "id": "g_chess__seq-03_1017_Full10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 2.497342348098755,
+              "scale_range": [
+                2.3931427001953125,
+                2.6357314586639404
+              ]
+            },
+            "model_receipt_sha256": "6399aeffea505f9b7862efc1d11b7651cbdb83da903069e6208be1a4272e45c0",
+            "peak_allocated_bytes": 8398735872,
+            "peak_reserved_bytes": 9265217536,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 16.06912689283639,
+                "completeness_mm": 20.554977498297305
+              },
+              "shared_s0": {
+                "accuracy_mm": 16.80472470277032,
+                "completeness_mm": 20.08943332722855
+              },
+              "supplied": {
+                "accuracy_mm": 16.192981949027555,
+                "completeness_mm": 19.354944812670265
+              }
+            },
+            "scene_seconds": 641.1166230509989,
+            "status": "completed",
+            "valid_points": 716290
+          },
+          "PackedDirect10": {
+            "allocation_retries": 0,
+            "cold_seconds": 46.11041101202136,
+            "emitted_points": 1015280,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 2.556338310241699,
+              "scale_range": [
+                2.4952361583709717,
+                2.588778495788574
+              ]
+            },
+            "id": "replication_chess__seq-03_1017_PackedDirect10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 2.497342348098755,
+              "scale_range": [
+                2.3931427001953125,
+                2.6357314586639404
+              ]
+            },
+            "model_receipt_sha256": "36526c3054383ea34808203943013c18ca6276d6d82c65977f4bc20758d913e9",
+            "peak_allocated_bytes": 7189891584,
+            "peak_reserved_bytes": 8088715264,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 16.54800700569243,
+                "completeness_mm": 21.61968324607116
+              },
+              "shared_s0": {
+                "accuracy_mm": 16.552027027384757,
+                "completeness_mm": 20.651501813244437
+              },
+              "supplied": {
+                "accuracy_mm": 16.422422342008232,
+                "completeness_mm": 20.368909915111946
+              }
+            },
+            "scene_seconds": 25.208401571027935,
+            "status": "completed",
+            "valid_points": 716290
+          },
+          "PackedStorage10": {
+            "allocation_retries": 0,
+            "cold_seconds": 42.91061195806833,
+            "emitted_points": 1015280,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 2.5805773735046387,
+              "scale_range": [
+                2.5053062438964844,
+                2.6448917388916016
+              ]
+            },
+            "id": "ds_chess__seq-03_1017_PackedStorage10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 2.497342348098755,
+              "scale_range": [
+                2.3931427001953125,
+                2.6357314586639404
+              ]
+            },
+            "model_receipt_sha256": "4b4e6e0d42834efc22e4aba1f55e9b10d6eae96a5a76be884bb5cdbc203cb5d4",
+            "peak_allocated_bytes": 6552828416,
+            "peak_reserved_bytes": 7652507648,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 16.330991503770047,
+                "completeness_mm": 20.323355570074078
+              },
+              "shared_s0": {
+                "accuracy_mm": 16.82586296196167,
+                "completeness_mm": 20.538171978044986
+              },
+              "supplied": {
+                "accuracy_mm": 16.34965443832084,
+                "completeness_mm": 20.174301432194994
+              }
+            },
+            "scene_seconds": 22.545952199026942,
+            "status": "completed",
+            "valid_points": 716290
+          },
+          "Storage10": {
+            "id": "ds_chess__seq-03_1017_Storage10",
+            "status": "pending"
+          }
+        },
+        "117": {
+          "Full10": {
+            "allocation_retries": 6,
+            "cold_seconds": 280.0834422900225,
+            "emitted_points": 1015280,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 2.4821553230285645,
+              "scale_range": [
+                2.3996896743774414,
+                2.504026174545288
+              ]
+            },
+            "id": "g_chess__seq-03_117_Full10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 2.497342348098755,
+              "scale_range": [
+                2.3931427001953125,
+                2.6357314586639404
+              ]
+            },
+            "model_receipt_sha256": "0b4567afa5f0d98d74e074268f65899d38cf6e6104b12bc0fe8ebb800e1bb163",
+            "peak_allocated_bytes": 8398735872,
+            "peak_reserved_bytes": 9244246016,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 17.037253213885307,
+                "completeness_mm": 21.644646392665074
+              },
+              "shared_s0": {
+                "accuracy_mm": 17.229804345149443,
+                "completeness_mm": 21.545225447879837
+              },
+              "supplied": {
+                "accuracy_mm": 17.059524399793176,
+                "completeness_mm": 21.578433492378398
+              }
+            },
+            "scene_seconds": 249.32627184002195,
+            "status": "completed",
+            "valid_points": 716290
+          },
+          "PackedDirect10": {
+            "allocation_retries": 0,
+            "cold_seconds": 58.07621068699518,
+            "emitted_points": 1015280,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 2.541588306427002,
+              "scale_range": [
+                2.496817111968994,
+                2.5564212799072266
+              ]
+            },
+            "id": "replication_chess__seq-03_117_PackedDirect10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 2.497342348098755,
+              "scale_range": [
+                2.3931427001953125,
+                2.6357314586639404
+              ]
+            },
+            "model_receipt_sha256": "5073c3203adac37b0e021951c4dfab475c2c389a690c3c9f5e0c5821e5c465dd",
+            "peak_allocated_bytes": 7189891584,
+            "peak_reserved_bytes": 7983857664,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 16.617772780757946,
+                "completeness_mm": 21.28131411547272
+              },
+              "shared_s0": {
+                "accuracy_mm": 16.418553977418956,
+                "completeness_mm": 20.5435428911168
+              },
+              "supplied": {
+                "accuracy_mm": 16.639138412962993,
+                "completeness_mm": 20.39076991098703
+              }
+            },
+            "scene_seconds": 28.186090466042515,
+            "status": "completed",
+            "valid_points": 716290
+          },
+          "PackedStorage10": {
+            "allocation_retries": 0,
+            "cold_seconds": 43.830040080007166,
+            "emitted_points": 1015280,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 2.41235613822937,
+              "scale_range": [
+                2.368896007537842,
+                2.4279637336730957
+              ]
+            },
+            "id": "ds_chess__seq-03_117_PackedStorage10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 2.497342348098755,
+              "scale_range": [
+                2.3931427001953125,
+                2.6357314586639404
+              ]
+            },
+            "model_receipt_sha256": "2b47ed2935d367ce79e3fab63cbc296d77bda11045912bc1068c5467700ff9c1",
+            "peak_allocated_bytes": 6552828416,
+            "peak_reserved_bytes": 7652507648,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 17.623461176109554,
+                "completeness_mm": 22.83224263474365
+              },
+              "shared_s0": {
+                "accuracy_mm": 18.992246739149987,
+                "completeness_mm": 22.665329317202186
+              },
+              "supplied": {
+                "accuracy_mm": 17.59476844288356,
+                "completeness_mm": 22.818935767009606
+              }
+            },
+            "scene_seconds": 22.713984937989153,
+            "status": "completed",
+            "valid_points": 716290
+          },
+          "Storage10": {
+            "id": "ds_chess__seq-03_117_Storage10",
+            "status": "pending"
+          }
+        },
+        "17": {
+          "Full10": {
+            "allocation_retries": 7,
+            "cold_seconds": 157.42120012897067,
+            "emitted_points": 1015280,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 2.558727741241455,
+              "scale_range": [
+                2.4729578495025635,
+                2.5976691246032715
+              ]
+            },
+            "id": "g_chess__seq-03_17_Full10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 2.497342348098755,
+              "scale_range": [
+                2.3931427001953125,
+                2.6357314586639404
+              ]
+            },
+            "model_receipt_sha256": "1187fdf1182f94c43b556b35e7bc0179ac8a772764b4542edb180746c2676cbf",
+            "peak_allocated_bytes": 8398735872,
+            "peak_reserved_bytes": 9221177344,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 16.543115670147476,
+                "completeness_mm": 21.327305327230345
+              },
+              "shared_s0": {
+                "accuracy_mm": 16.48320525464588,
+                "completeness_mm": 20.478480683717244
+              },
+              "supplied": {
+                "accuracy_mm": 16.68101300037608,
+                "completeness_mm": 20.15069425982778
+              }
+            },
+            "scene_seconds": 136.30223274498712,
+            "status": "completed",
+            "valid_points": 716290
+          },
+          "PackedDirect10": {
+            "allocation_retries": 0,
+            "cold_seconds": 50.97185956593603,
+            "emitted_points": 1015280,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 2.498365879058838,
+              "scale_range": [
+                2.4157724380493164,
+                2.529170513153076
+              ]
+            },
+            "id": "pilot_chess__seq-03_17_PackedDirect10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 2.497342348098755,
+              "scale_range": [
+                2.3931427001953125,
+                2.6357314586639404
+              ]
+            },
+            "model_receipt_sha256": "f75de08477d0672b53782c74ad4cc26e1988658cac9561d087440bedc440216d",
+            "peak_allocated_bytes": 7189891584,
+            "peak_reserved_bytes": 8088715264,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 16.911637707706227,
+                "completeness_mm": 22.013056508488884
+              },
+              "shared_s0": {
+                "accuracy_mm": 16.867218173986824,
+                "completeness_mm": 21.135994880990893
+              },
+              "supplied": {
+                "accuracy_mm": 16.875626115215812,
+                "completeness_mm": 21.134738541140653
+              }
+            },
+            "scene_seconds": 24.505265847954433,
+            "status": "completed",
+            "valid_points": 716290
+          },
+          "PackedStorage10": {
+            "allocation_retries": 0,
+            "cold_seconds": 44.2378744900343,
+            "emitted_points": 1015280,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 2.476799488067627,
+              "scale_range": [
+                2.447938919067383,
+                2.498863697052002
+              ]
+            },
+            "id": "ds_chess__seq-03_17_PackedStorage10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 2.497342348098755,
+              "scale_range": [
+                2.3931427001953125,
+                2.6357314586639404
+              ]
+            },
+            "model_receipt_sha256": "a08ead3f4e95f41669d943f5a48bba7b655241545e7e8b36a40a21360d46a37d",
+            "peak_allocated_bytes": 6552828416,
+            "peak_reserved_bytes": 7694450688,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 17.108515615702988,
+                "completeness_mm": 22.154455722928127
+              },
+              "shared_s0": {
+                "accuracy_mm": 17.32964524656253,
+                "completeness_mm": 21.771072437157844
+              },
+              "supplied": {
+                "accuracy_mm": 17.090526935493518,
+                "completeness_mm": 21.824013051646567
+              }
+            },
+            "scene_seconds": 23.45211906603072,
+            "status": "completed",
+            "valid_points": 716290
+          },
+          "Storage10": {
+            "id": "ds_chess__seq-03_17_Storage10",
+            "status": "pending"
+          }
+        }
+      },
+      "paired_contrasts": {
+        "native": {
+          "PackedDirect10 vs Full10": {
+            "accuracy_mm": {
+              "candidate_mm": 16.617772780757946,
+              "change_pct": 0.4512880892514781,
+              "control_mm": 16.543115670147476,
+              "per_seed_pct": {
+                "1017": 2.980125280294632,
+                "117": -2.462136518493996,
+                "17": 2.227645897584818
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 21.61968324607116,
+              "change_pct": 1.370908862393927,
+              "control_mm": 21.327305327230345,
+              "per_seed_pct": {
+                "1017": 5.1797952484358145,
+                "117": -1.678624222364189,
+                "17": 3.215367205265185
+              }
+            },
+            "seeds": [
+              17,
+              117,
+              1017
+            ]
+          },
+          "PackedStorage10 vs Full10": {
+            "accuracy_mm": {
+              "candidate_mm": 17.108515615702988,
+              "change_pct": 3.417735551325385,
+              "control_mm": 16.543115670147476,
+              "per_seed_pct": {
+                "1017": 1.6296131873250408,
+                "117": 3.4407422068863047,
+                "17": 3.417735551325385
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 22.154455722928127,
+              "change_pct": 3.878363360990056,
+              "control_mm": 21.327305327230345,
+              "per_seed_pct": {
+                "1017": -1.1268410692369502,
+                "117": 5.486789761005428,
+                "17": 3.878363360990056
+              }
+            },
+            "seeds": [
+              17,
+              117,
+              1017
+            ]
+          },
+          "PackedStorage10 vs PackedDirect10": {
+            "accuracy_mm": {
+              "candidate_mm": 17.108515615702988,
+              "change_pct": 2.953120381530816,
+              "control_mm": 16.617772780757946,
+              "per_seed_pct": {
+                "1017": -1.3114298407519986,
+                "117": 6.05188438077644,
+                "17": 1.1641563720765413
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 22.154455722928127,
+              "change_pct": 2.473544458400667,
+              "control_mm": 21.61968324607116,
+              "per_seed_pct": {
+                "1017": -5.996053046857918,
+                "117": 7.287747884625784,
+                "17": 0.6423424860819038
+              }
+            },
+            "seeds": [
+              17,
+              117,
+              1017
+            ]
+          }
+        },
+        "shared_s0": {
+          "PackedDirect10 vs Full10": {
+            "accuracy_mm": {
+              "candidate_mm": 16.552027027384757,
+              "change_pct": -1.5037299322368747,
+              "control_mm": 16.80472470277032,
+              "per_seed_pct": {
+                "1017": -1.5037299322368747,
+                "117": -4.70841311647785,
+                "17": 2.329722365331266
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 20.651501813244437,
+              "change_pct": 0.8448924126718271,
+              "control_mm": 20.478480683717244,
+              "per_seed_pct": {
+                "1017": 2.7978314612492117,
+                "117": -4.649208982223052,
+                "17": 3.210756732536546
+              }
+            },
+            "seeds": [
+              17,
+              117,
+              1017
+            ]
+          },
+          "PackedStorage10 vs Full10": {
+            "accuracy_mm": {
+              "candidate_mm": 17.32964524656253,
+              "change_pct": 3.1236485754847054,
+              "control_mm": 16.80472470277032,
+              "per_seed_pct": {
+                "1017": 0.12578759584120913,
+                "117": 10.229033125943232,
+                "17": 5.135166242488398
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 21.771072437157844,
+              "change_pct": 6.311951425519369,
+              "control_mm": 20.478480683717244,
+              "per_seed_pct": {
+                "1017": 2.2337048711484897,
+                "117": 5.19884961070376,
+                "17": 6.311951425519369
+              }
+            },
+            "seeds": [
+              17,
+              117,
+              1017
+            ]
+          },
+          "PackedStorage10 vs PackedDirect10": {
+            "accuracy_mm": {
+              "candidate_mm": 17.32964524656253,
+              "change_pct": 4.698024102372678,
+              "control_mm": 16.552027027384757,
+              "per_seed_pct": {
+                "1017": 1.6543951633468224,
+                "117": 15.675514209538344,
+                "17": 2.741572841506712
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 21.771072437157844,
+              "change_pct": 5.421255238664502,
+              "control_mm": 20.651501813244437,
+              "per_seed_pct": {
+                "1017": -0.5487728506348599,
+                "117": 10.32824005738009,
+                "17": 3.0047204294987973
+              }
+            },
+            "seeds": [
+              17,
+              117,
+              1017
+            ]
+          }
+        },
+        "supplied": {
+          "PackedDirect10 vs Full10": {
+            "accuracy_mm": {
+              "candidate_mm": 16.639138412962993,
+              "change_pct": -0.2510314416285353,
+              "control_mm": 16.68101300037608,
+              "per_seed_pct": {
+                "1017": 1.41691254707077,
+                "117": -2.4642304027847395,
+                "17": 1.1666744389884798
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 20.39076991098703,
+              "change_pct": 1.1914013882780239,
+              "control_mm": 20.15069425982778,
+              "per_seed_pct": {
+                "1017": 5.238790976959606,
+                "117": -5.5039379100936925,
+                "17": 4.88342619179456
+              }
+            },
+            "seeds": [
+              17,
+              117,
+              1017
+            ]
+          },
+          "PackedStorage10 vs Full10": {
+            "accuracy_mm": {
+              "candidate_mm": 17.090526935493518,
+              "change_pct": 2.4549704212100565,
+              "control_mm": 16.68101300037608,
+              "per_seed_pct": {
+                "1017": 0.967533279456867,
+                "117": 3.1375085878529774,
+                "17": 2.4549704212100565
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 21.824013051646567,
+              "change_pct": 8.304025510201395,
+              "control_mm": 20.15069425982778,
+              "per_seed_pct": {
+                "1017": 4.233319327205498,
+                "117": 5.748805978290128,
+                "17": 8.304025510201395
+              }
+            },
+            "seeds": [
+              17,
+              117,
+              1017
+            ]
+          },
+          "PackedStorage10 vs PackedDirect10": {
+            "accuracy_mm": {
+              "candidate_mm": 17.090526935493518,
+              "change_pct": 2.712811873593557,
+              "control_mm": 16.639138412962993,
+              "per_seed_pct": {
+                "1017": -0.4431009151509513,
+                "117": 5.743266305039363,
+                "17": 1.2734390938179185
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 21.824013051646567,
+              "change_pct": 7.02888192508746,
+              "control_mm": 20.39076991098703,
+              "per_seed_pct": {
+                "1017": -0.955419233174426,
+                "117": 11.908161715434895,
+                "17": 3.261334457316223
+              }
+            },
+            "seeds": [
+              17,
+              117,
+              1017
+            ]
+          }
+        }
+      }
+    },
+    "courtyard": {
+      "cases": {
+        "1017": {
+          "Full10": {
+            "allocation_retries": 0,
+            "cold_seconds": 48.54523747501662,
+            "emitted_points": 906500,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 8.15577220916748,
+              "scale_range": [
+                7.786908149719238,
+                18.213468551635742
+              ]
+            },
+            "id": "g_courtyard_1017_Full10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 10.736984252929688,
+              "scale_range": [
+                3.924785614013672,
+                12.441346168518066
+              ]
+            },
+            "model_receipt_sha256": "eb7409f7e6e6d17655a7f87624e03ea3727ae8a9ac343ecd292729441ca9437d",
+            "peak_allocated_bytes": 8054538752,
+            "peak_reserved_bytes": 8715763712,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 1460.964377606929,
+                "completeness_mm": 1266.3007485343685
+              },
+              "shared_s0": {
+                "accuracy_mm": 403.52387179580273,
+                "completeness_mm": 312.39294419821175
+              },
+              "supplied": {
+                "accuracy_mm": 460.3457193604465,
+                "completeness_mm": 383.0603978986988
+              }
+            },
+            "scene_seconds": 26.02195478003705,
+            "status": "completed",
+            "valid_points": 77863
+          },
+          "PackedDirect10": {
+            "allocation_retries": 0,
+            "cold_seconds": 43.750228372984566,
+            "emitted_points": 906500,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 8.67872428894043,
+              "scale_range": [
+                8.091984748840332,
+                16.77884292602539
+              ]
+            },
+            "id": "replication_courtyard_1017_PackedDirect10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 10.736984252929688,
+              "scale_range": [
+                3.924785614013672,
+                12.441346168518066
+              ]
+            },
+            "model_receipt_sha256": "4976b08f3025874f1d4140fcd44b0e59a8b1e80386f5aca8084421f25a85e960",
+            "peak_allocated_bytes": 6845694464,
+            "peak_reserved_bytes": 7625244672,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 1556.3637168628418,
+                "completeness_mm": 1381.5861023964897
+              },
+              "shared_s0": {
+                "accuracy_mm": 344.6315351285595,
+                "completeness_mm": 261.80797139299426
+              },
+              "supplied": {
+                "accuracy_mm": 384.3929886270947,
+                "completeness_mm": 307.09832605603015
+              }
+            },
+            "scene_seconds": 21.696980940992944,
+            "status": "completed",
+            "valid_points": 77863
+          },
+          "PackedStorage10": {
+            "allocation_retries": 0,
+            "cold_seconds": 43.45602282596519,
+            "emitted_points": 906500,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 8.842217445373535,
+              "scale_range": [
+                8.141179084777832,
+                24.203092575073242
+              ]
+            },
+            "id": "ds_courtyard_1017_PackedStorage10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 10.736984252929688,
+              "scale_range": [
+                3.924785614013672,
+                12.441346168518066
+              ]
+            },
+            "model_receipt_sha256": "5b031a3d16ba1e116def8e4fa99dbe75a1d45a26b41c624719666b38d0f85945",
+            "peak_allocated_bytes": 6276868608,
+            "peak_reserved_bytes": 7377780736,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 1480.3798602079605,
+                "completeness_mm": 1296.3022100769942
+              },
+              "shared_s0": {
+                "accuracy_mm": 372.91145307841447,
+                "completeness_mm": 287.1022891198763
+              },
+              "supplied": {
+                "accuracy_mm": 414.0591259427939,
+                "completeness_mm": 333.5310493886771
+              }
+            },
+            "scene_seconds": 21.69223666196922,
+            "status": "completed",
+            "valid_points": 77863
+          },
+          "Storage10": {
+            "id": "ds_courtyard_1017_Storage10",
+            "status": "pending"
+          }
+        },
+        "117": {
+          "Full10": {
+            "allocation_retries": 0,
+            "cold_seconds": 58.93766272504581,
+            "emitted_points": 906500,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 8.386110305786133,
+              "scale_range": [
+                6.659833908081055,
+                32.499271392822266
+              ]
+            },
+            "id": "g_courtyard_117_Full10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 10.736984252929688,
+              "scale_range": [
+                3.924785614013672,
+                12.441346168518066
+              ]
+            },
+            "model_receipt_sha256": "e6ff19bcd9611e344e0b0469c04dcc9ae58bac7df7fa4967fb95658a867594e3",
+            "peak_allocated_bytes": 8054538752,
+            "peak_reserved_bytes": 8841592832,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 1491.1768302561577,
+                "completeness_mm": 1369.1563530340131
+              },
+              "shared_s0": {
+                "accuracy_mm": 348.9573537215636,
+                "completeness_mm": 277.9254548213793
+              },
+              "supplied": {
+                "accuracy_mm": 409.437220204959,
+                "completeness_mm": 350.156673106851
+              }
+            },
+            "scene_seconds": 31.861264307051897,
+            "status": "completed",
+            "valid_points": 77863
+          },
+          "PackedDirect10": {
+            "allocation_retries": 0,
+            "cold_seconds": 60.44417266000528,
+            "emitted_points": 906500,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 9.220438003540039,
+              "scale_range": [
+                8.144624710083008,
+                18.24625587463379
+              ]
+            },
+            "id": "replication_courtyard_117_PackedDirect10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 10.736984252929688,
+              "scale_range": [
+                3.924785614013672,
+                12.441346168518066
+              ]
+            },
+            "model_receipt_sha256": "5deeed77c6489bca10b04fd58234534675c9378705be685c6b76d73b4a760f52",
+            "peak_allocated_bytes": 6845694464,
+            "peak_reserved_bytes": 7583301632,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 1567.6569910994315,
+                "completeness_mm": 1391.4196412484093
+              },
+              "shared_s0": {
+                "accuracy_mm": 293.2747618374724,
+                "completeness_mm": 228.17786678762207
+              },
+              "supplied": {
+                "accuracy_mm": 333.52910661337955,
+                "completeness_mm": 270.38596358873923
+              }
+            },
+            "scene_seconds": 27.604012886993587,
+            "status": "completed",
+            "valid_points": 77863
+          },
+          "PackedStorage10": {
+            "allocation_retries": 0,
+            "cold_seconds": 42.07930765202036,
+            "emitted_points": 906500,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 9.614008903503418,
+              "scale_range": [
+                7.184473991394043,
+                21.044221878051758
+              ]
+            },
+            "id": "ds_courtyard_117_PackedStorage10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 10.736984252929688,
+              "scale_range": [
+                3.924785614013672,
+                12.441346168518066
+              ]
+            },
+            "model_receipt_sha256": "83fffaf392a7853302d2d4de1c82bea6c8a0a90b2c94ecbca9680c36f057716b",
+            "peak_allocated_bytes": 6276868608,
+            "peak_reserved_bytes": 7377780736,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 1574.7860998143763,
+                "completeness_mm": 1350.3224606711058
+              },
+              "shared_s0": {
+                "accuracy_mm": 325.0857474161831,
+                "completeness_mm": 244.66248611967063
+              },
+              "supplied": {
+                "accuracy_mm": 348.7285474417248,
+                "completeness_mm": 270.3259719039027
+              }
+            },
+            "scene_seconds": 21.094502733030822,
+            "status": "completed",
+            "valid_points": 77863
+          },
+          "Storage10": {
+            "id": "ds_courtyard_117_Storage10",
+            "status": "pending"
+          }
+        },
+        "17": {
+          "Full10": {
+            "allocation_retries": 0,
+            "cold_seconds": 58.99236397095956,
+            "emitted_points": 906500,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 8.260709762573242,
+              "scale_range": [
+                7.737244129180908,
+                20.110857009887695
+              ]
+            },
+            "id": "g_courtyard_17_Full10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 10.736984252929688,
+              "scale_range": [
+                3.924785614013672,
+                12.441346168518066
+              ]
+            },
+            "model_receipt_sha256": "af01b34a4e1333320774e11807affe958827eb15718e4756c0eb23656d9923c4",
+            "peak_allocated_bytes": 8054538752,
+            "peak_reserved_bytes": 8799649792,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 1486.6385961757287,
+                "completeness_mm": 1299.3093473608399
+              },
+              "shared_s0": {
+                "accuracy_mm": 347.3943161930416,
+                "completeness_mm": 267.67268171931534
+              },
+              "supplied": {
+                "accuracy_mm": 408.79450042448224,
+                "completeness_mm": 339.8561754176688
+              }
+            },
+            "scene_seconds": 30.978993295982946,
+            "status": "completed",
+            "valid_points": 77863
+          },
+          "PackedDirect10": {
+            "allocation_retries": 0,
+            "cold_seconds": 43.957725658023264,
+            "emitted_points": 906500,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 9.118014335632324,
+              "scale_range": [
+                7.8603515625,
+                16.08719825744629
+              ]
+            },
+            "id": "pilot_courtyard_17_PackedDirect10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 10.736984252929688,
+              "scale_range": [
+                3.924785614013672,
+                12.441346168518066
+              ]
+            },
+            "model_receipt_sha256": "46c20577872e28bf509430422e61b0e196d77bad64d19255e362171dba6f472d",
+            "peak_allocated_bytes": 6845694464,
+            "peak_reserved_bytes": 7520387072,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 1563.9853423905975,
+                "completeness_mm": 1374.9339826456246
+              },
+              "shared_s0": {
+                "accuracy_mm": 316.5975738625817,
+                "completeness_mm": 240.32847819522877
+              },
+              "supplied": {
+                "accuracy_mm": 363.9443634435954,
+                "completeness_mm": 292.6368582534293
+              }
+            },
+            "scene_seconds": 21.733047329005785,
+            "status": "completed",
+            "valid_points": 77863
+          },
+          "PackedStorage10": {
+            "allocation_retries": 0,
+            "cold_seconds": 42.98998917097924,
+            "emitted_points": 906500,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 9.45772933959961,
+              "scale_range": [
+                8.052309036254883,
+                14.523517608642578
+              ]
+            },
+            "id": "ds_courtyard_17_PackedStorage10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 10.736984252929688,
+              "scale_range": [
+                3.924785614013672,
+                12.441346168518066
+              ]
+            },
+            "model_receipt_sha256": "2a8598423d4f23c56636c84db72346113fb0675d68c904bda4b25e03c576e91f",
+            "peak_allocated_bytes": 6276868608,
+            "peak_reserved_bytes": 7333740544,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 1544.662096818358,
+                "completeness_mm": 1350.7918146436546
+              },
+              "shared_s0": {
+                "accuracy_mm": 340.69965740823733,
+                "completeness_mm": 250.35141729030025
+              },
+              "supplied": {
+                "accuracy_mm": 375.32844721835124,
+                "completeness_mm": 286.7330028804673
+              }
+            },
+            "scene_seconds": 21.624324559990782,
+            "status": "completed",
+            "valid_points": 77863
+          },
+          "Storage10": {
+            "allocation_retries": 0,
+            "cold_seconds": 46.3980519399629,
+            "emitted_points": 906500,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 7.484966278076172,
+              "scale_range": [
+                5.679508209228516,
+                25.62055778503418
+              ]
+            },
+            "id": "ds_courtyard_17_Storage10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 10.736984252929688,
+              "scale_range": [
+                3.924785614013672,
+                12.441346168518066
+              ]
+            },
+            "model_receipt_sha256": "65bb5282dcc83652a696c2903177c7965815713f749afbe351eed9c9ba7be2bc",
+            "peak_allocated_bytes": 7485712896,
+            "peak_reserved_bytes": 8573157376,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 1476.2563950512883,
+                "completeness_mm": 1314.4945194536688
+              },
+              "shared_s0": {
+                "accuracy_mm": 404.661461114174,
+                "completeness_mm": 307.59838942576914
+              },
+              "supplied": {
+                "accuracy_mm": 523.6325710364939,
+                "completeness_mm": 453.01908717162667
+              }
+            },
+            "scene_seconds": 25.812949471990578,
+            "status": "completed",
+            "valid_points": 77863
+          }
+        }
+      },
+      "paired_contrasts": {
+        "native": {
+          "PackedDirect10 vs Full10": {
+            "accuracy_mm": {
+              "candidate_mm": 1563.9853423905975,
+              "change_pct": 5.20279417027365,
+              "control_mm": 1486.6385961757287,
+              "per_seed_pct": {
+                "1017": 6.5298881148750265,
+                "117": 5.128845841182761,
+                "17": 5.20279417027365
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 1381.5861023964897,
+              "change_pct": 6.332345349686785,
+              "control_mm": 1299.3093473608399,
+              "per_seed_pct": {
+                "1017": 9.104105323759292,
+                "117": 1.6260588620913508,
+                "17": 5.820371833574023
+              }
+            },
+            "seeds": [
+              17,
+              117,
+              1017
+            ]
+          },
+          "PackedStorage10 vs Full10": {
+            "accuracy_mm": {
+              "candidate_mm": 1544.662096818358,
+              "change_pct": 3.9029997466694555,
+              "control_mm": 1486.6385961757287,
+              "per_seed_pct": {
+                "1017": 1.3289497607624323,
+                "117": 5.606931911881707,
+                "17": 3.9029997466694555
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 1350.3224606711058,
+              "change_pct": 3.926171501335207,
+              "control_mm": 1299.3093473608399,
+              "per_seed_pct": {
+                "1017": 2.369220864581334,
+                "117": -1.375583754271159,
+                "17": 3.962294844363745
+              }
+            },
+            "seeds": [
+              17,
+              117,
+              1017
+            ]
+          },
+          "PackedStorage10 vs PackedDirect10": {
+            "accuracy_mm": {
+              "candidate_mm": 1544.662096818358,
+              "change_pct": -1.2355132141266378,
+              "control_mm": 1563.9853423905975,
+              "per_seed_pct": {
+                "1017": -4.882140069934405,
+                "117": 0.4547620273708697,
+                "17": -1.2355132141266378
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 1350.3224606711058,
+              "change_pct": -2.262880443799642,
+              "control_mm": 1381.5861023964897,
+              "per_seed_pct": {
+                "1017": -6.172897380160569,
+                "117": -2.9536150963364594,
+                "17": -1.7558783408288536
+              }
+            },
+            "seeds": [
+              17,
+              117,
+              1017
+            ]
+          },
+          "Storage10 vs Full10": {
+            "accuracy_mm": {
+              "candidate_mm": 1476.2563950512883,
+              "change_pct": -0.698367521948362,
+              "control_mm": 1486.6385961757287,
+              "per_seed_pct": {
+                "17": -0.698367521948362
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 1314.4945194536688,
+              "change_pct": 1.1687110635872022,
+              "control_mm": 1299.3093473608399,
+              "per_seed_pct": {
+                "17": 1.1687110635872022
+              }
+            },
+            "seeds": [
+              17
+            ]
+          }
+        },
+        "shared_s0": {
+          "PackedDirect10 vs Full10": {
+            "accuracy_mm": {
+              "candidate_mm": 316.5975738625817,
+              "change_pct": -9.273276380013485,
+              "control_mm": 348.9573537215636,
+              "per_seed_pct": {
+                "1017": -14.594511200825522,
+                "117": -15.956847245156746,
+                "17": -8.8650679918858
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 240.32847819522877,
+              "change_pct": -13.527719744243583,
+              "control_mm": 277.9254548213793,
+              "per_seed_pct": {
+                "1017": -16.192738582828415,
+                "117": -17.899615587830787,
+                "17": -10.215537629185489
+              }
+            },
+            "seeds": [
+              17,
+              117,
+              1017
+            ]
+          },
+          "PackedStorage10 vs Full10": {
+            "accuracy_mm": {
+              "candidate_mm": 340.69965740823733,
+              "change_pct": -2.3663912582037705,
+              "control_mm": 348.9573537215636,
+              "per_seed_pct": {
+                "1017": -7.586272054030852,
+                "117": -6.840837727244997,
+                "17": -1.927106596955419
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 250.35141729030025,
+              "change_pct": -9.921378935513726,
+              "control_mm": 277.9254548213793,
+              "per_seed_pct": {
+                "1017": -8.095783066818784,
+                "117": -11.96830593408096,
+                "17": -6.4710617152849315
+              }
+            },
+            "seeds": [
+              17,
+              117,
+              1017
+            ]
+          },
+          "PackedStorage10 vs PackedDirect10": {
+            "accuracy_mm": {
+              "candidate_mm": 340.69965740823733,
+              "change_pct": 7.612845307562921,
+              "control_mm": 316.5975738625817,
+              "per_seed_pct": {
+                "1017": 8.20584162134368,
+                "117": 10.84682001935775,
+                "17": 7.612845307562921
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 250.35141729030025,
+              "change_pct": 4.170516607245123,
+              "control_mm": 240.32847819522877,
+              "per_seed_pct": {
+                "1017": 9.661400908574036,
+                "117": 7.2244602704572225,
+                "17": 4.170516607245123
+              }
+            },
+            "seeds": [
+              17,
+              117,
+              1017
+            ]
+          },
+          "Storage10 vs Full10": {
+            "accuracy_mm": {
+              "candidate_mm": 404.661461114174,
+              "change_pct": 16.48476738154516,
+              "control_mm": 347.3943161930416,
+              "per_seed_pct": {
+                "17": 16.48476738154516
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 307.59838942576914,
+              "change_pct": 14.91586943053096,
+              "control_mm": 267.67268171931534,
+              "per_seed_pct": {
+                "17": 14.91586943053096
+              }
+            },
+            "seeds": [
+              17
+            ]
+          }
+        },
+        "supplied": {
+          "PackedDirect10 vs Full10": {
+            "accuracy_mm": {
+              "candidate_mm": 363.9443634435954,
+              "change_pct": -11.111070151021064,
+              "control_mm": 409.437220204959,
+              "per_seed_pct": {
+                "1017": -16.49906310389333,
+                "117": -18.53962215589018,
+                "17": -10.97131613422283
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 292.6368582534293,
+              "change_pct": -16.426879528830053,
+              "control_mm": 350.156673106851,
+              "per_seed_pct": {
+                "1017": -19.83031194541729,
+                "117": -22.781433468146282,
+                "17": -13.89391177200443
+              }
+            },
+            "seeds": [
+              17,
+              117,
+              1017
+            ]
+          },
+          "PackedStorage10 vs Full10": {
+            "accuracy_mm": {
+              "candidate_mm": 375.32844721835124,
+              "change_pct": -8.330647851099936,
+              "control_mm": 409.437220204959,
+              "per_seed_pct": {
+                "1017": -10.054746133396886,
+                "117": -14.827345870715957,
+                "17": -8.186522365486981
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 286.7330028804673,
+              "change_pct": -18.112940605598517,
+              "control_mm": 350.156673106851,
+              "per_seed_pct": {
+                "1017": -12.92990577509916,
+                "117": -22.79856628023986,
+                "17": -15.631074666192358
+              }
+            },
+            "seeds": [
+              17,
+              117,
+              1017
+            ]
+          },
+          "PackedStorage10 vs PackedDirect10": {
+            "accuracy_mm": {
+              "candidate_mm": 375.32844721835124,
+              "change_pct": 3.1279736460378293,
+              "control_mm": 363.9443634435954,
+              "per_seed_pct": {
+                "1017": 7.717658280307171,
+                "117": 4.557155740522556,
+                "17": 3.1279736460378293
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 286.7330028804673,
+              "change_pct": -2.017468137198597,
+              "control_mm": 292.6368582534293,
+              "per_seed_pct": {
+                "1017": 8.607250867210613,
+                "117": -0.022187425722941523,
+                "17": -2.017468137198597
+              }
+            },
+            "seeds": [
+              17,
+              117,
+              1017
+            ]
+          },
+          "Storage10 vs Full10": {
+            "accuracy_mm": {
+              "candidate_mm": 523.6325710364939,
+              "change_pct": 28.091882472187525,
+              "control_mm": 408.79450042448224,
+              "per_seed_pct": {
+                "17": 28.091882472187525
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 453.01908717162667,
+              "change_pct": 33.29729454375383,
+              "control_mm": 339.8561754176688,
+              "per_seed_pct": {
+                "17": 33.29729454375383
+              }
+            },
+            "seeds": [
+              17
+            ]
+          }
+        }
+      }
+    },
+    "electro": {
+      "cases": {
+        "1017": {
+          "Full10": {
+            "allocation_retries": 0,
+            "cold_seconds": 53.41862019896507,
+            "emitted_points": 906500,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 7.235414981842041,
+              "scale_range": [
+                5.994579315185547,
+                7.6361212730407715
+              ]
+            },
+            "id": "g_electro_1017_Full10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 10.464154243469238,
+              "scale_range": [
+                1.2517861127853394,
+                12.896543502807617
+              ]
+            },
+            "model_receipt_sha256": "38ec2e8392f36b700741b63c4da03b7c7d1df29ed373230b6731a20a36c2483c",
+            "peak_allocated_bytes": 8054538752,
+            "peak_reserved_bytes": 8883535872,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 105.28603599829364,
+                "completeness_mm": 90.60154229226798
+              },
+              "shared_s0": {
+                "accuracy_mm": 150.18169005811805,
+                "completeness_mm": 108.4790032757769
+              },
+              "supplied": {
+                "accuracy_mm": 82.90187492956161,
+                "completeness_mm": 70.212088403107
+              }
+            },
+            "scene_seconds": 28.360085243009962,
+            "status": "completed",
+            "valid_points": 269035
+          },
+          "PackedDirect10": {
+            "allocation_retries": 0,
+            "cold_seconds": 48.355964848946314,
+            "emitted_points": 906500,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 7.165678024291992,
+              "scale_range": [
+                6.028966903686523,
+                7.59901237487793
+              ]
+            },
+            "id": "replication_electro_1017_PackedDirect10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 10.464154243469238,
+              "scale_range": [
+                1.2517861127853394,
+                12.896543502807617
+              ]
+            },
+            "model_receipt_sha256": "1680f3625fa295241bafe9ea387d9d8cbcfa10139675c949fe87f20cb7c52261",
+            "peak_allocated_bytes": 6845694464,
+            "peak_reserved_bytes": 7665090560,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 89.64028786551035,
+                "completeness_mm": 75.63382186564655
+              },
+              "shared_s0": {
+                "accuracy_mm": 152.84470175923687,
+                "completeness_mm": 109.84632886397078
+              },
+              "supplied": {
+                "accuracy_mm": 91.53713014595496,
+                "completeness_mm": 75.57472749330014
+              }
+            },
+            "scene_seconds": 24.330408343987074,
+            "status": "completed",
+            "valid_points": 269035
+          },
+          "PackedStorage10": {
+            "allocation_retries": 0,
+            "cold_seconds": 42.091553491016384,
+            "emitted_points": 906500,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 7.109698295593262,
+              "scale_range": [
+                5.509664058685303,
+                7.625098705291748
+              ]
+            },
+            "id": "ds_electro_1017_PackedStorage10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 10.464154243469238,
+              "scale_range": [
+                1.2517861127853394,
+                12.896543502807617
+              ]
+            },
+            "model_receipt_sha256": "0c16f77fda80be32ef6fb562a3b06da68bc9d15094f5da102c2ad4d60d925e0e",
+            "peak_allocated_bytes": 6276868608,
+            "peak_reserved_bytes": 6977224704,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 123.25642116545623,
+                "completeness_mm": 98.16020380284677
+              },
+              "shared_s0": {
+                "accuracy_mm": 155.66186554769672,
+                "completeness_mm": 112.67398908573499
+              },
+              "supplied": {
+                "accuracy_mm": 92.70774083864276,
+                "completeness_mm": 76.54954905201214
+              }
+            },
+            "scene_seconds": 21.249947394011542,
+            "status": "completed",
+            "valid_points": 269035
+          },
+          "Storage10": {
+            "id": "ds_electro_1017_Storage10",
+            "status": "pending"
+          }
+        },
+        "117": {
+          "Full10": {
+            "allocation_retries": 0,
+            "cold_seconds": 54.94444828201085,
+            "emitted_points": 906500,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 7.096597671508789,
+              "scale_range": [
+                6.022183418273926,
+                7.605310916900635
+              ]
+            },
+            "id": "g_electro_117_Full10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 10.464154243469238,
+              "scale_range": [
+                1.2517861127853394,
+                12.896543502807617
+              ]
+            },
+            "model_receipt_sha256": "01c44950109e628d8b4a4403873804c835d70fc478afaddefabc3b61b05c62d7",
+            "peak_allocated_bytes": 8054538752,
+            "peak_reserved_bytes": 8841592832,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 84.2454199610399,
+                "completeness_mm": 72.77048483810641
+              },
+              "shared_s0": {
+                "accuracy_mm": 154.3808236303923,
+                "completeness_mm": 113.30512708718489
+              },
+              "supplied": {
+                "accuracy_mm": 88.45401322968485,
+                "completeness_mm": 73.60751446573225
+              }
+            },
+            "scene_seconds": 30.14195647300221,
+            "status": "completed",
+            "valid_points": 269035
+          },
+          "PackedDirect10": {
+            "allocation_retries": 0,
+            "cold_seconds": 54.53851041098824,
+            "emitted_points": 906500,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 7.162481307983398,
+              "scale_range": [
+                5.888823986053467,
+                7.5362372398376465
+              ]
+            },
+            "id": "replication_electro_117_PackedDirect10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 10.464154243469238,
+              "scale_range": [
+                1.2517861127853394,
+                12.896543502807617
+              ]
+            },
+            "model_receipt_sha256": "c6f4bee9dc545be021c1d308b9d025d233494acaf1195cfa71eba3f6eb8c520c",
+            "peak_allocated_bytes": 6845694464,
+            "peak_reserved_bytes": 7665090560,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 87.24486652831351,
+                "completeness_mm": 73.58087460597717
+              },
+              "shared_s0": {
+                "accuracy_mm": 154.4698044957789,
+                "completeness_mm": 115.07682548432922
+              },
+              "supplied": {
+                "accuracy_mm": 82.90948166002319,
+                "completeness_mm": 71.5477343487638
+              }
+            },
+            "scene_seconds": 25.9789306439925,
+            "status": "completed",
+            "valid_points": 269035
+          },
+          "PackedStorage10": {
+            "allocation_retries": 0,
+            "cold_seconds": 42.89770095102722,
+            "emitted_points": 906500,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 7.404998779296875,
+              "scale_range": [
+                5.92093563079834,
+                7.735653877258301
+              ]
+            },
+            "id": "ds_electro_117_PackedStorage10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 10.464154243469238,
+              "scale_range": [
+                1.2517861127853394,
+                12.896543502807617
+              ]
+            },
+            "model_receipt_sha256": "3d2826b3ff970a69cd2031c61f4497f2407deb6ec52eeafa0e96411f5a887e40",
+            "peak_allocated_bytes": 6276868608,
+            "peak_reserved_bytes": 7417626624,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 89.2638236455439,
+                "completeness_mm": 73.92967217883198
+              },
+              "shared_s0": {
+                "accuracy_mm": 151.01455044629006,
+                "completeness_mm": 110.64088136021213
+              },
+              "supplied": {
+                "accuracy_mm": 76.25607649662739,
+                "completeness_mm": 66.73755782142766
+              }
+            },
+            "scene_seconds": 20.924868955044076,
+            "status": "completed",
+            "valid_points": 269035
+          },
+          "Storage10": {
+            "id": "ds_electro_117_Storage10",
+            "status": "pending"
+          }
+        },
+        "17": {
+          "Full10": {
+            "allocation_retries": 0,
+            "cold_seconds": 51.7801501750364,
+            "emitted_points": 906500,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 7.138617515563965,
+              "scale_range": [
+                6.252786636352539,
+                7.656765460968018
+              ]
+            },
+            "id": "g_electro_17_Full10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 10.464154243469238,
+              "scale_range": [
+                1.2517861127853394,
+                12.896543502807617
+              ]
+            },
+            "model_receipt_sha256": "d663a6ed98a3d992d151bcc9bb53c1a9434cc2704d64a80d6e069c0908fa4e15",
+            "peak_allocated_bytes": 8054538752,
+            "peak_reserved_bytes": 8736735232,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 84.14210861305602,
+                "completeness_mm": 73.31542671021643
+              },
+              "shared_s0": {
+                "accuracy_mm": 153.35039081157825,
+                "completeness_mm": 113.5139422359832
+              },
+              "supplied": {
+                "accuracy_mm": 86.90632174156627,
+                "completeness_mm": 73.27371137278877
+              }
+            },
+            "scene_seconds": 28.113829282985535,
+            "status": "completed",
+            "valid_points": 269035
+          },
+          "PackedDirect10": {
+            "allocation_retries": 0,
+            "cold_seconds": 53.1185749109718,
+            "emitted_points": 906500,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 6.823780536651611,
+              "scale_range": [
+                6.028201580047607,
+                7.565342903137207
+              ]
+            },
+            "id": "pilot_electro_17_PackedDirect10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 10.464154243469238,
+              "scale_range": [
+                1.2517861127853394,
+                12.896543502807617
+              ]
+            },
+            "model_receipt_sha256": "78f4fbc4d5f4200b73a23e5f2d5365292d185bca84208bb03af0423a7fc859bb",
+            "peak_allocated_bytes": 6845694464,
+            "peak_reserved_bytes": 7644119040,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 114.24413651945349,
+                "completeness_mm": 99.59515553920524
+              },
+              "shared_s0": {
+                "accuracy_mm": 157.87382032662168,
+                "completeness_mm": 116.76634819380317
+              },
+              "supplied": {
+                "accuracy_mm": 92.88306730027494,
+                "completeness_mm": 77.7267597985536
+              }
+            },
+            "scene_seconds": 24.619726952980272,
+            "status": "completed",
+            "valid_points": 269035
+          },
+          "PackedStorage10": {
+            "allocation_retries": 0,
+            "cold_seconds": 41.408681179978885,
+            "emitted_points": 906500,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 6.923072814941406,
+              "scale_range": [
+                6.4840779304504395,
+                7.525482654571533
+              ]
+            },
+            "id": "ds_electro_17_PackedStorage10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 10.464154243469238,
+              "scale_range": [
+                1.2517861127853394,
+                12.896543502807617
+              ]
+            },
+            "model_receipt_sha256": "03327b40b53004063df69c7a77cf31834ff83d44ea8934030d94f3f7ccde53c8",
+            "peak_allocated_bytes": 6276868608,
+            "peak_reserved_bytes": 7375683584,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 76.87640117041097,
+                "completeness_mm": 70.99069827070788
+              },
+              "shared_s0": {
+                "accuracy_mm": 161.9685238774663,
+                "completeness_mm": 115.57121910824009
+              },
+              "supplied": {
+                "accuracy_mm": 98.92539863174426,
+                "completeness_mm": 79.8678548514453
+              }
+            },
+            "scene_seconds": 20.587392644956708,
+            "status": "completed",
+            "valid_points": 269035
+          },
+          "Storage10": {
+            "id": "ds_electro_17_Storage10",
+            "status": "pending"
+          }
+        }
+      },
+      "paired_contrasts": {
+        "native": {
+          "PackedDirect10 vs Full10": {
+            "accuracy_mm": {
+              "candidate_mm": 89.64028786551035,
+              "change_pct": 6.403752164764986,
+              "control_mm": 84.2454199610399,
+              "per_seed_pct": {
+                "1017": -14.86023097406466,
+                "117": 3.5603675174991523,
+                "17": 35.77522408527643
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 75.63382186564655,
+              "change_pct": 3.1622200939970257,
+              "control_mm": 73.31542671021643,
+              "per_seed_pct": {
+                "1017": -16.520381494541937,
+                "117": 1.1136242525711326,
+                "17": 35.84474647179099
+              }
+            },
+            "seeds": [
+              17,
+              117,
+              1017
+            ]
+          },
+          "PackedStorage10 vs Full10": {
+            "accuracy_mm": {
+              "candidate_mm": 89.2638236455439,
+              "change_pct": 5.956886067901146,
+              "control_mm": 84.2454199610399,
+              "per_seed_pct": {
+                "1017": 17.06815628185854,
+                "117": 5.956886067901146,
+                "17": -8.635043217252647
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 73.92967217883198,
+              "change_pct": 0.8378120351715257,
+              "control_mm": 73.31542671021643,
+              "per_seed_pct": {
+                "1017": 8.342751480096888,
+                "117": 1.5929361241778572,
+                "17": -3.170858499804108
+              }
+            },
+            "seeds": [
+              17,
+              117,
+              1017
+            ]
+          },
+          "PackedStorage10 vs PackedDirect10": {
+            "accuracy_mm": {
+              "candidate_mm": 89.2638236455439,
+              "change_pct": -0.41997212294907493,
+              "control_mm": 89.64028786551035,
+              "per_seed_pct": {
+                "1017": 37.50114384994061,
+                "117": 2.31412712010417,
+                "17": -32.708668022257356
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 73.92967217883198,
+              "change_pct": -2.2531582363268243,
+              "control_mm": 75.63382186564655,
+              "per_seed_pct": {
+                "1017": 29.783476996859083,
+                "117": 0.47403292597785196,
+                "17": -28.72073155931497
+              }
+            },
+            "seeds": [
+              17,
+              117,
+              1017
+            ]
+          }
+        },
+        "shared_s0": {
+          "PackedDirect10 vs Full10": {
+            "accuracy_mm": {
+              "candidate_mm": 154.4698044957789,
+              "change_pct": 0.7299711975146339,
+              "control_mm": 153.35039081157825,
+              "per_seed_pct": {
+                "1017": 1.773193323425959,
+                "117": 0.05763725266787478,
+                "17": 2.9497345856792645
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 115.07682548432922,
+              "change_pct": 1.5636524512973482,
+              "control_mm": 113.30512708718489,
+              "per_seed_pct": {
+                "1017": 1.2604518357509642,
+                "117": 1.5636524512973482,
+                "17": 2.865203950946027
+              }
+            },
+            "seeds": [
+              17,
+              117,
+              1017
+            ]
+          },
+          "PackedStorage10 vs Full10": {
+            "accuracy_mm": {
+              "candidate_mm": 155.66186554769672,
+              "change_pct": 1.5073158430737754,
+              "control_mm": 153.35039081157825,
+              "per_seed_pct": {
+                "1017": 3.649030376111706,
+                "117": -2.1804995626668933,
+                "17": 5.619896382577316
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 112.67398908573499,
+              "change_pct": -0.5570251035191487,
+              "control_mm": 113.30512708718489,
+              "per_seed_pct": {
+                "1017": 3.8670947218177654,
+                "117": -2.3513902640281192,
+                "17": 1.812356113912461
+              }
+            },
+            "seeds": [
+              17,
+              117,
+              1017
+            ]
+          },
+          "PackedStorage10 vs PackedDirect10": {
+            "accuracy_mm": {
+              "candidate_mm": 155.66186554769672,
+              "change_pct": 0.771711374795192,
+              "control_mm": 154.4698044957789,
+              "per_seed_pct": {
+                "1017": 1.8431543625879065,
+                "117": -2.2368475578560476,
+                "17": 2.59365583373683
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 112.67398908573499,
+              "change_pct": -2.0880280529822604,
+              "control_mm": 115.07682548432922,
+              "per_seed_pct": {
+                "1017": 2.574196380532534,
+                "117": -3.854767548068272,
+                "17": -1.023521848589004
+              }
+            },
+            "seeds": [
+              17,
+              117,
+              1017
+            ]
+          }
+        },
+        "supplied": {
+          "PackedDirect10 vs Full10": {
+            "accuracy_mm": {
+              "candidate_mm": 91.53713014595496,
+              "change_pct": 5.328505811302597,
+              "control_mm": 86.90632174156627,
+              "per_seed_pct": {
+                "1017": 10.416236332085816,
+                "117": -6.268264567334447,
+                "17": 6.8772276158249435
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 75.57472749330014,
+              "change_pct": 3.1403024050531414,
+              "control_mm": 73.27371137278877,
+              "per_seed_pct": {
+                "1017": 7.637771802776672,
+                "117": -2.7983285835950555,
+                "17": 6.077279753320286
+              }
+            },
+            "seeds": [
+              17,
+              117,
+              1017
+            ]
+          },
+          "PackedStorage10 vs Full10": {
+            "accuracy_mm": {
+              "candidate_mm": 92.70774083864276,
+              "change_pct": 6.675485719356744,
+              "control_mm": 86.90632174156627,
+              "per_seed_pct": {
+                "1017": 11.828280020702554,
+                "117": -13.790145056938897,
+                "17": 13.829922437540464
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 76.54954905201214,
+              "change_pct": 4.470686168136284,
+              "control_mm": 73.27371137278877,
+              "per_seed_pct": {
+                "1017": 9.026167420800846,
+                "117": -9.333227312685421,
+                "17": 8.999330530847605
+              }
+            },
+            "seeds": [
+              17,
+              117,
+              1017
+            ]
+          },
+          "PackedStorage10 vs PackedDirect10": {
+            "accuracy_mm": {
+              "candidate_mm": 92.70774083864276,
+              "change_pct": 1.2788370039799934,
+              "control_mm": 91.53713014595496,
+              "per_seed_pct": {
+                "1017": 1.2788370039799934,
+                "117": -8.024902616902862,
+                "17": 6.505309855816344
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 76.54954905201214,
+              "change_pct": 1.2898777025671881,
+              "control_mm": 75.57472749330014,
+              "per_seed_pct": {
+                "1017": 1.2898777025671881,
+                "117": -6.723031233789511,
+                "17": 2.75464339236684
+              }
+            },
+            "seeds": [
+              17,
+              117,
+              1017
+            ]
+          }
+        }
+      }
+    },
+    "fire/seq-03": {
+      "cases": {
+        "1017": {
+          "Full10": {
+            "allocation_retries": 5,
+            "cold_seconds": 188.09324065601686,
+            "emitted_points": 1015280,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 1.85337495803833,
+              "scale_range": [
+                1.8253588676452637,
+                1.9360384941101074
+              ]
+            },
+            "id": "g_fire__seq-03_1017_Full10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 1.8200745582580566,
+              "scale_range": [
+                1.7947752475738525,
+                1.947994589805603
+              ]
+            },
+            "model_receipt_sha256": "33cf1df5b535b2ed41cd68b5f5715d6a8c6c490e4998e123f731ebfc9c661e04",
+            "peak_allocated_bytes": 8398735872,
+            "peak_reserved_bytes": 9223274496,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 15.498419229114273,
+                "completeness_mm": 18.36617830550592
+              },
+              "shared_s0": {
+                "accuracy_mm": 15.407493024116462,
+                "completeness_mm": 16.514138096903373
+              },
+              "supplied": {
+                "accuracy_mm": 16.018970534924232,
+                "completeness_mm": 16.88606221703245
+              }
+            },
+            "scene_seconds": 163.72111434699036,
+            "status": "completed",
+            "valid_points": 697344
+          },
+          "PackedDirect10": {
+            "allocation_retries": 0,
+            "cold_seconds": 46.776044966012705,
+            "emitted_points": 1015280,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 1.9020028114318848,
+              "scale_range": [
+                1.882689356803894,
+                1.9685384035110474
+              ]
+            },
+            "id": "replication_fire__seq-03_1017_PackedDirect10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 1.8200745582580566,
+              "scale_range": [
+                1.7947752475738525,
+                1.947994589805603
+              ]
+            },
+            "model_receipt_sha256": "d717e3ba3c8ded7e3d53ac9e3a77fae58b64650257faab1102205cb43d8b7e91",
+            "peak_allocated_bytes": 7189891584,
+            "peak_reserved_bytes": 8067743744,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 15.533899129579455,
+                "completeness_mm": 18.434953507610782
+              },
+              "shared_s0": {
+                "accuracy_mm": 15.340321200010782,
+                "completeness_mm": 16.317752023235595
+              },
+              "supplied": {
+                "accuracy_mm": 16.799997736750147,
+                "completeness_mm": 16.857616051306888
+              }
+            },
+            "scene_seconds": 23.162259089003783,
+            "status": "completed",
+            "valid_points": 697344
+          },
+          "PackedStorage10": {
+            "allocation_retries": 0,
+            "cold_seconds": 43.52400660893181,
+            "emitted_points": 1015280,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 1.8377022743225098,
+              "scale_range": [
+                1.8259409666061401,
+                1.9357811212539673
+              ]
+            },
+            "id": "ds_fire__seq-03_1017_PackedStorage10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 1.8200745582580566,
+              "scale_range": [
+                1.7947752475738525,
+                1.947994589805603
+              ]
+            },
+            "model_receipt_sha256": "2c24cbcf585ac3ae5f2b18de03885e64194af6b3806c4bb894457ffb67890f59",
+            "peak_allocated_bytes": 6552828416,
+            "peak_reserved_bytes": 7715422208,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 15.39047023235457,
+                "completeness_mm": 17.788424853082894
+              },
+              "shared_s0": {
+                "accuracy_mm": 15.360022300354776,
+                "completeness_mm": 16.592948213394408
+              },
+              "supplied": {
+                "accuracy_mm": 15.589903275071773,
+                "completeness_mm": 16.730311109231803
+              }
+            },
+            "scene_seconds": 22.757209988951217,
+            "status": "completed",
+            "valid_points": 697344
+          },
+          "Storage10": {
+            "id": "ds_fire__seq-03_1017_Storage10",
+            "status": "pending"
+          }
+        },
+        "117": {
+          "Full10": {
+            "id": "g_fire__seq-03_117_Full10",
+            "status": "timeout"
+          },
+          "PackedDirect10": {
+            "allocation_retries": 0,
+            "cold_seconds": 47.96797413303284,
+            "emitted_points": 1015280,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 1.8295037746429443,
+              "scale_range": [
+                1.819364070892334,
+                1.9293203353881836
+              ]
+            },
+            "id": "replication_fire__seq-03_117_PackedDirect10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 1.8200745582580566,
+              "scale_range": [
+                1.7947752475738525,
+                1.947994589805603
+              ]
+            },
+            "model_receipt_sha256": "20bbb3f077ec8cdb8bcd5e910bcaf5f1eb6f3c109574f2cb976daa8587d574a6",
+            "peak_allocated_bytes": 7189891584,
+            "peak_reserved_bytes": 7983857664,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 15.484294084834815,
+                "completeness_mm": 18.014275504170744
+              },
+              "shared_s0": {
+                "accuracy_mm": 15.326242655400646,
+                "completeness_mm": 16.615334930962156
+              },
+              "supplied": {
+                "accuracy_mm": 15.451334548955495,
+                "completeness_mm": 16.697872902709154
+              }
+            },
+            "scene_seconds": 24.06437125604134,
+            "status": "completed",
+            "valid_points": 697344
+          },
+          "PackedStorage10": {
+            "allocation_retries": 0,
+            "cold_seconds": 43.40499687701231,
+            "emitted_points": 1015280,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 1.8493319749832153,
+              "scale_range": [
+                1.839152216911316,
+                1.9371709823608398
+              ]
+            },
+            "id": "ds_fire__seq-03_117_PackedStorage10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 1.8200745582580566,
+              "scale_range": [
+                1.7947752475738525,
+                1.947994589805603
+              ]
+            },
+            "model_receipt_sha256": "9245e72c545324c25e8af8800f81d499c9f5fe6bda325b964cdbfa208690f6a7",
+            "peak_allocated_bytes": 6552828416,
+            "peak_reserved_bytes": 7715422208,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 15.530138088083985,
+                "completeness_mm": 18.475843648745393
+              },
+              "shared_s0": {
+                "accuracy_mm": 15.303587512864052,
+                "completeness_mm": 16.544356180164495
+              },
+              "supplied": {
+                "accuracy_mm": 15.665760720621702,
+                "completeness_mm": 16.693757187363016
+              }
+            },
+            "scene_seconds": 22.338346648961306,
+            "status": "completed",
+            "valid_points": 697344
+          },
+          "Storage10": {
+            "id": "ds_fire__seq-03_117_Storage10",
+            "status": "pending"
+          }
+        },
+        "17": {
+          "Full10": {
+            "allocation_retries": 5,
+            "cold_seconds": 59.70907889603404,
+            "emitted_points": 1015280,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 1.829037070274353,
+              "scale_range": [
+                1.8124254941940308,
+                1.9356166124343872
+              ]
+            },
+            "id": "g_fire__seq-03_17_Full10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 1.8200745582580566,
+              "scale_range": [
+                1.7947752475738525,
+                1.947994589805603
+              ]
+            },
+            "model_receipt_sha256": "fa33eea782cdbb64da6053c54bcf74b323712d9ec8a864cdcf33ad8df454da89",
+            "peak_allocated_bytes": 8398735872,
+            "peak_reserved_bytes": 9137291264,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 15.515304213466576,
+                "completeness_mm": 18.469194876037147
+              },
+              "shared_s0": {
+                "accuracy_mm": 15.38415683440885,
+                "completeness_mm": 16.54763964186452
+              },
+              "supplied": {
+                "accuracy_mm": 15.443751354337937,
+                "completeness_mm": 16.488610688207007
+              }
+            },
+            "scene_seconds": 32.914563859056216,
+            "status": "completed",
+            "valid_points": 697344
+          },
+          "PackedDirect10": {
+            "allocation_retries": 0,
+            "cold_seconds": 51.74666962196352,
+            "emitted_points": 1015280,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 1.8332593441009521,
+              "scale_range": [
+                1.8175629377365112,
+                1.9232826232910156
+              ]
+            },
+            "id": "pilot_fire__seq-03_17_PackedDirect10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 1.8200745582580566,
+              "scale_range": [
+                1.7947752475738525,
+                1.947994589805603
+              ]
+            },
+            "model_receipt_sha256": "04a5ba9f30905e878bf6f7552663304750a4bde89728ed079488cf98277ca40d",
+            "peak_allocated_bytes": 7189891584,
+            "peak_reserved_bytes": 8088715264,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 15.558608052019528,
+                "completeness_mm": 18.313773916991217
+              },
+              "shared_s0": {
+                "accuracy_mm": 15.33892721291937,
+                "completeness_mm": 16.6736247649736
+              },
+              "supplied": {
+                "accuracy_mm": 15.556343467022867,
+                "completeness_mm": 16.812683906032657
+              }
+            },
+            "scene_seconds": 25.411198200949002,
+            "status": "completed",
+            "valid_points": 697344
+          },
+          "PackedStorage10": {
+            "allocation_retries": 0,
+            "cold_seconds": 43.116524664044846,
+            "emitted_points": 1015280,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 1.8529795408248901,
+              "scale_range": [
+                1.8458606004714966,
+                1.9398783445358276
+              ]
+            },
+            "id": "ds_fire__seq-03_17_PackedStorage10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 1.8200745582580566,
+              "scale_range": [
+                1.7947752475738525,
+                1.947994589805603
+              ]
+            },
+            "model_receipt_sha256": "610ed4a73161b99c1d5ebeff723f41304cb08752e0cb2bd41e71f33959e4dba1",
+            "peak_allocated_bytes": 6552828416,
+            "peak_reserved_bytes": 7673479168,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 15.395409996908148,
+                "completeness_mm": 18.004487483210802
+              },
+              "shared_s0": {
+                "accuracy_mm": 15.191894574321875,
+                "completeness_mm": 16.44781222518454
+              },
+              "supplied": {
+                "accuracy_mm": 15.800693312897387,
+                "completeness_mm": 16.884316458109637
+              }
+            },
+            "scene_seconds": 22.346045653044712,
+            "status": "completed",
+            "valid_points": 697344
+          },
+          "Storage10": {
+            "id": "ds_fire__seq-03_17_Storage10",
+            "status": "pending"
+          }
+        }
+      },
+      "paired_contrasts": {
+        "native": {
+          "PackedDirect10 vs Full10": {
+            "accuracy_mm": {
+              "candidate_mm": 15.546253590799491,
+              "change_pct": 0.25402863723860136,
+              "control_mm": 15.506861721290424,
+              "per_seed_pct": {
+                "1017": 0.22892593070737988,
+                "17": 0.27910402501398757
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 18.374363712300998,
+              "change_pct": -0.23522432232200297,
+              "control_mm": 18.41768659077153,
+              "per_seed_pct": {
+                "1017": 0.3744665926729285,
+                "17": -0.8415145331948426
+              }
+            },
+            "seeds": [
+              17,
+              1017
+            ]
+          },
+          "PackedStorage10 vs Full10": {
+            "accuracy_mm": {
+              "candidate_mm": 15.392940114631358,
+              "change_pct": -0.7346528827470888,
+              "control_mm": 15.506861721290424,
+              "per_seed_pct": {
+                "1017": -0.6965161747394033,
+                "17": -0.7727480873650272
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 17.896456168146848,
+              "change_pct": -2.8300537098174594,
+              "control_mm": 18.41768659077153,
+              "per_seed_pct": {
+                "1017": -3.145746724291698,
+                "17": -2.5161215523762714
+              }
+            },
+            "seeds": [
+              17,
+              1017
+            ]
+          },
+          "PackedStorage10 vs PackedDirect10": {
+            "accuracy_mm": {
+              "candidate_mm": 15.395409996908148,
+              "change_pct": -0.8915284663307599,
+              "control_mm": 15.533899129579455,
+              "per_seed_pct": {
+                "1017": -0.9233283673882542,
+                "117": 0.29606776387740563,
+                "17": -1.0489245218192722
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 18.004487483210802,
+              "change_pct": -1.6888186737604283,
+              "control_mm": 18.313773916991217,
+              "per_seed_pct": {
+                "1017": -3.507080472218016,
+                "117": 2.5622354030712113,
+                "17": -1.6888186737604283
+              }
+            },
+            "seeds": [
+              17,
+              117,
+              1017
+            ]
+          }
+        },
+        "shared_s0": {
+          "PackedDirect10 vs Full10": {
+            "accuracy_mm": {
+              "candidate_mm": 15.339624206465075,
+              "change_pct": -0.36503872352277034,
+              "control_mm": 15.395824929262655,
+              "per_seed_pct": {
+                "1017": -0.4359685511493683,
+                "17": -0.2940013026148991
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 16.495688394104597,
+              "change_pct": -0.21293758343837732,
+              "control_mm": 16.530888869383947,
+              "per_seed_pct": {
+                "1017": -1.1891996573808683,
+                "17": 0.7613479978760385
+              }
+            },
+            "seeds": [
+              17,
+              1017
+            ]
+          },
+          "PackedStorage10 vs Full10": {
+            "accuracy_mm": {
+              "candidate_mm": 15.275958437338325,
+              "change_pct": -0.7785649192236677,
+              "control_mm": 15.395824929262655,
+              "per_seed_pct": {
+                "1017": -0.30810154310881854,
+                "17": -1.249741940077953
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 16.52038021928947,
+              "change_pct": -0.06356978246909728,
+              "control_mm": 16.530888869383947,
+              "per_seed_pct": {
+                "1017": 0.47722815461870294,
+                "17": -0.6032728464029691
+              }
+            },
+            "seeds": [
+              17,
+              1017
+            ]
+          },
+          "PackedStorage10 vs PackedDirect10": {
+            "accuracy_mm": {
+              "candidate_mm": 15.303587512864052,
+              "change_pct": -0.2303922534136027,
+              "control_mm": 15.33892721291937,
+              "per_seed_pct": {
+                "1017": 0.12842690897489906,
+                "117": -0.1478192864747041,
+                "17": -0.9585588128591893
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 16.544356180164495,
+              "change_pct": -0.4271882035034591,
+              "control_mm": 16.615334930962156,
+              "per_seed_pct": {
+                "1017": 1.6864834676182605,
+                "117": -0.4271882035034591,
+                "17": -1.3543098334768078
+              }
+            },
+            "seeds": [
+              17,
+              117,
+              1017
+            ]
+          }
+        },
+        "supplied": {
+          "PackedDirect10 vs Full10": {
+            "accuracy_mm": {
+              "candidate_mm": 16.178170601886507,
+              "change_pct": 2.8402479532955605,
+              "control_mm": 15.731360944631085,
+              "per_seed_pct": {
+                "1017": 4.87563916871645,
+                "17": 0.7290463961873161
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 16.835149978669772,
+              "change_pct": 0.8857826200707963,
+              "control_mm": 16.68733645261973,
+              "per_seed_pct": {
+                "1017": -0.1684594392697969,
+                "17": 1.965436773017104
+              }
+            },
+            "seeds": [
+              17,
+              1017
+            ]
+          },
+          "PackedStorage10 vs Full10": {
+            "accuracy_mm": {
+              "candidate_mm": 15.69529829398458,
+              "change_pct": -0.2292405010185239,
+              "control_mm": 15.731360944631085,
+              "per_seed_pct": {
+                "1017": -2.678494594374936,
+                "17": 2.3112387034073034
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 16.807313783670722,
+              "change_pct": 0.7189723260608183,
+              "control_mm": 16.68733645261973,
+              "per_seed_pct": {
+                "1017": -0.9223648817516805,
+                "17": 2.399873327021096
+              }
+            },
+            "seeds": [
+              17,
+              1017
+            ]
+          },
+          "PackedStorage10 vs PackedDirect10": {
+            "accuracy_mm": {
+              "candidate_mm": 15.665760720621702,
+              "change_pct": 0.7033610040224625,
+              "control_mm": 15.556343467022867,
+              "per_seed_pct": {
+                "1017": -7.202944194636885,
+                "117": 1.3877517892504798,
+                "17": 1.5707408774594533
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 16.730311109231803,
+              "change_pct": -0.4899443614192811,
+              "control_mm": 16.812683906032657,
+              "per_seed_pct": {
+                "1017": -0.7551776104499419,
+                "117": -0.024648141533467616,
+                "17": 0.4260625637009463
+              }
+            },
+            "seeds": [
+              17,
+              117,
+              1017
+            ]
+          }
+        }
+      }
+    },
+    "office/seq-02": {
+      "cases": {
+        "1017": {
+          "Full10": {
+            "id": "g_office__seq-02_1017_Full10",
+            "status": "timeout"
+          },
+          "PackedDirect10": {
+            "allocation_retries": 0,
+            "cold_seconds": 51.14743810502114,
+            "emitted_points": 1015280,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 2.763796329498291,
+              "scale_range": [
+                2.449221611022949,
+                3.2507829666137695
+              ]
+            },
+            "id": "replication_office__seq-02_1017_PackedDirect10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 2.8423655033111572,
+              "scale_range": [
+                2.3587262630462646,
+                9.738676071166992
+              ]
+            },
+            "model_receipt_sha256": "e28079f93dba2dab8def2b6f7415f3477a1391e67f10a6c8ab5f2125089cd8af",
+            "peak_allocated_bytes": 7189891584,
+            "peak_reserved_bytes": 7920943104,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 27.511304665640267,
+                "completeness_mm": 34.65833746151695
+              },
+              "shared_s0": {
+                "accuracy_mm": 25.705635454864993,
+                "completeness_mm": 27.983635342495983
+              },
+              "supplied": {
+                "accuracy_mm": 23.73499293441499,
+                "completeness_mm": 26.4572999275986
+              }
+            },
+            "scene_seconds": 24.921050833014306,
+            "status": "completed",
+            "valid_points": 736931
+          },
+          "PackedStorage10": {
+            "allocation_retries": 0,
+            "cold_seconds": 42.86075132898986,
+            "emitted_points": 1015280,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 2.8109779357910156,
+              "scale_range": [
+                2.7211720943450928,
+                3.0421946048736572
+              ]
+            },
+            "id": "ds_office__seq-02_1017_PackedStorage10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 2.8423655033111572,
+              "scale_range": [
+                2.3587262630462646,
+                9.738676071166992
+              ]
+            },
+            "model_receipt_sha256": "7b2100067cbf83052358bb53c130fe2a60a157e046b990e0d3ca8b71afdef969",
+            "peak_allocated_bytes": 6552828416,
+            "peak_reserved_bytes": 7694450688,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 23.092515782205222,
+                "completeness_mm": 28.853341180877212
+              },
+              "shared_s0": {
+                "accuracy_mm": 22.60490361539988,
+                "completeness_mm": 23.991412924250216
+              },
+              "supplied": {
+                "accuracy_mm": 21.859841055786745,
+                "completeness_mm": 23.446455998565433
+              }
+            },
+            "scene_seconds": 22.510004748997744,
+            "status": "completed",
+            "valid_points": 736931
+          },
+          "Storage10": {
+            "id": "ds_office__seq-02_1017_Storage10",
+            "status": "pending"
+          }
+        },
+        "117": {
+          "Full10": {
+            "id": "g_office__seq-02_117_Full10",
+            "status": "timeout"
+          },
+          "PackedDirect10": {
+            "allocation_retries": 0,
+            "cold_seconds": 46.12949161796132,
+            "emitted_points": 1015280,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 2.6735358238220215,
+              "scale_range": [
+                2.331792116165161,
+                2.9959449768066406
+              ]
+            },
+            "id": "replication_office__seq-02_117_PackedDirect10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 2.8423655033111572,
+              "scale_range": [
+                2.3587262630462646,
+                9.738676071166992
+              ]
+            },
+            "model_receipt_sha256": "06989f5af7b3364886fe3d076f57b103fceef6f7538ddf984167625f24bd14b2",
+            "peak_allocated_bytes": 7189891584,
+            "peak_reserved_bytes": 7920943104,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 25.890278271328363,
+                "completeness_mm": 33.65087301293397
+              },
+              "shared_s0": {
+                "accuracy_mm": 27.0286962079987,
+                "completeness_mm": 26.327276169079703
+              },
+              "supplied": {
+                "accuracy_mm": 24.08410843222427,
+                "completeness_mm": 25.167765846475376
+              }
+            },
+            "scene_seconds": 25.129846989933867,
+            "status": "completed",
+            "valid_points": 736931
+          },
+          "PackedStorage10": {
+            "allocation_retries": 0,
+            "cold_seconds": 44.18058051698608,
+            "emitted_points": 1015280,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 2.7291312217712402,
+              "scale_range": [
+                2.621440887451172,
+                2.93296480178833
+              ]
+            },
+            "id": "ds_office__seq-02_117_PackedStorage10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 2.8423655033111572,
+              "scale_range": [
+                2.3587262630462646,
+                9.738676071166992
+              ]
+            },
+            "model_receipt_sha256": "19789d237ad088aa814a2ac0c2283b67bf7c65fe3dd6d3729c15d76813d8d251",
+            "peak_allocated_bytes": 6552828416,
+            "peak_reserved_bytes": 7694450688,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 23.876290584026396,
+                "completeness_mm": 30.043638213021477
+              },
+              "shared_s0": {
+                "accuracy_mm": 23.91896652115335,
+                "completeness_mm": 25.0066181822761
+              },
+              "supplied": {
+                "accuracy_mm": 21.188396957364493,
+                "completeness_mm": 22.97831442177442
+              }
+            },
+            "scene_seconds": 23.4980579430121,
+            "status": "completed",
+            "valid_points": 736931
+          },
+          "Storage10": {
+            "id": "ds_office__seq-02_117_Storage10",
+            "status": "pending"
+          }
+        },
+        "17": {
+          "Full10": {
+            "allocation_retries": 2,
+            "cold_seconds": 208.91011324705323,
+            "emitted_points": 1015280,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 2.84647536277771,
+              "scale_range": [
+                2.6410205364227295,
+                3.051193952560425
+              ]
+            },
+            "id": "g_office__seq-02_17_Full10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 2.8423655033111572,
+              "scale_range": [
+                2.3587262630462646,
+                9.738676071166992
+              ]
+            },
+            "model_receipt_sha256": "07fd1e7662ed285e8f9d37c70b59b75346dc65af7a37bb7428db87c63a8068c9",
+            "peak_allocated_bytes": 8398735872,
+            "peak_reserved_bytes": 9139388416,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 25.03504998488688,
+                "completeness_mm": 31.747975257359005
+              },
+              "shared_s0": {
+                "accuracy_mm": 22.05378835482538,
+                "completeness_mm": 24.5685768258939
+              },
+              "supplied": {
+                "accuracy_mm": 22.1402872602682,
+                "completeness_mm": 24.626631529566037
+              }
+            },
+            "scene_seconds": 188.08964723401004,
+            "status": "completed",
+            "valid_points": 736931
+          },
+          "PackedDirect10": {
+            "allocation_retries": 0,
+            "cold_seconds": 45.04042530298466,
+            "emitted_points": 1015280,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 2.698335647583008,
+              "scale_range": [
+                2.609224319458008,
+                2.8084018230438232
+              ]
+            },
+            "id": "pilot_office__seq-02_17_PackedDirect10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 2.8423655033111572,
+              "scale_range": [
+                2.3587262630462646,
+                9.738676071166992
+              ]
+            },
+            "model_receipt_sha256": "4ec639466978884ba580e8ab2431aafab44a1bea4285b188e517c1484a10d06c",
+            "peak_allocated_bytes": 7189891584,
+            "peak_reserved_bytes": 8046772224,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 23.664424624431913,
+                "completeness_mm": 29.783535488910005
+              },
+              "shared_s0": {
+                "accuracy_mm": 26.576261522844494,
+                "completeness_mm": 28.792688559605047
+              },
+              "supplied": {
+                "accuracy_mm": 22.550348247012877,
+                "completeness_mm": 26.35669901786219
+              }
+            },
+            "scene_seconds": 23.92176522000227,
+            "status": "completed",
+            "valid_points": 736931
+          },
+          "PackedStorage10": {
+            "allocation_retries": 0,
+            "cold_seconds": 43.762515271955635,
+            "emitted_points": 1015280,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 2.629847288131714,
+              "scale_range": [
+                2.5114474296569824,
+                2.7758398056030273
+              ]
+            },
+            "id": "ds_office__seq-02_17_PackedStorage10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 2.8423655033111572,
+              "scale_range": [
+                2.3587262630462646,
+                9.738676071166992
+              ]
+            },
+            "model_receipt_sha256": "f1eae80ae8dd4d1fc1dcfbee5a9fbcb50177f53ea099a93eab68525c58ebc300",
+            "peak_allocated_bytes": 6552828416,
+            "peak_reserved_bytes": 7694450688,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 23.420819997472055,
+                "completeness_mm": 29.523243765188223
+              },
+              "shared_s0": {
+                "accuracy_mm": 27.650181980456964,
+                "completeness_mm": 29.418463073334753
+              },
+              "supplied": {
+                "accuracy_mm": 21.619703077213185,
+                "completeness_mm": 24.987608832846437
+              }
+            },
+            "scene_seconds": 23.30453296500491,
+            "status": "completed",
+            "valid_points": 736931
+          },
+          "Storage10": {
+            "allocation_retries": 0,
+            "cold_seconds": 49.00698388798628,
+            "emitted_points": 1015280,
+            "final_scale": {
+              "pairs": 10,
+              "scale": 2.7944283485412598,
+              "scale_range": [
+                2.6693718433380127,
+                3.081620931625366
+              ]
+            },
+            "id": "ds_office__seq-02_17_Storage10",
+            "initial_scale": {
+              "pairs": 10,
+              "scale": 2.8423655033111572,
+              "scale_range": [
+                2.3587262630462646,
+                9.738676071166992
+              ]
+            },
+            "model_receipt_sha256": "3fc14331aea7aa05959f13766da4b9a84dae4ab8214c1573521dd15c7e5dedb8",
+            "peak_allocated_bytes": 7761672704,
+            "peak_reserved_bytes": 8931770368,
+            "readouts": {
+              "native": {
+                "accuracy_mm": 25.198462024323362,
+                "completeness_mm": 31.323033354146183
+              },
+              "shared_s0": {
+                "accuracy_mm": 26.004996339029443,
+                "completeness_mm": 26.265898518017163
+              },
+              "supplied": {
+                "accuracy_mm": 24.778770885916074,
+                "completeness_mm": 25.422420579857405
+              }
+            },
+            "scene_seconds": 27.38678424898535,
+            "status": "completed",
+            "valid_points": 736931
+          }
+        }
+      },
+      "paired_contrasts": {
+        "native": {
+          "PackedDirect10 vs Full10": {
+            "accuracy_mm": {
+              "candidate_mm": 23.664424624431913,
+              "change_pct": -5.474825739442835,
+              "control_mm": 25.03504998488688,
+              "per_seed_pct": {
+                "17": -5.474825739442835
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 29.783535488910005,
+              "change_pct": -6.187606461592077,
+              "control_mm": 31.747975257359005,
+              "per_seed_pct": {
+                "17": -6.187606461592077
+              }
+            },
+            "seeds": [
+              17
+            ]
+          },
+          "PackedStorage10 vs Full10": {
+            "accuracy_mm": {
+              "candidate_mm": 23.420819997472055,
+              "change_pct": -6.447880025761076,
+              "control_mm": 25.03504998488688,
+              "per_seed_pct": {
+                "17": -6.447880025761076
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 29.523243765188223,
+              "change_pct": -7.007475198454117,
+              "control_mm": 31.747975257359005,
+              "per_seed_pct": {
+                "17": -7.007475198454117
+              }
+            },
+            "seeds": [
+              17
+            ]
+          },
+          "PackedStorage10 vs PackedDirect10": {
+            "accuracy_mm": {
+              "candidate_mm": 23.420819997472055,
+              "change_pct": -9.538168141634296,
+              "control_mm": 25.890278271328363,
+              "per_seed_pct": {
+                "1017": -16.06172058046309,
+                "117": -7.778934108762803,
+                "17": -1.0294128457632223
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 29.523243765188223,
+              "change_pct": -12.266039119280093,
+              "control_mm": 33.65087301293397,
+              "per_seed_pct": {
+                "1017": -16.74920583563866,
+                "117": -10.71958756768665,
+                "17": -0.8739450150862749
+              }
+            },
+            "seeds": [
+              17,
+              117,
+              1017
+            ]
+          },
+          "Storage10 vs Full10": {
+            "accuracy_mm": {
+              "candidate_mm": 25.198462024323362,
+              "change_pct": 0.6527330264374687,
+              "control_mm": 25.03504998488688,
+              "per_seed_pct": {
+                "17": 0.6527330264374687
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 31.323033354146183,
+              "change_pct": -1.338485052253291,
+              "control_mm": 31.747975257359005,
+              "per_seed_pct": {
+                "17": -1.338485052253291
+              }
+            },
+            "seeds": [
+              17
+            ]
+          }
+        },
+        "shared_s0": {
+          "PackedDirect10 vs Full10": {
+            "accuracy_mm": {
+              "candidate_mm": 26.576261522844494,
+              "change_pct": 20.50655921448341,
+              "control_mm": 22.05378835482538,
+              "per_seed_pct": {
+                "17": 20.50655921448341
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 28.792688559605047,
+              "change_pct": 17.193147831253984,
+              "control_mm": 24.5685768258939,
+              "per_seed_pct": {
+                "17": 17.193147831253984
+              }
+            },
+            "seeds": [
+              17
+            ]
+          },
+          "PackedStorage10 vs Full10": {
+            "accuracy_mm": {
+              "candidate_mm": 27.650181980456964,
+              "change_pct": 25.376110152100416,
+              "control_mm": 22.05378835482538,
+              "per_seed_pct": {
+                "17": 25.376110152100416
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 29.418463073334753,
+              "change_pct": 19.740200182573652,
+              "control_mm": 24.5685768258939,
+              "per_seed_pct": {
+                "17": 19.740200182573652
+              }
+            },
+            "seeds": [
+              17
+            ]
+          },
+          "PackedStorage10 vs PackedDirect10": {
+            "accuracy_mm": {
+              "candidate_mm": 23.91896652115335,
+              "change_pct": -9.998753960962414,
+              "control_mm": 26.576261522844494,
+              "per_seed_pct": {
+                "1017": -12.062459396926805,
+                "117": -11.505289278160136,
+                "17": 4.040901150409537
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 25.0066181822761,
+              "change_pct": -10.638421791106534,
+              "control_mm": 27.983635342495983,
+              "per_seed_pct": {
+                "1017": -14.266275161837793,
+                "117": -5.016310758173537,
+                "17": 2.173379927457142
+              }
+            },
+            "seeds": [
+              17,
+              117,
+              1017
+            ]
+          },
+          "Storage10 vs Full10": {
+            "accuracy_mm": {
+              "candidate_mm": 26.004996339029443,
+              "change_pct": 17.91623244330056,
+              "control_mm": 22.05378835482538,
+              "per_seed_pct": {
+                "17": 17.91623244330056
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 26.265898518017163,
+              "change_pct": 6.908506358147615,
+              "control_mm": 24.5685768258939,
+              "per_seed_pct": {
+                "17": 6.908506358147615
+              }
+            },
+            "seeds": [
+              17
+            ]
+          }
+        },
+        "supplied": {
+          "PackedDirect10 vs Full10": {
+            "accuracy_mm": {
+              "candidate_mm": 22.550348247012877,
+              "change_pct": 1.8521032808844984,
+              "control_mm": 22.1402872602682,
+              "per_seed_pct": {
+                "17": 1.8521032808844984
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 26.35669901786219,
+              "change_pct": 7.025189320833758,
+              "control_mm": 24.626631529566037,
+              "per_seed_pct": {
+                "17": 7.025189320833758
+              }
+            },
+            "seeds": [
+              17
+            ]
+          },
+          "PackedStorage10 vs Full10": {
+            "accuracy_mm": {
+              "candidate_mm": 21.619703077213185,
+              "change_pct": -2.351298232653143,
+              "control_mm": 22.1402872602682,
+              "per_seed_pct": {
+                "17": -2.351298232653143
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 24.987608832846437,
+              "change_pct": 1.465800561668451,
+              "control_mm": 24.626631529566037,
+              "per_seed_pct": {
+                "17": 1.465800561668451
+              }
+            },
+            "seeds": [
+              17
+            ]
+          },
+          "PackedStorage10 vs PackedDirect10": {
+            "accuracy_mm": {
+              "candidate_mm": 21.619703077213185,
+              "change_pct": -8.912114964798246,
+              "control_mm": 23.73499293441499,
+              "per_seed_pct": {
+                "1017": -7.900368387762757,
+                "117": -12.023328507296316,
+                "17": -4.126965843744657
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 23.446455998565433,
+              "change_pct": -11.041758367861076,
+              "control_mm": 26.35669901786219,
+              "per_seed_pct": {
+                "1017": -11.380012084651325,
+                "117": -8.699427029227458,
+                "17": -5.194467577627638
+              }
+            },
+            "seeds": [
+              17,
+              117,
+              1017
+            ]
+          },
+          "Storage10 vs Full10": {
+            "accuracy_mm": {
+              "candidate_mm": 24.778770885916074,
+              "change_pct": 11.917115593991223,
+              "control_mm": 22.1402872602682,
+              "per_seed_pct": {
+                "17": 11.917115593991223
+              }
+            },
+            "completeness_mm": {
+              "candidate_mm": 25.422420579857405,
+              "change_pct": 3.231416563552214,
+              "control_mm": 24.626631529566037,
+              "per_seed_pct": {
+                "17": 3.231416563552214
+              }
+            },
+            "seeds": [
+              17
+            ]
+          }
+        }
+      }
+    }
+  },
+  "scope": {
+    "Full10/completed": 12,
+    "Full10/timeout": 3,
+    "PackedDirect10/completed": 15,
+    "PackedStorage10/completed": 15,
+    "Storage10/completed": 2,
+    "Storage10/pending": 13
+  },
+  "sources": {
+    "manifests/tco_frontier_depth_storage_v1.json": "246749c825e9d869f75b85fc035a4d3a25759cbe8dcf03ee397f3375aac868f2",
+    "manifests/tco_frontier_projection_v1.json": "4265820105213da91f1e4340da691097130b6fd056616f560afd120fb89a5aff",
+    "manifests/tco_frontier_v1_stage1_gpu.json": "60528ca1da7a2c19ab0134d7afc6025c79f6e9cdabc5d065132c45fc82847416",
+    "results/tco_frontier_v1/adapter_telemetry/g_office__seq-02_117_Full10_20261129T1835410890000.json": "77c07ecce6364dc5f9889521a379185ef2521aa25f85719141c4316fe32ab71c",
+    "results/tco_frontier_v1/adapter_telemetry/replication_office__seq-02_117_PackedDirect10_20261129T1903140850000.json": "98fe25b9cfce08066e0b1dbc3538f4b9807bbba37f031e2bfc2d55dd9cb93f30",
+    "results/tco_frontier_v1/depth_storage/gpu_rows.json": "0d35de54ecd6c0f7b985b64e6ab2ec16efc588cb7419bf30f79fdd8080656964",
+    "results/tco_frontier_v1/projection/gpu_rows.json": "3bb8c096a244c0e30452f59d6915d7653d455ed36800e743e73714f7631bba41",
+    "results/tco_frontier_v1/projection/retry_trace_g_office__seq-02_1017_Full10.json": "f6818aff27b4a09316a9401b76dfadca539307f9c570525c61281fb295d7b11a",
+    "results/tco_frontier_v1/projection/retry_trace_g_office__seq-02_117_Full10.json": "c9bd32dc7a48e3c302b696f3e3c6b8315e3d4ca3cc57a28e70a71caedb45acd8",
+    "results/tco_frontier_v1/stage1_gpu/gpu_rows.json": "79aac69c2fbfdd3e967da89fa89fef00008f42808423a9a98d6eede9f11304d9",
+    "results/tco_frontier_v1/stage1_gpu/original_stack_samples.json": "2287a42aff8f37f6ae76cd27aca545d4e3fca531bf20b928777c747a25a3e262"
+  }
+}
