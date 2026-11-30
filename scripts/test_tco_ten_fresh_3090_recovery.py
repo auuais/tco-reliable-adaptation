@@ -15,11 +15,11 @@ def digest(raw):
 
 
 class RecoveryTest(unittest.TestCase):
-    def archive(self, root, status="completed", occupied=204.0, corrupt=False):
+    def archive(self, root, status="completed", occupied=204.0, corrupt=False, gpu=recovery.RTX3090):
         job = {"id": "synthetic"}
         transfer = {"cases_sha256": "cases", "files_sha256": "files"}
         limits = dict(id=job["id"], cap_mib=20480, timeout_seconds=200, hard_deadline_seconds=210)
-        start = dict(limits, hardware_namespace="rtx3090_timeout", local_timeout_only=True, **transfer)
+        start = dict(limits, hardware_namespace=gpu.namespace, local_timeout_only=True, **transfer)
         prediction, readouts = b"prediction", b"readouts"
         model = dict(predictions_sha256=digest(prediction), readouts_sha256=digest(readouts))
         model_bytes = json.dumps(model).encode()
@@ -47,6 +47,23 @@ class RecoveryTest(unittest.TestCase):
             model.assert_called_once()
             self.assertEqual(outcome["status"], "completed")
             self.assertEqual(recovery.sha(root / "imported/readouts.npz"), outcome["files_sha256"]["readouts.npz"])
+
+    def test_ti_archive_and_runtime_stay_in_distinct_profile(self):
+        with TemporaryDirectory() as temporary, patch.object(recovery, "validate_model"):
+            root = Path(temporary)
+            inputs = self.archive(root, gpu=recovery.RTX3090TI)
+            with self.assertRaisesRegex(ValueError, "Returned start"):
+                recovery.receive(*inputs, root / "ordinary")
+            record = recovery.receive(*inputs, root / "ti", recovery.RTX3090TI)
+            self.assertEqual(record["status"], "completed")
+        with patch.object(recovery, "validate_legacy_model") as common:
+            ti = recovery.RTX3090TI
+            model = dict(runtime=dict(gpu=ti.device), hardware_namespace=ti.namespace)
+            with self.assertRaisesRegex(ValueError, "device-specific"):
+                recovery.validate_model(model, {}, {}, recovery.RTX3090)
+            recovery.validate_model(model, {}, {}, ti)
+            common.assert_called_once()
+            self.assertEqual(model["runtime"]["gpu"], ti.device)
 
     def test_corrupt_member_cannot_publish_an_import(self):
         with TemporaryDirectory() as temporary, patch.object(recovery, "validate_model"):

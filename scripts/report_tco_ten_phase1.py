@@ -316,15 +316,21 @@ def add_deadline_sensitivity(lines):
 
 
 def add_recovery_sensitivity(lines):
+    from score_tco_ten_fresh_rtx3090_recovery import RECOVERY_GPU
+
     points = []
     names = {"arkit": "ARKitScenes Validation", "hypersim": "Hypersim test"}
-    for path in sorted((FRESH / "rtx3090_recovery").glob("*/sensitivity.json")):
+    ledgers = [(gpu, path) for gpu in RECOVERY_GPU.values()
+               for path in sorted(gpu.public.glob("*/sensitivity.json"))]
+    for gpu, path in ledgers:
         evidence = read(path)
-        lines.extend(["### Supplemental RTX 3090 geometry", "",
+        if evidence["gpu"] != gpu.device or evidence["hardware_namespace"] != gpu.namespace:
+            raise ValueError(f"Recovery hardware differs from the publication path {path}")
+        lines.extend([f"### Supplemental {gpu.label} geometry", "",
             "These sensitivities extend the matched geometry pairs using only eligible Full10 recoveries. "
             "Each recovery had a prospective 210 s deadline and a 20 GiB allocator cap. The original RTX 3080 "
             "study and its decisions retain all five timeouts.", "",
-            "| Dataset | Readout | RTX 3080 pairs → with RTX 3090 recovery | Accuracy change | Completeness change |",
+            f"| Dataset | Readout | RTX 3080 pairs → with {gpu.label} recovery | Accuracy change | Completeness change |",
             "|---|---|---:|---:|---:|"])
         for key, endpoints in evidence["cohorts"].items():
             for name, groups in endpoints.items():
@@ -334,10 +340,10 @@ def add_recovery_sensitivity(lines):
                 lines.append(f"| {names[key]} | {name.capitalize()} | {before}/18 → {after}/18 | "
                              f"{relative(ratios[0])} | {relative(ratios[1])} |")
                 if name == "supplied" and before < after:
-                    points.append((f"{names[key]} + RTX 3090 ({after}/18)", ratios, (None, None)))
+                    points.append((f"{names[key]} + {gpu.label} ({after}/18)", ratios, (None, None)))
         lines.extend(["",
-            f"[Recovery coverage, absolute errors and RTX 3090 resources]"
-            f"(../tco_ten_fresh_fixed_v1/rtx3090_recovery/{path.parent.name}/README.md)", ""])
+            f"[Recovery coverage, absolute errors and {gpu.label} resources]"
+            f"(../tco_ten_fresh_fixed_v1/{gpu.public.name}/{path.parent.name}/README.md)", ""])
     return points
 
 
