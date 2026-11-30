@@ -151,45 +151,70 @@ def archived_results(lines, pareto, sensitivity, resources):
     return points
 
 
-def fresh_results(lines, publication):
+def fresh_results(lines, publication, diagnostics=False):
     lines.extend(["## Fresh datasets", ""])
     if publication is None:
         lines.extend(["This edition contains archived results. ARKitScenes Validation and Hypersim test "
                       "results are pending publication of the sealed paired scores and cohort verdicts.", ""])
         return []
     points = []
+    if publication["two_dataset_pass"]:
+        lines.extend(["Both fresh cohorts met the registered quality and resource criteria.", ""])
+    else:
+        lines.extend(["The registered criteria did not pass on both fresh cohorts.", ""])
+    explanations = {
+        "pass": "Met both quality bounds and both resource point criteria.",
+        "point_miss": "At least one registered point estimate missed its criterion.",
+        "inconclusive": "The point estimates met the criteria. At least one quality upper bound exceeded +5%.",
+        "incomplete": "The registered coverage or independent rescore gates were incomplete.",
+    }
     for key in ("arkit", "hypersim"):
         cohort = publication["cohorts"][key]
         exposure = cohort["exposure"]
         supplied = cohort["scores"]["supplied"]
         metrics = supplied["metrics"]
-        verdict = cohort["verdict"].replace("_", " ")
+        state = cohort["verdict"]
+        verdict = state.replace("_", " ").capitalize()
+        gates = ", ".join(f'{field.replace("_", " ")} {value.replace("_", " ")}'
+                          for field, value in cohort["gates"].items())
         lines.extend([
             f'### {exposure["name"]}', "",
-            f'**{verdict.capitalize()}** · {cohort["registered_sites"]} registered sites. '
-            f'Reference surface source is {exposure["reference"]}. {exposure["scope"]}', "",
-            "| Readout | Scored pairs | Accuracy, Full → Packed (mm) | Change (95% upper) | Completeness, Full → Packed (mm) | Change (95% upper) |",
-            "|---|---:|---:|---:|---:|---:|",
+            f'**{verdict}.** {explanations[state]} {cohort["registered_sites"]} registered sites, '
+            f'seeds 7, 77 and 777. Reference surface source is {exposure["reference"]}. {exposure["scope"]}', "",
+            f"Gate decisions were {gates}.", "",
+            "| Readout | Scored pairs | Sites represented | Accuracy, Full → Packed (mm) | Change (95% upper) | Completeness, Full → Packed (mm) | Change (95% upper) |",
+            "|---|---:|---:|---:|---:|---:|---:|",
         ])
         for endpoint in ("supplied", "native"):
             score = cohort["scores"][endpoint]
             a, c = (score["metrics"].get(field) for field in ERRORS)
+            sites = sum(bool(seeds) for seeds in score["observed_seeds"].values())
             lines.append(f'| {endpoint.capitalize()} | {score["observed_pairs"]}/{score["registered_pairs"]} | '
+                         f'{sites}/{cohort["registered_sites"]} | '
                          f"{distance(a)} | {effect(a)} | {distance(c)} | {effect(c)} |")
-        lines.extend(["", "| Supplied resource | Packed/Full ratio (95% upper) |", "|---|---:|"])
+        lines.extend(["", "| Resource | Supplied Packed/Full (95% upper) | Native Packed/Full (95% upper) |",
+                      "|---|---:|---:|"])
+        native = cohort["scores"]["native"]["metrics"]
         for field, label in (
             ("scene_seconds", "Warm scene seconds"),
             ("cold_seconds", "Cold scene seconds"),
             ("peak_allocated_bytes", "Peak live bytes"),
             ("peak_reserved_bytes", "Peak reserved bytes"),
         ):
-            lines.append(f"| {label} | {ratio_text(metrics.get(field))} |")
-        retry = cohort["retry_free_warm"]["supplied"]
-        if retry["paired_seeds"]:
-            lines.append(f'| Warm seconds, {retry["paired_seeds"]} retry-free pairs across {retry["sites"]} sites | '
-                         f'{retry["equal_site_ratio"]:.3f} |')
+            lines.append(f"| {label} | {ratio_text(metrics.get(field))} | {ratio_text(native.get(field))} |")
+        retry_cells = []
+        for endpoint in ("supplied", "native"):
+            retry = cohort["retry_free_warm"][endpoint]
+            retry_cells.append(
+                f'{retry["equal_site_ratio"]:.3f} ({retry["paired_seeds"]} pairs, {retry["sites"]} sites)'
+                if retry["paired_seeds"] else "—")
+        lines.append(f"| Warm seconds, retry-free matched pairs | {' | '.join(retry_cells)} |")
         occupancy = cohort["scores"]["occupied"]["metrics"].get("occupied_seconds")
-        lines.append(f"| Matched completed case occupied seconds | {ratio_text(occupancy)} |")
+        lines.append(f"| Matched completed case occupied seconds | {ratio_text(occupancy)} | — |")
+        warm, live = metrics.get("scene_seconds"), metrics.get("peak_allocated_bytes")
+        if warm and live:
+            lines.extend(["", f'Supplied point estimates give {1/warm["ratio"]:.2f}× warm speedup '
+                          f'and {100*(1-live["ratio"]):+.2f}% peak live saving.'])
         lines.extend(["", "| Method | Delivered in 600 s | Occupied minutes across registered cases |", "|---|---:|---:|"])
         for arm in ("Full10", "PackedStorage10"):
             cost = cohort["cost"][arm]
@@ -204,11 +229,18 @@ def fresh_results(lines, publication):
             label = f'{exposure["name"]} ({supplied["observed_pairs"]}/{supplied["registered_pairs"]})'
             points.append((label, tuple(metrics[field]["ratio"] for field in ERRORS),
                            tuple(metrics[field]["upper_95"] for field in ERRORS)))
+    links = ("[Fresh verdict and per-dataset results](../tco_ten_fresh_fixed_v1/fresh_verdict.md) · "
+             "[Full joined score table](../tco_ten_fresh_fixed_v1/fresh_rows.json) · "
+             "[Terminal and occupied-time receipts](../tco_ten_fresh_fixed_v1/sealed_model_predictions.json) · "
+             "[Independent numerical audit](../../scripts/verify_tco_ten_phase1_fresh.py)")
+    if diagnostics:
+        links += " · [Fresh outlier diagnostics](../tco_ten_fresh_fixed_v1/OUTLIERS.md)"
     lines.extend([
         "Each dataset has its own decision. The supplied-camera quality gate uses the point estimates "
         "and one-sided 95% upper bounds against +5%. The resource gate requires ratios below 1 for warm "
-        "time and peak live allocation. Native cameras are secondary. "
-        "[Fresh decisions and diagnostics](../tco_ten_fresh_fixed_v1/fresh_verdict.md)", "",
+        "time and peak live allocation. Native cameras are secondary. The delivery count includes only "
+        "sealed completions within each case’s one 600 s occupied opportunity. "
+        "Unscored and unmatched cases do not enter metric ratios.", "", links, "",
     ])
     return points
 
@@ -304,7 +336,7 @@ def main():
         "Time uses seconds and memory uses bytes before ratio formation. Ratios below 1 favor PackedStorage10.", "",
     ]
     points = archived_results(lines, pareto, sensitivity, resources)
-    points.extend(fresh_results(lines, publication))
+    points.extend(fresh_results(lines, publication, diagnostics=(FRESH / "OUTLIERS.md").exists()))
     lines.extend(["Reproduce with `python -B scripts/report_tco_ten_phase1.py`. "
                   "Use `--archive-only` to reproduce this report from exposed development data.", ""])
     plot_quality(points, args.output / "surface_error.png")
