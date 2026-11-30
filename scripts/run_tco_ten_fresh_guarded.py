@@ -94,6 +94,8 @@ def run(registration, runtime, limit):
                 return
 
     with fresh.host_lock():
+        need(not fresh.GLOBAL_SEAL.exists() and not (fixed.PRIVATE / "scores").exists(),
+             "The fresh model queue is closed after prediction sealing")
         for job in registration["jobs"]:
             if PAUSE.exists() or limit == 0:
                 break
