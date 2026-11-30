@@ -137,10 +137,11 @@ def archived_results(lines, pareto, sensitivity, resources):
         "### Outlier controls", "",
         "- Chess completeness moved **20.15 → 20.39 → 21.82 mm** from Full10 to PackedDirect10 to "
         "PackedStorage10. Most of the median increase appears after adding storage to the packed path. "
-        "The combined regression persists at the shared starting scale. Seed effects varied.",
+        "At seed 117, holding supplied cameras and either arm’s final multiplier fixed left "
+        "incremental storage regressions of +13.40% and +8.08%. Seed effects varied.",
         "- Electro accuracy moved **86.91 → 91.54 → 92.71 mm**. The packing step crossed +5%. "
-        "The common starting scale narrowed the combined gap to +1.51% while increasing both "
-        "absolute errors. The upstream numerical mechanism remains unresolved.",
+        "At seed 17, the +6.88% packing gap reversed when the supplied cameras and either arm’s "
+        "final multiplier were shared (−3.89% and −5.17%). The upstream numerical mechanism remains unresolved.",
         "- Courtyard improved relative to supplied Full10. Holding the supplied cameras fixed, "
         "the shared starting multiplier improved PackedStorage10 from **375.33/286.73 mm** to "
         "**340.70/250.35 mm**. Office latency coincided with allocator retries and low free memory. "
