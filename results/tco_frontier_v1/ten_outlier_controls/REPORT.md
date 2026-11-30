@@ -18,4 +18,21 @@ Each cell is a median over the three matched seeds on its scene. The effect colu
 
 **Office latency.** In the one original matched block, Full10 took 188.09 warm seconds with two CUDA allocator retries. PackedDirect10 took 23.92 seconds and PackedStorage10 took 23.30 seconds, both with zero retries. Both ordinary attempts at seed 117 and both at seed 1017 timed out. During sampled seed-117 windows, adapter-wide median NVIDIA free memory was 235 MiB for ordinary TCO and 1271.5 MiB for packing. The ordinary process was often observed waiting in the backward engine across the development study. This evidence associates slow delivery with memory pressure and backward execution. The passive samples do not resolve operation-level stall time or prove paging. The six original retry-free matched pairs were all on Courtyard and Electro and showed 1.39× combined warm speedup. [Matched Office runs](audit.json) · [Adapter telemetry](../adapter_telemetry/README.md) · [Original resource controls](../ORIGINAL_DEVELOPMENT.md)
 
-Replay the signed join with `python -B scripts/audit_tco_ten_outlier_controls.py` from the repository root with access to the original archived model receipts.
+## What changes when the two final multipliers are crossed?
+
+Each row uses the same supplied cameras and the same reference support. Columns compare the two saved depth maps. The published original readout used each arm’s own final depth multiplier. The two exploratory seeds were selected after reviewing that readout. [Crossed-readout protocol](CROSSED_PROTOCOL.md)
+
+| Scene and metric | Multiplier used by both arms | Earlier arm (mm) | Later arm (mm) | Error change |
+|---|---|---:|---:|---:|
+| Chess 117 completeness, packing → added storage | Packing’s 2.5416 | 20.39 | 23.12 | +13.40% |
+| Chess 117 completeness, packing → added storage | Storage’s 2.4124 | 21.11 | 22.82 | +8.08% |
+| Electro 17 accuracy, Full10 → packing | Full10’s 7.1386 | 86.91 | 83.53 | −3.89% |
+| Electro 17 accuracy, Full10 → packing | Packing’s 6.8238 | 97.95 | 92.88 | −5.17% |
+
+Chess’s completeness loss persists under both fixed multipliers. Swapping the two predicted camera rigs at fixed saved depth and depth multiplier improved packing’s native completeness from 21.28 to 20.91 mm and raised storage’s error from 22.83 to 23.28 mm. For this seed, the added-storage deficit is present in the saved depth and survives the readout interventions. [Chess coordinates, masks and directed errors](chess117_crossed.json)
+
+On Electro, the +6.88% supplied accuracy gap with own final multipliers becomes an improvement under either common multiplier. Switching only to Full10’s multiplier lowers the packed error by 9.36 mm. The same packed depth still has high error with predicted cameras. Replacing its metric camera rig with Full10’s while keeping its depth and multiplier increased its native accuracy error from 114.24 to 119.04 mm. The fixed-rig scale intervention therefore explains the direction of the supplied endpoint gap on this seed. The native endpoint remains sensitive to how the saved depth, its multiplier and camera geometry fit together. [Electro coordinates, masks and directed errors](electro17_crossed.json)
+
+CPU readouts reproduced the original point-map coordinates to within 0.000004 in their saved coordinate units across the two blocks. Independent scoring of the original supplied point maps agreed within 0.000000000002 mm. Every crossed score uses the original full mask, 716,290 reference points for Chess and 269,035 for Electro. Both tests intervene after the ten updates. The optimization operation that produced the differences in saved depth and camera scale remains unresolved.
+
+Replay the signed join with `python -B scripts/audit_tco_ten_outlier_controls.py` from the repository root with access to the original archived model receipts. The two crossed blocks replay through `scripts/replay_tco_ten_outlier_readouts.py --room chess/seq-03` and `--room electro` on the quiet local CPU host.
