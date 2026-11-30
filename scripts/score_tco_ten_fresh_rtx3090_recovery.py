@@ -24,6 +24,7 @@ SOURCE = ROOT / "manifests" / (STUDY + ".json")
 PREDICTIONS = ROOT / "results" / STUDY / "sealed_model_predictions.json"
 CAP_MIB = 20480
 DEADLINE = 210
+MIN_CUDA_BYTES = 24_000_000_000
 ERRORS = ("accuracy_mm", "completeness_mm")
 ARMS = ("Full10", "PackedStorage10")
 
@@ -134,7 +135,8 @@ def transport(session, gpu=RTX3090):
         sm = list(gpu.compute_capability)
         device_authorized = (policy["gpu_profiles"].get(gpu.device) == session["quoted_compute_capability"]
                              == transfer["gpu_sm"] == design["gpu_sm"] == sm
-                             and transfer["cloud_gpu"] == design["cloud_gpu"] == gpu.device)
+                             and transfer["cloud_gpu"] == design["cloud_gpu"] == gpu.device
+                             and policy["min_device_total_bytes"] == MIN_CUDA_BYTES)
     need(source_hash == policy["primary_registration_sha256"]
          and seal_hash == policy["primary_prediction_seal_sha256"] == design["primary_prediction_seal_sha256"]
          == transfer["primary_prediction_seal_sha256"]
@@ -161,8 +163,9 @@ def validate_model(model, job, transfer, gpu=RTX3090):
     if gpu in (RTX3090, RTX3090TI):
         need(23 * 2**30 < total <= 25 * 2**30, "Unexpected rated-24-GB GeForce device memory")
     else:
-        need(total >= 24_000_000_000, "Fallback GPU has less than 24 GB of visible device memory")
+        need(total >= MIN_CUDA_BYTES, "Fallback GPU has less than 24 GB of visible device memory")
         need(runtime["compute_capability"] == list(gpu.compute_capability), "Fallback CUDA capability differs")
+        need(total == transfer.get("cuda_device_total", total), "Visible GPU memory changed after renderer smoke")
     need(job["steps"] == 10 and job["arm"] == "Full10" and all(model.get(k) == v for k, v in job.items())
          and model["local_timeout_registration"] == transfer["cases_sha256"]
          and model["cap_mib"] == CAP_MIB and model["cap_bytes"] == cap
@@ -245,9 +248,23 @@ def import_session(tag, destination, gpu=RTX3090):
     session = read(session_file)
     transfer, transfer_hash, cases = transport(session, gpu)
     preflight = None
+    device_total = None
     if gpu.code == CUDA.code and (session["collected"] or session.get("gpu_preflight_sha256")):
-        preflight = sha(here / "gpu_preflight.json")
+        path = here / "gpu_preflight.json"
+        preflight = sha(path)
         need(preflight == session["gpu_preflight_sha256"], "Hardware smoke result is missing or changed")
+        smoke = read(path)
+        device_total = smoke["cuda_device_total"]
+        gradients = smoke["gradients"]
+        need(smoke["status"] == "passed" and smoke["gpu"] == gpu.device
+             and smoke["compute_capability"] == list(gpu.compute_capability) and device_total >= MIN_CUDA_BYTES
+             and smoke["renderer_sha256"] == KERNEL and smoke["gsplat_python_sha256"] == WRAPPERS
+             and smoke["torch"] == "2.7.1+cu128" and smoke["cuda"] == "12.8"
+             and math.isfinite(smoke["loss"]) and set(gradients) == {"means", "quats", "scales", "opacities", "colors"}
+             and all(value["finite"] is True and math.isfinite(value["norm"]) for value in gradients.values())
+             and min(gradients["means"]["norm"], gradients["colors"]["norm"]) > 0,
+             "Synchronized renderer smoke does not match the signed runtime")
+        transfer = dict(transfer, cuda_device_total=device_total)
     collected = {row["case"]: row for row in session["collected"]}
     need(len(collected) == len(session["collected"]) and collected.keys() <= set(session["requested_case_ids"]),
          "Unexpected or duplicate collector receipt")
@@ -265,7 +282,7 @@ def import_session(tag, destination, gpu=RTX3090):
          transfer_receipt_sha256=transfer_hash, transport_sha256=transfer["archive_sha256"],
          cases_sha256=transfer["cases_sha256"], files_sha256=transfer["files_sha256"],
          recovery_registry_sha256=sha(gpu.registry), gpu=gpu.device, hardware_namespace=gpu.namespace,
-         compute_capability=list(gpu.compute_capability), gpu_preflight_sha256=preflight,
+         compute_capability=list(gpu.compute_capability), gpu_preflight_sha256=preflight, cuda_device_total=device_total,
          primary_registry_sha256=sha(SOURCE), primary_prediction_seal_sha256=sha(PREDICTIONS)))
 
 
