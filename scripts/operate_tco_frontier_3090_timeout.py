@@ -41,27 +41,37 @@ def verify_archive(archive, case):
         return terminal
 
 
-def main():
+def main(*, private=PRIVATE, default=DEFAULT, worker="run_tco_frontier_3090_timeout.py", fixed_timeout=None,
+         validate_transfer=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--host", required=True)
     parser.add_argument("--port", type=int, required=True)
     parser.add_argument("--pod-id", required=True)
     parser.add_argument("--deadline", type=int, required=True, help="Unix epoch, budget measured from provider start")
     parser.add_argument("--identity", type=Path, default=Path.home() / ".ssh/id_ed25519")
-    parser.add_argument("--transfer", type=Path, default=DEFAULT)
-    parser.add_argument("--timeout-seconds", type=int, default=300)
+    parser.add_argument("--transfer", type=Path, default=default, required=default is None)
+    parser.add_argument("--timeout-seconds", type=int, default=fixed_timeout or 300)
+    if fixed_timeout:
+        parser.add_argument("--paid-start-epoch", type=int, required=True)
+        parser.add_argument("--all-in-hourly-usd", type=float, required=True)
     args = parser.parse_args()
     if not (re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.-]*", args.host) and
             re.fullmatch(r"[A-Za-z0-9]{4,64}", args.pod_id) and 1 <= args.port <= 65535 and
             1 <= args.timeout_seconds <= 600 and 150 < args.deadline - time.time() <= 45 * 60):
         parser.error("Use a verified SSH endpoint, a live deadline within 45 minutes and a valid model timeout")
+    if fixed_timeout and not (args.timeout_seconds == fixed_timeout and 0 < args.all_in_hourly_usd <= .50
+                              and args.paid_start_epoch <= time.time()
+                              and args.deadline <= args.paid_start_epoch + 43 * 60):
+        parser.error("Use the fixed per-case timeout, a quote at most $0.50/h and a deadline within 43 minutes of paid start")
     receipt = read(args.transfer)
+    if validate_transfer:
+        validate_transfer(args.transfer, receipt)
     archive = args.transfer.parent / "model_only.tar.gz"
     if sha(archive) != receipt["archive_sha256"] or sha(DEPLOY) != BOOT_HASH:
         raise ValueError("Model or bootstrap transport changed")
     tag = uuid4().hex
     base = "/workspace/tco-3090-" + tag
-    here = PRIVATE / "sessions" / tag
+    here = private / "sessions" / tag
     here.mkdir(parents=True)
     remote = "root@" + args.host
     shell = ["-o", "StrictHostKeyChecking=yes", "-o", "BatchMode=yes", "-o", "ConnectTimeout=7",
@@ -121,7 +131,7 @@ def main():
         command("mkdir -p /workspace && mkdir " + base + " && mkdir " + base + "/bundle")
         upload(archive, base + "/model.tar.gz", receipt["archive_sha256"])
         command("tar -xf " + base + "/model.tar.gz -C " + base + "/bundle")
-        script = base + "/bundle/scripts/run_tco_frontier_3090_timeout.py"
+        script = base + "/bundle/scripts/" + worker
         check = ("import sys,torch;from pathlib import Path;"
                  f"sys.path.insert(0,'{base}/bundle/scripts');import run_tco_frontier_portability as p;"
                  f"p.renderer(Path('{base}/bundle/gsplat_cuda.so'));import run_tco_fixed_camera;"
@@ -152,7 +162,8 @@ def main():
         for case in receipt["cases"]:
             if not re.fullmatch("[a-zA-Z0-9_-]+", case):
                 raise ValueError("Invalid case name")
-            if guard.poll() is not None or time.time() + 105 >= args.deadline:
+            minimum = args.timeout_seconds + 95 if fixed_timeout else 105
+            if guard.poll() is not None or time.time() + minimum >= args.deadline:
                 break
             command(environment + " -B -u " + script + " --case " + case + " --checkpoint " + checkpoint +
                     " --out " + base + "/results --pod-id " + args.pod_id + " --lease-dir " + lease +
@@ -187,9 +198,11 @@ def main():
         elif guard and guard.poll() is None:
             # This guard can still finish arming and self-stop; never strand it by killing it before ready.
             print("Lease handshake incomplete. Verify the specific pod's stop in the provider console.", flush=True)
+        accounting = (dict(paid_start_epoch=args.paid_start_epoch, quoted_all_in_hourly_usd=args.all_in_hourly_usd,
+                           hard_case_deadline_seconds=fixed_timeout) if fixed_timeout else {})
         seal(here / "session.json", dict(pod_id=args.pod_id, deadline=args.deadline, requested_case_ids=receipt["cases"],
              collected=collected, transfer_sha256=receipt["archive_sha256"], weekly_reserve_percent=1,
-             stop_signal_sent=stop_sent, provider_stopped_verified=False, actual_charge_usd=None))
+             stop_signal_sent=stop_sent, provider_stopped_verified=False, actual_charge_usd=None, **accounting))
         print("Local session receipt:", here / "session.json", flush=True)
     if not stop_sent or len(collected) != len(receipt["cases"]):
         raise SystemExit("Incomplete batch. Check the case receipts and provider stopped state.")
