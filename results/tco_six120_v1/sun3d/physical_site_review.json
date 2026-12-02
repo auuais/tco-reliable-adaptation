@@ -1,0 +1,81 @@
+{
+  "accepted_location_prefixes": [
+    "brown_bm_1",
+    "brown_cogsci_1",
+    "brown_cs_2",
+    "brown_cs_3",
+    "harvard_c3",
+    "harvard_c5",
+    "harvard_c11",
+    "home_at",
+    "home_bksh",
+    "home_md",
+    "hotel_nips2012",
+    "hotel_sf",
+    "hotel_uc",
+    "hotel_umd",
+    "mit_32_d507",
+    "mit_46_ted_lab1",
+    "mit_76_417",
+    "mit_dorm_next_sj",
+    "mit_lab_hj",
+    "mit_w20_athena"
+  ],
+  "added": {
+    "mit_dorm_next_sj": "SUN3Dv1 identifies MIT Next House dorm. Blinded RGB shows a bedroom with a dresser and bed in a layout distinct from the selected residences and hotels.",
+    "mit_lab_hj": "SUN3Dv1 identifies MIT Lab HJ. Blinded RGB shows a blue-walled lab alcove and red doorway, unlike the MIT room 32-D507, TED lab or 76-417 captures.",
+    "mit_w20_athena": "SUN3Dv1 identifies MIT building W20 Athena. Blinded RGB shows the separated computer-cluster interior with partition walls, away from the other MIT camera sources."
+  },
+  "criterion": "Manual blinded comparison of all five source RGB frames at all 24 SUN3Dv1 location prefixes. Treat uncertain physical identity as one site, retaining the first original member. Fill vacancies from clearly different named spaces. Prefer new buildings when reserve rooms share one.",
+  "excluded": {
+    "brown_bm_4": "Possibly the same Brown Biomedical corridor as brown_bm_1. The images show matching carpet, interoffice partitions, wood doors and overhead lighting.",
+    "harvard_c6": "Possibly the same Harvard room as harvard_c5. Matching red chairs, rectangular ring of tables, wood panelling and window architecture.",
+    "harvard_c8": "Possibly the same Harvard room as harvard_c5. Similar red chairs, wood panelling, tables and window architecture. Kept in the same conservative grouping."
+  },
+  "input_contact_sheet_sha256": {
+    "all_sites_review_1.jpg": "261adaf1af69dce71df58ac17dd639d8e793f4d7b884dd85d9aacf52256c6465",
+    "all_sites_review_2.jpg": "5736683671f400797c03ff2ae603675f5df257f877049062752d420960a87cdc",
+    "all_sites_review_3.jpg": "1aec35c9e3081b45837ee5682fb859e7b7f0ad2cfa2f19e51c1670b1c4279d66"
+  },
+  "inspected_location_prefixes": [
+    "brown_bm_1",
+    "brown_bm_4",
+    "brown_cogsci_1",
+    "brown_cs_2",
+    "brown_cs_3",
+    "harvard_c11",
+    "harvard_c3",
+    "harvard_c5",
+    "harvard_c6",
+    "harvard_c8",
+    "home_at",
+    "home_bksh",
+    "home_md",
+    "hotel_nips2012",
+    "hotel_sf",
+    "hotel_uc",
+    "hotel_umd",
+    "mit_32_d507",
+    "mit_46_ted_lab1",
+    "mit_76_417",
+    "mit_76_studyroom",
+    "mit_dorm_next_sj",
+    "mit_lab_hj",
+    "mit_w20_athena"
+  ],
+  "original_release_sha256": "586c56cb37a8b2fcbed04857654656627b6602e377671e53eba5a3b96c414b03",
+  "publisher_inventory_sha256": "bcdbf2609993d9c7f7ca288a2a867011904f64455e1ff237cea417bc31673bee",
+  "reserve": {
+    "mit_76_studyroom": "Distinct studyroom and 76-417 wet-lab layouts in the same MIT building. Kept in reserve to prefer different buildings."
+  },
+  "source_group_collapses": {
+    "brown_bm_1": [
+      "brown_bm_4"
+    ],
+    "harvard_c5": [
+      "harvard_c6",
+      "harvard_c8"
+    ]
+  },
+  "withheld_model_outcomes": true
+}

@@ -4,13 +4,24 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import re
 
 
 ROOT = Path(__file__).resolve().parents[1]
 STUDY = Path("manifests/tco_six120_v1.json")
 RESULTS = Path("results/tco_six120_v1")
+PUBLIC = RESULTS / "public"
 DATASETS = ("kitti", "argoverse2", "arkitscenes", "scenenn", "sun3d", "tum_rgbd")
 METHODS = {"Full10", "PackedStorage10", "AdaptiveStep8"}
+STUDY_FIELDS = (
+    "study", "registered_utc", "workers", "runtime", "seed", "order_seed", "windows_per_dataset",
+    "allocation_cap_mib", "watchdog_seconds", "teardown_reserve_seconds", "rental_compute_usd",
+    "evaluation", "order", "timings", "scoring", "analysis",
+)
+WINDOW_FIELDS = (
+    "slug", "site_group", "recording", "frames", "raster", "input_sha256", "reference_sha256",
+    "input_file_sha256", "reference_file_sha256", "processed_rgb_sha256", "valid_reference_points_per_view",
+)
 ROW_FIELDS = (
     "dataset", "slug", "site_group", "recording", "dataset_manifest_sha256", "id",
     "deployment", "window_ordinal", "within_block_position", "status", "score_status",
@@ -30,6 +41,61 @@ def read(path):
 
 def select(row, fields):
     return {field: row[field] for field in fields if field in row}
+
+
+def write_public(path, result):
+    payload = (json.dumps(result, indent=2, sort_keys=True, allow_nan=False) + "\n").encode()
+    path = ROOT / PUBLIC / path
+    path.parent.mkdir(exist_ok=True)
+    if path.exists():
+        if path.read_bytes() != payload:
+            raise ValueError(f"Published record already differs from source at {path.name}")
+        return
+    path.write_bytes(payload)
+
+
+def registration():
+    directory = STUDY.with_suffix("")
+    study, study_sha = read(STUDY)
+    roster, roster_sha = read(directory / "all_dataset_manifest_pins.json")
+    tum, tum_sha = read(directory / "tum_user_amendment.json")
+    intake, intake_sha = read(directory / "arkitscenes_intake_amendment.json")
+    if (any(record["study_sha256"] != study_sha for record in (roster, tum, intake))
+            or roster["tum_amendment_sha256"] != tum_sha or set(roster["datasets"]) != set(DATASETS)):
+        raise ValueError("The six-dataset roster or its amendments differ from the frozen study")
+    datasets = {}
+    for name, entry in roster["datasets"].items():
+        shard, shard_sha = read(directory / f"{name}.json")
+        if shard_sha != entry["shard"]["sha256"] or shard["study_sha256"] != study_sha or shard["dataset"] != name:
+            raise ValueError(f"Invalid frozen window shard for {name}")
+        datasets[name] = {
+            **select(entry, ("windows", "launches", "recordings", "physical_site_groups", "position_counts", "raw_rgb_unique")),
+            **select(shard, ("registered_utc", "gt_protocol")),
+            "manifest_sha256": shard_sha,
+            "release_sha256": shard["release"]["sha256"],
+            "schedule": [[select(window, WINDOW_FIELDS), methods] for window, methods in shard["schedule"]],
+        }
+    code = {}
+    for script, record in tum["code"].items():
+        archive = directory / "registered_source_v1" / Path(script).name
+        old = hashlib.sha256((ROOT / archive).read_bytes()).hexdigest()
+        new = hashlib.sha256((ROOT / script).read_bytes()).hexdigest()
+        if old != record["original"]["sha256"] or new != record["amended_sha256"] or old != study["pins"][script]:
+            raise ValueError(f"Protocol source no longer matches its original or amended pin for {script}")
+        code[script] = {"archived_source": archive.as_posix(), "original_sha256": old, "amended_sha256": new}
+    return {
+        "original_sha256": {"study": study_sha, "roster": roster_sha, "tum_amendment": tum_sha, "arkitscenes_intake": intake_sha},
+        "study": select(study, STUDY_FIELDS),
+        "registered_dependency_sha256": study["pins"],
+        "roster": select(roster, ("finalized_utc", "launches", "windows", "distinct_raw_and_resized_rgb_views")),
+        "tum_amendment": {**select(tum, ("amended_utc", "dataset", "eligibility", "inference")), "code": code},
+        "arkitscenes_intake": select(intake, (
+            "amended_utc", "original_attempt_occupied_seconds", "original_attempt_status", "original_frames",
+            "revised_frames", "frame_overlap", "included_in_planned_denominator", "scored_original_geometry",
+            "shared_physical_sites", "rationale",
+        )),
+        "datasets": datasets,
+    }
 
 
 def public_row(row):
@@ -83,18 +149,59 @@ def cohort(dataset):
     }
 
 
+def verify_public(dataset=None):
+    protocol, _ = read(PUBLIC / "registration.json")
+    records = protocol["datasets"]
+    expected_count = protocol["study"]["windows_per_dataset"]
+    if set(records) != set(DATASETS) or sum(record["windows"] for record in records.values()) != protocol["roster"]["windows"]:
+        raise ValueError("Released window roster is incomplete")
+    for script, hashes in protocol["tum_amendment"]["code"].items():
+        for path, key in ((script, "amended_sha256"), (hashes["archived_source"], "original_sha256")):
+            if hashlib.sha256((ROOT / path).read_bytes()).hexdigest() != hashes[key]:
+                raise ValueError(f"Released source differs from its frozen byte hash: {path}")
+    count = 0
+    for name in (dataset,) if dataset else DATASETS:
+        record = records[name]
+        path = PUBLIC / f"{name}.json"
+        if len(record["schedule"]) != expected_count or any(set(methods) != METHODS for _, methods in record["schedule"]):
+            raise ValueError(f"Wrong released schedule for {name}")
+        if not dataset and not (ROOT / path).is_file():
+            continue
+        output, _ = read(path)
+        hashes = output["original_sha256"]
+        expected = [(window["slug"], method) for window, methods in record["schedule"] for method in methods]
+        observed = [(row["slug"], row["deployment"]) for row in output["rows"]]
+        if (output["dataset"] != name or hashes["study"] != protocol["original_sha256"]["study"]
+                or hashes["roster"] != protocol["original_sha256"]["roster"]
+                or hashes["dataset_manifest"] != record["manifest_sha256"] or expected != observed
+                or not all(re.fullmatch(r"[0-9a-f]{64}", digest) for digest in hashes.values())):
+            raise ValueError(f"Released outcomes disagree with the frozen roster and linkage for {name}")
+        count += len(observed)
+    if not count:
+        raise ValueError("No released cohorts to verify")
+    print(f"Verified the public schedule and linkage for {count} released outcomes")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("dataset", choices=DATASETS)
+    parser.add_argument("dataset", nargs="?", choices=DATASETS)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--registration", action="store_true", help="Export the frozen window roster")
+    mode.add_argument("--verify-public", action="store_true", help="Check the public release without local packets")
     args = parser.parse_args()
+    if args.verify_public:
+        verify_public(args.dataset)
+        return
+    if args.registration:
+        if args.dataset:
+            parser.error("registration covers all six datasets")
+        write_public("registration.json", registration())
+        return
+    if not args.dataset:
+        parser.error("select a cohort or use --registration or --verify-public")
     result = cohort(args.dataset)
-    path = ROOT / RESULTS / "public" / (args.dataset + ".json")
-    payload = (json.dumps(result, indent=2, sort_keys=True, allow_nan=False) + "\n").encode()
-    path.parent.mkdir(exist_ok=True)
-    if path.exists() and path.read_bytes() != payload:
-        raise ValueError(f"Published cohort already differs from source at {path.name}")
-    path.write_bytes(payload)
-    print(f"Verified and exported {len(result['rows'])} scheduled outcomes to {path.name}")
+    write_public(f"{args.dataset}.json", result)
+    print(f"Verified and exported {len(result['rows'])} scheduled outcomes for {args.dataset}")
 
 
 if __name__ == "__main__":
