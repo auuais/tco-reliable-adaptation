@@ -126,6 +126,8 @@ AdaptiveStep8 stopped at eight updates on five windows. Relative to PackedStorag
 
 [Recovery summary](public/recovery/summary.json) · [Argoverse 2 outcomes](public/recovery/argoverse2.json) · [SUN3D outcomes](public/recovery/sun3d.json) · [ARKitScenes outcomes](public/recovery/arkitscenes.json) · [SceneNN outcomes](public/recovery/scenenn.json) · [TUM RGB-D outcomes](public/recovery/tum_rgbd.json)
 
+[Independent 118-window same-pass sensitivity](independent_recovery_sensitivity.json)
+
 The separate completion-only protocol admits the two remaining windows based on their score status. Each receives one three-method block in the original raster, at the same watchdog and allocator limits. [Completion-only protocol](../../manifests/tco_six120_v1/completion_only_protocol.json)
 
 ## Registration and verification
