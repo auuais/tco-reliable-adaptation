@@ -4,7 +4,7 @@ This study schedules 360 deployments across 120 five-view windows. Full10, Packe
 
 ## First-pass results
 
-**3 of 6 cohorts sealed.** KITTI, Argoverse 2 and SUN3D account for 180 scheduled first-pass outcomes and 162 scores. ARKitScenes, SceneNN and TUM RGB-D are pending.
+**4 of 6 cohorts sealed.** KITTI, Argoverse 2, SUN3D and ARKitScenes account for 240 scheduled first-pass outcomes and 211 scores. SceneNN and TUM RGB-D are pending.
 
 ### KITTI
 
@@ -59,6 +59,26 @@ PackedStorage10 and AdaptiveStep8 each scored all 20 deployments. Full10 scored 
 AdaptiveStep8 stopped at eight updates on three windows. Relative to PackedStorage10 over all 20 windows, AdaptiveStep8 reduced warm native runtime by 0.40% and increased supplied-camera accuracy error by 3.96%. Twelve distinct windows qualified for optional recovery.
 
 [SUN3D outcome table](public/sun3d.json) · [Physical site review](sun3d/physical_site_review.json) · [Recovery eligibility](sun3d/recovery_eligibility.json)
+
+### ARKitScenes
+
+The revised inputs preserve the 20 original sites and use the mid-capture windows recorded in the blinded intake review. The separately archived original launch received no geometry score and lies outside the registered 60-outcome cohort.
+
+PackedStorage10 and AdaptiveStep8 each scored all 20 deployments. Full10 scored nine and timed out on 11. Geometry, warm runtime and peak allocation use the nine windows with all three scores. Occupied time includes all 20 scheduled attempts per method.
+
+| Endpoint | PackedStorage10 vs Full10 | AdaptiveStep8 vs Full10 |
+|---|---:|---:|
+| Supplied-camera accuracy error | −0.07% | −0.16% |
+| Supplied-camera completeness error | +0.40% | −0.79% |
+| Native-camera accuracy error | −0.24% | −0.75% |
+| Native-camera completeness error | +0.05% | −0.22% |
+| Warm native runtime | −62.65% | −64.48% |
+| Peak allocated memory | −21.98% | −21.98% |
+| Occupied time across all attempts | −57.97% | −58.62% |
+
+AdaptiveStep8 stopped at eight updates on six windows. Relative to PackedStorage10 over all 20 windows, AdaptiveStep8 reduced warm native runtime by 2.43% and supplied-camera completeness error by 0.37%. Eleven windows qualified for optional recovery.
+
+[ARKitScenes outcome table](public/arkitscenes.json) · [Blinded intake review](arkitscenes_v2_blinded_review.json) · [Recovery eligibility](arkitscenes/recovery_eligibility.json)
 
 ## Registration and verification
 
