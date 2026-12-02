@@ -201,6 +201,49 @@ def export_aggregate():
     path.write_bytes(report)
 
 
+def check_recovery_plan(plan, protocol):
+    directory = STUDY.with_suffix("")
+    _, protocol_sha = read(directory / "supplemental_recovery_protocol.json")
+    _, executor_sha = read(directory / "supplemental_recovery_executor.json")
+    if (plan["first_study_sha256"] != protocol["original_sha256"]["study"]
+            or plan["protocol_sha256"] != protocol_sha or plan["executor_sha256"] != executor_sha
+            or set(plan["groups"]) != set(DATASETS)):
+        raise ValueError("Recovery schedule differs from the frozen protocol")
+    for name, group in plan["groups"].items():
+        source, _ = read(PUBLIC / f"{name}.json")
+        eligibility, eligibility_sha = read(RESULTS / name / "recovery_eligibility.json")
+        failures = {}
+        for row in source["rows"]:
+            if row["status"] != "completed":
+                failures.setdefault(row["slug"], {})[row["deployment"]] = row["status"]
+        expected = [[window["slug"], methods[1:] + methods[:1]]
+                    for window, methods in protocol["datasets"][name]["schedule"] if window["slug"] in failures]
+        if (group["schedule"] != expected or group["failures"] != failures
+                or failures != eligibility["eligible_first_pass_failures"]
+                or group["eligibility_sha256"] != eligibility_sha
+                or group["first_predictions_sha256"] != eligibility["prediction_sha256"]
+                or group["first_predictions_sha256"] != source["original_sha256"]["predictions"]
+                or group["original_shard_sha256"] != source["original_sha256"]["dataset_manifest"]):
+            raise ValueError(f"Recovery eligibility or registered rotation differs for {name}")
+
+
+def export_recovery_plan():
+    source, sha = read(STUDY.with_suffix("") / "supplemental_recovery_schedule.json")
+    protocol, _ = read(PUBLIC / "registration.json")
+    plan = select(source, ("first_study_sha256", "protocol_sha256", "executor_sha256"))
+    plan["original_schedule_sha256"] = sha
+    plan["groups"] = {
+        name: {
+            "failures": group["failures"],
+            "schedule": [[window["slug"], methods] for window, methods in group["schedule"]],
+            **{f"{key}_sha256": group[key]["sha256"] for key in ("original_shard", "eligibility", "first_predictions")},
+        }
+        for name, group in source["groups"].items()
+    }
+    check_recovery_plan(plan, protocol)
+    write_public("recovery_schedule.json", plan)
+
+
 def verify_public(dataset=None):
     protocol, _ = read(PUBLIC / "registration.json")
     records = protocol["datasets"]
@@ -237,6 +280,9 @@ def verify_public(dataset=None):
         check_aggregate(summary, protocol)
         if hashlib.sha256((ROOT / PUBLIC / "report.md").read_bytes()).hexdigest() != summary["original_sha256"]["report"]:
             raise ValueError("Released aggregate report bytes differ from their sealed SHA-256")
+    if (ROOT / PUBLIC / "recovery_schedule.json").is_file():
+        plan, _ = read(PUBLIC / "recovery_schedule.json")
+        check_recovery_plan(plan, protocol)
     print(f"Verified the public schedule and linkage for {count} released outcomes")
 
 
@@ -246,6 +292,7 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--registration", action="store_true", help="Export the frozen window roster")
     mode.add_argument("--aggregate", action="store_true", help="Export the final first-pass aggregate")
+    mode.add_argument("--recovery-plan", action="store_true", help="Export the supplemental recovery schedule")
     mode.add_argument("--verify-public", action="store_true", help="Check the public release without local packets")
     args = parser.parse_args()
     if args.verify_public:
@@ -261,8 +308,13 @@ def main():
             parser.error("the first-pass aggregate covers all six datasets")
         export_aggregate()
         return
+    if args.recovery_plan:
+        if args.dataset:
+            parser.error("the supplemental recovery plan covers all six datasets")
+        export_recovery_plan()
+        return
     if not args.dataset:
-        parser.error("select a cohort or use --registration, --aggregate, or --verify-public")
+        parser.error("select a cohort or choose an export or verification option")
     result = cohort(args.dataset)
     write_public(f"{args.dataset}.json", result)
     print(f"Verified and exported {len(result['rows'])} scheduled outcomes for {args.dataset}")

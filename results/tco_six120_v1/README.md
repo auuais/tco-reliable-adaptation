@@ -4,7 +4,11 @@ This study schedules 360 deployments across 120 five-view windows. Full10, Packe
 
 ## First-pass results
 
-**5 of 6 cohorts sealed.** KITTI, Argoverse 2, SUN3D, ARKitScenes and SceneNN account for 300 scheduled first-pass outcomes and 262 scores. TUM RGB-D is pending.
+**6 of 6 cohorts sealed.** The 360 first-pass deployments yielded 317 scores. Full10 scored 77/120 and timed out on 43. PackedStorage10 and AdaptiveStep8 each scored 120/120, with AdaptiveStep8 stopping at eight on 21/120 windows.
+
+Across the 77 matched Full10 deliveries, PackedStorage10 reduced warm native runtime by 51.39% and peak allocated memory by 21.28%. Its supplied-camera accuracy and completeness errors changed by −0.15% and −0.17%. Across all 120 matched candidate windows, AdaptiveStep8 reduced warm native runtime by 1.18% relative to PackedStorage10 and increased supplied-camera accuracy and completeness errors by 1.82% and 1.02%. These are equal-dataset estimates with descriptive site intervals in the first-pass report.
+
+[Complete first-pass report](public/report.md) · [Aggregate metrics and coverage](public/summary.json)
 
 ### KITTI
 
@@ -98,6 +102,24 @@ AdaptiveStep8 stopped at eight updates on seven windows. Relative to PackedStora
 
 [SceneNN outcome table](public/scenenn.json) · [Input verification](scenenn_verification.json) · [Recovery eligibility](scenenn/recovery_eligibility.json)
 
+### TUM RGB-D
+
+Twenty disjoint windows come from four recordings in three conservative physical site groups. PackedStorage10 and AdaptiveStep8 each scored all 20. Full10 scored 15 and timed out on five. The effects weight recordings within a site equally and physical sites equally. Geometry, warm runtime and peak allocation use the 15 windows with all three scores. Occupied time includes all 20 scheduled attempts per method.
+
+| Endpoint | PackedStorage10 vs Full10 | AdaptiveStep8 vs Full10 |
+|---|---:|---:|
+| Supplied-camera accuracy error | +7.17% | +6.34% |
+| Supplied-camera completeness error | +8.00% | +5.52% |
+| Native-camera accuracy error | +7.11% | +6.30% |
+| Native-camera completeness error | +5.67% | +4.34% |
+| Warm native runtime | −43.11% | −46.63% |
+| Peak allocated memory | −21.98% | −21.98% |
+| Occupied time across all attempts | −44.49% | −45.68% |
+
+AdaptiveStep8 stopped at eight updates on five windows. Relative to PackedStorage10 across the full 20-window roster, it reduced warm native runtime by 4.50% and supplied-camera completeness error by 1.54%. Five windows qualified for optional recovery.
+
+[TUM RGB-D outcome table](public/tum_rgbd.json) · [Input verification](tum_rgbd_verification.json) · [Recovery eligibility](tum_rgbd/recovery_eligibility.json)
+
 ## Registration and verification
 
 [Released registration and six-cohort roster](public/registration.json) · [Registered study plan](../../manifests/tco_six120_v1_plan.json)
@@ -106,6 +128,6 @@ The released roster records the exact deployment order and records the hashes of
 
 [Independent input-audit plan](independent_audit_scope.json) · [KITTI and Argoverse 2](independent_driving_geometry.json) · [SceneNN and TUM RGB-D](independent_sceneNN_tum_geometry.json) · [ARKitScenes and SUN3D](indoor_input_verification.json)
 
-Supplemental recovery uses the original dataset order and a separately sealed schedule. The dispatch amendment was frozen before any recovery attempt. [Recovery protocol](../../manifests/tco_six120_v1/supplemental_recovery_protocol.json) · [Dispatch amendment](../../manifests/tco_six120_v1/supplemental_recovery_dispatch_amendment.json)
+Supplemental recovery uses the original dataset order and a separately sealed schedule of 43 windows and 129 deployments. It preserves the first-pass results and compares the three methods within each recovery block. [Recovery protocol](../../manifests/tco_six120_v1/supplemental_recovery_protocol.json) · [Dispatch amendment](../../manifests/tco_six120_v1/supplemental_recovery_dispatch_amendment.json) · [Recovery schedule](public/recovery_schedule.json)
 
 [Predecessor experiments and their frozen comparisons](PREDECESSORS.md)
