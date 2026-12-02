@@ -1,0 +1,132 @@
+{
+  "candidate": "One simultaneous robust axial depth update from sealed PackedStorage10 depths and supplied world-to-camera pinhole cameras. Use Packed final scale. Sample donor inverse depth bilinearly; accept forward and reverse depth agreements within log1p(0.08) and return within 2 px. Require at least two accepted donors within log1p(0.02) of their median log-depth update. Apply half of the median update, capped at log1p(0.02), without dropping points.",
+  "frozen_utc": "2026-11-30T19:39:22.995050+00:00",
+  "inference_inputs": "PackedStorage10 depth, own final depth scale and supplied pose/intrinsics with the standard supplied point map. The generation stage does not open reference or Full10 artifacts.",
+  "metric": "Registered Umeyama followed by 0.1m point-to-point ICP and mean nearest-neighbor errors with the same reference masks; require Packed reproduction within 0.02mm before candidate scoring.",
+  "pins": {
+    "manifests/tco_ten_transfer_210_v1_7scenes.json": "09ec6432b9b1f9d2b96989c5290348425a6b6a711e86be2d87836d49f1ea4a5e",
+    "manifests/tco_ten_transfer_210_v1_eth3d.json": "3b208011dd420da0a2ac4980c5974fa261deadb1189f5fb4590996277a216939",
+    "results/tco_ten_transfer_210_v1_7scenes/model_predictions.json": "3aad26020a20549f6eb39534bf358bc6fc4b1f869e48b4bc379c803daf0a7adf",
+    "results/tco_ten_transfer_210_v1_eth3d/model_predictions.json": "05e7fe6c4d46664d1100bf2ee17042db1e74cac5c32afbc1d4e690de674b6889",
+    "scripts/run_tco_packed_depth_consensus.py": "4f6e24a46facabcbce47d8e2176a09f4c606cae101a2ec5c3c67969eb1e99e89",
+    "scripts/tco_packed_depth_consensus.py": "ae92f3adabfd91725f4e844b112b1de7c3a1d614b4a178d7e120302a2fb1966f",
+    "third_party/TCO/evaluation/mv_recon/utils.py": "3afdc7922a6caece25250a5f5aebc9dc282a4ee36d906ae75030aaa17cccd87f"
+  },
+  "rental_compute_usd": 0,
+  "roster": [
+    {
+      "candidate_source_id": "transfer_heads__seq-01_7_PackedStorage10",
+      "cohort": "7scenes",
+      "input_sha256": "5d5eebc36f9f41007f8ff929f515788a2de5310d2d5c5f6dc0fbdd9f245c5f59",
+      "reference_sha256": "1a7fe85c5377c154666faf712689ab6c70dbe1e9323bb5b6f0db3aacefc794e9",
+      "room": "heads/seq-01",
+      "seed": 7,
+      "source_predictions_sha256": "e027e63aca347f83d83fad84c46a53d6ffed20a9760191aa691b73036d98f950",
+      "source_readouts_sha256": "12a925d574e5633aaa8c459331fd4b4ea2b2b0f43f83867cb6eda9053cf0b8b4",
+      "source_receipt_sha256": "cd722370cb3dd5319a2e0232e40a0bcf08cb195e0bc8cbf5da431f14f9897fdd"
+    },
+    {
+      "candidate_source_id": "transfer_pumpkin__seq-01_7_PackedStorage10",
+      "cohort": "7scenes",
+      "input_sha256": "099f05a347f14e97663aa63b3ada22c5826ee5ed24a4233724bc87840a7035a0",
+      "reference_sha256": "8396e45f9ce62a53cf8f11fe4a9e573a31df50a486c49f6e28f1936d2c39225d",
+      "room": "pumpkin/seq-01",
+      "seed": 7,
+      "source_predictions_sha256": "d67bae7cca4b44c9bca604c5ad60dd9051de84b92888f3ec04930154028d383c",
+      "source_readouts_sha256": "31c66786accd2e3fa3538fe9ef2288ee7af56a35fab97a713b05d0fe19108b60",
+      "source_receipt_sha256": "7ff20a51c6b18c4d72439e96e6c570fba34959abb844ea28792ed0e387eb5763"
+    },
+    {
+      "candidate_source_id": "transfer_redkitchen__seq-03_7_PackedStorage10",
+      "cohort": "7scenes",
+      "input_sha256": "67ab86789f81fd66eb8cb0a0ddbec4f6352060cdb537ae1c4fc1bc78ba3ed7a8",
+      "reference_sha256": "a0cd3ee30c8e693d620a1e8f219fe6245fc10b73f5594b99fb5f9f5bbb53fc5e",
+      "room": "redkitchen/seq-03",
+      "seed": 7,
+      "source_predictions_sha256": "9d2c00a6755480d8fd9a8f6a906e75816f27cc0c7125994ae7c7ff21002ffabe",
+      "source_readouts_sha256": "dc946c48564752fcda58058e663419e5cee825f0cf9b59183d48a2565c6c8535",
+      "source_receipt_sha256": "260046ff032208b16748958214513d1f57e864657e0b897708d6fea989207964"
+    },
+    {
+      "candidate_source_id": "transfer_stairs__seq-01_7_PackedStorage10",
+      "cohort": "7scenes",
+      "input_sha256": "78b46723007d54db76a789a97ef848964a5608312f0a452b7e6cc36fc6c9af45",
+      "reference_sha256": "fa1979f0408dba59972035c8df1fa342a6445716639470e92061fe099d6d8b10",
+      "room": "stairs/seq-01",
+      "seed": 7,
+      "source_predictions_sha256": "91daeff06c64b7dac4c52d4b8723c22c9191a404015c26340e7a424c578f9a31",
+      "source_readouts_sha256": "7f7a8f6b8cc4f1739c435d1df1865d091195a5475b86506ec4736ff6a99334b4",
+      "source_receipt_sha256": "87270a096eceb16f99a58903c96692c13dba05d64c20f0f54887d88640378869"
+    },
+    {
+      "candidate_source_id": "transfer_chess__seq-03_7_PackedStorage10",
+      "cohort": "7scenes",
+      "input_sha256": "b3e20cd11ae3ce16f119f2b8ef81dd54ce23bea6e80e584cd833811a72b9bcf2",
+      "reference_sha256": "8efdc6bd1ce9dc112fdece2512e8d5dfffeb42c14522866ee0017219b7747629",
+      "room": "chess/seq-03",
+      "seed": 7,
+      "source_predictions_sha256": "e62e5bd08df4837498c717f924748a9d88df93e81f821a920fe3402ef371a217",
+      "source_readouts_sha256": "e192a8c6157e238542ccaf400c6fe3ffb373af95b63c5f53b792cfa46da0dc71",
+      "source_receipt_sha256": "733b0945e40021a89fe0901e2dae93cdadcd6f277e2fe6be87a34175e0bbeb4f"
+    },
+    {
+      "candidate_source_id": "transfer_delivery_area_7_PackedStorage10",
+      "cohort": "eth3d",
+      "input_sha256": "97f37a3486f35881efe2804eec94f433855383620dde2291e6cde46a07521d7b",
+      "reference_sha256": "1b16dc6ba4c237cca8873e4db8c649a76c142ad1053fe38d07acc292ef9c3b10",
+      "room": "delivery_area",
+      "seed": 7,
+      "source_predictions_sha256": "83de35e6e32dcc37b3f301101ad851fa137d25ec8f251d2df5314895264da274",
+      "source_readouts_sha256": "11a49a21dd4e5e1215502769981a61a7c182eb23cefd526c7ef52c37fe506c15",
+      "source_receipt_sha256": "c9e3a27ebd687ad71ae4939fae32714a0fb6f8fe77f50a6876a035ae02941bb4"
+    },
+    {
+      "candidate_source_id": "transfer_facade_7_PackedStorage10",
+      "cohort": "eth3d",
+      "input_sha256": "c53cd422b2d73161ae53cb5e14a5ea462f3dca82c8c4a6cd54e8bda3af6e9467",
+      "reference_sha256": "ad74fb8aaa329710b754f28d6ad7bc3e55e460e1e4383edd9eaf4fb3ebcba61e",
+      "room": "facade",
+      "seed": 7,
+      "source_predictions_sha256": "15e07619189e65f01c75309509dca59cebfdde60548cc3bdb6bdc23feee2eb27",
+      "source_readouts_sha256": "90fcbf91f6631be5ee636bbc4178c25791064d30ac79c8b3ba2fcdf6fe36bb49",
+      "source_receipt_sha256": "3f0cd511903a377e6b4f4d559f9b30f61934ae9bcd4eebc841da916d061780ca"
+    },
+    {
+      "candidate_source_id": "transfer_kicker_7_PackedStorage10",
+      "cohort": "eth3d",
+      "input_sha256": "669881786c6487222b5cfbdaad4827a7a6f7ab7d47b0e3f57ffa498abee3a0a7",
+      "reference_sha256": "a786ea4b5bc27a2978afd83f4718e1379f21b4110878866ca20b52b829f7578e",
+      "room": "kicker",
+      "seed": 7,
+      "source_predictions_sha256": "01e110cca3829b7ecfc8bc0354cd2b744376bd4c05a9e1dc29db98b3c7e6f151",
+      "source_readouts_sha256": "306bcd8c47fe47bb9103b2448827b5fb39f41c302e71780fa33ca41386250f5f",
+      "source_receipt_sha256": "bd83ab976b316703b35c98de5845fd0f15d26814b4a850085dc32e9a3739308d"
+    },
+    {
+      "candidate_source_id": "transfer_office_7_PackedStorage10",
+      "cohort": "eth3d",
+      "input_sha256": "3d46b8ae0049c45ffaf0b35c1b60a1616893389a4b3d970ade7d4650c658ef2f",
+      "reference_sha256": "6c2b8bba7ca83e32b48c9ebb73c176111827846cc518b2a7b93843a530e173b7",
+      "room": "office",
+      "seed": 7,
+      "source_predictions_sha256": "ae87fdca53256e53e4e6529b21aaf12c93fd2fb9bfacd6d5e99b2fb766101332",
+      "source_readouts_sha256": "997ded863dd2fc8312eff02ad3d6d858211bc733db2ae24e3eef000f11e06506",
+      "source_receipt_sha256": "d1f01a238138057d021ec0a601101ac06cfd542d1ce2218427848373ca4efd96"
+    },
+    {
+      "candidate_source_id": "transfer_playground_7_PackedStorage10",
+      "cohort": "eth3d",
+      "input_sha256": "e175078d86ee6fc9507588e00819d5895a6734692f62c82dfdfc944df53e48cc",
+      "reference_sha256": "9df0df18acd33db8589f4983c03da87000a88e681ae6266c4783625ffb11f18b",
+      "room": "playground",
+      "seed": 7,
+      "source_predictions_sha256": "122e85a1090dee4a055790ba384d49238f7cda7c013354df4fe1105e3102e575",
+      "source_readouts_sha256": "f6243741caae8c78bd4af1cc349ab0189e3d46c97bd8e35f3fdffb2f12afb342",
+      "source_receipt_sha256": "5eec3abfcb2974444ddd095b50b0abcfc5920931d6282f410fd5cfed62bc7c5c"
+    }
+  ],
+  "study": "tco_packed_depth_consensus_v1",
+  "study_type": "Retrospective method screen on the entire pre-existing paired roster. One seed per scene.",
+  "success_rule": "Require at least 1% lower equal-scene mean candidate/Packed error in both directions in each dataset, no increase in the count of scenes with either error more than 5% above Full10 in either dataset, no degradation above 2% versus Packed in either error on scenes where Packed was within 5% of Full10 in both errors, and median additional CPU readout time at most 1 second.",
+  "timing": "Single-thread wall time from in-memory FP32 arrays through CPU candidate consensus and final ray update; includes all 20 reprojections and diagnostics, excludes model inference, input/output and reference scoring."
+}

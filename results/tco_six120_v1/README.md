@@ -23,3 +23,5 @@ Each change is the geometric mean of 20 paired within-site ratios relative to Fu
 The released roster records the exact deployment order and records the hashes of the archived preregistration and its amendments. Each outcome table is a public derivative of the sealed registration, prediction receipts and score rows. It carries their original SHA-256 digests and retains the complete deployment denominator, paired metrics, status and outcome hashes. Source-data geometry, host paths and per-attempt diagnostics remain with the original evidence. The public linkage and original and amended protocol source hashes can be checked using `python -B scripts/publish_tco_six120.py --verify-public`. [Release exporter and seal checks](../../scripts/publish_tco_six120.py)
 
 [Independent input-audit plan](independent_audit_scope.json) · [KITTI and Argoverse 2](independent_driving_geometry.json) · [SceneNN and TUM RGB-D](independent_sceneNN_tum_geometry.json) · [ARKitScenes and SUN3D](indoor_input_verification.json)
+
+[Predecessor experiments and their frozen comparisons](PREDECESSORS.md)
