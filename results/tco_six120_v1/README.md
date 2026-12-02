@@ -4,7 +4,7 @@ This study schedules 360 deployments across 120 five-view windows. Full10, Packe
 
 ## First-pass results
 
-**2 of 6 cohorts sealed.** KITTI and Argoverse 2 account for 120 scheduled first-pass outcomes and 114 scores. ARKitScenes, SceneNN, SUN3D and TUM RGB-D are pending.
+**3 of 6 cohorts sealed.** KITTI, Argoverse 2 and SUN3D account for 180 scheduled first-pass outcomes and 162 scores. ARKitScenes, SceneNN and TUM RGB-D are pending.
 
 ### KITTI
 
@@ -41,6 +41,24 @@ PackedStorage10 and AdaptiveStep8 each scored all 20 deployments. Full10 scored 
 AdaptiveStep8 continued to ten updates on all 20 windows. In their complete 20-window comparison, AdaptiveStep8 ran 3.24% longer warm than PackedStorage10. Six distinct windows qualified for the optional recovery pass.
 
 [Argoverse 2 outcome table](public/argoverse2.json) · [Recovery eligibility](argoverse2/recovery_eligibility.json)
+
+### SUN3D
+
+PackedStorage10 and AdaptiveStep8 each scored all 20 deployments. Full10 scored eight and timed out on 12. Geometry, warm runtime and peak allocation use the eight windows with all three scores. Occupied time includes all 20 scheduled attempts per method. Reference support uses the selected room windows and their measured depth.
+
+| Endpoint | PackedStorage10 vs Full10 | AdaptiveStep8 vs Full10 |
+|---|---:|---:|
+| Supplied-camera accuracy error | +0.44% | −0.95% |
+| Supplied-camera completeness error | +0.17% | −2.10% |
+| Native-camera accuracy error | +1.19% | −1.70% |
+| Native-camera completeness error | +0.47% | −1.92% |
+| Warm native runtime | −48.42% | −50.60% |
+| Peak allocated memory | −21.98% | −21.98% |
+| Occupied time across all attempts | −55.76% | −55.98% |
+
+AdaptiveStep8 stopped at eight updates on three windows. Relative to PackedStorage10 over all 20 windows, AdaptiveStep8 reduced warm native runtime by 0.40% and increased supplied-camera accuracy error by 3.96%. Twelve distinct windows qualified for optional recovery.
+
+[SUN3D outcome table](public/sun3d.json) · [Physical site review](sun3d/physical_site_review.json) · [Recovery eligibility](sun3d/recovery_eligibility.json)
 
 ## Registration and verification
 
