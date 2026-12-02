@@ -1,8 +1,10 @@
 """Verify a sealed cohort and export its release-safe metric and receipt fields."""
 
 import argparse
+from collections import Counter
 import hashlib
 import json
+import math
 from pathlib import Path
 import re
 
@@ -11,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 STUDY = Path("manifests/tco_six120_v1.json")
 RESULTS = Path("results/tco_six120_v1")
 PUBLIC = RESULTS / "public"
+RECOVERY = RESULTS / "supplemental_recovery"
 DATASETS = ("kitti", "argoverse2", "arkitscenes", "scenenn", "sun3d", "tum_rgbd")
 METHODS = {"Full10", "PackedStorage10", "AdaptiveStep8"}
 STUDY_FIELDS = (
@@ -244,6 +247,92 @@ def export_recovery_plan():
     write_public("recovery_schedule.json", plan)
 
 
+def check_recovery_outcomes(dataset, output, plan):
+    group = plan["groups"][dataset]
+    roster = [(slug, method) for slug, methods in group["schedule"] for method in methods]
+    original, _ = read(PUBLIC / f"{dataset}.json")
+    first = {(row["slug"], row["deployment"]): row for row in original["rows"]}
+    rows = output["rows"]
+    if (output["dataset"] != dataset or output["original_sha256"]["schedule"] != plan["original_schedule_sha256"]
+            or not roster or [(row["slug"], row["deployment"]) for row in rows] != roster):
+        raise ValueError(f"Recovery outcomes differ from the frozen schedule for {dataset}")
+    for key, row in zip(roster, rows, strict=True):
+        prior = first[key]
+        fields = ("input_sha256", "input_file_sha256", "reference_sha256", "reference_file_sha256", "seed", "raster")
+        if row["id"] != prior["id"] + "_recovery" or any(row[field] != prior[field] for field in fields):
+            raise ValueError(f"Recovery input or original deployment identity changed for {key}")
+
+
+def export_recovery_cohort(dataset):
+    plan, _ = read(PUBLIC / "recovery_schedule.json")
+    path = RECOVERY / dataset
+    predictions, predictions_sha = read(path / "predictions.json")
+    scores, scores_sha = read(path / "rows.json")
+    shard, shard_sha = read(STUDY.with_suffix("") / "supplemental_recovery" / f"{dataset}.json")
+    schedule_sha = plan["original_schedule_sha256"]
+    if (scores["schedule_sha256"] != schedule_sha or predictions["study_sha256"] != schedule_sha
+            or shard["recovery_manifest_sha256"] != schedule_sha or predictions["dataset_manifest_sha256"] != shard_sha
+            or scores["predictions_sha256"] != predictions_sha or predictions["dataset"] != dataset
+            or [row["id"] for row in scores["rows"]] != [row["id"] for row in predictions["rows"]]):
+        raise ValueError(f"Recovery scores do not link to the frozen prediction and input seals for {dataset}")
+    output = {
+        "dataset": dataset,
+        "original_sha256": {"schedule": schedule_sha, "shard": shard_sha, "predictions": predictions_sha, "rows": scores_sha},
+        "rows": [public_row(row) for row in scores["rows"]],
+    }
+    check_recovery_outcomes(dataset, output, plan)
+    write_public(f"recovery/{dataset}.json", output)
+    print(f"Verified and exported {len(output['rows'])} scheduled recovery outcomes for {dataset}")
+
+
+def check_recovery_summary(summary, plan, aggregate):
+    if (summary["schedule_sha256"] != plan["original_schedule_sha256"]
+            or summary["first_attempt_report_sha256"] != aggregate["original_sha256"]["report"]
+            or set(summary["summary"]) != set(DATASETS)):
+        raise ValueError("Recovery summary does not link to the original report and recovery schedule")
+    for name, cohort in summary["summary"].items():
+        schedule = plan["groups"][name]["schedule"]
+        if cohort["eligible_windows"] != len(schedule) or [w["slug"] for w in cohort["windows"]] != [slug for slug, _ in schedule]:
+            raise ValueError(f"Recovery summary omits or reorders registered windows for {name}")
+        if not schedule:
+            if cohort["all_three_scored"] or cohort["model_outcomes"] or cohort["observed_occupied_seconds"]:
+                raise ValueError(f"Empty recovery cohort has reported outcomes for {name}")
+            continue
+        output, _ = read(PUBLIC / "recovery" / f"{name}.json")
+        check_recovery_outcomes(name, output, plan)
+        rows = {(row["slug"], row["deployment"]): row for row in output["rows"]}
+        failures = plan["groups"][name]["failures"]
+        scored_triplets = 0
+        for window in cohort["windows"]:
+            original_failure = failures[window["slug"]]
+            recovered = [method for method in original_failure if rows[window["slug"], method]["score_status"] == "scored"]
+            full = all(rows[window["slug"], method]["score_status"] == "scored" for method in METHODS)
+            if (window["first_missing_methods"] != original_failure or window["recovered_geometry"] != recovered
+                    or window["all_three_scored"] != full):
+                raise ValueError(f"Recovery summary misstates recovery scope or coverage for {window['slug']}")
+            scored_triplets += full
+            for method in METHODS:
+                row = rows[window["slug"], method]
+                if window["model_status"][method] != row["status"] or window["score_status"][method] != row["score_status"]:
+                    raise ValueError(f"Recovery summary changes outcomes for {window['slug']}/{method}")
+        occupied = math.fsum(row.get("occupied_seconds") or 0 for row in rows.values())
+        if (cohort["all_three_scored"] != scored_triplets
+                or Counter(row["status"] for row in rows.values()) != cohort["model_outcomes"]
+                or not math.isclose(occupied, cohort["observed_occupied_seconds"], abs_tol=1e-9)):
+            raise ValueError(f"Recovery summary changed aggregate coverage or runtime for {name}")
+
+
+def export_recovery_summary():
+    source, sha = read(RECOVERY / "summary.json")
+    plan, _ = read(PUBLIC / "recovery_schedule.json")
+    aggregate, _ = read(PUBLIC / "summary.json")
+    output = select(source, ("schedule_sha256", "summary"))
+    output["first_attempt_report_sha256"] = source["first_attempt_report"]["sha256"]
+    output["original_summary_sha256"] = sha
+    check_recovery_summary(output, plan, aggregate)
+    write_public("recovery/summary.json", output)
+
+
 def verify_public(dataset=None):
     protocol, _ = read(PUBLIC / "registration.json")
     records = protocol["datasets"]
@@ -280,10 +369,21 @@ def verify_public(dataset=None):
         check_aggregate(summary, protocol)
         if hashlib.sha256((ROOT / PUBLIC / "report.md").read_bytes()).hexdigest() != summary["original_sha256"]["report"]:
             raise ValueError("Released aggregate report bytes differ from their sealed SHA-256")
+    recovery_count = 0
     if (ROOT / PUBLIC / "recovery_schedule.json").is_file():
         plan, _ = read(PUBLIC / "recovery_schedule.json")
         check_recovery_plan(plan, protocol)
-    print(f"Verified the public schedule and linkage for {count} released outcomes")
+        for name in DATASETS:
+            path = PUBLIC / "recovery" / f"{name}.json"
+            if (ROOT / path).is_file():
+                output, _ = read(path)
+                check_recovery_outcomes(name, output, plan)
+                recovery_count += len(output["rows"])
+        if (ROOT / PUBLIC / "recovery/summary.json").is_file():
+            recovery, _ = read(PUBLIC / "recovery/summary.json")
+            aggregate, _ = read(PUBLIC / "summary.json")
+            check_recovery_summary(recovery, plan, aggregate)
+    print(f"Verified the public schedule and linkage for {count} first-pass and {recovery_count} recovery outcomes")
 
 
 def main():
@@ -293,6 +393,8 @@ def main():
     mode.add_argument("--registration", action="store_true", help="Export the frozen window roster")
     mode.add_argument("--aggregate", action="store_true", help="Export the final first-pass aggregate")
     mode.add_argument("--recovery-plan", action="store_true", help="Export the supplemental recovery schedule")
+    mode.add_argument("--recovery", action="store_true", help="Export a supplemental recovery cohort")
+    mode.add_argument("--recovery-summary", action="store_true", help="Export the complete supplemental recovery summary")
     mode.add_argument("--verify-public", action="store_true", help="Check the public release without local packets")
     args = parser.parse_args()
     if args.verify_public:
@@ -312,6 +414,16 @@ def main():
         if args.dataset:
             parser.error("the supplemental recovery plan covers all six datasets")
         export_recovery_plan()
+        return
+    if args.recovery_summary:
+        if args.dataset:
+            parser.error("the supplemental recovery summary covers the full schedule")
+        export_recovery_summary()
+        return
+    if args.recovery:
+        if not args.dataset:
+            parser.error("select a cohort for supplemental recovery export")
+        export_recovery_cohort(args.dataset)
         return
     if not args.dataset:
         parser.error("select a cohort or choose an export or verification option")
