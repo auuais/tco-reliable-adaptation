@@ -149,6 +149,58 @@ def cohort(dataset):
     }
 
 
+def verify_recovery_dispatch():
+    directory = STUDY.with_suffix("")
+    path = directory / "supplemental_recovery_dispatch_amendment.json"
+    if not (ROOT / path).is_file():
+        return
+    dispatch, _ = read(path)
+    executor, executor_sha = read(directory / "supplemental_recovery_executor.json")
+    _, protocol_sha = read(directory / "supplemental_recovery_protocol.json")
+    if (dispatch["executor_sha256"] != executor_sha or dispatch["protocol_sha256"] != protocol_sha
+            or executor["protocol_sha256"] != protocol_sha or dispatch["first_recovery_attempt_started"]):
+        raise ValueError("Supplemental dispatch differs from the frozen recovery protocol")
+    pins = {
+        "scripts/run_tco_six120_recovery_ordered.py": dispatch["code_sha256"],
+        "scripts/run_tco_six120_recovery.py": executor["code_sha256"],
+        "scripts/run_tco_six120_queue.py": executor["queue_sha256"],
+    }
+    for path, expected in pins.items():
+        if hashlib.sha256((ROOT / path).read_bytes()).hexdigest() != expected:
+            raise ValueError(f"Supplemental recovery source differs from its frozen byte hash: {path}")
+
+
+def check_aggregate(summary, protocol):
+    if (
+        summary["study_sha256"] != protocol["original_sha256"]["study"]
+        or summary["tum_amendment_sha256"] != protocol["original_sha256"]["tum_amendment"]
+        or summary["unavailable_datasets"]
+        or set(summary["datasets"]) != set(DATASETS)
+        or summary["planned_window_count"] != protocol["roster"]["windows"]
+        or summary["planned_deployments"] != protocol["roster"]["launches"]
+        or not summary["cross_dataset_comparisons"]
+    ):
+        raise ValueError("Aggregate is incomplete or its registration differs from the release")
+    for name, stats in summary["datasets"].items():
+        output, _ = read(PUBLIC / f"{name}.json")
+        if stats["scores_sha256"] != output["original_sha256"]["rows"]:
+            raise ValueError(f"Aggregate differs from released score provenance for {name}")
+
+
+def export_aggregate():
+    summary, summary_sha = read(RESULTS / "summary.json")
+    protocol, _ = read(PUBLIC / "registration.json")
+    check_aggregate(summary, protocol)
+    report = (ROOT / RESULTS / "report.md").read_bytes()
+    summary["arkitscenes_intake_amendment"] = protocol["arkitscenes_intake"]
+    summary["original_sha256"] = {"summary": summary_sha, "report": hashlib.sha256(report).hexdigest()}
+    path = ROOT / PUBLIC / "report.md"
+    if path.exists() and path.read_bytes() != report:
+        raise ValueError("Released first-pass report differs from the sealed report")
+    write_public("summary.json", summary)
+    path.write_bytes(report)
+
+
 def verify_public(dataset=None):
     protocol, _ = read(PUBLIC / "registration.json")
     records = protocol["datasets"]
@@ -179,6 +231,12 @@ def verify_public(dataset=None):
         count += len(observed)
     if not count:
         raise ValueError("No released cohorts to verify")
+    verify_recovery_dispatch()
+    if (ROOT / PUBLIC / "summary.json").is_file():
+        summary, _ = read(PUBLIC / "summary.json")
+        check_aggregate(summary, protocol)
+        if hashlib.sha256((ROOT / PUBLIC / "report.md").read_bytes()).hexdigest() != summary["original_sha256"]["report"]:
+            raise ValueError("Released aggregate report bytes differ from their sealed SHA-256")
     print(f"Verified the public schedule and linkage for {count} released outcomes")
 
 
@@ -187,6 +245,7 @@ def main():
     parser.add_argument("dataset", nargs="?", choices=DATASETS)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--registration", action="store_true", help="Export the frozen window roster")
+    mode.add_argument("--aggregate", action="store_true", help="Export the final first-pass aggregate")
     mode.add_argument("--verify-public", action="store_true", help="Check the public release without local packets")
     args = parser.parse_args()
     if args.verify_public:
@@ -197,8 +256,13 @@ def main():
             parser.error("registration covers all six datasets")
         write_public("registration.json", registration())
         return
+    if args.aggregate:
+        if args.dataset:
+            parser.error("the first-pass aggregate covers all six datasets")
+        export_aggregate()
+        return
     if not args.dataset:
-        parser.error("select a cohort or use --registration or --verify-public")
+        parser.error("select a cohort or use --registration, --aggregate, or --verify-public")
     result = cohort(args.dataset)
     write_public(f"{args.dataset}.json", result)
     print(f"Verified and exported {len(result['rows'])} scheduled outcomes for {args.dataset}")

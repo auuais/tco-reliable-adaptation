@@ -4,7 +4,7 @@ This study schedules 360 deployments across 120 five-view windows. Full10, Packe
 
 ## First-pass results
 
-**4 of 6 cohorts sealed.** KITTI, Argoverse 2, SUN3D and ARKitScenes account for 240 scheduled first-pass outcomes and 211 scores. SceneNN and TUM RGB-D are pending.
+**5 of 6 cohorts sealed.** KITTI, Argoverse 2, SUN3D, ARKitScenes and SceneNN account for 300 scheduled first-pass outcomes and 262 scores. TUM RGB-D is pending.
 
 ### KITTI
 
@@ -80,6 +80,24 @@ AdaptiveStep8 stopped at eight updates on six windows. Relative to PackedStorage
 
 [ARKitScenes outcome table](public/arkitscenes.json) · [Blinded intake review](arkitscenes_v2_blinded_review.json) · [Recovery eligibility](arkitscenes/recovery_eligibility.json)
 
+### SceneNN
+
+PackedStorage10 and AdaptiveStep8 each scored all 20 deployments. Full10 scored 11 and timed out on nine. Geometry, warm runtime and peak allocation use the 11 windows with all three scores. Occupied time includes all 20 scheduled attempts per method.
+
+| Endpoint | PackedStorage10 vs Full10 | AdaptiveStep8 vs Full10 |
+|---|---:|---:|
+| Supplied-camera accuracy error | −9.06% | −0.99% |
+| Supplied-camera completeness error | −8.59% | −3.80% |
+| Native-camera accuracy error | −8.85% | −0.58% |
+| Native-camera completeness error | −8.91% | −3.17% |
+| Warm native runtime | −61.22% | −62.65% |
+| Peak allocated memory | −21.98% | −21.98% |
+| Occupied time across all attempts | −55.03% | −55.99% |
+
+AdaptiveStep8 stopped at eight updates on seven windows. Relative to PackedStorage10 over all 20 windows, AdaptiveStep8 reduced warm native runtime by 4.74% while supplied-camera accuracy and completeness errors increased by 8.88% and 6.27%. Nine windows qualified for optional recovery.
+
+[SceneNN outcome table](public/scenenn.json) · [Input verification](scenenn_verification.json) · [Recovery eligibility](scenenn/recovery_eligibility.json)
+
 ## Registration and verification
 
 [Released registration and six-cohort roster](public/registration.json) · [Registered study plan](../../manifests/tco_six120_v1_plan.json)
@@ -87,5 +105,7 @@ AdaptiveStep8 stopped at eight updates on six windows. Relative to PackedStorage
 The released roster records the exact deployment order and records the hashes of the archived preregistration and its amendments. Each outcome table is a public derivative of the sealed registration, prediction receipts and score rows. It carries their original SHA-256 digests and retains the complete deployment denominator, paired metrics, status and outcome hashes. Source-data geometry, host paths and per-attempt diagnostics remain with the original evidence. The public linkage and original and amended protocol source hashes can be checked using `python -B scripts/publish_tco_six120.py --verify-public`. [Release exporter and seal checks](../../scripts/publish_tco_six120.py)
 
 [Independent input-audit plan](independent_audit_scope.json) · [KITTI and Argoverse 2](independent_driving_geometry.json) · [SceneNN and TUM RGB-D](independent_sceneNN_tum_geometry.json) · [ARKitScenes and SUN3D](indoor_input_verification.json)
+
+Supplemental recovery uses the original dataset order and a separately sealed schedule. The dispatch amendment was frozen before any recovery attempt. [Recovery protocol](../../manifests/tco_six120_v1/supplemental_recovery_protocol.json) · [Dispatch amendment](../../manifests/tco_six120_v1/supplemental_recovery_dispatch_amendment.json)
 
 [Predecessor experiments and their frozen comparisons](PREDECESSORS.md)
