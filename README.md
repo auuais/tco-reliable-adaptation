@@ -1,6 +1,6 @@
 # Reliable test-time adaptation for 3D reconstruction
 
-**Six-dataset paired benchmark.** The 120-window comparison of Full10, PackedStorage10 and AdaptiveStep8 has released its first cohort, KITTI. [Study status and sealed outcome table](results/tco_six120_v1/README.md)
+**Six-dataset paired benchmark.** Follow the 120-window comparison of Full10, PackedStorage10 and AdaptiveStep8 as the individual dataset results seal. [Study status and outcome tables](results/tco_six120_v1/README.md)
 
 An independent research workspace for reproducing [TCO](https://github.com/cvlab-stonybrook/TCO) and studying when camera priors help or harm test-time adaptation. This is an exploratory study, not an official implementation or a claim of a new state of the art.
 

@@ -4,7 +4,11 @@ This study schedules 360 deployments across 120 five-view windows. Full10, Packe
 
 ## First-pass results
 
-**1 of 6 cohorts sealed.** KITTI completed and scored all 60 deployments over 20 sites. Argoverse 2, ARKitScenes, SceneNN, SUN3D and TUM RGB-D are pending. The KITTI results below apply to its registered Velodyne support.
+**2 of 6 cohorts sealed.** KITTI and Argoverse 2 account for 120 scheduled first-pass outcomes and 114 scores. ARKitScenes, SceneNN, SUN3D and TUM RGB-D are pending.
+
+### KITTI
+
+KITTI scored all 60 deployments over 20 sites. Results apply to the registered Velodyne support.
 
 | Endpoint | PackedStorage10 vs Full10 | AdaptiveStep8 vs Full10 |
 |---|---:|---:|
@@ -18,7 +22,29 @@ This study schedules 360 deployments across 120 five-view windows. Full10, Packe
 
 Each change is the geometric mean of 20 paired within-site ratios relative to Full10. Lower values represent lower errors or resource use. AdaptiveStep8 continued to ten updates on all 20 windows. All KITTI deployments completed on the first pass, so zero windows were eligible for optional recovery.
 
-[Released registration and six-cohort roster](public/registration.json) · [Registered study plan](../../manifests/tco_six120_v1_plan.json) · [KITTI outcome table](public/kitti.json) · [KITTI input verification](kitti_verification.json) · [KITTI recovery eligibility](kitti/recovery_eligibility.json)
+[KITTI outcome table](public/kitti.json) · [Input verification](kitti_verification.json) · [Recovery eligibility](kitti/recovery_eligibility.json)
+
+### Argoverse 2
+
+PackedStorage10 and AdaptiveStep8 each scored all 20 deployments. Full10 scored 14 and timed out on six. Geometry, warm runtime and peak allocation use the 14 windows with all three scores. Occupied time includes all 20 scheduled attempts per method, including the Full10 timeouts. Geometry applies to the registered sparse LiDAR support.
+
+| Endpoint | PackedStorage10 vs Full10 | AdaptiveStep8 vs Full10 |
+|---|---:|---:|
+| Supplied-camera accuracy error | +0.82% | −1.27% |
+| Supplied-camera completeness error | −0.29% | −0.18% |
+| Native-camera accuracy error | +0.98% | −1.10% |
+| Native-camera completeness error | −0.10% | −0.01% |
+| Warm native runtime | −60.26% | −58.94% |
+| Peak allocated memory | −21.98% | −21.98% |
+| Occupied time across all attempts | −49.19% | −48.75% |
+
+AdaptiveStep8 continued to ten updates on all 20 windows. In their complete 20-window comparison, AdaptiveStep8 ran 3.24% longer warm than PackedStorage10. Six distinct windows qualified for the optional recovery pass.
+
+[Argoverse 2 outcome table](public/argoverse2.json) · [Recovery eligibility](argoverse2/recovery_eligibility.json)
+
+## Registration and verification
+
+[Released registration and six-cohort roster](public/registration.json) · [Registered study plan](../../manifests/tco_six120_v1_plan.json)
 
 The released roster records the exact deployment order and records the hashes of the archived preregistration and its amendments. Each outcome table is a public derivative of the sealed registration, prediction receipts and score rows. It carries their original SHA-256 digests and retains the complete deployment denominator, paired metrics, status and outcome hashes. Source-data geometry, host paths and per-attempt diagnostics remain with the original evidence. The public linkage and original and amended protocol source hashes can be checked using `python -B scripts/publish_tco_six120.py --verify-public`. [Release exporter and seal checks](../../scripts/publish_tco_six120.py)
 
