@@ -1,0 +1,21 @@
+{
+  "budget_seconds": 210,
+  "cap_mib": 8960,
+  "code_sha256": "32253032fd4a751530627ceb0ef6b8d0ad9b872a402b7ee04839481b78a666c2",
+  "design": "Each residual window gets one full standalone triplet, in original dataset and window dispatch order. Rotate the original method order by two positions. Use identical registered methods, one fresh offline local RTX 3080 worker per model run, the same watchdog and memory cap, and the same CPU-only scoring. Any still incomplete window remains missing.",
+  "eligibility": "Exactly the original windows that lack an entirely scored triplet in both prior passes. Eligibility uses only delivery/scoring status, irrespective of quality values. Keep original windows, RGB, camera calibration, reference support, and original selector locks.",
+  "execution": "Start only after the official recovery and independent CPU replay release the GPU/CPU host lock.",
+  "frozen_utc": "2026-12-02T21:44:33.962815+00:00",
+  "methods": [
+    "Full10",
+    "PackedStorage10",
+    "AdaptiveStep8"
+  ],
+  "official_recovery_protocol_sha256": "f95d87aee1a22f08e0fd9d55d12f5ba2ac2189403126677cfea24535d93f18a6",
+  "origin": "User asks for a completion-only same-window comparison over all 120 original windows. Primary and official recovery remain complete independent analyses with original denominators.",
+  "output": "Write each attempt, rows, and summary to a third namespace. The separate 120-window sensitivity selects one complete, earliest same-pass triplet at each site and shows its provenance and coverage. Never combine methods across passes within one triplet.",
+  "rental_compute_usd": 0,
+  "seed": 7,
+  "study_sha256": "682fb21b39dada2a03266b9e692ab27b59b4b6798906b1565618ffc34d496aad",
+  "teardown_reserve_seconds": 30
+}

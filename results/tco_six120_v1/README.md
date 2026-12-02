@@ -122,9 +122,11 @@ AdaptiveStep8 stopped at eight updates on five windows. Relative to PackedStorag
 
 ## Supplemental recovery
 
-**18 of 43 eligible windows sealed.** Recovery scored all 54 scheduled deployments in Argoverse 2 and SUN3D. Full10 scored on six Argoverse 2 windows and 12 SUN3D windows where its first pass timed out. ARKitScenes, SceneNN and TUM RGB-D recovery are pending. The first-pass delivery and timing estimates above retain the original 360-outcome denominator.
+**Registered recovery complete.** Of 129 scheduled recovery deployments, 127 scored. Each candidate scored all 43, and Full10 scored 41 of the original 43 timeouts. One Full10 timeout remained in ARKitScenes and one in SceneNN. Across the first two passes, 77 first-pass triplets and 41 recovery triplets cover 118 of the original 120 windows. Each triplet uses three scores from the same pass. The first-pass delivery and timing estimates above retain the original 360-outcome denominator.
 
-[Argoverse 2 recovery outcomes](public/recovery/argoverse2.json) · [SUN3D recovery outcomes](public/recovery/sun3d.json) · [Sealed recovery schedule](public/recovery_schedule.json)
+[Recovery summary](public/recovery/summary.json) · [Argoverse 2 outcomes](public/recovery/argoverse2.json) · [SUN3D outcomes](public/recovery/sun3d.json) · [ARKitScenes outcomes](public/recovery/arkitscenes.json) · [SceneNN outcomes](public/recovery/scenenn.json) · [TUM RGB-D outcomes](public/recovery/tum_rgbd.json)
+
+The separate completion-only protocol admits the two remaining windows based on their score status. Each receives one three-method block in the original raster, at the same watchdog and allocator limits. [Completion-only protocol](../../manifests/tco_six120_v1/completion_only_protocol.json)
 
 ## Registration and verification
 
