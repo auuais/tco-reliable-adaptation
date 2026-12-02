@@ -548,7 +548,7 @@ def verify_public(dataset=None):
         check_aggregate(summary, protocol)
         if hashlib.sha256((ROOT / PUBLIC / "report.md").read_bytes()).hexdigest() != summary["original_sha256"]["report"]:
             raise ValueError("Released aggregate report bytes differ from their sealed SHA-256")
-    recovery_count = 0
+    recovery_count = completion_count = 0
     if (ROOT / PUBLIC / "recovery_schedule.json").is_file():
         plan, _ = read(PUBLIC / "recovery_schedule.json")
         check_recovery_plan(plan, protocol)
@@ -566,8 +566,9 @@ def verify_public(dataset=None):
             if (ROOT / PUBLIC / "completion.json").is_file():
                 completion, _ = read(PUBLIC / "completion.json")
                 check_completion(completion, protocol, aggregate, recovery)
+                completion_count = sum(len(outcome["rows"]) for outcome in completion["outcomes"].values())
             verify_union(recovery, completion)
-    print(f"Verified the public schedule and linkage for {count} first-pass and {recovery_count} recovery outcomes")
+    print(f"Verified {count} first-pass, {recovery_count} recovery and {completion_count} completion outcomes")
 
 
 def main():

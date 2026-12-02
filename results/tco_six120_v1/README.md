@@ -2,13 +2,33 @@
 
 This study schedules 360 deployments across 120 five-view windows. Full10, PackedStorage10 and AdaptiveStep8 each use the same ordered inputs in each window. Each deployment has a 210-second occupied-time budget and an 8.75 GiB PyTorch allocator cap on the local RTX 3080. Rental compute costs $0.
 
+[First-pass report](public/report.md) · [Independent cross-dataset chart](independent_cross_dataset.png) · [Registered recovery summary](public/recovery/summary.json) · [Final 120-window coverage and sensitivity](independent_completion_sensitivity.json)
+
+## Coverage and full-panel means
+
+| Pass | Scheduled deployments | Scored deployments | Complete same-pass triplets added | Cumulative original windows covered |
+|---|---:|---:|---:|---:|
+| First pass | 360 | 317 | 77 | 77/120 |
+| Registered recovery | 129 | 127 | 41 | 118/120 |
+| Completion-only | 6 | 6 | 2 | 120/120 |
+
+The full-panel sensitivity takes the earliest complete triplet for each of the 120 original windows. The descriptive arithmetic means below weight the six datasets equally. Within TUM RGB-D, windows are averaged within their recording and recordings within their physical site group. Each method contributes one score per window on each endpoint, using the dataset’s registered reference support.
+
+| Method | Matched windows | Supplied accuracy, mm | Supplied completeness, mm | Native accuracy, mm | Native completeness, mm |
+|---|---:|---:|---:|---:|---:|
+| Full10 | 120/120 | 212.85 | 229.55 | 212.63 | 229.94 |
+| PackedStorage10 | 120/120 | 213.29 | 229.09 | 213.61 | 229.97 |
+| AdaptiveStep8 | 120/120 | 211.62 | 229.72 | 211.53 | 230.46 |
+
+On these 120 triplets, PackedStorage10 used 48.60% less warm native time and 21.28% less peak allocated memory than Full10. Its paired geometric mean changes in supplied accuracy and completeness errors were +0.21% and +0.45%. AdaptiveStep8 used 1.33% less warm native time than PackedStorage10, with +1.50% supplied accuracy error and +0.64% supplied completeness error. [Paired effects, descriptive intervals and provenance by window](independent_completion_sensitivity.json)
+
 ## First-pass results
 
 **6 of 6 cohorts sealed.** The 360 first-pass deployments yielded 317 scores. Full10 scored 77/120 and timed out on 43. PackedStorage10 and AdaptiveStep8 each scored 120/120, with AdaptiveStep8 stopping at eight on 21/120 windows.
 
 Across the 77 matched Full10 deliveries, PackedStorage10 reduced warm native runtime by 51.39% and peak allocated memory by 21.28%. Its supplied-camera accuracy and completeness errors changed by −0.15% and −0.17%. Across all 120 matched candidate windows, AdaptiveStep8 reduced warm native runtime by 1.18% relative to PackedStorage10 and increased supplied-camera accuracy and completeness errors by 1.82% and 1.02%. These are equal-dataset estimates with descriptive site intervals in the first-pass report.
 
-[Complete first-pass report](public/report.md) · [Aggregate metrics and coverage](public/summary.json)
+[Full first-pass metrics, denominators and intervals](public/summary.json)
 
 ### KITTI
 
@@ -128,7 +148,9 @@ AdaptiveStep8 stopped at eight updates on five windows. Relative to PackedStorag
 
 [Independent 118-window same-pass sensitivity](independent_recovery_sensitivity.json)
 
-The separate completion-only protocol admits the two remaining windows based on their score status. Each receives one three-method block in the original raster, at the same watchdog and allocator limits. [Completion-only protocol](../../manifests/tco_six120_v1/completion_only_protocol.json)
+## Completion-only pass
+
+The two residual windows, one in ARKitScenes and one in SceneNN, each received one three-method block at the same resolution, watchdog and allocator limits. All six deployments scored. The released outcome record includes the status-selected schedule, original input and reference hashes, and provenance for each attempt. [Completion-only protocol](../../manifests/tco_six120_v1/completion_only_protocol.json) · [Completion-only schedule and outcomes](public/completion.json)
 
 ## Registration and verification
 

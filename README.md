@@ -1,6 +1,6 @@
 # Reliable test-time adaptation for 3D reconstruction
 
-**Six-dataset paired benchmark.** Follow the 120-window comparison of Full10, PackedStorage10 and AdaptiveStep8 as the individual dataset results seal. [Study status and outcome tables](results/tco_six120_v1/README.md)
+**Six-dataset paired benchmark.** Full10, PackedStorage10 and AdaptiveStep8 each have a geometry score in 120 complete same-pass triplets. The first pass delivered 77 triplets, registered recovery added 41, and completion-only added two. [Outcome tables](results/tco_six120_v1/README.md) · [First-pass report](results/tco_six120_v1/public/report.md) · [Independent chart](results/tco_six120_v1/independent_cross_dataset.png) · [Final coverage and sensitivity](results/tco_six120_v1/independent_completion_sensitivity.json)
 
 An independent research workspace for reproducing [TCO](https://github.com/cvlab-stonybrook/TCO) and studying when camera priors help or harm test-time adaptation. This is an exploratory study, not an official implementation or a claim of a new state of the art.
 
