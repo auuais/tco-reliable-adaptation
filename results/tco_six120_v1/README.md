@@ -138,6 +138,8 @@ The released roster records the exact deployment order and records the hashes of
 
 [Independent input-audit plan](independent_audit_scope.json) · [KITTI and Argoverse 2](independent_driving_geometry.json) · [SceneNN and TUM RGB-D](independent_sceneNN_tum_geometry.json) · [ARKitScenes and SUN3D](indoor_input_verification.json)
 
+The independent audit verified all 360 first-pass outcomes and reproduced 588 registered ratios. A separate geometry replay of the first complete scored triplet from each cohort reproduced the released directed distances within 0.00668 mm. [Independent audit and replay references](independent_audit_complete.json) · [Cross-dataset chart](independent_cross_dataset.png)
+
 Supplemental recovery uses the original dataset order and a separately sealed schedule of 43 windows and 129 deployments. It preserves the first-pass results and compares the three methods within each recovery block. [Recovery protocol](../../manifests/tco_six120_v1/supplemental_recovery_protocol.json) · [Dispatch amendment](../../manifests/tco_six120_v1/supplemental_recovery_dispatch_amendment.json) · [Recovery schedule](public/recovery_schedule.json)
 
 [Predecessor experiments and their frozen comparisons](PREDECESSORS.md)

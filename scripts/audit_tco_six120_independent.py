@@ -45,27 +45,30 @@ def independent_metric(prediction, reference):
     p, g = prediction, reference
     u, v = p.mean(axis=0), g.mean(axis=0)
     p_centered, g_centered = p - u, g - v
-    variance = np.einsum('ij,ij->i', p_centered, p_centered).mean()
+    variance = np.square(p_centered).sum(axis=1).mean()
     basis, singular, projected = np.linalg.svd(g_centered.T @ p_centered / len(p))
     sign = 1. if np.linalg.det(basis @ projected) >= 0 else -1.
     factors = np.array([1., 1., sign])
     rotation = (basis * factors) @ projected
     magnitude = (singular @ factors) / variance
-    p_aligned = magnitude * (p_centered @ rotation.T) + v
+    # Apply the fitted similarity to the original coordinates in float64.  Subtracting
+    # the float32 centroid before applying it loses precision near the hard ICP radius.
+    translation = v - (magnitude * rotation) @ u
+    p_aligned = magnitude * np.einsum('ij,kj->ik', p, rotation) + translation
     pred = o3d.geometry.PointCloud(o3d.utility.Vector3dVector(p_aligned))
     truth = o3d.geometry.PointCloud(o3d.utility.Vector3dVector(g.astype(np.float64)))
     fit = o3d.pipelines.registration.registration_icp(pred, truth, .1, np.eye(4),
           o3d.pipelines.registration.TransformationEstimationPointToPoint())
-    R, t = fit.transformation[:3, :3], fit.transformation[:3, 3]
-    p_aligned = p_aligned @ R.T + t
+    pred.transform(fit.transformation)
+    p_aligned = np.asarray(pred.points)
     accuracy = cKDTree(g).query(p_aligned, workers=2)[0].mean() * 1000
     completeness = cKDTree(p_aligned).query(g, workers=2)[0].mean() * 1000
     return dict(accuracy_mm=float(accuracy), completeness_mm=float(completeness),
                 sim3_scale=float(magnitude), rigid_icp_fitness=float(fit.fitness))
 
 
-def validate_terminal(row):
-    attempt = PRIVATE / 'cases' / row['attempt_path']
+def validate_terminal(row, private=PRIVATE):
+    attempt = private / 'cases' / row['attempt_path']
     terminal_path = attempt / 'terminal.json'
     terminal = read(terminal_path)
     ident = row['id']
@@ -426,6 +429,141 @@ def chart(datasets, primary):
     return output
 
 
+def complete_scored(block):
+    return set(block) == set(METHODS) and all(row['status'] == 'completed' and row['score_status'] == 'scored'
+                                            for row in block.values())
+
+
+def recovered_blocks(dataset, first, schedule, recovery_summary, schedule_sha, root, eligible):
+    scheduled = {row['slug'] for row, _ in schedule['schedule']}
+    check(scheduled == eligible and len(scheduled) == recovery_summary['eligible_windows'],
+          f'Recovery eligibility changed for {dataset}')
+    predictions_path = root / dataset / 'predictions.json'
+    score_file = predictions_path.with_name('rows.json')
+    if not scheduled:
+        check(not score_file.is_file() and not recovery_summary['windows'], f'Unexpected recovery score rows {dataset}')
+        return {}, None
+    scores = read(score_file)
+    predictions = read(predictions_path)
+    shard = REGISTER.with_suffix('') / root.name / (dataset + '.json')
+    check(scores['schedule_sha256'] == predictions['study_sha256'] == schedule_sha and
+          scores['predictions_sha256'] == sha(predictions_path) and predictions['dataset_manifest_sha256'] == sha(shard),
+          f'Unlinked recovery scores {dataset}')
+    originals = {row['id']: row for row in predictions['rows']}
+    check(len(originals) == len(scores['rows']) == 3 * len(scheduled), f'Wrong recovery outcomes count {dataset}')
+    private = PRIVATE / root.name
+    blocks = defaultdict(dict)
+    for row in scores['rows']:
+        prediction = originals[row['id']]
+        slug, method = row['slug'], row['deployment']
+        check(method not in blocks[slug] and slug in scheduled and row['pass_name'] == root.name and
+              all(row[key] == val for key, val in prediction.items()), f'Repeated or changed recovery outcome {row["id"]}')
+        check(all(row[k] == first[slug][method][k] for k in ('input_sha256', 'reference_sha256', 'seed')),
+              f'Recovery changed inputs or seed {row["id"]}')
+        validate_terminal(row, private)
+        if row['status'] == 'completed':
+            private_score = private / 'scores' / dataset / (row['id'] + '.json')
+            evidence = read(private_score)
+            check(sha(private_score) == row['score_sha256'] and evidence.get('geometry') == row['geometry'] and
+                  evidence['status'] == row['score_status'] and evidence['model_receipt_sha256'] == row['receipt_sha256'],
+                  f'Recovery score receipt changed {row["id"]}')
+        else:
+            check(row['score_status'] == 'prediction_missing', f'Scored failed recovery {row["id"]}')
+        blocks[slug][method] = row
+    expected_complete = {row['slug'] for row in recovery_summary['windows'] if row['all_three_scored']}
+    calculated_complete = {slug for slug, block in blocks.items() if complete_scored(block)}
+    check(set(blocks) == scheduled and calculated_complete == expected_complete and
+          len(calculated_complete) == recovery_summary['all_three_scored'], f'Supplemental summary coverage mismatch {dataset}')
+    return blocks, sha(score_file)
+
+
+def recovery_sensitivity(first_sets):
+    root = PUBLIC / 'supplemental_recovery'
+    summary_path = root / 'summary.json'
+    if not summary_path.is_file():
+        return
+    summary = read(summary_path)
+    schedule_file = REGISTER.with_suffix('') / 'supplemental_recovery_schedule.json'
+    schedule = read(schedule_file)
+    schedule_sha = sha(schedule_file)
+    check(schedule_sha == summary['schedule_sha256'] and schedule['first_study_sha256'] == sha(REGISTER) and
+          summary['first_attempt_report']['sha256'] == sha(PUBLIC / 'report.md'), 'Recovery not linked to first-attempt release')
+    groups, details = [], {}
+    by_dataset = {}
+    for dataset, first in first_sets.items():
+        reported = summary['summary'][dataset]
+        eligible = {slug for slug, block in first.items() if any(row['status'] != 'completed' for row in block.values())}
+        recovery, file_sha = recovered_blocks(dataset, first, schedule['groups'][dataset], reported, schedule_sha, root, eligible)
+        kept = {slug: block for slug, block in first.items() if complete_scored(block)}
+        added = {slug: block for slug, block in recovery.items() if complete_scored(block)}
+        check(not set(kept) & set(added), f'Recovery and initial triplets overlap {dataset}')
+        coverage = kept | added
+        by_dataset[dataset] = coverage
+        groups.append(coverage)
+        each = {method: sum(first[slug][method]['score_status'] == 'scored' or
+                            slug in recovery and recovery[slug][method]['score_status'] == 'scored' for slug in first)
+                for method in METHODS}
+        details[dataset] = dict(planned=len(first), first_pass_triplets=len(kept), recovery_triplets_added=len(added),
+                                unique_scored_triplets=len(coverage), unresolved_windows=sorted(set(first)-set(coverage)),
+                                recovery_eligible_windows=reported['eligible_windows'], recovery_rows_sha256=file_sha,
+                                individually_scored_by_arm_either_pass=each, sites=len({str(b[METHODS[0]]['site_group'])
+                                                                                       for b in coverage.values()}),
+                                eligible_triplet_pass={**dict.fromkeys(kept,'first'), **dict.fromkeys(added,'recovery')},
+                                same_attempt_comparisons=summarize([coverage]))
+    counts = {field: sum(value[field] for value in details.values()) for field in
+              ('planned', 'first_pass_triplets', 'recovery_triplets_added', 'unique_scored_triplets')}
+    audit = dict(title='Descriptive sensitivity of first complete same-pass triplet per unique window',
+                 primary_first_attempt_unchanged=True, recovery_schedule_sha256=schedule_sha,
+                 official_recovery_summary_sha256=sha(summary_path), overall_coverage=counts, datasets=details,
+                 equal_dataset_effects=summarize(groups))
+    path = PUBLIC / 'independent_recovery_sensitivity.json'
+    seal(path, audit)
+    print('Independent recovery coverage', path, counts, flush=True)
+    return by_dataset
+
+
+def completion_sensitivity(first_sets, through_recovery):
+    if through_recovery is None:
+        return
+    root = PUBLIC / 'completion_only'
+    summary_path = root / 'summary.json'
+    if not summary_path.is_file():
+        return
+    summary = read(summary_path)
+    schedule_file = REGISTER.with_suffix('') / 'completion_only_schedule.json'
+    schedule = read(schedule_file)
+    schedule_sha = sha(schedule_file)
+    check(schedule_sha == summary['schedule_sha256'], 'Third-pass summary references the wrong schedule')
+    groups, details = [], {}
+    for dataset, first in first_sets.items():
+        previous = through_recovery[dataset]
+        eligible = set(first) - set(previous)
+        completion, score_sha = recovered_blocks(dataset, first, schedule['groups'][dataset],
+                                                   summary['summary'][dataset], schedule_sha, root, eligible)
+        added = {slug: block for slug, block in completion.items() if complete_scored(block)}
+        check(not set(added) & set(previous), f'Third-pass union counts a case twice {dataset}')
+        coverage = previous | added
+        groups.append(coverage)
+        choice = {slug: block[METHODS[0]].get('pass_name', 'first') for slug, block in coverage.items()}
+        counts = Counter(choice.values())
+        details[dataset] = dict(planned=len(first), first_pass_triplets=counts['first'],
+                                recovery_triplets_added=counts['supplemental_recovery'],
+                                completion_only_triplets_added=counts['completion_only'], unique_scored_triplets=len(coverage),
+                                unresolved_windows=sorted(set(first)-set(coverage)), chosen_complete_triplet_pass=choice,
+                                completion_rows_sha256=score_sha, same_attempt_comparisons=summarize([coverage]))
+    counts = {field: sum(value[field] for value in details.values()) for field in
+             ('planned', 'first_pass_triplets', 'recovery_triplets_added', 'completion_only_triplets_added', 'unique_scored_triplets')}
+    result = dict(title='Descriptive sensitivity through the completion-only pass',
+                  pair_policy='First complete same-pass triplet wins; each source window contributes at most once. '
+                              'First-pass and official recovery outcomes stay separately frozen.',
+                  completion_schedule_sha256=schedule_sha, official_completion_summary_sha256=sha(summary_path),
+                  independent_recovery_sensitivity_sha256=sha(PUBLIC / 'independent_recovery_sensitivity.json'),
+                  datasets=details, overall_coverage=counts, equal_dataset_effects=summarize(groups))
+    path = PUBLIC / 'independent_completion_sensitivity.json'
+    seal(path, result)
+    print('Independent completion-only coverage', path, counts, flush=True)
+
+
 def main():
     from run_profiled_d1_local import host_lock
 
@@ -433,6 +571,7 @@ def main():
     parser.add_argument('--require-all', action='store_true')
     args = parser.parse_args()
     datasets, groups, missing = {}, [], []
+    blocks_by_dataset = {}
     source = PUBLIC / 'summary.json'
     official = read(source) if source.exists() else None
     ratios = []
@@ -455,6 +594,7 @@ def main():
         if official and name in official['datasets']:
             compare_registered(official['datasets'][name]['comparisons'], comparisons, ratios)
         groups.append(blocks)
+        blocks_by_dataset[name] = blocks
         datasets[name] = dict(outcomes=outcomes(blocks), paired=comparisons, replay_sha256=sha(stored),
                               adaptive_gate_accounting=adaptive_branch_accounting(blocks),
                               rows_sha256=sha(PUBLIC / name / 'rows.json'))
@@ -484,6 +624,8 @@ def main():
     seal(output, result)
     if official and totals:
         chart(datasets, official)
+        through_recovery = recovery_sensitivity(blocks_by_dataset)
+        completion_sensitivity(blocks_by_dataset, through_recovery)
     print('Independent audit', output, 'datasets', list(datasets), 'pending', missing, flush=True)
 
 
