@@ -4,3 +4,12 @@
 *.sh text eol=lf
 *.patch text eol=lf whitespace=-blank-at-eol
 *.md text eol=lf
+
+# The six-dataset registration hashes these original Windows source bytes.
+scripts/prepare_tco_six120_four.py -text
+scripts/prepare_tco_five_view_avg_lora.py -text
+scripts/run_tco_step8_adaptive.py -text
+scripts/run_tco_step8_adaptive_model.py -text
+scripts/run_tco_step8_holdout.py -text
+scripts/run_tco_step8_holdout_model.py -text
+scripts/run_tco_ten_transfer_210.py -text

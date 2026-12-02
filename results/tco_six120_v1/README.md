@@ -1,0 +1,23 @@
+# Six-dataset five-view TCO comparison
+
+This study schedules 360 deployments across 120 five-view windows. Full10, PackedStorage10 and AdaptiveStep8 each use the same ordered inputs in each window. Each deployment has a 210-second occupied-time budget and an 8.75 GiB PyTorch allocator cap on the local RTX 3080. Rental compute costs $0.
+
+## First-pass results
+
+**1 of 6 cohorts sealed.** KITTI completed and scored all 60 deployments over 20 sites. Argoverse 2, ARKitScenes, SceneNN, SUN3D and TUM RGB-D are pending. The KITTI results below apply to its registered Velodyne support.
+
+| Endpoint | PackedStorage10 vs Full10 | AdaptiveStep8 vs Full10 |
+|---|---:|---:|
+| Supplied-camera accuracy error | +0.48% | +0.33% |
+| Supplied-camera completeness error | −0.01% | +0.25% |
+| Native-camera accuracy error | −0.28% | −0.07% |
+| Native-camera completeness error | −0.75% | +0.07% |
+| Warm native runtime | −21.89% | −20.32% |
+| Peak allocated memory | −17.66% | −17.66% |
+| Occupied time | −8.39% | −8.64% |
+
+Each change is the geometric mean of 20 paired within-site ratios relative to Full10. Lower values represent lower errors or resource use. AdaptiveStep8 continued to ten updates on all 20 windows. All KITTI deployments completed on the first pass, so zero windows were eligible for optional recovery.
+
+[Registered study plan](../../manifests/tco_six120_v1_plan.json) · [KITTI outcome table](public/kitti.json) · [KITTI input verification](kitti_verification.json) · [KITTI recovery eligibility](kitti/recovery_eligibility.json)
+
+The outcome table is a public derivative of the sealed registration, prediction receipts and score rows. It carries their original SHA-256 digests and retains the complete deployment denominator, paired metrics, status and outcome hashes. Source-data geometry, host paths and per-attempt diagnostics remain with the original evidence. [Release exporter and seal checks](../../scripts/publish_tco_six120.py)
