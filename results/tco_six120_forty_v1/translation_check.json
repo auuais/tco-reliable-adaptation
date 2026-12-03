@@ -1,0 +1,258 @@
+{
+  "verdict": "pass",
+  "checked_utc": "2026-12-03T16:11:01.587549+00:00",
+  "dataset": "kitti",
+  "slug": "kitti__2011_09_26_drive_0061",
+  "seed": 7,
+  "scope": "Independent same-window dispatch, camera inputs, optimizer configuration and source permutation translation check. This checks execution and settings on the first completed pair. Endpoint values and step-by-step numerical equality are outside this check.",
+  "first_live_pair": {
+    "path": "results/tco_six120_forty_v1/first_live_pair_qualification.json",
+    "sha256": "bcfff948f840851c1982ced3d1ff673f7056c71c462a8b30d685e3932f4d1cf2"
+  },
+  "shared_model_input_sha256": "fee25793ba297fa76d1c0f21debaf069111257fc858f6212aec74c841a99a5c9",
+  "shared_model_file_sha256": "17459478e0b30313e29669792136efb3a2b5bc0ab1daa5d175650644210c1109",
+  "shared_reference_sha256": "5cfa12386ecb5bb17de5feeb4acc7e7b2eab38c918695d82c3fc6b387ff3e3d3",
+  "checkpoint_sha256": "f164acf60724910d8fe1578bb499d800850c7bb0948db7555c413f9fbe60467e",
+  "optimizer": {
+    "name": "torch.optim.Adam",
+    "learning_rate": 0.0003,
+    "other_options": "PyTorch defaults",
+    "rank": 4,
+    "alpha": 16,
+    "dropout": 0,
+    "lora_target_modules": [
+      "qkv",
+      "proj",
+      "fc1",
+      "fc2"
+    ],
+    "steps_per_tuned_tensor": [
+      10,
+      40
+    ]
+  },
+  "dispatch": {
+    "common_native_policy": "Full10",
+    "forty_step_worker_override": "Allow 40 actual optimizer updates and read out after update 40.",
+    "native_camera": "Native predicted camera head and renderer during adaptation. Both runs receive the same frozen pose and intrinsics inputs.",
+    "packed_hooks": [
+      "pack_model",
+      "use_direct_restore",
+      "install_storage_backward"
+    ]
+  },
+  "same_first_ten_permutations_all_four_receipts": [
+    [
+      0,
+      3,
+      2,
+      4,
+      1
+    ],
+    [
+      0,
+      2,
+      4,
+      3,
+      1
+    ],
+    [
+      1,
+      0,
+      3,
+      2,
+      4
+    ],
+    [
+      3,
+      1,
+      2,
+      0,
+      4
+    ],
+    [
+      4,
+      3,
+      0,
+      1,
+      2
+    ],
+    [
+      1,
+      0,
+      4,
+      2,
+      3
+    ],
+    [
+      4,
+      1,
+      3,
+      0,
+      2
+    ],
+    [
+      0,
+      4,
+      1,
+      3,
+      2
+    ],
+    [
+      0,
+      4,
+      1,
+      2,
+      3
+    ],
+    [
+      1,
+      0,
+      4,
+      3,
+      2
+    ]
+  ],
+  "same_forty_permutations_between_new_arms": true,
+  "comparisons": {
+    "NativeTCO40": {
+      "ten_step_comparator": "Full10",
+      "same_camera_and_model_inputs": true,
+      "same_optimizer_configuration": true,
+      "same_first_ten_source_permutations": true,
+      "depth_storage_tapes": [
+        0,
+        0
+      ],
+      "packed_projections": {},
+      "depth_backward": "ordinary",
+      "direct_parameter_restore": false,
+      "matching_pre_adaptation_camera_scale": {
+        "pairs": 10,
+        "scale": 11.795748710632324,
+        "scale_range": [
+          11.239563941955566,
+          12.721980094909668
+        ]
+      }
+    },
+    "PackedStorage40": {
+      "ten_step_comparator": "PackedStorage10",
+      "same_camera_and_model_inputs": true,
+      "same_optimizer_configuration": true,
+      "same_first_ten_source_permutations": true,
+      "depth_storage_tapes": [
+        10,
+        40
+      ],
+      "packed_projections": {
+        "frozen_linear_elements": 604422144,
+        "packed_projection_modules": 192,
+        "persistent_weight_bytes_saved": 1208844288,
+        "fp32_factors_reinitialized": 384
+      },
+      "depth_backward": "source_storage",
+      "direct_parameter_restore": true,
+      "matching_pre_adaptation_camera_scale": {
+        "pairs": 10,
+        "scale": 11.795748710632324,
+        "scale_range": [
+          11.239563941955566,
+          12.721980094909668
+        ]
+      }
+    }
+  },
+  "receipts": {
+    "Full10": {
+      "anchor": "repository",
+      "attempt_path": "reports/tco_six120_v1/cases/kitti/six120_kitti_kitti__2011_09_26_drive_0061_Full10/attempt01",
+      "receipt_sha256": "0ced509ce21e4b981accdb812b28dd3ca3fa0f075ea19bf677f485348944764a",
+      "worker": "scripts/run_tco_fixed_camera.py",
+      "completed_adam_updates": 10,
+      "adam_state_counts": {
+        "prefix_10": 192,
+        "suffix_10": 192
+      },
+      "active_tensors_each_update": 384,
+      "camera_head_calls": 12
+    },
+    "PackedStorage10": {
+      "anchor": "repository",
+      "attempt_path": "reports/tco_six120_v1/cases/kitti/six120_kitti_kitti__2011_09_26_drive_0061_PackedStorage10/attempt01",
+      "receipt_sha256": "6ac3ccf4e75fb433eec62147fe2696bc2198e97ddb4983c26fe5928f462e4960",
+      "worker": "scripts/run_tco_frontier_depth_storage_model.py",
+      "completed_adam_updates": 10,
+      "adam_state_counts": {
+        "prefix_10": 192,
+        "suffix_10": 192
+      },
+      "active_tensors_each_update": 384,
+      "camera_head_calls": 12
+    },
+    "NativeTCO40": {
+      "anchor": "forty-step private run root recorded in manifest",
+      "attempt_path": "first/cases/kitti/six120forty_kitti_kitti__2011_09_26_drive_0061_NativeTCO40_first/attempt01",
+      "receipt_sha256": "717ae1e8b8145c2180194cbc7bfff685c6f6aea744446d2b0c55807c7d81dc70",
+      "worker": "scripts/tco_frontier_40step_worker.py",
+      "completed_adam_updates": 40,
+      "adam_state_counts": {
+        "prefix_40": 192,
+        "suffix_40": 192
+      },
+      "active_tensors_each_update": 384,
+      "camera_head_calls": 42
+    },
+    "PackedStorage40": {
+      "anchor": "forty-step private run root recorded in manifest",
+      "attempt_path": "first/cases/kitti/six120forty_kitti_kitti__2011_09_26_drive_0061_PackedStorage40_first/attempt01",
+      "receipt_sha256": "bf0ea7aa4efaf961a20bffb6cfab0cab35dcc0efb50d6eb9408f53f46d6ab9f5",
+      "worker": "scripts/tco_frontier_40step_worker.py",
+      "completed_adam_updates": 40,
+      "adam_state_counts": {
+        "prefix_40": 192,
+        "suffix_40": 192
+      },
+      "active_tensors_each_update": 384,
+      "camera_head_calls": 42
+    }
+  },
+  "source_files": {
+    "scripts/run_tco_fixed_camera.py": {
+      "sha256": "c9de11aa68b5f3a038f12098964074eaeb950202fca5250617b22e0ebff4f6d6",
+      "registered": true
+    },
+    "scripts/run_tco_frontier_depth_storage_model.py": {
+      "sha256": "e77bab8bef4dc4cb9f2fd10ab75fdd6446512c390638e105eac25d1aca61942e",
+      "registered": true
+    },
+    "scripts/tco_frontier_40step_worker.py": {
+      "sha256": "8cfd0aa85f241641b6d9c9fbba7e0c6e499338433737b696fa2fc8aa2546d0e0",
+      "registered": true
+    },
+    "scripts/tco_two_track_hybrid.py": {
+      "sha256": "ea0caad7592469d437f21b09f5d5937baa129862a4d025cbda2fe58075139edb",
+      "registered": true
+    },
+    "scripts/tco_frontier_projection.py": {
+      "sha256": "b1174063668add8ff4f445abab21d90717f3fc1bb3e4f736594d5c2b771c6874",
+      "registered": true
+    },
+    "scripts/tco_frontier_depth_storage.py": {
+      "sha256": "bf83eac8663edef08cc1191f92cba8f5f28118082520380fd29780481e2a0fc3",
+      "registered": true
+    },
+    "third_party/TCO/tco_vggt_lora.py": {
+      "sha256": "e6aff5a73bde19e96da218e1ee8f72ab9f98cfd9af8dbb84936d58d3ae8e5279",
+      "registered": true
+    },
+    "third_party/TCO/utils/interfaces.py": {
+      "sha256": "1189694107cc247b8bf13580df294a44019d3042571c3c24dc4e1b19f71248e6",
+      "registered": true
+    },
+    "configs/7scenes_baseline.yaml": {
+      "sha256": "da2393f4f571e3a5e361fe2cc84bb1a948371192801edd4891ee6c265dc68c39",
+      "registered": false
+    }
+  }
+}
