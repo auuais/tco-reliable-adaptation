@@ -79,9 +79,8 @@ def select(manifest, data, *, first_only):
         if first_only and data[dataset]["first_sha"] is None:
             continue
         group = data[dataset]["first" if first_only else "final"]
-        roster = data[dataset]["group"]["schedule"]
-        if not first_only:
-            roster = reversed(roster)
+        schedule = data[dataset]["group"]["schedule"]
+        roster = schedule if first_only else reversed(schedule)
         for window, _ in roster:
             block = group.get(window["slug"], {})
             if pair(block, "score_status"):
@@ -89,6 +88,19 @@ def select(manifest, data, *, first_only):
                 if first_only:
                     return
                 break
+        else:
+            if not first_only:
+                for window, _ in reversed(schedule):
+                    slug = window["slug"]
+                    for phase in ("retry", "first"):
+                        scored = {method: row for method, row in data[dataset][phase].get(slug, {}).items()
+                                  if row["score_status"] == "scored"}
+                        if scored:
+                            yield dataset, scored
+                            break
+                    else:
+                        continue
+                    break
 
 
 def geometry(task, sources):
@@ -140,6 +152,7 @@ def inside():
 
 def replay(choices, manifest, private):
     from run_tco_final_ln_local import docker_base, mount
+    from run_profiled_d1_local import host_lock
 
     name = "tco-six120-forty-audit-" + uuid4().hex[:12]
     cmd = docker_base(name)
@@ -161,7 +174,8 @@ def replay(choices, manifest, private):
         seal(temporary / "plan.json", dict(tasks=tasks))
         cmd += mount(temporary, "/audit", True)
         cmd += [IMAGE, "python", "-B", "scripts/audit_tco_six120_forty.py", "--inside"]
-        subprocess.run(cmd, check=True)
+        with host_lock():
+            subprocess.run(cmd, check=True)
         return read(temporary / "replay.json")["records"]
 
 
@@ -196,9 +210,12 @@ def main():
     basename = "independent_first_scored_pair.json" if args.first_pair else "independent_final_audit.json"
     output = args.results / "public" / basename
     selection = "first scored complete pair in dispatch order" if args.first_pair else (
-        "last scored complete pair by original window ordinal in each dataset after allowed retries")
-    missing = None if args.first_pair else sorted(set(data) - {dataset for dataset, _ in choices})
+        "last scored complete pair by original window ordinal in each dataset after allowed retries, "
+        "or last available scored arm for datasets without a pair")
+    missing = None if args.first_pair else sorted(set(data) - {dataset for dataset, block in choices if len(block) == 2})
+    unverified = None if args.first_pair else sorted(set(data) - {dataset for dataset, _ in choices})
     seal(output, dict(**pins, records=records, selection=selection, datasets_without_scored_pairs=missing,
+                      datasets_without_scored_cases=unverified,
                       all_attempt_receipts_verified=not args.first_pair,
                       equal_dataset_and_site_weighting_verified=not args.first_pair))
     print(output)
