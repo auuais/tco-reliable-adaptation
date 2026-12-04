@@ -143,13 +143,18 @@ def check_ledger(ledger, registration, registration_sha, dataset, complete=False
 
 def release_pass(dataset, phase, manifest, manifest_sha):
     directory = RESULTS / dataset if phase == "first" else RESULTS / "retry" / dataset
+    private = Path(manifest["private_root"]) / phase
+    scoped = MANIFEST.with_suffix("") / phase / f"{dataset}.json"
+    return release_sealed_pass(dataset, phase, directory, scoped, private, manifest_sha)
+
+
+def release_sealed_pass(dataset, phase, directory, scoped, private, manifest_sha):
     score_rows, rows_sha = read(directory / "rows.json")
     predictions, predictions_sha = read(directory / "predictions.json")
-    _, scoped_sha = read(MANIFEST.with_suffix("") / phase / f"{dataset}.json")
+    _, scoped_sha = read(scoped)
     require(score_rows["predictions_sha256"] == predictions_sha and all(
         (record["dataset"], record["study_sha256"], record["dataset_manifest_sha256"]) ==
         (dataset, manifest_sha, scoped_sha) for record in (score_rows, predictions)), f"Wrong private seals for {dataset}/{phase}")
-    private = Path(manifest["private_root"]) / phase
     attempts = []
     for row, prediction in zip(score_rows["rows"], predictions["rows"], strict=True):
         identifier = row["id"]
