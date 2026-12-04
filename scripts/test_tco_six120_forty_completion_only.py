@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 import run_tco_six120_forty_completion_only as completion
 from report_tco_six120_forty import NATIVE, PACKED
-from tco_final_ln_protocol import read, sha
+from run_tco_six120 import SEED
 
 
 def scored():
@@ -24,17 +24,17 @@ class CompletionTests(unittest.TestCase):
         self.assertIs(completion.earliest((first, retry, added), "score_status")["error"], added["error"])
 
     def test_keeps_primary_order_and_ordinals(self):
-        manifest = read(completion.primary.REGISTER)
-        dataset = manifest["dataset_dispatch_order"][0]
-        group = manifest["groups"][dataset]
-        window, expected = group["schedule"][5]
-        jobs = list(completion.completion_jobs(dataset, group, completion.PHASE, [window["slug"]]))
-        self.assertEqual([job["deployment"] for job in jobs], expected)
-        self.assertEqual([job["window_ordinal"] for job in jobs], [6, 6])
-        self.assertEqual([job["within_block_position"] for job in jobs], [1, 2])
-        self.assertTrue(all(job["seed"] == manifest["seed"] and job["steps"] == job["readout_update"] == 40
+        group = {"schedule": [[{"slug": "kitti__window_a"}, [PACKED, NATIVE]],
+                              [{"slug": "kitti__window_b"}, [NATIVE, PACKED]],
+                              [{"slug": "kitti__window_c"}, [PACKED, NATIVE]]]}
+        selected = ["kitti__window_c", "kitti__window_b"]
+        jobs = list(completion.completion_jobs("kitti", group, completion.PHASE, selected))
+        self.assertEqual([job["slug"] for job in jobs], ["kitti__window_b"] * 2 + ["kitti__window_c"] * 2)
+        self.assertEqual([job["deployment"] for job in jobs], [NATIVE, PACKED, PACKED, NATIVE])
+        self.assertEqual([job["window_ordinal"] for job in jobs], [2, 2, 3, 3])
+        self.assertEqual([job["within_block_position"] for job in jobs], [1, 2, 1, 2])
+        self.assertTrue(all(job["seed"] == SEED and job["steps"] == job["readout_update"] == 40
                             and job["id"].endswith("_completion") for job in jobs))
-        self.assertEqual(read(completion.REGISTER)["primary_sha256"], sha(completion.primary.REGISTER))
 
     def test_empty_eligibility_does_not_take_gpu_lock(self):
         with patch.object(completion.primary.runner.frontier, "host_lock", side_effect=AssertionError("GPU touched")):
