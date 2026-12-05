@@ -1,0 +1,93 @@
+{
+  "backward_host_us": 712585.48,
+  "checkpoint_components": {
+    "frame_attn": {
+      "calls": 192,
+      "stream_seconds": 0.8373836824893954
+    },
+    "frame_mlp": {
+      "calls": 192,
+      "stream_seconds": 0.38285740780830374
+    },
+    "global_attn": {
+      "calls": 192,
+      "stream_seconds": 0.840553025722504
+    },
+    "global_mlp": {
+      "calls": 192,
+      "stream_seconds": 0.37478742325305936
+    }
+  },
+  "checkpoint_recompute": {
+    "frame": {
+      "calls": 24,
+      "host_seconds": 0.15646324690897018,
+      "stream_seconds": 0.16004284620285034
+    },
+    "global": {
+      "calls": 24,
+      "host_seconds": 0.1588640780246351,
+      "stream_seconds": 0.1630136308670044
+    }
+  },
+  "complete_sha256": "d1b26da9b9dc5608db91dd9b86c2a5c42110aa31f0a73f5e5a71df1ea6cddb3f",
+  "cuda_launch_api_union_us": 109795.6142578125,
+  "device": "NVIDIA GeForce RTX 3080",
+  "gpu_activity_counts": {
+    "convolutions": 22,
+    "copies": 2750,
+    "initialization": 633,
+    "matmuls_linear": 2253,
+    "normalization": 398,
+    "other": 4433,
+    "rasterization": 4,
+    "sdpa_attention": 204
+  },
+  "gpu_activity_self_us": {
+    "convolutions": 7068.775,
+    "copies": 34907.78000000004,
+    "initialization": 3894.0599999999945,
+    "matmuls_linear": 114028.24699999997,
+    "normalization": 24003.634,
+    "other": 83790.8920000001,
+    "rasterization": 4307.465,
+    "sdpa_attention": 37812.21100000001
+  },
+  "gpu_activity_span_gap_us": 397873.6513671875,
+  "gpu_activity_span_us": 707686.6318359375,
+  "gpu_activity_stream_counts": {
+    "7": 10697
+  },
+  "gpu_activity_union_us": 309812.98046875,
+  "method": "PackedStorage",
+  "model_worker_sha256": "39f94840ee49858d9e8db1ab967743fcf4eaaba54b33f1c3929401b928f4e9b7",
+  "no_cpu_operator_gpu_activity_us": 0.0,
+  "outside_backward_launches": 0,
+  "raw_gpu_activity_count": 10697,
+  "status": "captured",
+  "top_cpu_operators_by_owned_gpu_activity_us": {
+    "_RasterizeToPixels2DGSBackward": 3718.919,
+    "aten::_flash_attention_backward": 26468.900999999994,
+    "aten::_flash_attention_forward": 11343.310000000003,
+    "aten::add": 19910.291999999983,
+    "aten::add_": 12880.608999999997,
+    "aten::addmm": 45001.212999999996,
+    "aten::bmm": 1741.5420000000001,
+    "aten::cat": 10973.208999999999,
+    "aten::convolution_backward": 8978.911999999997,
+    "aten::copy_": 34793.74800000002,
+    "aten::fill_": 3860.7799999999947,
+    "aten::gelu": 2447.9559999999997,
+    "aten::gelu_backward": 3643.135,
+    "aten::index_select": 1089.022000000002,
+    "aten::mm": 65376.027000000075,
+    "aten::mul": 25413.99899999997,
+    "aten::native_layer_norm": 12014.333999999999,
+    "aten::native_layer_norm_backward": 11989.29999999999,
+    "aten::neg": 2956.5640000000008,
+    "aten::upsample_bilinear2d_backward": 2230.5589999999997
+  },
+  "total_gpu_activity_self_us": 309813.06400000013,
+  "uncorrelated_gpu_activity_count": 0,
+  "update": 3
+}
