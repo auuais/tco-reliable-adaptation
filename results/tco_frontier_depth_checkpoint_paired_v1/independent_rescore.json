@@ -1,0 +1,201 @@
+{
+  "libraries": {
+    "numpy": "1.25.2",
+    "open3d": "0.15.1",
+    "scipy": "1.11.2"
+  },
+  "max_abs_difference_from_primary_mm": 2.9558577807620168e-12,
+  "paired_storage_vs_checkpoint_percent": {
+    "courtyard": {
+      "native": {
+        "accuracy_mm": 5.681401678046605,
+        "completeness_mm": 6.252925331450565
+      },
+      "shared_s0": {
+        "accuracy_mm": -16.75792450787118,
+        "completeness_mm": -16.958440565331735
+      },
+      "supplied": {
+        "accuracy_mm": -14.241688048039213,
+        "completeness_mm": -13.336815008267855
+      }
+    },
+    "office/seq-02": {
+      "native": {
+        "accuracy_mm": 9.82334095672992,
+        "completeness_mm": 8.67791036413903
+      },
+      "shared_s0": {
+        "accuracy_mm": 12.363962694168773,
+        "completeness_mm": -4.521488785011352
+      },
+      "supplied": {
+        "accuracy_mm": 12.122828948132547,
+        "completeness_mm": -2.395027323273047
+      }
+    }
+  },
+  "protocol": "CPU-only replay of saved FP32 point maps from sealed prediction and readout NPZs, with the frozen reference mask, upstream Umeyama, rigid point-to-point ICP at 0.1 m, and independent Open3D directed nearest-neighbor means",
+  "rows": [
+    {
+      "arm": "PackedDepthCheckpoint10",
+      "id": "dck_courtyard_17_PackedDepthCheckpoint10",
+      "prediction_receipt_sha256": "5afc97c64af3ae113fc5be839f75d1e2bba18ec01cf4231bbeade4524b2396ab",
+      "primary_score_sha256": "d18b6d7be4f92cae3899265675fba6d72e5a412facc33493a86dc0463c86f4b4",
+      "readouts": {
+        "native": {
+          "accuracy_mm": 1463.8520409829393,
+          "completeness_mm": 1295.7466521373906,
+          "delta_from_primary_mm": {
+            "accuracy_mm": -4.547473508864641e-13,
+            "completeness_mm": 0.0
+          },
+          "valid_points": 77863
+        },
+        "shared_s0": {
+          "accuracy_mm": 333.4082977273719,
+          "completeness_mm": 257.51473958435434,
+          "delta_from_primary_mm": {
+            "accuracy_mm": -8.526512829121202e-13,
+            "completeness_mm": -2.1032064978498966e-12
+          },
+          "valid_points": 77863
+        },
+        "supplied": {
+          "accuracy_mm": 361.5121835319283,
+          "completeness_mm": 287.19612125868275,
+          "delta_from_primary_mm": {
+            "accuracy_mm": 3.410605131648481e-13,
+            "completeness_mm": 1.7053025658242404e-13
+          },
+          "valid_points": 77863
+        }
+      },
+      "readouts_sha256": "231888786730c555b6a172c656223a5393efb76598f080c68950156d4e352dd0",
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "room": "courtyard",
+      "seed": 17
+    },
+    {
+      "arm": "PackedStorage10",
+      "id": "dckpair_courtyard_17_PackedStorage10",
+      "prediction_receipt_sha256": "49262cf09d14054cf0dd8596e8bdc77aa4c574ebee22540e724faa0e2a72c93d",
+      "primary_score_sha256": "84fc4e5380557eec039596a82edb6d7820e7ed52266eec2119d8d84f6af0476a",
+      "readouts": {
+        "native": {
+          "accuracy_mm": 1547.0193554034636,
+          "completeness_mm": 1376.7687227803121,
+          "delta_from_primary_mm": {
+            "accuracy_mm": -2.9558577807620168e-12,
+            "completeness_mm": -4.547473508864641e-13
+          },
+          "valid_points": 77863
+        },
+        "shared_s0": {
+          "accuracy_mm": 277.53598689124055,
+          "completeness_mm": 213.84425552497282,
+          "delta_from_primary_mm": {
+            "accuracy_mm": 2.0463630789890885e-12,
+            "completeness_mm": -1.0231815394945443e-12
+          },
+          "valid_points": 77863
+        },
+        "supplied": {
+          "accuracy_mm": 310.0267460976561,
+          "completeness_mm": 248.8933058554916,
+          "delta_from_primary_mm": {
+            "accuracy_mm": -2.8421709430404007e-12,
+            "completeness_mm": -2.5863755581667647e-12
+          },
+          "valid_points": 77863
+        }
+      },
+      "readouts_sha256": "3a25ad9bdb0598ee4aef4afcdbb2dfd5a055b62c9ebdbfda9f14ad893e21fa10",
+      "reference_file_sha256": "fa4bc8acd220ae8280cc5c62780371169c00fcbd8a78e52630a1e25b1b8cae3b",
+      "room": "courtyard",
+      "seed": 17
+    },
+    {
+      "arm": "PackedStorage10",
+      "id": "dckpair_office__seq-02_17_PackedStorage10",
+      "prediction_receipt_sha256": "a047e7882c5c9103c41e2b9c92b696ff42e96ba9bc37265e4150c873d3235a24",
+      "primary_score_sha256": "7c85575592cf1260fe3b6df6ca0fbb6dae50b37bdc7fc4733645055999341632",
+      "readouts": {
+        "native": {
+          "accuracy_mm": 27.862770555617573,
+          "completeness_mm": 33.67066753583072,
+          "delta_from_primary_mm": {
+            "accuracy_mm": 9.237055564881302e-14,
+            "completeness_mm": 9.237055564881302e-14
+          },
+          "valid_points": 736931
+        },
+        "shared_s0": {
+          "accuracy_mm": 29.859071754222164,
+          "completeness_mm": 28.301519801438317,
+          "delta_from_primary_mm": {
+            "accuracy_mm": -4.476419235288631e-13,
+            "completeness_mm": -4.014566457044566e-13
+          },
+          "valid_points": 736931
+        },
+        "supplied": {
+          "accuracy_mm": 26.066579615408966,
+          "completeness_mm": 26.270401228889213,
+          "delta_from_primary_mm": {
+            "accuracy_mm": -2.4868995751603507e-13,
+            "completeness_mm": -1.6342482922482304e-13
+          },
+          "valid_points": 736931
+        }
+      },
+      "readouts_sha256": "e26ef88fcfd51a261e6b8c4e4b0ffc44164a1363bbd1b83b22f37e4cce1e141f",
+      "reference_file_sha256": "d2b74ead2939a1200682b7ccfb6e4c2ed62da52b4dea517b20f4bb5a0a9a5e81",
+      "room": "office/seq-02",
+      "seed": 17
+    },
+    {
+      "arm": "PackedDepthCheckpoint10",
+      "id": "dck_office__seq-02_17_PackedDepthCheckpoint10",
+      "prediction_receipt_sha256": "3ea83b309c19b8ad4fc61d40f97626f64d1524ba5851054efb5ed835a7a45c63",
+      "primary_score_sha256": "6046c2d10b05651652f88b1ca6db715aca74c2e78339e88bac7158fd2eb18442",
+      "readouts": {
+        "native": {
+          "accuracy_mm": 25.370536274793736,
+          "completeness_mm": 30.98207117068492,
+          "delta_from_primary_mm": {
+            "accuracy_mm": 6.110667527536862e-13,
+            "completeness_mm": 2.1671553440683056e-13
+          },
+          "valid_points": 736931
+        },
+        "shared_s0": {
+          "accuracy_mm": 26.573530372448964,
+          "completeness_mm": 29.641769065409786,
+          "delta_from_primary_mm": {
+            "accuracy_mm": 3.552713678800501e-13,
+            "completeness_mm": 2.877698079828406e-13
+          },
+          "valid_points": 736931
+        },
+        "supplied": {
+          "accuracy_mm": 23.248235760682807,
+          "completeness_mm": 26.915023393222217,
+          "delta_from_primary_mm": {
+            "accuracy_mm": 1.4210854715202004e-14,
+            "completeness_mm": -3.552713678800501e-14
+          },
+          "valid_points": 736931
+        }
+      },
+      "readouts_sha256": "4047187f1e94bdbbd8020b5d40a21ec9ef453bb722318ff75a25067d97c21a59",
+      "reference_file_sha256": "d2b74ead2939a1200682b7ccfb6e4c2ed62da52b4dea517b20f4bb5a0a9a5e81",
+      "room": "office/seq-02",
+      "seed": 17
+    }
+  ],
+  "rows_sha256": "2de35e04a9533b4c367c8d52b0449ca565c8e870a479fcf863f26db3619ed885",
+  "scorer": "scripts/run_tco_packed_depth_consensus.py:metric",
+  "scorer_sha256": "4f6e24a46facabcbce47d8e2176a09f4c606cae101a2ec5c3c67969eb1e99e89",
+  "study_sha256": "acaf1d0a172272946e1ba523debdb592ce96b0a3f8248d6ee3371cc869e35ed5"
+}
