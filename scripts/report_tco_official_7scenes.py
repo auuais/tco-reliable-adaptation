@@ -107,6 +107,16 @@ def describe(pairs):
     return result
 
 
+def delivered(rows, arm):
+    primary = [r for r in rows if r["arm"] == arm and r["attempt"] == "attempt01" and "metrics" in r]
+    if not primary:
+        return {"n": 0}
+    return dict(n=len(primary), warm_s=fmean(r["scene_seconds"] for r in primary),
+                peak_mib=fmean(r["peak_allocated"] / MIB for r in primary),
+                accuracy_mm=1000*fmean(r["metrics"]["Acc-mean"] for r in primary),
+                completeness_mm=1000*fmean(r["metrics"]["Comp-mean"] for r in primary))
+
+
 def summarize(rows):
     return {str(h): {
         "primary_counts": {f"{name}{h}": dict(Counter(r["status"] for r in rows
@@ -115,6 +125,8 @@ def summarize(rows):
         "retry_counts": {f"{name}{h}": dict(Counter(r["status"] for r in rows
                          if r["arm"] == f"{name}{h}" and r["attempt"] == "attempt02"))
                          for name in ("TCO", "PackedStorage")},
+        "first_pass_delivered_means": {f"{name}{h}": delivered(rows, f"{name}{h}")
+                                       for name in ("TCO", "PackedStorage")},
         "primary": describe(matched(rows, h, False)), "earliest_complete_pair": describe(matched(rows, h, True))
     } for h in (10, 40)}
 
@@ -138,6 +150,16 @@ def make_tables(rows, summary):
             other = len(group) - sum(counts[k] for k in ("completed", "timeout", "oom"))
             md.append(f"| {arm} | {counts['completed']}/18 | {sum('metrics' in r for r in group)}/18 | "
                       f"{counts['timeout']} | {counts['oom']} | {other} |")
+    md.extend(["", "Mean over each method’s own successful first-pass recordings. "
+               "The paired table below uses the same recordings for both methods.", "",
+               "| Method | Scored | Accuracy, mm | Completeness, mm | Warm s | Peak allocated, MiB |",
+               "|---|---:|---:|---:|---:|---:|"])
+    for h in (10, 40):
+        for arm, arm_summary in summary[str(h)]["first_pass_delivered_means"].items():
+            if arm_summary["n"]:
+                md.append(f"| {arm} | {arm_summary['n']}/18 | {arm_summary['accuracy_mm']:.2f} | "
+                          f"{arm_summary['completeness_mm']:.2f} | {arm_summary['warm_s']:.2f} | "
+                          f"{arm_summary['peak_mib']:.0f} |")
     md.extend(["", "## Paired reconstruction and efficiency", "",
                "Distances use the authors’ predicted-camera point map and evaluator. Accuracy and completeness "
                "are averaged in millimetres over the same recordings, each weighted equally. Error deltas are "
@@ -164,6 +186,15 @@ def make_tables(rows, summary):
             precision = 4 if metric == "normal_consistency" else 2
             md.append(f"| {h} | {group['n']} | {label} | {v['standard']:.{precision}f} | "
                       f"{v['packed']:.{precision}f} | {delta} |")
+    md.extend(["", "## Effect of the paired retries", "",
+               "| Updates | Pass | Scored pairs | Accuracy change | Completeness change | Both errors within +5% |",
+               "|---:|---|---:|---:|---:|---:|"])
+    for h in (10, 40):
+        for key, label in (("primary", "First pass"), ("earliest_complete_pair", "After paired retries")):
+            group = summary[str(h)][key]
+            if group["n"]:
+                md.append(f"| {h} | {label} | {group['n']}/18 | {group['accuracy_mm']['change_pct']:+.2f}% | "
+                          f"{group['completeness_mm']['change_pct']:+.2f}% | {group['both_within_margin']}/{group['n']} |")
     md.extend(["", "## Per-recording comparison", "",
                "Each cell gives standard TCO → PackedStorage. When a paired recovery was required, the table uses "
                "the earliest complete same-pass pair. Missing pairs remain in the coverage table. "
