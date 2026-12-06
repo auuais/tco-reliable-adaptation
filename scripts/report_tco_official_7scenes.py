@@ -211,6 +211,25 @@ def make_tables(rows, summary):
             md.append(f"| {a['sequence']} | {len(a['frames'])} | {h} | {' | '.join(errors)} | "
                       f"{a['scene_seconds']/b['scene_seconds']:.2f}× | "
                       f"{100*(1-b['peak_allocated']/a['peak_allocated']):.2f}% | {'Yes' if ok else 'No'} |")
+    md.extend(["", "## Recordings without a standard TCO score", "",
+               "Each row gives the first-pass PackedStorage outcome on a recording where standard TCO "
+               "exhausted both attempts. Accuracy and completeness are measured against ground truth. "
+               "A relative speed or quality difference requires a completed standard run.", "",
+               "| Recording | Views | Updates | Packed accuracy, mm | Packed completeness, mm | Warm time, s | Peak allocated, MiB | Standard outcomes |",
+               "|---|---:|---:|---:|---:|---:|---:|---|"])
+    for h in (10, 40):
+        complete = {a["sequence"] for a, _ in matched(rows, h, True)}
+        for seq in read(FRAMES):
+            if seq in complete:
+                continue
+            available = [r for r in rows if r["steps"] == h and r["sequence"] == seq]
+            packed = next((r for r in available if r["arm"] == f"PackedStorage{h}" and
+                           r["attempt"] == "attempt01" and "metrics" in r), None)
+            if packed:
+                statuses = ", ".join(r["status"] for r in available if r["arm"] == f"TCO{h}")
+                md.append(f"| {seq} | {len(packed['frames'])} | {h} | {1000*packed['metrics']['Acc-mean']:.2f} | "
+                          f"{1000*packed['metrics']['Comp-mean']:.2f} | {packed['scene_seconds']:.2f} | "
+                          f"{packed['peak_allocated']/MIB:.0f} | {statuses} |")
     return "\n".join(md) + "\n"
 
 

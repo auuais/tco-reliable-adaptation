@@ -65,7 +65,7 @@ def plot(rows, destination):
         state = fig.add_subplot(grid[index * 2 + 1], sharey=axis)
         if first is None:
             first = axis
-        axis.set_title(f"{steps} updates  ·  {len(series[steps])}/{len(names)} scored pairs", loc="left",
+        axis.set_title(f"{steps} updates  ·  {len(series[steps])}/{len(names)} pairs", loc="left",
                        fontsize=11, fontweight="bold", pad=11)
         state.set_title("Pair unavailable", loc="left", fontsize=8, color="#59636e", pad=11)
         axis.set_xlim(low - pad, high + pad)
