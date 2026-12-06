@@ -1,0 +1,177 @@
+{
+  "sequence": "office/seq-06",
+  "arm": "ProjectionBF16_TapeNative",
+  "frames": [
+    0,
+    200,
+    400,
+    600,
+    800
+  ],
+  "steps": 10,
+  "seed": 42,
+  "device_profile": "a40",
+  "execution_profile": "common_retained_taps",
+  "projection_bf16": true,
+  "source_tape": false,
+  "instrumented": false,
+  "restore_direct": true,
+  "gradient_replay": false,
+  "input_file_sha256": "58d951a77e89f04669bc98c7cdec741d382dcf68c678705a02d59037abac5f6b",
+  "selection_scope": "posthoc_largest_10_step_error_increase",
+  "diagnostic_role": "factorial",
+  "status": "completed",
+  "terminal_sha256": "c1146b98043b6485bbe131a6bcb6efa1725cef667351a4e3992c3876d15c925f",
+  "completion_receipt_sha256": "8c742f694773a8453869d27f27e2342d248d1351dc4530aec25ff8ce5356d6fd",
+  "predictions_sha256": "a1f2cc0c6acfe2c2967fecae3a713471128948a9dfab0ae8d71763dae3351c43",
+  "ground_truth_sha256": "06682869c4194c7880fecb55c90078d022c47187f08bbf6ccc89dcb70ed2aae1",
+  "upstream_revision": "65387333877723cf99086f7f29089379dd50c59a",
+  "distance_unit": "m",
+  "view_permutations": [
+    [
+      3,
+      0,
+      4,
+      1,
+      2
+    ],
+    [
+      1,
+      4,
+      0,
+      3,
+      2
+    ],
+    [
+      0,
+      2,
+      1,
+      3,
+      4
+    ],
+    [
+      2,
+      4,
+      3,
+      1,
+      0
+    ],
+    [
+      0,
+      3,
+      4,
+      1,
+      2
+    ],
+    [
+      1,
+      3,
+      2,
+      4,
+      0
+    ],
+    [
+      3,
+      0,
+      2,
+      1,
+      4
+    ],
+    [
+      2,
+      1,
+      3,
+      4,
+      0
+    ],
+    [
+      4,
+      2,
+      0,
+      1,
+      3
+    ],
+    [
+      0,
+      3,
+      1,
+      2,
+      4
+    ]
+  ],
+  "lora_initial_sha256": "f0f0337211221f6c8cc5b8144047478775e5af3a2cb3f9b0c6357c33fa7e81fc",
+  "lora_rng_sha256": "44e6cece51510212c23b8037aa4d7d6205417e322df3765ac699d07c1495f004",
+  "metrics": {
+    "Acc-mean": 0.0808235144038486,
+    "Acc-med": 0.04639990995372929,
+    "Comp-mean": 0.10659928169320941,
+    "Comp-med": 0.06156678517728656,
+    "NC1-mean": 0.7039712060703013,
+    "NC1-med": 0.8434971709319516,
+    "NC2-mean": 0.6720571062437192,
+    "NC2-med": 0.7928642510056962,
+    "NC-mean": 0.6880141561570102,
+    "NC-med": 0.8181807109688239
+  },
+  "registration": {
+    "gt_support_count": 711238,
+    "gt_support_per_view": [
+      146744,
+      158257,
+      123239,
+      131236,
+      151762
+    ],
+    "umeyama_scale": 2.353772005011921,
+    "umeyama_rotation": [
+      [
+        0.8429718349859795,
+        0.4116224127799158,
+        -0.34636032497618796
+      ],
+      [
+        -0.13171823938061633,
+        0.7821742524941792,
+        0.6089776220434068
+      ],
+      [
+        0.5215829663963735,
+        -0.4677290113221672,
+        0.7135690444047772
+      ]
+    ],
+    "umeyama_translation": [
+      -1.5202412571639057,
+      -0.8846845163036652,
+      0.6357673143975415
+    ],
+    "icp_transform": [
+      [
+        0.9997213472296489,
+        -0.023162153074088282,
+        0.00455439988413023,
+        -0.009517605856760366
+      ],
+      [
+        0.023197395528774305,
+        0.9997001324968569,
+        -0.007843846406895174,
+        0.04398458603360392
+      ],
+      [
+        -0.0043713537964426286,
+        0.007947310912871715,
+        0.9999588649115768,
+        0.002364948261751434
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "icp_fitness": 0.6963688666803517,
+    "icp_inlier_rmse_m": 0.04337882682243682
+  }
+}

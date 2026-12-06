@@ -1,0 +1,3309 @@
+{
+  "summary": {
+    "office/seq-07": {
+      "accuracy": {
+        "tco_range_mm": [
+          21.307349264275985,
+          183.67185471793215
+        ],
+        "packed_range_mm": [
+          48.26484908346735,
+          183.66540638213357
+        ],
+        "packed_minus_tco_range_mm": [
+          -102.30281419974554,
+          152.789149399172
+        ],
+        "paired_repetitions": 4,
+        "packed_higher": 3,
+        "packed_lower": 1,
+        "ties": 0
+      },
+      "completeness": {
+        "tco_range_mm": [
+          27.407126754299153,
+          211.8217980257304
+        ],
+        "packed_range_mm": [
+          41.37379837720174,
+          208.3388299204806
+        ],
+        "packed_minus_tco_range_mm": [
+          -105.29778425986557,
+          179.6387310659843
+        ],
+        "paired_repetitions": 4,
+        "packed_higher": 3,
+        "packed_lower": 1,
+        "ties": 0
+      }
+    },
+    "stairs/seq-01": {
+      "accuracy": {
+        "tco_range_mm": [
+          45.098005933580374,
+          106.1894616894604
+        ],
+        "packed_range_mm": [
+          57.291825865067885,
+          99.78140057213714
+        ],
+        "packed_minus_tco_range_mm": [
+          -48.89763582439252,
+          54.68339463855677
+        ],
+        "paired_repetitions": 4,
+        "packed_higher": 1,
+        "packed_lower": 3,
+        "ties": 0
+      },
+      "completeness": {
+        "tco_range_mm": [
+          72.02871811608196,
+          110.26158304250517
+        ],
+        "packed_range_mm": [
+          80.4065452849452,
+          136.0175080469258
+        ],
+        "packed_minus_tco_range_mm": [
+          -23.19287801336678,
+          63.98878993084385
+        ],
+        "paired_repetitions": 4,
+        "packed_higher": 2,
+        "packed_lower": 2,
+        "ties": 0
+      }
+    },
+    "office/seq-06": {
+      "accuracy": {
+        "tco_range_mm": [
+          67.06038226342964,
+          155.82297655434425
+        ],
+        "packed_range_mm": [
+          55.157129243935756,
+          195.6210464473515
+        ],
+        "packed_minus_tco_range_mm": [
+          -59.24268894737247,
+          66.70748078955602
+        ],
+        "paired_repetitions": 4,
+        "packed_higher": 2,
+        "packed_lower": 2,
+        "ties": 0
+      },
+      "completeness": {
+        "tco_range_mm": [
+          73.60813557516929,
+          220.25861047658753
+        ],
+        "packed_range_mm": [
+          72.6180334608555,
+          919.6103782482596
+        ],
+        "packed_minus_tco_range_mm": [
+          -112.66648977196857,
+          699.351767771672
+        ],
+        "paired_repetitions": 4,
+        "packed_higher": 2,
+        "packed_lower": 2,
+        "ties": 0
+      }
+    }
+  },
+  "replications": {
+    "office/seq-07": [
+      {
+        "index": 0,
+        "source": "benchmark",
+        "arms": [
+          {
+            "sequence": "office/seq-07",
+            "frames": [
+              0,
+              200,
+              400,
+              600,
+              800
+            ],
+            "steps": 10,
+            "arm": "TCO10",
+            "attempt": "attempt01",
+            "execution_profile": "common_retained_taps",
+            "status": "completed",
+            "seed": 42,
+            "device_profile": "a40",
+            "input_file_sha256": "2ce32353cc4a2d110bd604fe4c559a122367ac8bf12918726b0ecf3c3f25d2b5",
+            "terminal_sha256": "3652b7d0ac62fb3d665f68a34c241886a084b7e1caedb03442196b2dbc7d40d8",
+            "job_sha256": "d5462838fa8df5a142f34b048b1664e20695b0afb6c5429b3f1ff5f07a867f18",
+            "occupied_seconds": 34.90447796299122,
+            "crossed_local_milestone": false,
+            "reason": null,
+            "completed_adam_updates": 10,
+            "optimizer_tensors": 384,
+            "scene_seconds": 18.42752017499879,
+            "cold_seconds": 27.49329355219379,
+            "peak_allocated": 8411314688,
+            "peak_reserved": 9326034944,
+            "allocation_retries": 0,
+            "gpu": "NVIDIA A40",
+            "lora_initial_sha256": "f0f0337211221f6c8cc5b8144047478775e5af3a2cb3f9b0c6357c33fa7e81fc",
+            "lora_rng_sha256": "44e6cece51510212c23b8037aa4d7d6205417e322df3765ac699d07c1495f004",
+            "view_permutations": [
+              [
+                3,
+                0,
+                4,
+                1,
+                2
+              ],
+              [
+                1,
+                4,
+                0,
+                3,
+                2
+              ],
+              [
+                0,
+                2,
+                1,
+                3,
+                4
+              ],
+              [
+                2,
+                4,
+                3,
+                1,
+                0
+              ],
+              [
+                0,
+                3,
+                4,
+                1,
+                2
+              ],
+              [
+                1,
+                3,
+                2,
+                4,
+                0
+              ],
+              [
+                3,
+                0,
+                2,
+                1,
+                4
+              ],
+              [
+                2,
+                1,
+                3,
+                4,
+                0
+              ],
+              [
+                4,
+                2,
+                0,
+                1,
+                3
+              ],
+              [
+                0,
+                3,
+                1,
+                2,
+                4
+              ]
+            ],
+            "depth_storage_path_counts": {},
+            "autocast_dtype": "bfloat16",
+            "torch_version": "2.7.1+cu128",
+            "cuda_version": "12.8",
+            "gsplat_sha256": "339c0272e544d6a166814cf49e2d21f500eaf9018e69585f1fcaadb5ed3c940e",
+            "metrics": {
+              "Acc-mean": 0.021307349264275983,
+              "Acc-med": 0.013573892116057903,
+              "Comp-mean": 0.02740712675429915,
+              "Comp-med": 0.018860489913135874,
+              "NC1-mean": 0.7411433217283849,
+              "NC1-med": 0.8478850360099623,
+              "NC2-mean": 0.7551048474173887,
+              "NC2-med": 0.8628175766996384,
+              "NC-mean": 0.7481240845728868,
+              "NC-med": 0.8553513063548004
+            },
+            "score_file": "scores/10/office/seq-07/TCO10/attempt01.json",
+            "score_sha256": "6d93c114e7473b334c0bafad47c7d8b03320b1e506b71925c73e0c4b9ef5e404",
+            "predictions_sha256": "cd5f85c23490d11d922138a35185ca308a493379156febbcd319cc35092a9a2e",
+            "completion_receipt_sha256": "421a2f995652632e6bfa971d985e8b5a701d4572272a9f7a9000c4e63aba042d",
+            "ground_truth_sha256": "273fd1abccc95ce1d28c9334ab517606f51804b7f1d309e879ad41564ca4b491",
+            "cohort_sha256": "b6b39b91571e54e868fa584074d121216ced3bdefc85a3cbd090af35364cd5a4"
+          },
+          {
+            "sequence": "office/seq-07",
+            "frames": [
+              0,
+              200,
+              400,
+              600,
+              800
+            ],
+            "steps": 10,
+            "arm": "PackedStorage10",
+            "attempt": "attempt01",
+            "execution_profile": "common_retained_taps",
+            "status": "completed",
+            "seed": 42,
+            "device_profile": "a40",
+            "input_file_sha256": "2ce32353cc4a2d110bd604fe4c559a122367ac8bf12918726b0ecf3c3f25d2b5",
+            "terminal_sha256": "e9bd3eb738a701b92587592d32c865730ef38624eaff4df2190ab7c0fa35df75",
+            "job_sha256": "7ae8fc3ea037e6125b42c064fb92017e9294f6949de9876d0cf23443ab57c7be",
+            "occupied_seconds": 29.666274830000475,
+            "crossed_local_milestone": false,
+            "reason": null,
+            "completed_adam_updates": 10,
+            "optimizer_tensors": 384,
+            "scene_seconds": 14.54538586200215,
+            "cold_seconds": 23.035768997156993,
+            "peak_allocated": 6565407232,
+            "peak_reserved": 7757365248,
+            "allocation_retries": 0,
+            "gpu": "NVIDIA A40",
+            "lora_initial_sha256": "f0f0337211221f6c8cc5b8144047478775e5af3a2cb3f9b0c6357c33fa7e81fc",
+            "lora_rng_sha256": "44e6cece51510212c23b8037aa4d7d6205417e322df3765ac699d07c1495f004",
+            "view_permutations": [
+              [
+                3,
+                0,
+                4,
+                1,
+                2
+              ],
+              [
+                1,
+                4,
+                0,
+                3,
+                2
+              ],
+              [
+                0,
+                2,
+                1,
+                3,
+                4
+              ],
+              [
+                2,
+                4,
+                3,
+                1,
+                0
+              ],
+              [
+                0,
+                3,
+                4,
+                1,
+                2
+              ],
+              [
+                1,
+                3,
+                2,
+                4,
+                0
+              ],
+              [
+                3,
+                0,
+                2,
+                1,
+                4
+              ],
+              [
+                2,
+                1,
+                3,
+                4,
+                0
+              ],
+              [
+                4,
+                2,
+                0,
+                1,
+                3
+              ],
+              [
+                0,
+                3,
+                1,
+                2,
+                4
+              ]
+            ],
+            "depth_storage_path_counts": {
+              "compressed": 10
+            },
+            "autocast_dtype": "bfloat16",
+            "torch_version": "2.7.1+cu128",
+            "cuda_version": "12.8",
+            "gsplat_sha256": "339c0272e544d6a166814cf49e2d21f500eaf9018e69585f1fcaadb5ed3c940e",
+            "metrics": {
+              "Acc-mean": 0.04826484908346735,
+              "Acc-med": 0.017087378272023217,
+              "Comp-mean": 0.04137379837720174,
+              "Comp-med": 0.02158898183267445,
+              "NC1-mean": 0.713006570493769,
+              "NC1-med": 0.8145399718988053,
+              "NC2-mean": 0.7107850791779092,
+              "NC2-med": 0.8131213859037417,
+              "NC-mean": 0.7118958248358391,
+              "NC-med": 0.8138306789012735
+            },
+            "score_file": "scores/10/office/seq-07/PackedStorage10/attempt01.json",
+            "score_sha256": "ca7aaebcd08786d906686daa44702cdbfea74b146838984db50731fdd6807f6c",
+            "predictions_sha256": "6ca8354f22e0fa54beaaa5ffa669bf1965ef191b8586cb44cec86d9a7692caae",
+            "completion_receipt_sha256": "ae1eb655744e6115a5fb6794acb75065f6169f4dff2d60b7fd5a52d6d4d4b5ad",
+            "ground_truth_sha256": "273fd1abccc95ce1d28c9334ab517606f51804b7f1d309e879ad41564ca4b491",
+            "cohort_sha256": "b6b39b91571e54e868fa584074d121216ced3bdefc85a3cbd090af35364cd5a4"
+          }
+        ],
+        "packed_minus_tco_mm": {
+          "Acc-mean": 26.957499819191366,
+          "Comp-mean": 13.966671622902586
+        }
+      },
+      {
+        "index": 1,
+        "source": "diagnostic_exact_repeat",
+        "arms": [
+          {
+            "sequence": "office/seq-07",
+            "arm": "RepeatTCO10",
+            "frames": [
+              0,
+              200,
+              400,
+              600,
+              800
+            ],
+            "steps": 10,
+            "seed": 42,
+            "device_profile": "a40",
+            "execution_profile": "common_retained_taps",
+            "projection_bf16": false,
+            "source_tape": false,
+            "instrumented": false,
+            "restore_direct": false,
+            "gradient_replay": false,
+            "input_file_sha256": "2ce32353cc4a2d110bd604fe4c559a122367ac8bf12918726b0ecf3c3f25d2b5",
+            "diagnostic_role": "main_repeat",
+            "status": "completed",
+            "terminal_sha256": "981933e0c06a26f9f1cf21cc57895ead9691fd3ff10b4f0dc48eecf4e845f237",
+            "completion_receipt_sha256": "c9cc9e204c80ef72004ca928a01d943ba11f9b10d9725a3430a0e9715fb9e042",
+            "predictions_sha256": "0d1f60c44f7efadd8b6dc1f420b881aaf3ad1d76d188bdc8ce2931e549df3bb4",
+            "ground_truth_sha256": "273fd1abccc95ce1d28c9334ab517606f51804b7f1d309e879ad41564ca4b491",
+            "upstream_revision": "65387333877723cf99086f7f29089379dd50c59a",
+            "distance_unit": "m",
+            "view_permutations": [
+              [
+                3,
+                0,
+                4,
+                1,
+                2
+              ],
+              [
+                1,
+                4,
+                0,
+                3,
+                2
+              ],
+              [
+                0,
+                2,
+                1,
+                3,
+                4
+              ],
+              [
+                2,
+                4,
+                3,
+                1,
+                0
+              ],
+              [
+                0,
+                3,
+                4,
+                1,
+                2
+              ],
+              [
+                1,
+                3,
+                2,
+                4,
+                0
+              ],
+              [
+                3,
+                0,
+                2,
+                1,
+                4
+              ],
+              [
+                2,
+                1,
+                3,
+                4,
+                0
+              ],
+              [
+                4,
+                2,
+                0,
+                1,
+                3
+              ],
+              [
+                0,
+                3,
+                1,
+                2,
+                4
+              ]
+            ],
+            "lora_initial_sha256": "f0f0337211221f6c8cc5b8144047478775e5af3a2cb3f9b0c6357c33fa7e81fc",
+            "lora_rng_sha256": "44e6cece51510212c23b8037aa4d7d6205417e322df3765ac699d07c1495f004",
+            "metrics": {
+              "Acc-mean": 0.1674262721917211,
+              "Acc-med": 0.09653814896295906,
+              "Comp-mean": 0.20124573817295408,
+              "Comp-med": 0.12806197113119439,
+              "NC1-mean": 0.6123667201142544,
+              "NC1-med": 0.6864196617156553,
+              "NC2-mean": 0.5963944827236335,
+              "NC2-med": 0.664299652154397,
+              "NC-mean": 0.6043806014189439,
+              "NC-med": 0.6753596569350262
+            },
+            "score_sha256": "7ff3c465b8acceb02ef2a107815873825a4ed989b7545e1cc53a550d2a419c5e",
+            "score_file": "scores/office/seq-07/RepeatTCO10.json"
+          },
+          {
+            "sequence": "office/seq-07",
+            "arm": "RepeatPackedStorage10",
+            "frames": [
+              0,
+              200,
+              400,
+              600,
+              800
+            ],
+            "steps": 10,
+            "seed": 42,
+            "device_profile": "a40",
+            "execution_profile": "common_retained_taps",
+            "projection_bf16": true,
+            "source_tape": true,
+            "instrumented": false,
+            "restore_direct": true,
+            "gradient_replay": false,
+            "input_file_sha256": "2ce32353cc4a2d110bd604fe4c559a122367ac8bf12918726b0ecf3c3f25d2b5",
+            "diagnostic_role": "main_repeat",
+            "status": "completed",
+            "terminal_sha256": "e6076a8aa0b7faf4545cf4aa0efbb1d455befc280f7dac63e82b9d82d01d1ee5",
+            "completion_receipt_sha256": "4f0dbae11c451054fa7a4761d5250b087539776ce57619db49731934c0bfcf46",
+            "predictions_sha256": "456e4285943834ca721ac5c02a6a26ee849c52121492d23162a6710dee761e7e",
+            "ground_truth_sha256": "273fd1abccc95ce1d28c9334ab517606f51804b7f1d309e879ad41564ca4b491",
+            "upstream_revision": "65387333877723cf99086f7f29089379dd50c59a",
+            "distance_unit": "m",
+            "view_permutations": [
+              [
+                3,
+                0,
+                4,
+                1,
+                2
+              ],
+              [
+                1,
+                4,
+                0,
+                3,
+                2
+              ],
+              [
+                0,
+                2,
+                1,
+                3,
+                4
+              ],
+              [
+                2,
+                4,
+                3,
+                1,
+                0
+              ],
+              [
+                0,
+                3,
+                4,
+                1,
+                2
+              ],
+              [
+                1,
+                3,
+                2,
+                4,
+                0
+              ],
+              [
+                3,
+                0,
+                2,
+                1,
+                4
+              ],
+              [
+                2,
+                1,
+                3,
+                4,
+                0
+              ],
+              [
+                4,
+                2,
+                0,
+                1,
+                3
+              ],
+              [
+                0,
+                3,
+                1,
+                2,
+                4
+              ]
+            ],
+            "lora_initial_sha256": "f0f0337211221f6c8cc5b8144047478775e5af3a2cb3f9b0c6357c33fa7e81fc",
+            "lora_rng_sha256": "44e6cece51510212c23b8037aa4d7d6205417e322df3765ac699d07c1495f004",
+            "metrics": {
+              "Acc-mean": 0.18366540638213358,
+              "Acc-med": 0.10806968141695825,
+              "Comp-mean": 0.20576317557373588,
+              "Comp-med": 0.132397879934168,
+              "NC1-mean": 0.6068011272510168,
+              "NC1-med": 0.673687185155897,
+              "NC2-mean": 0.585764343601222,
+              "NC2-med": 0.6483429077587329,
+              "NC-mean": 0.5962827354261193,
+              "NC-med": 0.661015046457315
+            },
+            "score_sha256": "867fee54f21ba5cdd5678724f59159342c8c52bbd55cb7bef1a3ada4ac5a5e6c",
+            "score_file": "scores/office/seq-07/RepeatPackedStorage10.json"
+          }
+        ],
+        "packed_minus_tco_mm": {
+          "Acc-mean": 16.23913419041248,
+          "Comp-mean": 4.51743740078181
+        }
+      },
+      {
+        "index": 2,
+        "source": "supplement",
+        "arms": [
+          {
+            "sequence": "office/seq-07",
+            "arm": "Repeat2TCO10",
+            "frames": [
+              0,
+              200,
+              400,
+              600,
+              800
+            ],
+            "steps": 10,
+            "seed": 42,
+            "device_profile": "a40",
+            "input_file_sha256": "2ce32353cc4a2d110bd604fe4c559a122367ac8bf12918726b0ecf3c3f25d2b5",
+            "execution_profile": "common_retained_taps",
+            "projection_bf16": false,
+            "source_tape": false,
+            "restore_direct": false,
+            "instrumented": false,
+            "gradient_replay": false,
+            "repeat_index": 2,
+            "selection_scope": "posthoc_repeatability_confirmation",
+            "diagnostic_role": "repeatability_main",
+            "status": "completed",
+            "terminal_sha256": "9ee8df5ca9d94828ce3473f40008c17058fad52d5791a02ed6b722a3b5ab0e95",
+            "completion_receipt_sha256": "53bfd29ab87927a1cada6074ed206ae284788de0f9c9f041cd958f6bb2c04a73",
+            "predictions_sha256": "84ee6bbf315c689877c399bc052b0ad49c707e98ee68a1755da18784d2216055",
+            "ground_truth_sha256": "273fd1abccc95ce1d28c9334ab517606f51804b7f1d309e879ad41564ca4b491",
+            "upstream_revision": "65387333877723cf99086f7f29089379dd50c59a",
+            "distance_unit": "m",
+            "view_permutations": [
+              [
+                3,
+                0,
+                4,
+                1,
+                2
+              ],
+              [
+                1,
+                4,
+                0,
+                3,
+                2
+              ],
+              [
+                0,
+                2,
+                1,
+                3,
+                4
+              ],
+              [
+                2,
+                4,
+                3,
+                1,
+                0
+              ],
+              [
+                0,
+                3,
+                4,
+                1,
+                2
+              ],
+              [
+                1,
+                3,
+                2,
+                4,
+                0
+              ],
+              [
+                3,
+                0,
+                2,
+                1,
+                4
+              ],
+              [
+                2,
+                1,
+                3,
+                4,
+                0
+              ],
+              [
+                4,
+                2,
+                0,
+                1,
+                3
+              ],
+              [
+                0,
+                3,
+                1,
+                2,
+                4
+              ]
+            ],
+            "lora_initial_sha256": "f0f0337211221f6c8cc5b8144047478775e5af3a2cb3f9b0c6357c33fa7e81fc",
+            "lora_rng_sha256": "44e6cece51510212c23b8037aa4d7d6205417e322df3765ac699d07c1495f004",
+            "metrics": {
+              "Acc-mean": 0.18367185471793215,
+              "Acc-med": 0.1071799471006696,
+              "Comp-mean": 0.2118217980257304,
+              "Comp-med": 0.13385530117595945,
+              "NC1-mean": 0.5959674175644828,
+              "NC1-med": 0.6603418291541899,
+              "NC2-mean": 0.5821995627884797,
+              "NC2-med": 0.6433705063277835,
+              "NC-mean": 0.5890834901764812,
+              "NC-med": 0.6518561677409866
+            },
+            "score_sha256": "130b3c2b54f5f7c70ec489307ad20530017fac6a070a4a704aaf014a98107ed8",
+            "score_file": "scores/office/seq-07/Repeat2TCO10.json"
+          },
+          {
+            "sequence": "office/seq-07",
+            "arm": "Repeat2PackedStorage10",
+            "frames": [
+              0,
+              200,
+              400,
+              600,
+              800
+            ],
+            "steps": 10,
+            "seed": 42,
+            "device_profile": "a40",
+            "input_file_sha256": "2ce32353cc4a2d110bd604fe4c559a122367ac8bf12918726b0ecf3c3f25d2b5",
+            "execution_profile": "common_retained_taps",
+            "projection_bf16": true,
+            "source_tape": true,
+            "restore_direct": true,
+            "instrumented": false,
+            "gradient_replay": false,
+            "repeat_index": 2,
+            "selection_scope": "posthoc_repeatability_confirmation",
+            "diagnostic_role": "repeatability_main",
+            "status": "completed",
+            "terminal_sha256": "d72dc3eec7603c57d0612f686ff827b1e648cf1e20332714f1944c05446826f6",
+            "completion_receipt_sha256": "d7b4c80f33250c8fd494f0f1a1f73a465669e7b65bb29afcce95c40e64e9ca04",
+            "predictions_sha256": "2cf424fd4e3a2395c26e01acdaf95a02b9cc6785664b30dc1bda145fa3d7cbbd",
+            "ground_truth_sha256": "273fd1abccc95ce1d28c9334ab517606f51804b7f1d309e879ad41564ca4b491",
+            "upstream_revision": "65387333877723cf99086f7f29089379dd50c59a",
+            "distance_unit": "m",
+            "view_permutations": [
+              [
+                3,
+                0,
+                4,
+                1,
+                2
+              ],
+              [
+                1,
+                4,
+                0,
+                3,
+                2
+              ],
+              [
+                0,
+                2,
+                1,
+                3,
+                4
+              ],
+              [
+                2,
+                4,
+                3,
+                1,
+                0
+              ],
+              [
+                0,
+                3,
+                4,
+                1,
+                2
+              ],
+              [
+                1,
+                3,
+                2,
+                4,
+                0
+              ],
+              [
+                3,
+                0,
+                2,
+                1,
+                4
+              ],
+              [
+                2,
+                1,
+                3,
+                4,
+                0
+              ],
+              [
+                4,
+                2,
+                0,
+                1,
+                3
+              ],
+              [
+                0,
+                3,
+                1,
+                2,
+                4
+              ]
+            ],
+            "lora_initial_sha256": "f0f0337211221f6c8cc5b8144047478775e5af3a2cb3f9b0c6357c33fa7e81fc",
+            "lora_rng_sha256": "44e6cece51510212c23b8037aa4d7d6205417e322df3765ac699d07c1495f004",
+            "metrics": {
+              "Acc-mean": 0.08136904051818661,
+              "Acc-med": 0.04661360695969792,
+              "Comp-mean": 0.10652401376586483,
+              "Comp-med": 0.06353200479366891,
+              "NC1-mean": 0.674190691006456,
+              "NC1-med": 0.773000865979484,
+              "NC2-mean": 0.6579189920154277,
+              "NC2-med": 0.7574405346220587,
+              "NC-mean": 0.6660548415109419,
+              "NC-med": 0.7652207003007714
+            },
+            "score_sha256": "e2d7b8adf4df3ddff1288923b1c34257f6e90b01de6f70d33dd02b8e3e9d1dfb",
+            "score_file": "scores/office/seq-07/Repeat2PackedStorage10.json"
+          }
+        ],
+        "packed_minus_tco_mm": {
+          "Acc-mean": -102.30281419974554,
+          "Comp-mean": -105.29778425986557
+        }
+      },
+      {
+        "index": 3,
+        "source": "supplement",
+        "arms": [
+          {
+            "sequence": "office/seq-07",
+            "arm": "Repeat3TCO10",
+            "frames": [
+              0,
+              200,
+              400,
+              600,
+              800
+            ],
+            "steps": 10,
+            "seed": 42,
+            "device_profile": "a40",
+            "input_file_sha256": "2ce32353cc4a2d110bd604fe4c559a122367ac8bf12918726b0ecf3c3f25d2b5",
+            "execution_profile": "common_retained_taps",
+            "projection_bf16": false,
+            "source_tape": false,
+            "restore_direct": false,
+            "instrumented": false,
+            "gradient_replay": false,
+            "repeat_index": 3,
+            "selection_scope": "posthoc_repeatability_confirmation",
+            "diagnostic_role": "repeatability_main",
+            "status": "completed",
+            "terminal_sha256": "d9a1a04ff802794aad87844f1dc1a6789961629d3221ea6ce13a6f107fa84ba5",
+            "completion_receipt_sha256": "189c495825772afe35ff9662e5ed59bed7caf9302a695adc28809b9471117c0a",
+            "predictions_sha256": "ade9d218712c6faf38ed2ea26606ae0c6d1001174d28b420c638b517a1d656b7",
+            "ground_truth_sha256": "273fd1abccc95ce1d28c9334ab517606f51804b7f1d309e879ad41564ca4b491",
+            "upstream_revision": "65387333877723cf99086f7f29089379dd50c59a",
+            "distance_unit": "m",
+            "view_permutations": [
+              [
+                3,
+                0,
+                4,
+                1,
+                2
+              ],
+              [
+                1,
+                4,
+                0,
+                3,
+                2
+              ],
+              [
+                0,
+                2,
+                1,
+                3,
+                4
+              ],
+              [
+                2,
+                4,
+                3,
+                1,
+                0
+              ],
+              [
+                0,
+                3,
+                4,
+                1,
+                2
+              ],
+              [
+                1,
+                3,
+                2,
+                4,
+                0
+              ],
+              [
+                3,
+                0,
+                2,
+                1,
+                4
+              ],
+              [
+                2,
+                1,
+                3,
+                4,
+                0
+              ],
+              [
+                4,
+                2,
+                0,
+                1,
+                3
+              ],
+              [
+                0,
+                3,
+                1,
+                2,
+                4
+              ]
+            ],
+            "lora_initial_sha256": "f0f0337211221f6c8cc5b8144047478775e5af3a2cb3f9b0c6357c33fa7e81fc",
+            "lora_rng_sha256": "44e6cece51510212c23b8037aa4d7d6205417e322df3765ac699d07c1495f004",
+            "metrics": {
+              "Acc-mean": 0.027026918341740286,
+              "Acc-med": 0.017007486483700894,
+              "Comp-mean": 0.028700098854496307,
+              "Comp-med": 0.019160366826065155,
+              "NC1-mean": 0.746952348633794,
+              "NC1-med": 0.8544260591765713,
+              "NC2-mean": 0.7400558300712065,
+              "NC2-med": 0.8472829609743754,
+              "NC-mean": 0.7435040893525002,
+              "NC-med": 0.8508545100754734
+            },
+            "score_sha256": "291cbb1ae445f25cd800f5f81639b244100c38d397de9e27f041ad818ede394c",
+            "score_file": "scores/office/seq-07/Repeat3TCO10.json"
+          },
+          {
+            "sequence": "office/seq-07",
+            "arm": "Repeat3PackedStorage10",
+            "frames": [
+              0,
+              200,
+              400,
+              600,
+              800
+            ],
+            "steps": 10,
+            "seed": 42,
+            "device_profile": "a40",
+            "input_file_sha256": "2ce32353cc4a2d110bd604fe4c559a122367ac8bf12918726b0ecf3c3f25d2b5",
+            "execution_profile": "common_retained_taps",
+            "projection_bf16": true,
+            "source_tape": true,
+            "restore_direct": true,
+            "instrumented": false,
+            "gradient_replay": false,
+            "repeat_index": 3,
+            "selection_scope": "posthoc_repeatability_confirmation",
+            "diagnostic_role": "repeatability_main",
+            "status": "completed",
+            "terminal_sha256": "579953ad32808c6c163322eacf4b269de7faceb5309481a2a0c0ded93a377347",
+            "completion_receipt_sha256": "31ee75598afe6d5bec30255aca55670bad84a33b863252ef81d2b5f336ece221",
+            "predictions_sha256": "161b04312dfd4fee975298ac996c285392ada1f8cf5ea5f9fe6074f6e0c29d48",
+            "ground_truth_sha256": "273fd1abccc95ce1d28c9334ab517606f51804b7f1d309e879ad41564ca4b491",
+            "upstream_revision": "65387333877723cf99086f7f29089379dd50c59a",
+            "distance_unit": "m",
+            "view_permutations": [
+              [
+                3,
+                0,
+                4,
+                1,
+                2
+              ],
+              [
+                1,
+                4,
+                0,
+                3,
+                2
+              ],
+              [
+                0,
+                2,
+                1,
+                3,
+                4
+              ],
+              [
+                2,
+                4,
+                3,
+                1,
+                0
+              ],
+              [
+                0,
+                3,
+                4,
+                1,
+                2
+              ],
+              [
+                1,
+                3,
+                2,
+                4,
+                0
+              ],
+              [
+                3,
+                0,
+                2,
+                1,
+                4
+              ],
+              [
+                2,
+                1,
+                3,
+                4,
+                0
+              ],
+              [
+                4,
+                2,
+                0,
+                1,
+                3
+              ],
+              [
+                0,
+                3,
+                1,
+                2,
+                4
+              ]
+            ],
+            "lora_initial_sha256": "f0f0337211221f6c8cc5b8144047478775e5af3a2cb3f9b0c6357c33fa7e81fc",
+            "lora_rng_sha256": "44e6cece51510212c23b8037aa4d7d6205417e322df3765ac699d07c1495f004",
+            "metrics": {
+              "Acc-mean": 0.1798160677409123,
+              "Acc-med": 0.10661002123849776,
+              "Comp-mean": 0.2083388299204806,
+              "Comp-med": 0.13332086068778926,
+              "NC1-mean": 0.6053421889838635,
+              "NC1-med": 0.6735320141583268,
+              "NC2-mean": 0.5854062893650401,
+              "NC2-med": 0.6465951712136957,
+              "NC-mean": 0.5953742391744519,
+              "NC-med": 0.6600635926860112
+            },
+            "score_sha256": "26f23a1b1ce96a75903c462c2b2590ac22fce15946b9060d0a295251f9d15452",
+            "score_file": "scores/office/seq-07/Repeat3PackedStorage10.json"
+          }
+        ],
+        "packed_minus_tco_mm": {
+          "Acc-mean": 152.789149399172,
+          "Comp-mean": 179.6387310659843
+        }
+      }
+    ],
+    "stairs/seq-01": [
+      {
+        "index": 0,
+        "source": "benchmark",
+        "arms": [
+          {
+            "sequence": "stairs/seq-01",
+            "frames": [
+              0,
+              200,
+              400
+            ],
+            "steps": 10,
+            "arm": "TCO10",
+            "attempt": "attempt01",
+            "execution_profile": "common_retained_taps",
+            "status": "completed",
+            "seed": 42,
+            "device_profile": "a40",
+            "input_file_sha256": "ef3a0b81d055a538888188d626bbe0dbb184cd6ac37addfaf5dd96aa76b9492f",
+            "terminal_sha256": "95834d27c5d9b8d5fb9454f4965f97069e4cb006d9524e588f7b3f3a21f2462a",
+            "job_sha256": "2321398671b32e9856ff9ab01fc491bc72eb73c8115d2d6b70f423b530ecb5a8",
+            "occupied_seconds": 32.28081579715945,
+            "crossed_local_milestone": false,
+            "reason": null,
+            "completed_adam_updates": 10,
+            "optimizer_tensors": 384,
+            "scene_seconds": 15.313386214198545,
+            "cold_seconds": 25.129399777157232,
+            "peak_allocated": 7163208704,
+            "peak_reserved": 7876902912,
+            "allocation_retries": 0,
+            "gpu": "NVIDIA A40",
+            "lora_initial_sha256": "f0f0337211221f6c8cc5b8144047478775e5af3a2cb3f9b0c6357c33fa7e81fc",
+            "lora_rng_sha256": "44e6cece51510212c23b8037aa4d7d6205417e322df3765ac699d07c1495f004",
+            "view_permutations": [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                2,
+                0,
+                1
+              ],
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                1,
+                0,
+                2
+              ],
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                1,
+                0,
+                2
+              ],
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                2,
+                1,
+                0
+              ],
+              [
+                0,
+                2,
+                1
+              ]
+            ],
+            "depth_storage_path_counts": {},
+            "autocast_dtype": "bfloat16",
+            "torch_version": "2.7.1+cu128",
+            "cuda_version": "12.8",
+            "gsplat_sha256": "339c0272e544d6a166814cf49e2d21f500eaf9018e69585f1fcaadb5ed3c940e",
+            "metrics": {
+              "Acc-mean": 0.045098005933580376,
+              "Acc-med": 0.03149174865971021,
+              "Comp-mean": 0.07202871811608196,
+              "Comp-med": 0.03011157682344611,
+              "NC1-mean": 0.7396806130141158,
+              "NC1-med": 0.9016316068586631,
+              "NC2-mean": 0.7062491624486086,
+              "NC2-med": 0.8744328221042827,
+              "NC-mean": 0.7229648877313621,
+              "NC-med": 0.888032214481473
+            },
+            "score_file": "scores/10/stairs/seq-01/TCO10/attempt01.json",
+            "score_sha256": "95dea0211474aa849dca5923c9fa9b73fb5a356569e1cc97039ed54149691e18",
+            "predictions_sha256": "98b68962185af444d0284e8f488e4a531c1f66c7e359c619ea4495626dc3160a",
+            "completion_receipt_sha256": "67c5d2033029744ce153416d1ba978dc758a31e9d136e931227fb96f5c2c150a",
+            "ground_truth_sha256": "c5add733985e639f14a43d7c744901dd1bbd6d1e0b6486ff616488f2829d8ebd",
+            "cohort_sha256": "b6b39b91571e54e868fa584074d121216ced3bdefc85a3cbd090af35364cd5a4"
+          },
+          {
+            "sequence": "stairs/seq-01",
+            "frames": [
+              0,
+              200,
+              400
+            ],
+            "steps": 10,
+            "arm": "PackedStorage10",
+            "attempt": "attempt01",
+            "execution_profile": "common_retained_taps",
+            "status": "completed",
+            "seed": 42,
+            "device_profile": "a40",
+            "input_file_sha256": "ef3a0b81d055a538888188d626bbe0dbb184cd6ac37addfaf5dd96aa76b9492f",
+            "terminal_sha256": "d1db10c2984564862256081b58ae65e59813d3a55db58a810c55116a43354406",
+            "job_sha256": "1a73ad6706d22a737f149026621a62011c4fb6f18c92d9be7803d7d747e155e1",
+            "occupied_seconds": 26.66366886300966,
+            "crossed_local_milestone": false,
+            "reason": null,
+            "completed_adam_updates": 10,
+            "optimizer_tensors": 384,
+            "scene_seconds": 11.0731489690952,
+            "cold_seconds": 19.772070290055126,
+            "peak_allocated": 5905228288,
+            "peak_reserved": 6371147776,
+            "allocation_retries": 0,
+            "gpu": "NVIDIA A40",
+            "lora_initial_sha256": "f0f0337211221f6c8cc5b8144047478775e5af3a2cb3f9b0c6357c33fa7e81fc",
+            "lora_rng_sha256": "44e6cece51510212c23b8037aa4d7d6205417e322df3765ac699d07c1495f004",
+            "view_permutations": [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                2,
+                0,
+                1
+              ],
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                1,
+                0,
+                2
+              ],
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                1,
+                0,
+                2
+              ],
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                2,
+                1,
+                0
+              ],
+              [
+                0,
+                2,
+                1
+              ]
+            ],
+            "depth_storage_path_counts": {
+              "compressed": 10
+            },
+            "autocast_dtype": "bfloat16",
+            "torch_version": "2.7.1+cu128",
+            "cuda_version": "12.8",
+            "gsplat_sha256": "339c0272e544d6a166814cf49e2d21f500eaf9018e69585f1fcaadb5ed3c940e",
+            "metrics": {
+              "Acc-mean": 0.09978140057213715,
+              "Acc-med": 0.034367711811740344,
+              "Comp-mean": 0.1360175080469258,
+              "Comp-med": 0.047367488682509,
+              "NC1-mean": 0.7572551923642635,
+              "NC1-med": 0.9116581549010238,
+              "NC2-mean": 0.6474895683001985,
+              "NC2-med": 0.7898675466240422,
+              "NC-mean": 0.702372380332231,
+              "NC-med": 0.850762850762533
+            },
+            "score_file": "scores/10/stairs/seq-01/PackedStorage10/attempt01.json",
+            "score_sha256": "295087e2863adea0c29dbc2aa23d498cdc49c92930b768838f774248f12a5d4e",
+            "predictions_sha256": "b058dfd2994bad406cd20cd80ec47afb437bb7d4b6af8cfc12f6c5506583a2d1",
+            "completion_receipt_sha256": "e090c37b7e9a3e336875bcdc701978d55ff18bee91422c8a6d15829eeac58123",
+            "ground_truth_sha256": "c5add733985e639f14a43d7c744901dd1bbd6d1e0b6486ff616488f2829d8ebd",
+            "cohort_sha256": "b6b39b91571e54e868fa584074d121216ced3bdefc85a3cbd090af35364cd5a4"
+          }
+        ],
+        "packed_minus_tco_mm": {
+          "Acc-mean": 54.68339463855677,
+          "Comp-mean": 63.98878993084385
+        }
+      },
+      {
+        "index": 1,
+        "source": "diagnostic_exact_repeat",
+        "arms": [
+          {
+            "sequence": "stairs/seq-01",
+            "arm": "RepeatTCO10",
+            "frames": [
+              0,
+              200,
+              400
+            ],
+            "steps": 10,
+            "seed": 42,
+            "device_profile": "a40",
+            "execution_profile": "common_retained_taps",
+            "projection_bf16": false,
+            "source_tape": false,
+            "instrumented": false,
+            "restore_direct": false,
+            "gradient_replay": false,
+            "input_file_sha256": "ef3a0b81d055a538888188d626bbe0dbb184cd6ac37addfaf5dd96aa76b9492f",
+            "diagnostic_role": "main_repeat",
+            "status": "completed",
+            "terminal_sha256": "94288c95f09db986b44c765fa0ef8cf3e69c45677a1e15c8c3edc90590b344ef",
+            "completion_receipt_sha256": "043dcd5ba7299e820a926acae9586ab3890081d633d6569518235530253ba26a",
+            "predictions_sha256": "179ac5ade9682370a403c00d0874186fc3550e068d5c06d6152768b38799c6c8",
+            "ground_truth_sha256": "c5add733985e639f14a43d7c744901dd1bbd6d1e0b6486ff616488f2829d8ebd",
+            "upstream_revision": "65387333877723cf99086f7f29089379dd50c59a",
+            "distance_unit": "m",
+            "view_permutations": [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                2,
+                0,
+                1
+              ],
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                1,
+                0,
+                2
+              ],
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                1,
+                0,
+                2
+              ],
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                2,
+                1,
+                0
+              ],
+              [
+                0,
+                2,
+                1
+              ]
+            ],
+            "lora_initial_sha256": "f0f0337211221f6c8cc5b8144047478775e5af3a2cb3f9b0c6357c33fa7e81fc",
+            "lora_rng_sha256": "44e6cece51510212c23b8037aa4d7d6205417e322df3765ac699d07c1495f004",
+            "metrics": {
+              "Acc-mean": 0.10504074305502452,
+              "Acc-med": 0.06574990220163968,
+              "Comp-mean": 0.11026158304250516,
+              "Comp-med": 0.04409629768335425,
+              "NC1-mean": 0.6979036308854987,
+              "NC1-med": 0.8495357988721401,
+              "NC2-mean": 0.6640598227616067,
+              "NC2-med": 0.785198423071087,
+              "NC-mean": 0.6809817268235527,
+              "NC-med": 0.8173671109716136
+            },
+            "score_sha256": "9f2229aacd2383dcbe3b8d954ccab5816897751ca386691c39ffe0db088bc62b",
+            "score_file": "scores/stairs/seq-01/RepeatTCO10.json"
+          },
+          {
+            "sequence": "stairs/seq-01",
+            "arm": "RepeatPackedStorage10",
+            "frames": [
+              0,
+              200,
+              400
+            ],
+            "steps": 10,
+            "seed": 42,
+            "device_profile": "a40",
+            "execution_profile": "common_retained_taps",
+            "projection_bf16": true,
+            "source_tape": true,
+            "instrumented": false,
+            "restore_direct": true,
+            "gradient_replay": false,
+            "input_file_sha256": "ef3a0b81d055a538888188d626bbe0dbb184cd6ac37addfaf5dd96aa76b9492f",
+            "diagnostic_role": "main_repeat",
+            "status": "completed",
+            "terminal_sha256": "79f769218e8f0970ebb4ebb94c19b40a4d397f5a2d6b06fbccaaa9db166e063e",
+            "completion_receipt_sha256": "e5b8df5d8f8eed22a3b113330e22798840f16c77ba8c8db9248ed8834fe67bee",
+            "predictions_sha256": "23603b0c96a23d87b14f2fa11dc3faba3cf5b8b168cfd5f0de0efa44e6001e07",
+            "ground_truth_sha256": "c5add733985e639f14a43d7c744901dd1bbd6d1e0b6486ff616488f2829d8ebd",
+            "upstream_revision": "65387333877723cf99086f7f29089379dd50c59a",
+            "distance_unit": "m",
+            "view_permutations": [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                2,
+                0,
+                1
+              ],
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                1,
+                0,
+                2
+              ],
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                1,
+                0,
+                2
+              ],
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                2,
+                1,
+                0
+              ],
+              [
+                0,
+                2,
+                1
+              ]
+            ],
+            "lora_initial_sha256": "f0f0337211221f6c8cc5b8144047478775e5af3a2cb3f9b0c6357c33fa7e81fc",
+            "lora_rng_sha256": "44e6cece51510212c23b8037aa4d7d6205417e322df3765ac699d07c1495f004",
+            "metrics": {
+              "Acc-mean": 0.07504649405762302,
+              "Acc-med": 0.05117876806066305,
+              "Comp-mean": 0.08706870502913838,
+              "Comp-med": 0.040398012637299,
+              "NC1-mean": 0.7248124813193267,
+              "NC1-med": 0.8703401576946816,
+              "NC2-mean": 0.6750842345741309,
+              "NC2-med": 0.8164881159805748,
+              "NC-mean": 0.6999483579467288,
+              "NC-med": 0.8434141368376282
+            },
+            "score_sha256": "8af35eb9e43b1df97909b22700af67488cf99ed572969ffa20b5435dfa42fcb2",
+            "score_file": "scores/stairs/seq-01/RepeatPackedStorage10.json"
+          }
+        ],
+        "packed_minus_tco_mm": {
+          "Acc-mean": -29.994248997401495,
+          "Comp-mean": -23.19287801336678
+        }
+      },
+      {
+        "index": 2,
+        "source": "supplement",
+        "arms": [
+          {
+            "sequence": "stairs/seq-01",
+            "arm": "Repeat2TCO10",
+            "frames": [
+              0,
+              200,
+              400
+            ],
+            "steps": 10,
+            "seed": 42,
+            "device_profile": "a40",
+            "input_file_sha256": "ef3a0b81d055a538888188d626bbe0dbb184cd6ac37addfaf5dd96aa76b9492f",
+            "execution_profile": "common_retained_taps",
+            "projection_bf16": false,
+            "source_tape": false,
+            "restore_direct": false,
+            "instrumented": false,
+            "gradient_replay": false,
+            "repeat_index": 2,
+            "selection_scope": "posthoc_repeatability_confirmation",
+            "diagnostic_role": "repeatability_main",
+            "status": "completed",
+            "terminal_sha256": "c914f4832b507abe6f0331d02e4b37ef5a36825620017a32d9730a9786834e98",
+            "completion_receipt_sha256": "e9f085afe0e6c9546bcb6c6b432d80f12a011e547a7fd7ef4ef602cf295f95df",
+            "predictions_sha256": "36fd89a169217e44c0cb20c90bb718ca8d05cbe2a985ee9321d33aab2fa4e40f",
+            "ground_truth_sha256": "c5add733985e639f14a43d7c744901dd1bbd6d1e0b6486ff616488f2829d8ebd",
+            "upstream_revision": "65387333877723cf99086f7f29089379dd50c59a",
+            "distance_unit": "m",
+            "view_permutations": [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                2,
+                0,
+                1
+              ],
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                1,
+                0,
+                2
+              ],
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                1,
+                0,
+                2
+              ],
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                2,
+                1,
+                0
+              ],
+              [
+                0,
+                2,
+                1
+              ]
+            ],
+            "lora_initial_sha256": "f0f0337211221f6c8cc5b8144047478775e5af3a2cb3f9b0c6357c33fa7e81fc",
+            "lora_rng_sha256": "44e6cece51510212c23b8037aa4d7d6205417e322df3765ac699d07c1495f004",
+            "metrics": {
+              "Acc-mean": 0.1061894616894604,
+              "Acc-med": 0.06411336561108226,
+              "Comp-mean": 0.09986100401567093,
+              "Comp-med": 0.03269446873690583,
+              "NC1-mean": 0.7103245904741192,
+              "NC1-med": 0.8624746036416207,
+              "NC2-mean": 0.6775902947749063,
+              "NC2-med": 0.8309096090672483,
+              "NC-mean": 0.6939574426245128,
+              "NC-med": 0.8466921063544345
+            },
+            "score_sha256": "67e34f94f0fba27ad6257bb891f3f983981c7676480a9c71d059bbec9a59ca3d",
+            "score_file": "scores/stairs/seq-01/Repeat2TCO10.json"
+          },
+          {
+            "sequence": "stairs/seq-01",
+            "arm": "Repeat2PackedStorage10",
+            "frames": [
+              0,
+              200,
+              400
+            ],
+            "steps": 10,
+            "seed": 42,
+            "device_profile": "a40",
+            "input_file_sha256": "ef3a0b81d055a538888188d626bbe0dbb184cd6ac37addfaf5dd96aa76b9492f",
+            "execution_profile": "common_retained_taps",
+            "projection_bf16": true,
+            "source_tape": true,
+            "restore_direct": true,
+            "instrumented": false,
+            "gradient_replay": false,
+            "repeat_index": 2,
+            "selection_scope": "posthoc_repeatability_confirmation",
+            "diagnostic_role": "repeatability_main",
+            "status": "completed",
+            "terminal_sha256": "7785ccece46f0d9880e3fde44f8dab7373ddfe935592f1d4c7eeb0d2316de8d0",
+            "completion_receipt_sha256": "d6f3525931e804361878865825832dce8be6ff706ef1070329aef523f82df3f1",
+            "predictions_sha256": "b5b5f54d2744be0d8e42337fd78cec7b96c36339c0fef5bb514a238610e3d9b0",
+            "ground_truth_sha256": "c5add733985e639f14a43d7c744901dd1bbd6d1e0b6486ff616488f2829d8ebd",
+            "upstream_revision": "65387333877723cf99086f7f29089379dd50c59a",
+            "distance_unit": "m",
+            "view_permutations": [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                2,
+                0,
+                1
+              ],
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                1,
+                0,
+                2
+              ],
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                1,
+                0,
+                2
+              ],
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                2,
+                1,
+                0
+              ],
+              [
+                0,
+                2,
+                1
+              ]
+            ],
+            "lora_initial_sha256": "f0f0337211221f6c8cc5b8144047478775e5af3a2cb3f9b0c6357c33fa7e81fc",
+            "lora_rng_sha256": "44e6cece51510212c23b8037aa4d7d6205417e322df3765ac699d07c1495f004",
+            "metrics": {
+              "Acc-mean": 0.05729182586506788,
+              "Acc-med": 0.04106803733559278,
+              "Comp-mean": 0.08065338616145258,
+              "Comp-med": 0.03591056803575415,
+              "NC1-mean": 0.7446043542209516,
+              "NC1-med": 0.8955743301404447,
+              "NC2-mean": 0.6943076048829445,
+              "NC2-med": 0.8641375146762647,
+              "NC-mean": 0.7194559795519481,
+              "NC-med": 0.8798559224083546
+            },
+            "score_sha256": "b012187b8bf751cf734dfea79ad76f7b47bea60062a1b0e02340f305fdb137f9",
+            "score_file": "scores/stairs/seq-01/Repeat2PackedStorage10.json"
+          }
+        ],
+        "packed_minus_tco_mm": {
+          "Acc-mean": -48.89763582439252,
+          "Comp-mean": -19.207617854218345
+        }
+      },
+      {
+        "index": 3,
+        "source": "supplement",
+        "arms": [
+          {
+            "sequence": "stairs/seq-01",
+            "arm": "Repeat3TCO10",
+            "frames": [
+              0,
+              200,
+              400
+            ],
+            "steps": 10,
+            "seed": 42,
+            "device_profile": "a40",
+            "input_file_sha256": "ef3a0b81d055a538888188d626bbe0dbb184cd6ac37addfaf5dd96aa76b9492f",
+            "execution_profile": "common_retained_taps",
+            "projection_bf16": false,
+            "source_tape": false,
+            "restore_direct": false,
+            "instrumented": false,
+            "gradient_replay": false,
+            "repeat_index": 3,
+            "selection_scope": "posthoc_repeatability_confirmation",
+            "diagnostic_role": "repeatability_main",
+            "status": "completed",
+            "terminal_sha256": "5c898e62bc4b4f672cd3ffbf760a39bedc67f156298bb15c01a2102a1cccf01d",
+            "completion_receipt_sha256": "8fa6a4f6344ea3e4ae3d35fc82091dfa6554839eb5a8462ad2bcbc2151e2f014",
+            "predictions_sha256": "ebf2e822650dd8bd584f768e7b14ce04f2422118847d9cb6e8dc16b66761f90e",
+            "ground_truth_sha256": "c5add733985e639f14a43d7c744901dd1bbd6d1e0b6486ff616488f2829d8ebd",
+            "upstream_revision": "65387333877723cf99086f7f29089379dd50c59a",
+            "distance_unit": "m",
+            "view_permutations": [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                2,
+                0,
+                1
+              ],
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                1,
+                0,
+                2
+              ],
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                1,
+                0,
+                2
+              ],
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                2,
+                1,
+                0
+              ],
+              [
+                0,
+                2,
+                1
+              ]
+            ],
+            "lora_initial_sha256": "f0f0337211221f6c8cc5b8144047478775e5af3a2cb3f9b0c6357c33fa7e81fc",
+            "lora_rng_sha256": "44e6cece51510212c23b8037aa4d7d6205417e322df3765ac699d07c1495f004",
+            "metrics": {
+              "Acc-mean": 0.06804771884804377,
+              "Acc-med": 0.03884457486153083,
+              "Comp-mean": 0.07329759959825034,
+              "Comp-med": 0.029805922199941322,
+              "NC1-mean": 0.7388281965713793,
+              "NC1-med": 0.8961147410082018,
+              "NC2-mean": 0.6942815300255741,
+              "NC2-med": 0.854717170949343,
+              "NC-mean": 0.7165548632984767,
+              "NC-med": 0.8754159559787724
+            },
+            "score_sha256": "cb6ac08860b794a0377f7b87ba7dcebcbb631ebd5e00d1ad89562c104cc0253e",
+            "score_file": "scores/stairs/seq-01/Repeat3TCO10.json"
+          },
+          {
+            "sequence": "stairs/seq-01",
+            "arm": "Repeat3PackedStorage10",
+            "frames": [
+              0,
+              200,
+              400
+            ],
+            "steps": 10,
+            "seed": 42,
+            "device_profile": "a40",
+            "input_file_sha256": "ef3a0b81d055a538888188d626bbe0dbb184cd6ac37addfaf5dd96aa76b9492f",
+            "execution_profile": "common_retained_taps",
+            "projection_bf16": true,
+            "source_tape": true,
+            "restore_direct": true,
+            "instrumented": false,
+            "gradient_replay": false,
+            "repeat_index": 3,
+            "selection_scope": "posthoc_repeatability_confirmation",
+            "diagnostic_role": "repeatability_main",
+            "status": "completed",
+            "terminal_sha256": "7b9bc35cdc568168c1cf426dfc32ea816d1cdb5b037d9beb05ad5be73bc00959",
+            "completion_receipt_sha256": "cea26a94e0dbb0fd9ffff97bc1e13093db1aa7950567050e7639d2e0938a2ebd",
+            "predictions_sha256": "5e2df917383b73c4760164d5cb7c9608859390a0262223377b8a0ccc00fde0f3",
+            "ground_truth_sha256": "c5add733985e639f14a43d7c744901dd1bbd6d1e0b6486ff616488f2829d8ebd",
+            "upstream_revision": "65387333877723cf99086f7f29089379dd50c59a",
+            "distance_unit": "m",
+            "view_permutations": [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                2,
+                0,
+                1
+              ],
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                1,
+                0,
+                2
+              ],
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                1,
+                0,
+                2
+              ],
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                2,
+                1,
+                0
+              ],
+              [
+                0,
+                2,
+                1
+              ]
+            ],
+            "lora_initial_sha256": "f0f0337211221f6c8cc5b8144047478775e5af3a2cb3f9b0c6357c33fa7e81fc",
+            "lora_rng_sha256": "44e6cece51510212c23b8037aa4d7d6205417e322df3765ac699d07c1495f004",
+            "metrics": {
+              "Acc-mean": 0.0635541855168864,
+              "Acc-med": 0.04434243483051227,
+              "Comp-mean": 0.0804065452849452,
+              "Comp-med": 0.036912813281827384,
+              "NC1-mean": 0.7197618148045736,
+              "NC1-med": 0.8832905039258326,
+              "NC2-mean": 0.6619959356310069,
+              "NC2-med": 0.8222520144667956,
+              "NC-mean": 0.6908788752177902,
+              "NC-med": 0.8527712591963141
+            },
+            "score_sha256": "59e41f4c0bde8d6b75d41564f5f5a76a071e2ec9ea8619e63ef29c5d09bb2651",
+            "score_file": "scores/stairs/seq-01/Repeat3PackedStorage10.json"
+          }
+        ],
+        "packed_minus_tco_mm": {
+          "Acc-mean": -4.493533331157373,
+          "Comp-mean": 7.1089456866948595
+        }
+      }
+    ],
+    "office/seq-06": [
+      {
+        "index": 0,
+        "source": "benchmark",
+        "arms": [
+          {
+            "sequence": "office/seq-06",
+            "frames": [
+              0,
+              200,
+              400,
+              600,
+              800
+            ],
+            "steps": 10,
+            "arm": "TCO10",
+            "attempt": "attempt01",
+            "execution_profile": "common_retained_taps",
+            "status": "completed",
+            "seed": 42,
+            "device_profile": "a40",
+            "input_file_sha256": "58d951a77e89f04669bc98c7cdec741d382dcf68c678705a02d59037abac5f6b",
+            "terminal_sha256": "13d779ac0ea7266df03a04dcc6bf277b90d9441d050181480f70f2fd9d707655",
+            "job_sha256": "5c53055efcace0491f2c74d215749d0204e708d76442fdfd6969c27808e5ec8f",
+            "occupied_seconds": 37.11232009390369,
+            "crossed_local_milestone": false,
+            "reason": null,
+            "completed_adam_updates": 10,
+            "optimizer_tensors": 384,
+            "scene_seconds": 19.557787141064182,
+            "cold_seconds": 29.229629239067435,
+            "peak_allocated": 8411314688,
+            "peak_reserved": 9158262784,
+            "allocation_retries": 0,
+            "gpu": "NVIDIA A40",
+            "lora_initial_sha256": "f0f0337211221f6c8cc5b8144047478775e5af3a2cb3f9b0c6357c33fa7e81fc",
+            "lora_rng_sha256": "44e6cece51510212c23b8037aa4d7d6205417e322df3765ac699d07c1495f004",
+            "view_permutations": [
+              [
+                3,
+                0,
+                4,
+                1,
+                2
+              ],
+              [
+                1,
+                4,
+                0,
+                3,
+                2
+              ],
+              [
+                0,
+                2,
+                1,
+                3,
+                4
+              ],
+              [
+                2,
+                4,
+                3,
+                1,
+                0
+              ],
+              [
+                0,
+                3,
+                4,
+                1,
+                2
+              ],
+              [
+                1,
+                3,
+                2,
+                4,
+                0
+              ],
+              [
+                3,
+                0,
+                2,
+                1,
+                4
+              ],
+              [
+                2,
+                1,
+                3,
+                4,
+                0
+              ],
+              [
+                4,
+                2,
+                0,
+                1,
+                3
+              ],
+              [
+                0,
+                3,
+                1,
+                2,
+                4
+              ]
+            ],
+            "depth_storage_path_counts": {},
+            "autocast_dtype": "bfloat16",
+            "torch_version": "2.7.1+cu128",
+            "cuda_version": "12.8",
+            "gsplat_sha256": "339c0272e544d6a166814cf49e2d21f500eaf9018e69585f1fcaadb5ed3c940e",
+            "metrics": {
+              "Acc-mean": 0.10862843827381902,
+              "Acc-med": 0.07133752703547107,
+              "Comp-mean": 0.13824491754098672,
+              "Comp-med": 0.08877588803433409,
+              "NC1-mean": 0.672257135258704,
+              "NC1-med": 0.7938495114954671,
+              "NC2-mean": 0.6391887857352299,
+              "NC2-med": 0.7307875637485393,
+              "NC-mean": 0.655722960496967,
+              "NC-med": 0.7623185376220032
+            },
+            "score_file": "scores/10/office/seq-06/TCO10/attempt01.json",
+            "score_sha256": "00538206b3b9ae4ef5dd11fb6ca6d67da92f01b4a7a06b2babc7ab5e62a3d555",
+            "predictions_sha256": "8ae6e67688361d6e655f83c1a61f58dd4b87ada029a6842c401100c43dbab6df",
+            "completion_receipt_sha256": "4afa13bcb9383e496dd908f574bb9e69544e6fffdc5fea2a0a73cda6441b172f",
+            "ground_truth_sha256": "06682869c4194c7880fecb55c90078d022c47187f08bbf6ccc89dcb70ed2aae1",
+            "cohort_sha256": "b6b39b91571e54e868fa584074d121216ced3bdefc85a3cbd090af35364cd5a4"
+          },
+          {
+            "sequence": "office/seq-06",
+            "frames": [
+              0,
+              200,
+              400,
+              600,
+              800
+            ],
+            "steps": 10,
+            "arm": "PackedStorage10",
+            "attempt": "attempt01",
+            "execution_profile": "common_retained_taps",
+            "status": "completed",
+            "seed": 42,
+            "device_profile": "a40",
+            "input_file_sha256": "58d951a77e89f04669bc98c7cdec741d382dcf68c678705a02d59037abac5f6b",
+            "terminal_sha256": "fba83e265d2deb2d38867a635bb966ec515341ae38f53f7cec5507828b21cd0c",
+            "job_sha256": "ace0ed1d2e40b9d71d244474cb26cc088b213272d4213a4bc5a8717e2c30168c",
+            "occupied_seconds": 30.505588558968157,
+            "crossed_local_milestone": false,
+            "reason": null,
+            "completed_adam_updates": 10,
+            "optimizer_tensors": 384,
+            "scene_seconds": 14.53233374003321,
+            "cold_seconds": 23.807131812907755,
+            "peak_allocated": 6565407232,
+            "peak_reserved": 7673479168,
+            "allocation_retries": 0,
+            "gpu": "NVIDIA A40",
+            "lora_initial_sha256": "f0f0337211221f6c8cc5b8144047478775e5af3a2cb3f9b0c6357c33fa7e81fc",
+            "lora_rng_sha256": "44e6cece51510212c23b8037aa4d7d6205417e322df3765ac699d07c1495f004",
+            "view_permutations": [
+              [
+                3,
+                0,
+                4,
+                1,
+                2
+              ],
+              [
+                1,
+                4,
+                0,
+                3,
+                2
+              ],
+              [
+                0,
+                2,
+                1,
+                3,
+                4
+              ],
+              [
+                2,
+                4,
+                3,
+                1,
+                0
+              ],
+              [
+                0,
+                3,
+                4,
+                1,
+                2
+              ],
+              [
+                1,
+                3,
+                2,
+                4,
+                0
+              ],
+              [
+                3,
+                0,
+                2,
+                1,
+                4
+              ],
+              [
+                2,
+                1,
+                3,
+                4,
+                0
+              ],
+              [
+                4,
+                2,
+                0,
+                1,
+                3
+              ],
+              [
+                0,
+                3,
+                1,
+                2,
+                4
+              ]
+            ],
+            "depth_storage_path_counts": {
+              "compressed": 10
+            },
+            "autocast_dtype": "bfloat16",
+            "torch_version": "2.7.1+cu128",
+            "cuda_version": "12.8",
+            "gsplat_sha256": "339c0272e544d6a166814cf49e2d21f500eaf9018e69585f1fcaadb5ed3c940e",
+            "metrics": {
+              "Acc-mean": 0.17533591906337503,
+              "Acc-med": 0.137018332282775,
+              "Comp-mean": 0.3401109202569881,
+              "Comp-med": 0.31825707281406423,
+              "NC1-mean": 0.5452065052628968,
+              "NC1-med": 0.5469696058239562,
+              "NC2-mean": 0.5537991171156282,
+              "NC2-med": 0.5895994383963297,
+              "NC-mean": 0.5495028111892626,
+              "NC-med": 0.5682845221101429
+            },
+            "score_file": "scores/10/office/seq-06/PackedStorage10/attempt01.json",
+            "score_sha256": "44e3bb47f2468016461d92bfbc8fbbd17dcbea12f08346b8c4f0b97a34fcac53",
+            "predictions_sha256": "b68f77de1ed2d7b28e9cf0025bae4853ae0db174cc140b35b3c608de97937e52",
+            "completion_receipt_sha256": "56945fdd44376a40296745c644b0938454c4c12f3f5c33adb9942a2c5d46e407",
+            "ground_truth_sha256": "06682869c4194c7880fecb55c90078d022c47187f08bbf6ccc89dcb70ed2aae1",
+            "cohort_sha256": "b6b39b91571e54e868fa584074d121216ced3bdefc85a3cbd090af35364cd5a4"
+          }
+        ],
+        "packed_minus_tco_mm": {
+          "Acc-mean": 66.70748078955602,
+          "Comp-mean": 201.86600271600136
+        }
+      },
+      {
+        "index": 1,
+        "source": "diagnostic_exact_repeat",
+        "arms": [
+          {
+            "sequence": "office/seq-06",
+            "arm": "RepeatTCO10",
+            "frames": [
+              0,
+              200,
+              400,
+              600,
+              800
+            ],
+            "steps": 10,
+            "seed": 42,
+            "device_profile": "a40",
+            "execution_profile": "common_retained_taps",
+            "projection_bf16": false,
+            "source_tape": false,
+            "instrumented": false,
+            "restore_direct": false,
+            "gradient_replay": false,
+            "input_file_sha256": "58d951a77e89f04669bc98c7cdec741d382dcf68c678705a02d59037abac5f6b",
+            "selection_scope": "posthoc_largest_10_step_error_increase",
+            "diagnostic_role": "main_repeat",
+            "status": "completed",
+            "terminal_sha256": "520817e1983c66e2e915c4282d1620af6ee175409d844387aef78c5abddd59f6",
+            "completion_receipt_sha256": "c5a46e9329535713946ce7910b3bd4775d9bab775c7d18361e38824f5751c1b4",
+            "predictions_sha256": "ac20de375d84694f4c7c08561e4b642adb04f817abdef484e113174a9ada5662",
+            "ground_truth_sha256": "06682869c4194c7880fecb55c90078d022c47187f08bbf6ccc89dcb70ed2aae1",
+            "upstream_revision": "65387333877723cf99086f7f29089379dd50c59a",
+            "distance_unit": "m",
+            "view_permutations": [
+              [
+                3,
+                0,
+                4,
+                1,
+                2
+              ],
+              [
+                1,
+                4,
+                0,
+                3,
+                2
+              ],
+              [
+                0,
+                2,
+                1,
+                3,
+                4
+              ],
+              [
+                2,
+                4,
+                3,
+                1,
+                0
+              ],
+              [
+                0,
+                3,
+                4,
+                1,
+                2
+              ],
+              [
+                1,
+                3,
+                2,
+                4,
+                0
+              ],
+              [
+                3,
+                0,
+                2,
+                1,
+                4
+              ],
+              [
+                2,
+                1,
+                3,
+                4,
+                0
+              ],
+              [
+                4,
+                2,
+                0,
+                1,
+                3
+              ],
+              [
+                0,
+                3,
+                1,
+                2,
+                4
+              ]
+            ],
+            "lora_initial_sha256": "f0f0337211221f6c8cc5b8144047478775e5af3a2cb3f9b0c6357c33fa7e81fc",
+            "lora_rng_sha256": "44e6cece51510212c23b8037aa4d7d6205417e322df3765ac699d07c1495f004",
+            "metrics": {
+              "Acc-mean": 0.06706038226342964,
+              "Acc-med": 0.04088277075378544,
+              "Comp-mean": 0.07360813557516929,
+              "Comp-med": 0.04739810913006115,
+              "NC1-mean": 0.7275885404191964,
+              "NC1-med": 0.8764138285025075,
+              "NC2-mean": 0.6882402506806218,
+              "NC2-med": 0.8233857268929261,
+              "NC-mean": 0.7079143955499091,
+              "NC-med": 0.8498997776977169
+            },
+            "score_sha256": "cb903d3ec39b9ad9b7f3cbaee221b6d69a2c6e80e867b7f628af7323f522aab7",
+            "score_file": "scores/office/seq-06/RepeatTCO10.json"
+          },
+          {
+            "sequence": "office/seq-06",
+            "arm": "RepeatPackedStorage10",
+            "frames": [
+              0,
+              200,
+              400,
+              600,
+              800
+            ],
+            "steps": 10,
+            "seed": 42,
+            "device_profile": "a40",
+            "execution_profile": "common_retained_taps",
+            "projection_bf16": true,
+            "source_tape": true,
+            "instrumented": false,
+            "restore_direct": true,
+            "gradient_replay": false,
+            "input_file_sha256": "58d951a77e89f04669bc98c7cdec741d382dcf68c678705a02d59037abac5f6b",
+            "selection_scope": "posthoc_largest_10_step_error_increase",
+            "diagnostic_role": "main_repeat",
+            "status": "completed",
+            "terminal_sha256": "ce7fc393f4405dc0c2a898295faad5d7aca2aef3730d870b00950fd95cf2076e",
+            "completion_receipt_sha256": "9ed9c97a77fe0ab9558ea632fa384e2a1594f87df77b4fc2daf9c0cbf854e0aa",
+            "predictions_sha256": "4621e29080875b6ce12c21efdc3fb4923556d1e13f5a2f61b7b9ee59a4d21b1c",
+            "ground_truth_sha256": "06682869c4194c7880fecb55c90078d022c47187f08bbf6ccc89dcb70ed2aae1",
+            "upstream_revision": "65387333877723cf99086f7f29089379dd50c59a",
+            "distance_unit": "m",
+            "view_permutations": [
+              [
+                3,
+                0,
+                4,
+                1,
+                2
+              ],
+              [
+                1,
+                4,
+                0,
+                3,
+                2
+              ],
+              [
+                0,
+                2,
+                1,
+                3,
+                4
+              ],
+              [
+                2,
+                4,
+                3,
+                1,
+                0
+              ],
+              [
+                0,
+                3,
+                4,
+                1,
+                2
+              ],
+              [
+                1,
+                3,
+                2,
+                4,
+                0
+              ],
+              [
+                3,
+                0,
+                2,
+                1,
+                4
+              ],
+              [
+                2,
+                1,
+                3,
+                4,
+                0
+              ],
+              [
+                4,
+                2,
+                0,
+                1,
+                3
+              ],
+              [
+                0,
+                3,
+                1,
+                2,
+                4
+              ]
+            ],
+            "lora_initial_sha256": "f0f0337211221f6c8cc5b8144047478775e5af3a2cb3f9b0c6357c33fa7e81fc",
+            "lora_rng_sha256": "44e6cece51510212c23b8037aa4d7d6205417e322df3765ac699d07c1495f004",
+            "metrics": {
+              "Acc-mean": 0.05515712924393576,
+              "Acc-med": 0.037034792903576585,
+              "Comp-mean": 0.0726180334608555,
+              "Comp-med": 0.047904990416974984,
+              "NC1-mean": 0.7357224777025808,
+              "NC1-med": 0.8878640358330481,
+              "NC2-mean": 0.701627470360666,
+              "NC2-med": 0.841324507934986,
+              "NC-mean": 0.7186749740316234,
+              "NC-med": 0.864594271884017
+            },
+            "score_sha256": "30adab8b84e758dfd60e2952549858b63a05f637a3be70deee2f7b24c7fc8adb",
+            "score_file": "scores/office/seq-06/RepeatPackedStorage10.json"
+          }
+        ],
+        "packed_minus_tco_mm": {
+          "Acc-mean": -11.903253019493881,
+          "Comp-mean": -0.9901021143137873
+        }
+      },
+      {
+        "index": 2,
+        "source": "supplement",
+        "arms": [
+          {
+            "sequence": "office/seq-06",
+            "arm": "Repeat2TCO10",
+            "frames": [
+              0,
+              200,
+              400,
+              600,
+              800
+            ],
+            "steps": 10,
+            "seed": 42,
+            "device_profile": "a40",
+            "input_file_sha256": "58d951a77e89f04669bc98c7cdec741d382dcf68c678705a02d59037abac5f6b",
+            "execution_profile": "common_retained_taps",
+            "projection_bf16": false,
+            "source_tape": false,
+            "restore_direct": false,
+            "instrumented": false,
+            "gradient_replay": false,
+            "repeat_index": 2,
+            "selection_scope": "posthoc_repeatability_confirmation",
+            "diagnostic_role": "repeatability_main",
+            "status": "completed",
+            "terminal_sha256": "22932a101d7c313b7c56f17759b509b41e9bab59711fdc5a1036da25ef7675f2",
+            "completion_receipt_sha256": "96dad0d2764dc07e58e8f48cb26397d13f982d4125a0afc82122355acf77db49",
+            "predictions_sha256": "034de3b6f4dc5e828f590eb3be89fb60dcadd436407d5d51550585a7d30d78e3",
+            "ground_truth_sha256": "06682869c4194c7880fecb55c90078d022c47187f08bbf6ccc89dcb70ed2aae1",
+            "upstream_revision": "65387333877723cf99086f7f29089379dd50c59a",
+            "distance_unit": "m",
+            "view_permutations": [
+              [
+                3,
+                0,
+                4,
+                1,
+                2
+              ],
+              [
+                1,
+                4,
+                0,
+                3,
+                2
+              ],
+              [
+                0,
+                2,
+                1,
+                3,
+                4
+              ],
+              [
+                2,
+                4,
+                3,
+                1,
+                0
+              ],
+              [
+                0,
+                3,
+                4,
+                1,
+                2
+              ],
+              [
+                1,
+                3,
+                2,
+                4,
+                0
+              ],
+              [
+                3,
+                0,
+                2,
+                1,
+                4
+              ],
+              [
+                2,
+                1,
+                3,
+                4,
+                0
+              ],
+              [
+                4,
+                2,
+                0,
+                1,
+                3
+              ],
+              [
+                0,
+                3,
+                1,
+                2,
+                4
+              ]
+            ],
+            "lora_initial_sha256": "f0f0337211221f6c8cc5b8144047478775e5af3a2cb3f9b0c6357c33fa7e81fc",
+            "lora_rng_sha256": "44e6cece51510212c23b8037aa4d7d6205417e322df3765ac699d07c1495f004",
+            "metrics": {
+              "Acc-mean": 0.13150401136021408,
+              "Acc-med": 0.0766287235397497,
+              "Comp-mean": 0.21616908293817125,
+              "Comp-med": 0.16596004504414874,
+              "NC1-mean": 0.6449365009099283,
+              "NC1-med": 0.7808149514162668,
+              "NC2-mean": 0.6331571831714121,
+              "NC2-med": 0.7138983279325641,
+              "NC-mean": 0.6390468420406702,
+              "NC-med": 0.7473566396744155
+            },
+            "score_sha256": "4ca3c87594def8253b6887a654a94d5b4a65c0c4d770b7baa8bffd5f15bd404d",
+            "score_file": "scores/office/seq-06/Repeat2TCO10.json"
+          },
+          {
+            "sequence": "office/seq-06",
+            "arm": "Repeat2PackedStorage10",
+            "frames": [
+              0,
+              200,
+              400,
+              600,
+              800
+            ],
+            "steps": 10,
+            "seed": 42,
+            "device_profile": "a40",
+            "input_file_sha256": "58d951a77e89f04669bc98c7cdec741d382dcf68c678705a02d59037abac5f6b",
+            "execution_profile": "common_retained_taps",
+            "projection_bf16": true,
+            "source_tape": true,
+            "restore_direct": true,
+            "instrumented": false,
+            "gradient_replay": false,
+            "repeat_index": 2,
+            "selection_scope": "posthoc_repeatability_confirmation",
+            "diagnostic_role": "repeatability_main",
+            "status": "completed",
+            "terminal_sha256": "349d265c59b3cb6cf8b23f49144c6bc15c0c9dad74172cc29594cebbcd2b365e",
+            "completion_receipt_sha256": "dd1982211074efd084ab19a571b665fd01c80d850de0d7cc172cef3ce3103a53",
+            "predictions_sha256": "13c310ddd6f690a43d38f24d600bb6e399606c39b3dc62adcb2b380c44f2c737",
+            "ground_truth_sha256": "06682869c4194c7880fecb55c90078d022c47187f08bbf6ccc89dcb70ed2aae1",
+            "upstream_revision": "65387333877723cf99086f7f29089379dd50c59a",
+            "distance_unit": "m",
+            "view_permutations": [
+              [
+                3,
+                0,
+                4,
+                1,
+                2
+              ],
+              [
+                1,
+                4,
+                0,
+                3,
+                2
+              ],
+              [
+                0,
+                2,
+                1,
+                3,
+                4
+              ],
+              [
+                2,
+                4,
+                3,
+                1,
+                0
+              ],
+              [
+                0,
+                3,
+                4,
+                1,
+                2
+              ],
+              [
+                1,
+                3,
+                2,
+                4,
+                0
+              ],
+              [
+                3,
+                0,
+                2,
+                1,
+                4
+              ],
+              [
+                2,
+                1,
+                3,
+                4,
+                0
+              ],
+              [
+                4,
+                2,
+                0,
+                1,
+                3
+              ],
+              [
+                0,
+                3,
+                1,
+                2,
+                4
+              ]
+            ],
+            "lora_initial_sha256": "f0f0337211221f6c8cc5b8144047478775e5af3a2cb3f9b0c6357c33fa7e81fc",
+            "lora_rng_sha256": "44e6cece51510212c23b8037aa4d7d6205417e322df3765ac699d07c1495f004",
+            "metrics": {
+              "Acc-mean": 0.07226132241284161,
+              "Acc-med": 0.047988719494862664,
+              "Comp-mean": 0.10350259316620268,
+              "Comp-med": 0.07356382705643463,
+              "NC1-mean": 0.6760951396354067,
+              "NC1-med": 0.8218399582501751,
+              "NC2-mean": 0.6739176815724899,
+              "NC2-med": 0.7949731087959027,
+              "NC-mean": 0.6750064106039483,
+              "NC-med": 0.8084065335230388
+            },
+            "score_sha256": "0f93c581ff610fa2335973db730701ee82e971c1284cb8d97afe26dfd4248ad5",
+            "score_file": "scores/office/seq-06/Repeat2PackedStorage10.json"
+          }
+        ],
+        "packed_minus_tco_mm": {
+          "Acc-mean": -59.24268894737247,
+          "Comp-mean": -112.66648977196857
+        }
+      },
+      {
+        "index": 3,
+        "source": "supplement",
+        "arms": [
+          {
+            "sequence": "office/seq-06",
+            "arm": "Repeat3TCO10",
+            "frames": [
+              0,
+              200,
+              400,
+              600,
+              800
+            ],
+            "steps": 10,
+            "seed": 42,
+            "device_profile": "a40",
+            "input_file_sha256": "58d951a77e89f04669bc98c7cdec741d382dcf68c678705a02d59037abac5f6b",
+            "execution_profile": "common_retained_taps",
+            "projection_bf16": false,
+            "source_tape": false,
+            "restore_direct": false,
+            "instrumented": false,
+            "gradient_replay": false,
+            "repeat_index": 3,
+            "selection_scope": "posthoc_repeatability_confirmation",
+            "diagnostic_role": "repeatability_main",
+            "status": "completed",
+            "terminal_sha256": "365f95eb644fb54a3cad674a9a9ca39d668cb59e5d0f0c2b52e08b2d0fef23d9",
+            "completion_receipt_sha256": "72e2dadceb63be12df61f6d05e6b140d151cb7da0a5b1d3e08612a9fa86f1c36",
+            "predictions_sha256": "26216186beb64dd44fe35301675e6f809ef5b825837ac0c800d4d5e74e839532",
+            "ground_truth_sha256": "06682869c4194c7880fecb55c90078d022c47187f08bbf6ccc89dcb70ed2aae1",
+            "upstream_revision": "65387333877723cf99086f7f29089379dd50c59a",
+            "distance_unit": "m",
+            "view_permutations": [
+              [
+                3,
+                0,
+                4,
+                1,
+                2
+              ],
+              [
+                1,
+                4,
+                0,
+                3,
+                2
+              ],
+              [
+                0,
+                2,
+                1,
+                3,
+                4
+              ],
+              [
+                2,
+                4,
+                3,
+                1,
+                0
+              ],
+              [
+                0,
+                3,
+                4,
+                1,
+                2
+              ],
+              [
+                1,
+                3,
+                2,
+                4,
+                0
+              ],
+              [
+                3,
+                0,
+                2,
+                1,
+                4
+              ],
+              [
+                2,
+                1,
+                3,
+                4,
+                0
+              ],
+              [
+                4,
+                2,
+                0,
+                1,
+                3
+              ],
+              [
+                0,
+                3,
+                1,
+                2,
+                4
+              ]
+            ],
+            "lora_initial_sha256": "f0f0337211221f6c8cc5b8144047478775e5af3a2cb3f9b0c6357c33fa7e81fc",
+            "lora_rng_sha256": "44e6cece51510212c23b8037aa4d7d6205417e322df3765ac699d07c1495f004",
+            "metrics": {
+              "Acc-mean": 0.15582297655434424,
+              "Acc-med": 0.1124659407188595,
+              "Comp-mean": 0.22025861047658754,
+              "Comp-med": 0.17123486353238132,
+              "NC1-mean": 0.5738158244524242,
+              "NC1-med": 0.6080601344541738,
+              "NC2-mean": 0.5884042646576338,
+              "NC2-med": 0.6441251904748836,
+              "NC-mean": 0.581110044555029,
+              "NC-med": 0.6260926624645287
+            },
+            "score_sha256": "f7f318ab036f4ab9ba48a792e260716660e3ad3e80f10aa94817924bf79fef40",
+            "score_file": "scores/office/seq-06/Repeat3TCO10.json"
+          },
+          {
+            "sequence": "office/seq-06",
+            "arm": "Repeat3PackedStorage10",
+            "frames": [
+              0,
+              200,
+              400,
+              600,
+              800
+            ],
+            "steps": 10,
+            "seed": 42,
+            "device_profile": "a40",
+            "input_file_sha256": "58d951a77e89f04669bc98c7cdec741d382dcf68c678705a02d59037abac5f6b",
+            "execution_profile": "common_retained_taps",
+            "projection_bf16": true,
+            "source_tape": true,
+            "restore_direct": true,
+            "instrumented": false,
+            "gradient_replay": false,
+            "repeat_index": 3,
+            "selection_scope": "posthoc_repeatability_confirmation",
+            "diagnostic_role": "repeatability_main",
+            "status": "completed",
+            "terminal_sha256": "7c8ebab9f9a3930816d39173b14f56b64b4b7e1292fac3d61d852e2974aaf5d5",
+            "completion_receipt_sha256": "9e233e8225f01c9bf35599a907334f09c6fe260a8ba028953777f65833ed9019",
+            "predictions_sha256": "eb7c1b2f694dad4d77acf0cf169398c7ebefa606897be61a50a2f419df4e17f1",
+            "ground_truth_sha256": "06682869c4194c7880fecb55c90078d022c47187f08bbf6ccc89dcb70ed2aae1",
+            "upstream_revision": "65387333877723cf99086f7f29089379dd50c59a",
+            "distance_unit": "m",
+            "view_permutations": [
+              [
+                3,
+                0,
+                4,
+                1,
+                2
+              ],
+              [
+                1,
+                4,
+                0,
+                3,
+                2
+              ],
+              [
+                0,
+                2,
+                1,
+                3,
+                4
+              ],
+              [
+                2,
+                4,
+                3,
+                1,
+                0
+              ],
+              [
+                0,
+                3,
+                4,
+                1,
+                2
+              ],
+              [
+                1,
+                3,
+                2,
+                4,
+                0
+              ],
+              [
+                3,
+                0,
+                2,
+                1,
+                4
+              ],
+              [
+                2,
+                1,
+                3,
+                4,
+                0
+              ],
+              [
+                4,
+                2,
+                0,
+                1,
+                3
+              ],
+              [
+                0,
+                3,
+                1,
+                2,
+                4
+              ]
+            ],
+            "lora_initial_sha256": "f0f0337211221f6c8cc5b8144047478775e5af3a2cb3f9b0c6357c33fa7e81fc",
+            "lora_rng_sha256": "44e6cece51510212c23b8037aa4d7d6205417e322df3765ac699d07c1495f004",
+            "metrics": {
+              "Acc-mean": 0.19562104644735148,
+              "Acc-med": 0.14564123661660777,
+              "Comp-mean": 0.9196103782482596,
+              "Comp-med": 1.0282493490569828,
+              "NC1-mean": 0.5185912091516373,
+              "NC1-med": 0.5354972846432259,
+              "NC2-mean": 0.5764825469762203,
+              "NC2-med": 0.5980197895564027,
+              "NC-mean": 0.5475368780639287,
+              "NC-med": 0.5667585370998143
+            },
+            "score_sha256": "c08cc682d440228551e98ff0386f31c66eed6f0556b549ad3b76b9a9117f1c13",
+            "score_file": "scores/office/seq-06/Repeat3PackedStorage10.json"
+          }
+        ],
+        "packed_minus_tco_mm": {
+          "Acc-mean": 39.798069893007245,
+          "Comp-mean": 699.351767771672
+        }
+      }
+    ]
+  },
+  "strict_references": [
+    {
+      "sequence": "office/seq-07",
+      "arm": "StrictTCO10",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 10,
+      "seed": 42,
+      "device_profile": "a40",
+      "input_file_sha256": "2ce32353cc4a2d110bd604fe4c559a122367ac8bf12918726b0ecf3c3f25d2b5",
+      "execution_profile": "strict_native",
+      "projection_bf16": false,
+      "source_tape": false,
+      "restore_direct": false,
+      "instrumented": false,
+      "gradient_replay": false,
+      "diagnostic_role": "strict_native_confirmation",
+      "status": "completed",
+      "terminal_sha256": "b161ace4f91730f6a201fc405e38733cad26aee94ce6f5fa7411078915704667",
+      "completion_receipt_sha256": "dbe405cdc218d16187fdedb872479975495b95783633ffae146f4d7ed4df21df",
+      "predictions_sha256": "67c7b9071042afec6f10a14a8f6cceb352ef09765fb1d50cf6c31f3d49de87a0",
+      "ground_truth_sha256": "273fd1abccc95ce1d28c9334ab517606f51804b7f1d309e879ad41564ca4b491",
+      "upstream_revision": "65387333877723cf99086f7f29089379dd50c59a",
+      "distance_unit": "m",
+      "view_permutations": [
+        [
+          3,
+          0,
+          4,
+          1,
+          2
+        ],
+        [
+          1,
+          4,
+          0,
+          3,
+          2
+        ],
+        [
+          0,
+          2,
+          1,
+          3,
+          4
+        ],
+        [
+          2,
+          4,
+          3,
+          1,
+          0
+        ],
+        [
+          0,
+          3,
+          4,
+          1,
+          2
+        ],
+        [
+          1,
+          3,
+          2,
+          4,
+          0
+        ],
+        [
+          3,
+          0,
+          2,
+          1,
+          4
+        ],
+        [
+          2,
+          1,
+          3,
+          4,
+          0
+        ],
+        [
+          4,
+          2,
+          0,
+          1,
+          3
+        ],
+        [
+          0,
+          3,
+          1,
+          2,
+          4
+        ]
+      ],
+      "lora_initial_sha256": "f0f0337211221f6c8cc5b8144047478775e5af3a2cb3f9b0c6357c33fa7e81fc",
+      "lora_rng_sha256": "44e6cece51510212c23b8037aa4d7d6205417e322df3765ac699d07c1495f004",
+      "metrics": {
+        "Acc-mean": 0.020231422915066195,
+        "Acc-med": 0.012860021312767186,
+        "Comp-mean": 0.02544517901967027,
+        "Comp-med": 0.01755328196162876,
+        "NC1-mean": 0.7490515676509071,
+        "NC1-med": 0.8582040671965377,
+        "NC2-mean": 0.7521555962173369,
+        "NC2-med": 0.8593103818133216,
+        "NC-mean": 0.7506035819341219,
+        "NC-med": 0.8587572245049298
+      },
+      "score_sha256": "4ed7d8505e2e013f46dcc5da3775cafa6c1344b7df0f5adcb2651084dfacf209",
+      "score_file": "strict/scores/office/seq-07/StrictTCO10.json"
+    },
+    {
+      "sequence": "stairs/seq-01",
+      "arm": "StrictTCO10",
+      "frames": [
+        0,
+        200,
+        400
+      ],
+      "steps": 10,
+      "seed": 42,
+      "device_profile": "a40",
+      "input_file_sha256": "ef3a0b81d055a538888188d626bbe0dbb184cd6ac37addfaf5dd96aa76b9492f",
+      "execution_profile": "strict_native",
+      "projection_bf16": false,
+      "source_tape": false,
+      "restore_direct": false,
+      "instrumented": false,
+      "gradient_replay": false,
+      "diagnostic_role": "strict_native_confirmation",
+      "status": "completed",
+      "terminal_sha256": "c9934df979965519f85d06f5235c47a903ffa4523ad0ebde0c9d47227befc6d6",
+      "completion_receipt_sha256": "b136cc45572841db54eca9a4dcbf1245656d59ee8f691b201ac09de408ffaee3",
+      "predictions_sha256": "75c20fc0b8d9fa7f46c423a9a1d7909716a96489d775142211ca8ea0bca5eec9",
+      "ground_truth_sha256": "c5add733985e639f14a43d7c744901dd1bbd6d1e0b6486ff616488f2829d8ebd",
+      "upstream_revision": "65387333877723cf99086f7f29089379dd50c59a",
+      "distance_unit": "m",
+      "view_permutations": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          2,
+          1
+        ]
+      ],
+      "lora_initial_sha256": "f0f0337211221f6c8cc5b8144047478775e5af3a2cb3f9b0c6357c33fa7e81fc",
+      "lora_rng_sha256": "44e6cece51510212c23b8037aa4d7d6205417e322df3765ac699d07c1495f004",
+      "metrics": {
+        "Acc-mean": 0.05730920813198674,
+        "Acc-med": 0.033371320584665416,
+        "Comp-mean": 0.08382072277332525,
+        "Comp-med": 0.03324677743724127,
+        "NC1-mean": 0.7448380023928405,
+        "NC1-med": 0.8995967882858431,
+        "NC2-mean": 0.6917071578261227,
+        "NC2-med": 0.8568536716286236,
+        "NC-mean": 0.7182725801094816,
+        "NC-med": 0.8782252299572333
+      },
+      "score_sha256": "8cf14cd3aeca7cc4fba966a87ff35416891ec875e705f0fe97d8d3d4eaf83461",
+      "score_file": "strict/scores/stairs/seq-01/StrictTCO10.json"
+    },
+    {
+      "sequence": "office/seq-06",
+      "arm": "StrictTCO10",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 10,
+      "seed": 42,
+      "device_profile": "a40",
+      "input_file_sha256": "58d951a77e89f04669bc98c7cdec741d382dcf68c678705a02d59037abac5f6b",
+      "execution_profile": "strict_native",
+      "projection_bf16": false,
+      "source_tape": false,
+      "restore_direct": false,
+      "instrumented": false,
+      "gradient_replay": false,
+      "diagnostic_role": "strict_native_confirmation",
+      "status": "completed",
+      "terminal_sha256": "67ab5bdb08eb689197e704b1e6e1da72fd640685bf900d8591dd8c77df826283",
+      "completion_receipt_sha256": "40f8ebc1af7571634687af02915dda4ad595140816eb2c0edef8e0ce9fe44ce4",
+      "predictions_sha256": "1b1bff51d4b2503c49bf3cd5f6313c6f0c185e02452f0d366bd3bf246b46a942",
+      "ground_truth_sha256": "06682869c4194c7880fecb55c90078d022c47187f08bbf6ccc89dcb70ed2aae1",
+      "upstream_revision": "65387333877723cf99086f7f29089379dd50c59a",
+      "distance_unit": "m",
+      "view_permutations": [
+        [
+          3,
+          0,
+          4,
+          1,
+          2
+        ],
+        [
+          1,
+          4,
+          0,
+          3,
+          2
+        ],
+        [
+          0,
+          2,
+          1,
+          3,
+          4
+        ],
+        [
+          2,
+          4,
+          3,
+          1,
+          0
+        ],
+        [
+          0,
+          3,
+          4,
+          1,
+          2
+        ],
+        [
+          1,
+          3,
+          2,
+          4,
+          0
+        ],
+        [
+          3,
+          0,
+          2,
+          1,
+          4
+        ],
+        [
+          2,
+          1,
+          3,
+          4,
+          0
+        ],
+        [
+          4,
+          2,
+          0,
+          1,
+          3
+        ],
+        [
+          0,
+          3,
+          1,
+          2,
+          4
+        ]
+      ],
+      "lora_initial_sha256": "f0f0337211221f6c8cc5b8144047478775e5af3a2cb3f9b0c6357c33fa7e81fc",
+      "lora_rng_sha256": "44e6cece51510212c23b8037aa4d7d6205417e322df3765ac699d07c1495f004",
+      "metrics": {
+        "Acc-mean": 0.06648033853944733,
+        "Acc-med": 0.04548931914034958,
+        "Comp-mean": 0.10392321453387245,
+        "Comp-med": 0.0739900267739374,
+        "NC1-mean": 0.6772692401130792,
+        "NC1-med": 0.8260748771071362,
+        "NC2-mean": 0.6725385686361556,
+        "NC2-med": 0.791526893096184,
+        "NC-mean": 0.6749039043746174,
+        "NC-med": 0.8088008851016601
+      },
+      "score_sha256": "dd5d8899528623701085f6bb91ee81cc51af4a9ece3115078b09d8e1bfa9d8b6",
+      "score_file": "strict/scores/office/seq-06/StrictTCO10.json"
+    }
+  ],
+  "supplementary_scored": 12,
+  "supplementary_expected": 12
+}
