@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "cpu_torch": "2.6.0+cu124",
+  "upstream_source_sha256": "e6aff5a73bde19e96da218e1ee8f72ab9f98cfd9af8dbb84936d58d3ae8e5279",
+  "retained_aggregator_sha256": "091a564824b350cbbea748103ab008fff49243f05c702f59ca73718f0bce522d",
+  "frame_attention_blocks": 24,
+  "global_attention_blocks": 24,
+  "lora_rank": 4,
+  "checkpointed": true,
+  "cases": [
+    {
+      "views": 3,
+      "autocast": "disabled",
+      "taps": [
+        4,
+        11,
+        17,
+        23
+      ],
+      "gradient_tensors": 385,
+      "gradient_max_abs": 0.0,
+      "taps_bitwise_equal": true
+    },
+    {
+      "views": 3,
+      "autocast": "bfloat16",
+      "taps": [
+        4,
+        11,
+        17,
+        23
+      ],
+      "gradient_tensors": 385,
+      "gradient_max_abs": 0.0,
+      "taps_bitwise_equal": true
+    },
+    {
+      "views": 5,
+      "autocast": "disabled",
+      "taps": [
+        4,
+        11,
+        17,
+        23
+      ],
+      "gradient_tensors": 385,
+      "gradient_max_abs": 0.0,
+      "taps_bitwise_equal": true
+    },
+    {
+      "views": 5,
+      "autocast": "bfloat16",
+      "taps": [
+        4,
+        11,
+        17,
+        23
+      ],
+      "gradient_tensors": 385,
+      "gradient_max_abs": 0.0,
+      "taps_bitwise_equal": true
+    }
+  ]
+}

@@ -1,0 +1,1189 @@
+{
+  "upstream_commit": "65387333877723cf99086f7f29089379dd50c59a",
+  "image": "sha256:541dd1e09a32b8da7851929e73810882415aa30967b0ae2acd5473c9cf5ec3f1",
+  "checkpoint_sha256": "f164acf60724910d8fe1578bb499d800850c7bb0948db7555c413f9fbe60467e",
+  "strict_native_pilot_registration_sha256": "6a1fa6e35e1f80a0afba1805ec4283e8f1489fff5bc54c1eb0ae67267ab41de6",
+  "files": {
+    "manifests/sevenscenes_full_kf200.json": "b910661e31c3d14ad6ef6cdc296ac0ae13105fad432d475f3439d1704a777e2f",
+    "third_party/TCO/utils/interfaces.py": "1189694107cc247b8bf13580df294a44019d3042571c3c24dc4e1b19f71248e6",
+    "third_party/TCO/tco_vggt_lora.py": "e6aff5a73bde19e96da218e1ee8f72ab9f98cfd9af8dbb84936d58d3ae8e5279",
+    "third_party/TCO/peft/lora.py": "86d697c57ca976978d57e49a0c6d38afcdb00ad292a00845060aa59317513732",
+    "configs/7scenes_baseline.yaml": "da2393f4f571e3a5e361fe2cc84bb1a948371192801edd4891ee6c265dc68c39",
+    "scripts/tco_frontier_depth_storage.py": "62dc384ac88fcc10c51483b71f786f11d7422564c17561032538c73db23cd38c",
+    "scripts/tco_frontier_projection.py": "b1174063668add8ff4f445abab21d90717f3fc1bb3e4f736594d5c2b771c6874",
+    "scripts/run_tco_official_7scenes_model.py": "3cc1e82d75dd75e88b2dae7b9cf5583c2c04d7922d8fcb27754fdbb71f8c384c",
+    "scripts/tco_frozen_prefix.py": "091a564824b350cbbea748103ab008fff49243f05c702f59ca73718f0bce522d",
+    "scripts/run_tco_official_7scenes_local.py": "523253a57f798d759aa00d34c748b19c88737879105be51780bf1dd6a5bf890d"
+  },
+  "jobs": [
+    {
+      "id": "chess-seq-03-TCO10",
+      "sequence": "chess/seq-03",
+      "sequence_index": 1,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 10,
+      "seed": 42,
+      "arm": "TCO10",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "chess-seq-03-PackedStorage10",
+      "sequence": "chess/seq-03",
+      "sequence_index": 1,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 10,
+      "seed": 42,
+      "arm": "PackedStorage10",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "chess-seq-05-PackedStorage10",
+      "sequence": "chess/seq-05",
+      "sequence_index": 2,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 10,
+      "seed": 42,
+      "arm": "PackedStorage10",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "chess-seq-05-TCO10",
+      "sequence": "chess/seq-05",
+      "sequence_index": 2,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 10,
+      "seed": 42,
+      "arm": "TCO10",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "fire-seq-03-TCO10",
+      "sequence": "fire/seq-03",
+      "sequence_index": 3,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 10,
+      "seed": 42,
+      "arm": "TCO10",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "fire-seq-03-PackedStorage10",
+      "sequence": "fire/seq-03",
+      "sequence_index": 3,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 10,
+      "seed": 42,
+      "arm": "PackedStorage10",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "fire-seq-04-PackedStorage10",
+      "sequence": "fire/seq-04",
+      "sequence_index": 4,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 10,
+      "seed": 42,
+      "arm": "PackedStorage10",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "fire-seq-04-TCO10",
+      "sequence": "fire/seq-04",
+      "sequence_index": 4,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 10,
+      "seed": 42,
+      "arm": "TCO10",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "heads-seq-01-TCO10",
+      "sequence": "heads/seq-01",
+      "sequence_index": 5,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 10,
+      "seed": 42,
+      "arm": "TCO10",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "heads-seq-01-PackedStorage10",
+      "sequence": "heads/seq-01",
+      "sequence_index": 5,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 10,
+      "seed": 42,
+      "arm": "PackedStorage10",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "office-seq-02-PackedStorage10",
+      "sequence": "office/seq-02",
+      "sequence_index": 6,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 10,
+      "seed": 42,
+      "arm": "PackedStorage10",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "office-seq-02-TCO10",
+      "sequence": "office/seq-02",
+      "sequence_index": 6,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 10,
+      "seed": 42,
+      "arm": "TCO10",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "office-seq-06-TCO10",
+      "sequence": "office/seq-06",
+      "sequence_index": 7,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 10,
+      "seed": 42,
+      "arm": "TCO10",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "office-seq-06-PackedStorage10",
+      "sequence": "office/seq-06",
+      "sequence_index": 7,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 10,
+      "seed": 42,
+      "arm": "PackedStorage10",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "office-seq-07-PackedStorage10",
+      "sequence": "office/seq-07",
+      "sequence_index": 8,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 10,
+      "seed": 42,
+      "arm": "PackedStorage10",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "office-seq-07-TCO10",
+      "sequence": "office/seq-07",
+      "sequence_index": 8,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 10,
+      "seed": 42,
+      "arm": "TCO10",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "office-seq-09-TCO10",
+      "sequence": "office/seq-09",
+      "sequence_index": 9,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 10,
+      "seed": 42,
+      "arm": "TCO10",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "office-seq-09-PackedStorage10",
+      "sequence": "office/seq-09",
+      "sequence_index": 9,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 10,
+      "seed": 42,
+      "arm": "PackedStorage10",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "pumpkin-seq-01-PackedStorage10",
+      "sequence": "pumpkin/seq-01",
+      "sequence_index": 10,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 10,
+      "seed": 42,
+      "arm": "PackedStorage10",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "pumpkin-seq-01-TCO10",
+      "sequence": "pumpkin/seq-01",
+      "sequence_index": 10,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 10,
+      "seed": 42,
+      "arm": "TCO10",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "pumpkin-seq-07-TCO10",
+      "sequence": "pumpkin/seq-07",
+      "sequence_index": 11,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 10,
+      "seed": 42,
+      "arm": "TCO10",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "pumpkin-seq-07-PackedStorage10",
+      "sequence": "pumpkin/seq-07",
+      "sequence_index": 11,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 10,
+      "seed": 42,
+      "arm": "PackedStorage10",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "redkitchen-seq-03-PackedStorage10",
+      "sequence": "redkitchen/seq-03",
+      "sequence_index": 12,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 10,
+      "seed": 42,
+      "arm": "PackedStorage10",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "redkitchen-seq-03-TCO10",
+      "sequence": "redkitchen/seq-03",
+      "sequence_index": 12,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 10,
+      "seed": 42,
+      "arm": "TCO10",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "redkitchen-seq-04-TCO10",
+      "sequence": "redkitchen/seq-04",
+      "sequence_index": 13,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 10,
+      "seed": 42,
+      "arm": "TCO10",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "redkitchen-seq-04-PackedStorage10",
+      "sequence": "redkitchen/seq-04",
+      "sequence_index": 13,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 10,
+      "seed": 42,
+      "arm": "PackedStorage10",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "redkitchen-seq-06-PackedStorage10",
+      "sequence": "redkitchen/seq-06",
+      "sequence_index": 14,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 10,
+      "seed": 42,
+      "arm": "PackedStorage10",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "redkitchen-seq-06-TCO10",
+      "sequence": "redkitchen/seq-06",
+      "sequence_index": 14,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 10,
+      "seed": 42,
+      "arm": "TCO10",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "redkitchen-seq-12-TCO10",
+      "sequence": "redkitchen/seq-12",
+      "sequence_index": 15,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 10,
+      "seed": 42,
+      "arm": "TCO10",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "redkitchen-seq-12-PackedStorage10",
+      "sequence": "redkitchen/seq-12",
+      "sequence_index": 15,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 10,
+      "seed": 42,
+      "arm": "PackedStorage10",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "redkitchen-seq-14-PackedStorage10",
+      "sequence": "redkitchen/seq-14",
+      "sequence_index": 16,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 10,
+      "seed": 42,
+      "arm": "PackedStorage10",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "redkitchen-seq-14-TCO10",
+      "sequence": "redkitchen/seq-14",
+      "sequence_index": 16,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 10,
+      "seed": 42,
+      "arm": "TCO10",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "stairs-seq-01-TCO10",
+      "sequence": "stairs/seq-01",
+      "sequence_index": 17,
+      "frames": [
+        0,
+        200,
+        400
+      ],
+      "steps": 10,
+      "seed": 42,
+      "arm": "TCO10",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "stairs-seq-01-PackedStorage10",
+      "sequence": "stairs/seq-01",
+      "sequence_index": 17,
+      "frames": [
+        0,
+        200,
+        400
+      ],
+      "steps": 10,
+      "seed": 42,
+      "arm": "PackedStorage10",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "stairs-seq-04-PackedStorage10",
+      "sequence": "stairs/seq-04",
+      "sequence_index": 18,
+      "frames": [
+        0,
+        200,
+        400
+      ],
+      "steps": 10,
+      "seed": 42,
+      "arm": "PackedStorage10",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "stairs-seq-04-TCO10",
+      "sequence": "stairs/seq-04",
+      "sequence_index": 18,
+      "frames": [
+        0,
+        200,
+        400
+      ],
+      "steps": 10,
+      "seed": 42,
+      "arm": "TCO10",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "chess-seq-03-PackedStorage40",
+      "sequence": "chess/seq-03",
+      "sequence_index": 1,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 40,
+      "seed": 42,
+      "arm": "PackedStorage40",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "chess-seq-03-TCO40",
+      "sequence": "chess/seq-03",
+      "sequence_index": 1,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 40,
+      "seed": 42,
+      "arm": "TCO40",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "chess-seq-05-TCO40",
+      "sequence": "chess/seq-05",
+      "sequence_index": 2,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 40,
+      "seed": 42,
+      "arm": "TCO40",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "chess-seq-05-PackedStorage40",
+      "sequence": "chess/seq-05",
+      "sequence_index": 2,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 40,
+      "seed": 42,
+      "arm": "PackedStorage40",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "fire-seq-03-PackedStorage40",
+      "sequence": "fire/seq-03",
+      "sequence_index": 3,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 40,
+      "seed": 42,
+      "arm": "PackedStorage40",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "fire-seq-03-TCO40",
+      "sequence": "fire/seq-03",
+      "sequence_index": 3,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 40,
+      "seed": 42,
+      "arm": "TCO40",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "fire-seq-04-TCO40",
+      "sequence": "fire/seq-04",
+      "sequence_index": 4,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 40,
+      "seed": 42,
+      "arm": "TCO40",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "fire-seq-04-PackedStorage40",
+      "sequence": "fire/seq-04",
+      "sequence_index": 4,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 40,
+      "seed": 42,
+      "arm": "PackedStorage40",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "heads-seq-01-PackedStorage40",
+      "sequence": "heads/seq-01",
+      "sequence_index": 5,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 40,
+      "seed": 42,
+      "arm": "PackedStorage40",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "heads-seq-01-TCO40",
+      "sequence": "heads/seq-01",
+      "sequence_index": 5,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 40,
+      "seed": 42,
+      "arm": "TCO40",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "office-seq-02-TCO40",
+      "sequence": "office/seq-02",
+      "sequence_index": 6,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 40,
+      "seed": 42,
+      "arm": "TCO40",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "office-seq-02-PackedStorage40",
+      "sequence": "office/seq-02",
+      "sequence_index": 6,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 40,
+      "seed": 42,
+      "arm": "PackedStorage40",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "office-seq-06-PackedStorage40",
+      "sequence": "office/seq-06",
+      "sequence_index": 7,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 40,
+      "seed": 42,
+      "arm": "PackedStorage40",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "office-seq-06-TCO40",
+      "sequence": "office/seq-06",
+      "sequence_index": 7,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 40,
+      "seed": 42,
+      "arm": "TCO40",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "office-seq-07-TCO40",
+      "sequence": "office/seq-07",
+      "sequence_index": 8,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 40,
+      "seed": 42,
+      "arm": "TCO40",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "office-seq-07-PackedStorage40",
+      "sequence": "office/seq-07",
+      "sequence_index": 8,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 40,
+      "seed": 42,
+      "arm": "PackedStorage40",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "office-seq-09-PackedStorage40",
+      "sequence": "office/seq-09",
+      "sequence_index": 9,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 40,
+      "seed": 42,
+      "arm": "PackedStorage40",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "office-seq-09-TCO40",
+      "sequence": "office/seq-09",
+      "sequence_index": 9,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 40,
+      "seed": 42,
+      "arm": "TCO40",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "pumpkin-seq-01-TCO40",
+      "sequence": "pumpkin/seq-01",
+      "sequence_index": 10,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 40,
+      "seed": 42,
+      "arm": "TCO40",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "pumpkin-seq-01-PackedStorage40",
+      "sequence": "pumpkin/seq-01",
+      "sequence_index": 10,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 40,
+      "seed": 42,
+      "arm": "PackedStorage40",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "pumpkin-seq-07-PackedStorage40",
+      "sequence": "pumpkin/seq-07",
+      "sequence_index": 11,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 40,
+      "seed": 42,
+      "arm": "PackedStorage40",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "pumpkin-seq-07-TCO40",
+      "sequence": "pumpkin/seq-07",
+      "sequence_index": 11,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 40,
+      "seed": 42,
+      "arm": "TCO40",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "redkitchen-seq-03-TCO40",
+      "sequence": "redkitchen/seq-03",
+      "sequence_index": 12,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 40,
+      "seed": 42,
+      "arm": "TCO40",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "redkitchen-seq-03-PackedStorage40",
+      "sequence": "redkitchen/seq-03",
+      "sequence_index": 12,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 40,
+      "seed": 42,
+      "arm": "PackedStorage40",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "redkitchen-seq-04-PackedStorage40",
+      "sequence": "redkitchen/seq-04",
+      "sequence_index": 13,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 40,
+      "seed": 42,
+      "arm": "PackedStorage40",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "redkitchen-seq-04-TCO40",
+      "sequence": "redkitchen/seq-04",
+      "sequence_index": 13,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 40,
+      "seed": 42,
+      "arm": "TCO40",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "redkitchen-seq-06-TCO40",
+      "sequence": "redkitchen/seq-06",
+      "sequence_index": 14,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 40,
+      "seed": 42,
+      "arm": "TCO40",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "redkitchen-seq-06-PackedStorage40",
+      "sequence": "redkitchen/seq-06",
+      "sequence_index": 14,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 40,
+      "seed": 42,
+      "arm": "PackedStorage40",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "redkitchen-seq-12-PackedStorage40",
+      "sequence": "redkitchen/seq-12",
+      "sequence_index": 15,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 40,
+      "seed": 42,
+      "arm": "PackedStorage40",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "redkitchen-seq-12-TCO40",
+      "sequence": "redkitchen/seq-12",
+      "sequence_index": 15,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 40,
+      "seed": 42,
+      "arm": "TCO40",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "redkitchen-seq-14-TCO40",
+      "sequence": "redkitchen/seq-14",
+      "sequence_index": 16,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 40,
+      "seed": 42,
+      "arm": "TCO40",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "redkitchen-seq-14-PackedStorage40",
+      "sequence": "redkitchen/seq-14",
+      "sequence_index": 16,
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "steps": 40,
+      "seed": 42,
+      "arm": "PackedStorage40",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "stairs-seq-01-PackedStorage40",
+      "sequence": "stairs/seq-01",
+      "sequence_index": 17,
+      "frames": [
+        0,
+        200,
+        400
+      ],
+      "steps": 40,
+      "seed": 42,
+      "arm": "PackedStorage40",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "stairs-seq-01-TCO40",
+      "sequence": "stairs/seq-01",
+      "sequence_index": 17,
+      "frames": [
+        0,
+        200,
+        400
+      ],
+      "steps": 40,
+      "seed": 42,
+      "arm": "TCO40",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "stairs-seq-04-TCO40",
+      "sequence": "stairs/seq-04",
+      "sequence_index": 18,
+      "frames": [
+        0,
+        200,
+        400
+      ],
+      "steps": 40,
+      "seed": 42,
+      "arm": "TCO40",
+      "execution_profile": "common_retained_taps"
+    },
+    {
+      "id": "stairs-seq-04-PackedStorage40",
+      "sequence": "stairs/seq-04",
+      "sequence_index": 18,
+      "frames": [
+        0,
+        200,
+        400
+      ],
+      "steps": 40,
+      "seed": 42,
+      "arm": "PackedStorage40",
+      "execution_profile": "common_retained_taps"
+    }
+  ],
+  "occupied_deadline_seconds": 210,
+  "controls": {
+    "hardware": "Local Windows RTX 3080 with Docker Desktop Linux and CUDA through WSL2",
+    "gpu_required": "NVIDIA GeForce RTX 3080",
+    "allocator": "garbage_collection_threshold:0.75,expandable_segments:True",
+    "per_process_allocator_cap_bytes": 9395240960,
+    "no_rental_compute": true,
+    "offline_container": true,
+    "fresh_process_per_case": true,
+    "retained_taps": [
+      4,
+      11,
+      17,
+      23
+    ],
+    "frame_blocks": 24,
+    "global_blocks": 24,
+    "patch_embed_lifetime": "The single native frozen patch extraction ends GPU residency of the stem; autocast caches are cleared then and after initial native predictions.",
+    "unused_point_head_placed": false,
+    "warm_interval": "From immediately after CPU checkpoint materialization through CUDA-synchronized export of native points. Includes placement, inference, and native point transfer.",
+    "cold_interval": "From CPU checkpoint materialization start through the same synchronized native export. Excludes container startup, packet decoding, metric evaluation, and archive writes.",
+    "peak_interval": "PyTorch CUDA maximum allocated and maximum reserved bytes across the warm interval.",
+    "occupied_interval": "From Docker create invocation through teardown, including startup, full inference/export, and artifact creation. Eight seconds reserved for teardown.",
+    "optimizer": "384 FP32 rank-4 LoRA A/B tensors; alpha 16; native seeded Kaiming initialization and Adam LR 0.001. Packed storage creates factors in FP32 before calling native initialization.",
+    "counterbalance": "Alternate deployed arm order across sequences, flip starting arm for the 40-step horizon; all first-pass 10-step cases precede 40-step cases.",
+    "retry_policy": "After the first-pass 72 cases, rerun both arms in reverse order once for any pair containing a true timeout.",
+    "packed_treatments": [
+      "BF16 storage for frozen target projections",
+      "Direct restore of pre-update parameter gradient flags",
+      "Native DPT source-only saved activation storage with full replay fallback"
+    ],
+    "native_output": "The pinned upstream inference interface native pred['points'][0], transferred to NumPy float32 exactly."
+  }
+}

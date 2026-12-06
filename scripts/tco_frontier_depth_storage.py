@@ -1,4 +1,4 @@
-"""Compress only the selected source-view activations of the frozen native five-view DPT."""
+"""Compress only the selected source-view activations of the frozen native DPT."""
 from collections import Counter
 from dataclasses import dataclass
 import weakref
@@ -9,7 +9,7 @@ from torch.multiprocessing.reductions import StorageWeakRef
 from tco_frontier_depth_vjp import TAPS, active_views, tap_list
 
 
-def forecast_source(device):
+def forecast_source(device, views=5):
     if device.type=="cuda":
         state=torch.cuda.get_rng_state(device)
     elif device.type=="cpu":
@@ -18,7 +18,7 @@ def forecast_source(device):
         raise ValueError("Unknown forecast device")
     local=torch.Generator(device=device)
     local.set_state(state)
-    return int(torch.randperm(5,generator=local,device=device)[0].item())
+    return int(torch.randperm(views,generator=local,device=device)[0].item())
 
 
 def dense_permutation(x):
@@ -43,8 +43,9 @@ class Slice:
 
 
 class SourceTape:
-    def __init__(self, source, protected, minimum_bytes, trace):
+    def __init__(self, source, protected, minimum_bytes, trace, views=5):
         self.source=source
+        self.views=views
         self.protected={x.untyped_storage()._cdata for x in protected}
         self.minimum=minimum_bytes
         self.trace=trace
@@ -54,7 +55,7 @@ class SourceTape:
         self.layouts=Counter()
 
     def pack(self,x):
-        axis=0 if x.ndim>=2 and x.size(0)==5 else 1 if x.ndim>=3 and tuple(x.shape[:2])==(1,5) else None
+        axis=0 if x.ndim>=2 and x.size(0)==self.views else 1 if x.ndim>=3 and tuple(x.shape[:2])==(1,self.views) else None
         if (axis is None or not x.is_floating_point() or x.layout!=torch.strided or
                 x.numel()*x.element_size()<self.minimum or not dense_permutation(x)):
             return x.detach()
@@ -105,7 +106,7 @@ class NativeSourceStorage(torch.autograd.Function):
         ctx.dtype=torch.get_autocast_dtype(ctx.device_type)
         ctx.amp_cache=torch.is_autocast_cache_enabled()
         internal=[t.detach().requires_grad_(n) for t,n in zip(taps,ctx.needs_input_grad[8:])]
-        tape=SourceTape(source,[images,*taps,*head.parameters(),*head.buffers()],minimum,trace)
+        tape=SourceTape(source,[images,*taps,*head.parameters(),*head.buffers()],minimum,trace,images.shape[1])
         with torch.enable_grad(),torch.autograd.graph.saved_tensors_hooks(tape.pack,tape.unpack):
             outputs=native(tap_list(internal),images,start)
         ctx.internal=(internal,outputs)
@@ -119,7 +120,7 @@ class NativeSourceStorage(torch.autograd.Function):
         supported=active_views(derivatives,images)
         required=ctx.needs_input_grad[8:]
         tape=ctx.tape
-        audit=dict(forecast=tape.source,actual=supported,native_views=5)
+        audit=dict(forecast=tape.source,actual=supported,native_views=tape.views)
         if not supported:
             audit["path"]="zero"
             result=[torch.zeros_like(t) if n else None for t,n in zip(taps,required)]
@@ -146,18 +147,18 @@ class NativeSourceStorage(torch.autograd.Function):
         return (None,)*8+tuple(result)
 
 
-def install_storage_backward(head,observe=None,*,predict=forecast_source,minimum_bytes=65536,trace=False):
+def install_storage_backward(head,observe=None,*,predict=None,minimum_bytes=65536,trace=False,views=5):
     if (type(head).__name__!="DPTHead" or type(head).__module__!="vggt.heads.dpt_head" or
             tuple(head.intermediate_layer_idx)!=TAPS or head.feature_only):
         raise ValueError("Expected frozen VGGT per-view depth and confidence head")
     native=head.forward
     def forward(aggregated_tokens_list,images,patch_start_idx,frames_chunk_size=8):
         taps=tuple(aggregated_tokens_list[i] for i in TAPS)
-        if (not torch.is_grad_enabled() or head.training or images.requires_grad or images.shape[:2]!=(1,5)
+        if (not torch.is_grad_enabled() or head.training or images.requires_grad or images.shape[:2]!=(1,views)
                 or frames_chunk_size!=8 or not any(t.requires_grad for t in taps) or any(p.requires_grad for p in head.parameters())):
             return native(aggregated_tokens_list,images,patch_start_idx,frames_chunk_size)
-        source=predict(images.device)
-        if type(source) is not int or not 0<=source<5:
+        source=forecast_source(images.device,views) if predict is None else predict(images.device)
+        if type(source) is not int or not 0<=source<views:
             raise ValueError("Invalid forecasted source")
         return NativeSourceStorage.apply(native,head,source,minimum_bytes,trace,observe,patch_start_idx,images,*taps)
     head.forward=forward
