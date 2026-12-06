@@ -1,0 +1,82 @@
+{
+  "study": "tco_official_7scenes_a40_v1",
+  "gpu_admission": {
+    "status": "passed",
+    "gpu": "NVIDIA A40",
+    "compute_capability": [
+      8,
+      6
+    ],
+    "visible": 1,
+    "bf16_supported": true,
+    "total_cuda_bytes": 47699722240,
+    "free_cuda_bytes": 47416410112,
+    "cuda": "12.8",
+    "torch": "2.7.1+cu128",
+    "python": "3.11.13",
+    "renderer_sha256": "339c0272e544d6a166814cf49e2d21f500eaf9018e69585f1fcaadb5ed3c940e",
+    "gsplat_wrapper_sha256": "b710953ca19e47ac93583e67cb44ea4bb92b97d06ba67ae5d950a71c878dc4e4",
+    "packet_manifest_sha256": "3070c27353a6097620a26678be147d81dec39e1ada4b7a8fb53936e638c0254c"
+  },
+  "nvidia_smi": {
+    "name": "NVIDIA A40",
+    "driver_version": "595.112.07",
+    "compute_cap": "8.6",
+    "memory.total [MiB]": "46068 MiB",
+    "memory.free [MiB]": "45490 MiB"
+  },
+  "image": "pytorch/pytorch:2.7.1-cuda12.8-cudnn9-devel@sha256:3d614dfd422b7e43647491cbf07d6acc516c032fc49c594a94afdebd52552fb9",
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "upstream_commit": "65387333877723cf99086f7f29089379dd50c59a",
+  "checkpoint_sha256": "f164acf60724910d8fe1578bb499d800850c7bb0948db7555c413f9fbe60467e",
+  "diagnostic_profiles_sha256": "ae591b4596f4f7a49846da8fa057231a1e1346005798a4f3862b544d601a378c",
+  "normalized_source_sha256": {
+    "scripts/run_tco_official_7scenes_cloud.py": "101f70a67a07d2a3262dddb26ba4e83883ea0a39355df4c5c79b36c5e49c250b",
+    "scripts/run_tco_official_7scenes_a40_model.py": "15ed3ab0481256005725a33512b6871b4f17075db7a5ead1e638fa622ab74e02",
+    "configs/7scenes_baseline.yaml": "da2393f4f571e3a5e361fe2cc84bb1a948371192801edd4891ee6c265dc68c39",
+    "third_party/TCO/utils/interfaces.py": "a525a3cb77070e57e037a2e4c17dd3c0b131ab886eec3a743cac853e846eb13f",
+    "third_party/TCO/tco_vggt_lora.py": "bbb4c31d8001aa5cbe5d83429ea40cbd4a396c73523de47573901660e726c5c7",
+    "third_party/TCO/peft/lora.py": "efa3a15890fcec03d144556de7cd319c2377b8c341159872c3d3900fa9301c36",
+    "scripts/tco_frozen_prefix.py": "091a564824b350cbbea748103ab008fff49243f05c702f59ca73718f0bce522d",
+    "scripts/tco_frontier_depth_storage.py": "62dc384ac88fcc10c51483b71f786f11d7422564c17561032538c73db23cd38c",
+    "scripts/tco_frontier_projection.py": "b1174063668add8ff4f445abab21d90717f3fc1bb3e4f736594d5c2b771c6874"
+  },
+  "remote_package_versions_equal_local_freeze": true,
+  "package_count": 188,
+  "package_freeze_sha256": "3b33bc2feb0b0e8ae1ed6b4248a70cb47c83a58ae4d682494febd4961f176395",
+  "gsplat_loader_patch": "Directly load the same registered sm_86 extension; verify extension and wrapper digests.",
+  "loaded_backend_sha256": "8d3dfb648fc6854b6cddadfe49539e3397643c86a28b595f1118abc2a9be48d1",
+  "renderer_gradient_probe": {
+    "means": {
+      "finite": true,
+      "norm": 0.029517164453864098
+    },
+    "quats": {
+      "finite": true,
+      "norm": 0.003700935747474432
+    },
+    "scales": {
+      "finite": true,
+      "norm": 0.24191252887248993
+    },
+    "opacities": {
+      "finite": true,
+      "norm": 0.030349671840667725
+    },
+    "colors": {
+      "finite": true,
+      "norm": 0.005578916985541582
+    }
+  },
+  "primary_cases": 72,
+  "strict_controls": 2,
+  "hardware_memory_cap": "full device",
+  "update_counts": [
+    10,
+    40
+  ],
+  "seed": 42,
+  "milestone_seconds": 210,
+  "no_progress_timeout_seconds": 210,
+  "absolute_timeout_seconds": 600
+}
