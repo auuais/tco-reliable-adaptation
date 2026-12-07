@@ -73,11 +73,13 @@ def scan_scores(root, jobs):
     return by_status, scored
 
 
-def run_phase(args, ssh, phase, limit=None, watch_cost=False):
-    previous = current(args, ssh, phase).get("updated_epoch", 0)
-    args.phase, args.limit = phase, limit
-    launch(args, ssh)
-    record(args.root, f"running_{phase}", limit=limit)
+def run_phase(args, ssh, phase, limit=None, watch_cost=False, attached=False):
+    previous = 0
+    if not attached:
+        previous = current(args, ssh, phase).get("updated_epoch", 0)
+        args.phase, args.limit = phase, limit
+        launch(args, ssh)
+    record(args.root, f"running_{phase}", limit=limit, reattached=attached)
     started = time.time()
     while time.time() < args.deadline + 220:
         state = current(args, ssh, phase)
@@ -204,13 +206,14 @@ def main(args):
     ssh, scp = commands(args)
     jobs = read(args.root / "manifest.json")["jobs"]
     pilot = [job for job in jobs if job["pilot"] and job["cohort"] == "primary"]
-    wait_setup(args, ssh, scp)
-    first = run_phase(args, ssh, "pilot", limit=5)
-    if first["terminal_jobs"] < 5:
-        raise RuntimeError(f"Qualification exited before five workers completed: {first}")
+    if not args.reattach_pilot:
+        wait_setup(args, ssh, scp)
+        first = run_phase(args, ssh, "pilot", limit=5)
+        if first["terminal_jobs"] < 5:
+            raise RuntimeError(f"Qualification exited before five workers completed: {first}")
     _, initial = wait_scores(args, pilot[:5], 5, strict=True)
     record(args.root, "qualification_scored", jobs=[score["id"] for score in initial])
-    state = run_phase(args, ssh, "pilot")
+    state = run_phase(args, ssh, "pilot", attached=args.reattach_pilot)
     if state["state"] != "completed" or state["terminal_jobs"] != len(pilot):
         raise RuntimeError(f"Pilot ended early: {state}")
     terminal_forecast = inspect(args.root, args.deadline)
@@ -255,6 +258,7 @@ if __name__ == "__main__":
     parser.add_argument("--pod-id", required=True)
     parser.add_argument("--rental-start-epoch", type=float, required=True)
     parser.add_argument("--identity", type=Path)
+    parser.add_argument("--reattach-pilot", action="store_true")
     args = parser.parse_args()
     try:
         main(args)

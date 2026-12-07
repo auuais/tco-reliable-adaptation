@@ -181,8 +181,15 @@ def validate_receipts(evidence):
             counts[cohort, "terminal_jobs"] += int(len(entries) == 2 or entries[-1]["launcher"]["status"] == "completed")
     if "export_verification" in evidence:
         seal = evidence["export_verification"]
+        diagnostic_selection = [job["job_id"] for job in jobs.values() if job["cohort"] != "primary"]
         require(seal["manifest_sha256"] == evidence["manifest_sha256"] and
                 seal["primary_verified"] == 1080 and seal["diagnostics_verified"] == 60
+                and counts["primary", "terminal_jobs"] == 1080
+                and sum(n for (cohort, state), n in counts.items() if state == "terminal_jobs"
+                        and cohort != "primary") == 60
+                and seal["selected_diagnostics_verified"]
+                and seal["diagnostic_selection_sha256"] == hashlib.sha256(
+                    json.dumps(diagnostic_selection).encode()).hexdigest()
                 and seal["primary_predictions_verified"] == counts["primary", "completed"]
                 and seal["diagnostic_predictions_verified"] == sum(n for (cohort, state), n in counts.items()
                                                                    if state == "completed" and cohort != "primary")
@@ -318,6 +325,8 @@ def main():
         publish(args.rebuild, rebuilt)
     if args.report.is_file():
         expected = read(args.report)
+        require(expected["public_evidence_sha256"] == sha(args.evidence),
+                "The report and evidence archive came from different snapshots")
         require(all(expected[key] == value for key, value in rebuilt.items()), "Public metrics do not reproduce report")
     print(json.dumps(counts, indent=2, sort_keys=True))
 

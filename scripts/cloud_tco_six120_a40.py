@@ -41,13 +41,22 @@ def upload(args, ssh, scp, files, destination):
 
 
 def remote(ssh, command):
-    return subprocess.run(ssh + [command], check=True, timeout=40)
+    for attempt in range(3):
+        try:
+            return subprocess.run(ssh + [command], check=True, timeout=40)
+        except (subprocess.TimeoutExpired, subprocess.CalledProcessError) as error:
+            if attempt == 2 or isinstance(error, subprocess.CalledProcessError) and error.returncode != 255:
+                raise
+            print(f"SSH command retry after {type(error).__name__}", flush=True)
+            time.sleep(4)
 
 
 def detached(ssh, body, name):
     log = f"{REMOTE}/{name}.log"
-    remote(ssh, f"nohup bash -lc {shlex.quote('set -euo pipefail; ' + body)} "
-                f"</dev/null >{log} 2>&1 & echo $! >{REMOTE}/{name}.pid")
+    pid = f"{REMOTE}/{name}.pid"
+    remote(ssh, f"if test -s {pid}; then exit 0; fi; "
+                f"nohup bash -lc {shlex.quote('set -euo pipefail; ' + body)} "
+                f"</dev/null >{log} 2>&1 & echo $! >{pid}")
 
 
 def deploy(args, ssh, scp):
