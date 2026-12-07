@@ -1,0 +1,18 @@
+{
+  "paper": "Learning 3D Reconstruction with Priors in Test Time",
+  "tables": "https://openaccess.thecvf.com/content/CVPR2026/papers/Zhou_Learning_3D_Reconstruction_with_Priors_in_Test_Time_CVPR_2026_paper.pdf",
+  "released_recipes": "https://github.com/cvlab-stonybrook/TCO/tree/65387333877723cf99086f7f29089379dd50c59a/scripts",
+  "comparison": "Image-only VGGT and TCO-VGGT with compatibility objective, pose and intrinsics priors. The entries are the two mean distance columns in each published table, in that table's original units and precision.",
+  "transfer_comparison": {
+    "primary": "For each dataset and each error, compute 100 * (1 - mean TCO error / mean frozen VGGT error). Give each dataset percentage equal weight. Use standard TCO40 on the extended datasets, the native estimated-camera TCO export, and the image-only VGGT direct point head as the primary frozen reference. Also evaluate the frozen depth and predicted-camera reference.",
+    "closeness": "Use an absolute difference of at most five percentage points on each of the two error reductions as a descriptive closeness threshold. This is an interpretation of the difference in gains across benchmarks, distinct from the within-benchmark PackedStorage error tolerance. Published table means are rounded and do not provide recording-level intervals.",
+    "coverage_check": "Also inspect the four extended datasets with all 20 matched TCO40 windows and the ten-update control on all six datasets. Preserve all scored outliers.",
+    "interpretation": "The observed differences describe transfer under these protocols. Dataset composition, camera priors, reference support and adaptation hyperparameters differ across the two benchmark suites."
+  },
+  "datasets": [
+    {"table": 1, "dataset": "ETH3D", "vggt_accuracy": 0.280, "vggt_completeness": 0.305, "tco_accuracy": 0.114, "tco_completeness": 0.116, "released_updates": 40, "released_lr": 0.0005},
+    {"table": 2, "dataset": "DTU", "vggt_accuracy": 1.338, "vggt_completeness": 1.896, "tco_accuracy": 0.976, "tco_completeness": 1.299, "released_updates": 50, "released_lr": 0.0002},
+    {"table": 3, "dataset": "7-Scenes", "vggt_accuracy": 0.046, "vggt_completeness": 0.057, "tco_accuracy": 0.020, "tco_completeness": 0.026, "released_updates": 40, "released_lr": 0.001},
+    {"table": 4, "dataset": "NRGBD", "vggt_accuracy": 0.051, "vggt_completeness": 0.066, "tco_accuracy": 0.023, "tco_completeness": 0.027, "released_updates": 40, "released_lr": 0.0001}
+  ]
+}
