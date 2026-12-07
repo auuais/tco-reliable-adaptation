@@ -178,6 +178,7 @@ def replay(path, names, row, seed):
 
 
 def evaluate_attempt(task):
+    started = time.monotonic()
     row = task["row"]
     attempt_path = Path("/incoming") / "jobs" / task["id"] / task["attempt"]
     job = read(attempt_path / "job.json")
@@ -206,7 +207,7 @@ def evaluate_attempt(task):
         require(max(delta for values in replay_delta.values() for delta in values.values()) <= .1,
                 "Repeated CPU scores differ by more than 0.1 mm")
     return dict(status="scored", geometry=geometry, resources=resources, execution=execution,
-                replay_delta_mm=replay_delta,
+                replay_delta_mm=replay_delta, wall_seconds=time.monotonic() - started, scored_epoch=time.time(),
                 prediction_sha256=receipt["predictions_sha256"], prediction_bytes=prediction.stat().st_size)
 
 
@@ -259,7 +260,14 @@ def inside(batch):
         from audit_tco_six120_a40 import local_replay
 
         for task in plan["audit"]:
-            local_replay(task)
+            try:
+                local_replay(task)
+            except (ValueError, KeyError, OSError, RuntimeError) as exc:
+                path = Path("/scoring/audit") / task["id"] / (task["attempt"] + ".json")
+                publish(path, dict(status="audit_error", error=f"{type(exc).__name__}: {exc}",
+                                   prediction_sha256=read(Path("/scoring/scores") / task["id"] /
+                                                         (task["attempt"] + ".json"))["prediction_sha256"]))
+                print("audit_error", task["id"], str(exc), flush=True)
 
 
 def launch(work, rows, plan, archive=None):
@@ -371,7 +379,8 @@ def main():
         attempts, tasks = scan(args.work, rows, jobs)
         if tasks:
             launch(args.work, rows, dict(tasks=tasks))
-        markers = [args.work / name for name in ("checkpoint_verification.json", "all_exports_verified.json")]
+        markers = [args.work / name for name in
+                   ("checkpoint_verification.json", "startup_admission_receipt.json", "all_exports_verified.json")]
         fingerprint = [(attempt["attempt_sha256"], attempt["complete_sha256"]) for attempt in attempts]
         fingerprint += [sha(marker) if marker.is_file() else None for marker in markers]
         pending_audits = []

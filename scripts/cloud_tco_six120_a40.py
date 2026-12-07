@@ -7,6 +7,7 @@ import subprocess
 import time
 
 from stage_tco_six120_a40 import ROOT, digest
+from tco_one_percent_protocol import ALLOCATOR
 
 REMOTE = "/workspace/tco-six120"
 CHECKPOINT = f"{REMOTE}/assets/checkpoints/VGGT-1B"
@@ -89,8 +90,8 @@ def launch(args, ssh):
     remote(ssh, checks)
     environment = (f"export PATH=/opt/conda/bin:/usr/local/cuda/bin:$PATH "
                    f"TORCH_EXTENSIONS_DIR={REMOTE}/torch_extensions/py311_cu128 "
-                   "HF_HUB_DISABLE_TELEMETRY=1 WANDB_MODE=disabled MPLBACKEND=Agg "
-                   "OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4")
+                   "HF_HUB_DISABLE_TELEMETRY=1 HF_HUB_OFFLINE=1 WANDB_MODE=disabled MPLBACKEND=Agg "
+                   f"OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 PYTORCH_CUDA_ALLOC_CONF={shlex.quote(ALLOCATOR)}")
     detached(ssh, f"{environment}; cd {REMOTE}/repo; "
                   f"python -u {QUEUE} run {REMOTE} {CHECKPOINT} {phase} {stop}{limit}",
              f"worker-{phase}-{int(time.time())}")

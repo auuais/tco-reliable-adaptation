@@ -213,7 +213,7 @@ def collect(args):
                     print(f"VERIFIED {key} {seal['bytes']} bytes", flush=True)
                 if read(dest / "transfer.json")["sha256"] != seal["sha256"]:
                     raise ValueError(f"Different archive already collected for {key}")
-                subprocess.run(ssh + [host, f"python {args.remote_root}/repo/scripts/run_tco_six120_a40_queue.py ack {args.remote_root} {key} {seal['sha256']}"], check=True, timeout=30)
+                subprocess.run(ssh + [host, f"/opt/conda/bin/python {args.remote_root}/repo/scripts/run_tco_six120_a40_queue.py ack {args.remote_root} {key} {seal['sha256']}"], check=True, timeout=30)
         except (subprocess.SubprocessError, OSError) as error:
             print(f"Collection retry: {error}", flush=True)
             if args.once:

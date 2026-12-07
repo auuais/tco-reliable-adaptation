@@ -306,6 +306,7 @@ def pilot_report(records, audit):
 
 def markdown(document):
     pilot = document["pilot"]
+    audit = document["independent_geometry_audit"]["primary"]
     lines = [
         "# SIX120 A40 scoring",
         "",
@@ -334,6 +335,11 @@ def markdown(document):
                 decimal(row.get("max_peak_reserved_bytes"), 2**30),
                 decimal(row["download_verify_mib_per_second"])]
         lines.append("| " + " | ".join(cols) + " |")
+    incident = document.get("startup_admission")
+    if incident:
+        lines.extend(["", f"The launcher rejected {incident['startup_attempts']} startup invocations before the model "
+                      f"loaded. They occupied {incident['process_occupied_seconds']:.2f} seconds and completed "
+                      "zero optimizer updates. The public evidence archive preserves their separate receipts."])
     lines.extend(["", "## Primary coverage", "",
                   "| Arm | Planned | First attempt scored | Scored through retry |",
                   "| --- | ---: | ---: | ---: |"])
@@ -374,7 +380,19 @@ def markdown(document):
         values = comparison["equal_dataset"]
         if all(key in values for key in RESOURCES):
             lines.append("| " + " | ".join([name] + [effect(values[key]) for key in RESOURCES]) + " |")
-    lines.extend(["", "The [JSON report](scoring_report.json) records per-dataset and per-window effects, "
+    lines.extend(["", "## Independent verification", "",
+                  f"{audit['geometry_verified']}/{audit['scored']} primary jobs with scores have passed the independent "
+                  f"CPU geometry replay. {audit['geometry_mismatches']} exceeded the 0.1 mm tolerance and "
+                  f"{audit['audit_errors']} had audit errors.",
+                  "",
+                  "The public verifier regenerates tables from scores and receipts using Python and NumPy. "
+                  "Geometry replay runs separately on local prediction and reference packets.",
+                  "",
+                  "```text",
+                  "python scripts/audit_tco_six120_a40.py --rebuild regenerated_primary_summary.json",
+                  "```",
+                  "",
+                  "The [JSON report](scoring_report.json) records per-dataset and per-window effects, "
                   "first-pass results, the completion cohort and diagnostics. The [public evidence archive]"
                   "(evidence.json.gz) holds attempt receipts, scores and audit records.", ""])
     return "\n".join(lines)
@@ -445,13 +463,29 @@ def report(work, rows, attempts):
     evidence, evidence_sha = public_evidence(work, rows, records, read(work / "manifest.json")["jobs"],
                                              historical)
     document["public_evidence_sha256"] = evidence_sha
-    document["independent_geometry_audit"] = validate_receipts(evidence)
+    if "startup_admission" in evidence:
+        document["startup_admission"] = evidence["startup_admission"]["receipt"]
+    independent = validate_receipts(evidence)
+    document["independent_geometry_audit"] = independent
+    geometry_minutes = sum(record["score"].get("wall_seconds", 0.) for record in records if "score" in record) / 60
+    audit_minutes = sum(record.get("geometry_audit", {}).get("wall_seconds", 0.)
+                        for record in evidence["attempts"]) / 60
+    document["local_watch"] = dict(
+        scorer_wall_minutes=geometry_minutes, independent_audit_wall_minutes=audit_minutes,
+        successful_primary_geometry_pending=independent["primary"]["scored"] - independent["primary"]["geometry_verified"]
+        - independent["primary"]["audit_errors"] - independent["primary"]["geometry_mismatches"])
     publish(work / "scoring/report.json", document)
     publish(PUBLIC / "scoring_report.json", {key: value for key, value in document.items() if key != "attempts"})
     summary = PUBLIC / "scoring_report.md"
     partial = summary.with_name(summary.name + "." + uuid4().hex + ".tmp")
     partial.write_text(markdown(document), encoding="utf-8")
     partial.replace(summary)
+    primary = independent["primary"]
+    if (primary["terminal_jobs"] == 1080 and
+            primary["completed"] == primary["scored"] == primary["geometry_verified"]):
+        publish(work / "scoring/all_primary_locally_verified.json",
+                dict(primary, manifest_sha256=document["manifest_sha256"], evidence_sha256=evidence_sha,
+                     report_sha256=sha(work / "scoring/report.json"), execution_mismatches=len(audit["mismatches"])))
 
 
 if __name__ == "__main__":

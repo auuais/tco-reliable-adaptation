@@ -40,7 +40,9 @@ def wait_setup(args, ssh, scp):
             source = ROOT / "scripts/run_tco_six120_a40_queue.py"
             upload(args, ssh, scp, [source], str(Path(QUEUE).parent).replace("\\", "/"))
             remote(ssh, f"printf '%s  %s\\n' {digest(source)} {QUEUE} | sha256sum -c")
-            collect_environment(args, scp)
+            pins = args.root / "environment/source_pins.json"
+            if not pins.exists() or read(pins)["queue_source_sha256"] != digest(source):
+                collect_environment(args, scp)
             return
         time.sleep(12)
     raise RuntimeError("Checkpoint, environment or pilot inputs did not finish staging")
