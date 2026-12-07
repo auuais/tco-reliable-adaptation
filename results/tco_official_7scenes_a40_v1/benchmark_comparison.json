@@ -1,0 +1,287 @@
+{
+  "comparison": "Native-camera scored TCO and PackedStorage",
+  "effect_definition": "Paired geometric percent is 100 times the geometric mean of the within-window candidate/control ratio minus 100. Arithmetic mean percent is 100 times the ratio of the separately weighted means minus 100. Negative values indicate lower error, warm time or memory.",
+  "official_7scenes_a40": {
+    "planned_recordings": 18,
+    "matched_recordings": 18,
+    "weighting": "Equal weight per recording across seven rooms.",
+    "protocol": "Five views in 16 recordings and three in both Stairs recordings. Ordered official frames, A40 full-device runs, seed 42 and common retained taps. CPU scoring with the pinned official evaluator.",
+    "selection": "First primary attempt at each horizon. All 18 recordings matched in frames, seed, device and execution profiles, input and ground-truth hashes.",
+    "native_tco40_vs_tco10": {
+      "accuracy_mm": {
+        "tco10_mean_mm": 29.5063,
+        "tco40_mean_mm": 22.3096,
+        "arithmetic_mean_change_percent": -24.3904,
+        "paired_geometric_change_percent": -19.2622,
+        "improved_windows": 14
+      },
+      "completeness_mm": {
+        "tco10_mean_mm": 36.7579,
+        "tco40_mean_mm": 32.1802,
+        "arithmetic_mean_change_percent": -12.4538,
+        "paired_geometric_change_percent": -12.9605,
+        "improved_windows": 15
+      }
+    },
+    "packed_vs_native_tco_by_updates": {
+      "10": {
+        "pairs": 18,
+        "accuracy_mm_percent": 11.4404,
+        "completeness_mm_percent": 9.4658,
+        "warm_time_percent": -22.6595,
+        "peak_allocated_memory_percent": -21.4702,
+        "peak_reserved_memory_percent": -16.9953,
+        "accuracy_arithmetic_mean_change_percent": 26.5208,
+        "completeness_arithmetic_mean_change_percent": 40.6337
+      },
+      "40": {
+        "pairs": 18,
+        "accuracy_mm_percent": 1.015,
+        "completeness_mm_percent": -2.4491,
+        "warm_time_percent": -8.2357,
+        "peak_allocated_memory_percent": -21.4701,
+        "peak_reserved_memory_percent": -17.2023,
+        "accuracy_arithmetic_mean_change_percent": 0.9297,
+        "completeness_arithmetic_mean_change_percent": -9.1262
+      }
+    },
+    "sources": [
+      "results/tco_official_7scenes_a40_v1/benchmark.md",
+      "results/tco_official_7scenes_a40_v1/summary.json",
+      "results/tco_official_7scenes_a40_v1/execution.json",
+      "results/tco_official_7scenes_a40_v1/model_packets.json",
+      "results/tco_official_7scenes_a40_v1/scores"
+    ]
+  },
+  "six_dataset_extension": {
+    "planned_windows": 120,
+    "matched_windows": 99,
+    "physical_sites": 82,
+    "recordings": 83,
+    "weighting": "Equal weight per dataset, with windows averaged within recordings, recordings within physical sites and sites within datasets.",
+    "protocol": "Five views, seed 7, shared checkpoint and RTX 3080 runtime pins, 8960 MiB allocation cap and 210-second occupied budget. Separate horizon runs used different recovery schedules. Scores use registered reference support, Phase 1 similarity fit, 0.1 m rigid ICP and directed nearest-neighbor mean distances.",
+    "selection": "Use Full10 from the earliest complete same-pass scored triplet through completion-only and NativeTCO40 from the earliest same-pass scored pair through optional completion. Intersect by registered slug. The 99 selected Full10 scores also match the earliest individual scores. All paired frames, seed, raster, input and reference hashes and support counts match.",
+    "packed_selection": "Ten-update all-scored and common-window rows use the selected same-pass triplet. The 40-update row uses the selected same-pass pair. Time and peak memory use the native-camera run records associated with each selected pair.",
+    "missing_windows": {
+      "arkitscenes": 15,
+      "scenenn": 6
+    },
+    "native_tco40_vs_tco10": {
+      "accuracy_mm": {
+        "tco10_mean_mm": 213.2408,
+        "tco40_mean_mm": 209.5411,
+        "arithmetic_mean_change_percent": -1.735,
+        "paired_geometric_change_percent": -5.3634,
+        "improved_windows": 63
+      },
+      "completeness_mm": {
+        "tco10_mean_mm": 229.647,
+        "tco40_mean_mm": 238.9252,
+        "arithmetic_mean_change_percent": 4.0402,
+        "paired_geometric_change_percent": -4.2783,
+        "improved_windows": 71
+      }
+    },
+    "native_tco40_vs_tco10_by_dataset": {
+      "argoverse2": {
+        "planned_windows": 20,
+        "matched_windows": 20,
+        "physical_sites": 20,
+        "recordings": 20,
+        "tco10_selected_passes": {
+          "first": 14,
+          "supplemental_recovery": 6
+        },
+        "tco40_selected_passes": {
+          "retry": 20
+        },
+        "accuracy_mm": {
+          "tco10_mean_mm": 815.7975,
+          "tco40_mean_mm": 816.2873,
+          "arithmetic_mean_change_percent": 0.06,
+          "paired_geometric_change_percent": -1.0422,
+          "improved_windows": 10
+        },
+        "completeness_mm": {
+          "tco10_mean_mm": 851.5645,
+          "tco40_mean_mm": 860.2326,
+          "arithmetic_mean_change_percent": 1.0179,
+          "paired_geometric_change_percent": -0.3741,
+          "improved_windows": 12
+        }
+      },
+      "arkitscenes": {
+        "planned_windows": 20,
+        "matched_windows": 5,
+        "physical_sites": 5,
+        "recordings": 5,
+        "tco10_selected_passes": {
+          "supplemental_recovery": 3,
+          "first": 2
+        },
+        "tco40_selected_passes": {
+          "completion": 4,
+          "retry": 1
+        },
+        "accuracy_mm": {
+          "tco10_mean_mm": 20.5535,
+          "tco40_mean_mm": 19.2732,
+          "arithmetic_mean_change_percent": -6.2294,
+          "paired_geometric_change_percent": -3.9609,
+          "improved_windows": 2
+        },
+        "completeness_mm": {
+          "tco10_mean_mm": 25.6385,
+          "tco40_mean_mm": 24.3322,
+          "arithmetic_mean_change_percent": -5.095,
+          "paired_geometric_change_percent": -3.6635,
+          "improved_windows": 3
+        }
+      },
+      "kitti": {
+        "planned_windows": 20,
+        "matched_windows": 20,
+        "physical_sites": 20,
+        "recordings": 20,
+        "tco10_selected_passes": {
+          "first": 20
+        },
+        "tco40_selected_passes": {
+          "first": 20
+        },
+        "accuracy_mm": {
+          "tco10_mean_mm": 374.2753,
+          "tco40_mean_mm": 355.4546,
+          "arithmetic_mean_change_percent": -5.0285,
+          "paired_geometric_change_percent": -6.7668,
+          "improved_windows": 15
+        },
+        "completeness_mm": {
+          "tco10_mean_mm": 415.836,
+          "tco40_mean_mm": 471.1734,
+          "arithmetic_mean_change_percent": 13.3075,
+          "paired_geometric_change_percent": 3.4593,
+          "improved_windows": 14
+        }
+      },
+      "scenenn": {
+        "planned_windows": 20,
+        "matched_windows": 14,
+        "physical_sites": 14,
+        "recordings": 14,
+        "tco10_selected_passes": {
+          "first": 8,
+          "supplemental_recovery": 5,
+          "completion_only": 1
+        },
+        "tco40_selected_passes": {
+          "first": 11,
+          "completion": 3
+        },
+        "accuracy_mm": {
+          "tco10_mean_mm": 8.6979,
+          "tco40_mean_mm": 7.2494,
+          "arithmetic_mean_change_percent": -16.6534,
+          "paired_geometric_change_percent": -11.4732,
+          "improved_windows": 11
+        },
+        "completeness_mm": {
+          "tco10_mean_mm": 10.6341,
+          "tco40_mean_mm": 9.0945,
+          "arithmetic_mean_change_percent": -14.4785,
+          "paired_geometric_change_percent": -11.9938,
+          "improved_windows": 13
+        }
+      },
+      "sun3d": {
+        "planned_windows": 20,
+        "matched_windows": 20,
+        "physical_sites": 20,
+        "recordings": 20,
+        "tco10_selected_passes": {
+          "supplemental_recovery": 12,
+          "first": 8
+        },
+        "tco40_selected_passes": {
+          "retry": 20
+        },
+        "accuracy_mm": {
+          "tco10_mean_mm": 29.0927,
+          "tco40_mean_mm": 28.995,
+          "arithmetic_mean_change_percent": -0.336,
+          "paired_geometric_change_percent": -1.961,
+          "improved_windows": 11
+        },
+        "completeness_mm": {
+          "tco10_mean_mm": 39.9788,
+          "tco40_mean_mm": 37.6774,
+          "arithmetic_mean_change_percent": -5.7564,
+          "paired_geometric_change_percent": -7.2499,
+          "improved_windows": 15
+        }
+      },
+      "tum_rgbd": {
+        "planned_windows": 20,
+        "matched_windows": 20,
+        "physical_sites": 3,
+        "recordings": 4,
+        "tco10_selected_passes": {
+          "first": 15,
+          "supplemental_recovery": 5
+        },
+        "tco40_selected_passes": {
+          "first": 20
+        },
+        "accuracy_mm": {
+          "tco10_mean_mm": 31.0277,
+          "tco40_mean_mm": 29.9873,
+          "arithmetic_mean_change_percent": -3.3534,
+          "paired_geometric_change_percent": -6.5861,
+          "improved_windows": 14
+        },
+        "completeness_mm": {
+          "tco10_mean_mm": 34.2299,
+          "tco40_mean_mm": 31.0412,
+          "arithmetic_mean_change_percent": -9.3155,
+          "paired_geometric_change_percent": -5.0923,
+          "improved_windows": 14
+        }
+      }
+    },
+    "packed_vs_native_tco_by_updates": {
+      "10_all_scored_triplets": {
+        "pairs": 120,
+        "accuracy_mm_percent": 0.5697,
+        "completeness_mm_percent": -0.0465,
+        "warm_time_percent": -48.6046,
+        "peak_allocated_memory_percent": -21.2752,
+        "peak_reserved_memory_percent": -16.3666
+      },
+      "10_common_10_40_windows": {
+        "pairs": 99,
+        "accuracy_mm_percent": 0.207,
+        "completeness_mm_percent": -0.4461,
+        "warm_time_percent": -49.1906,
+        "peak_allocated_memory_percent": -21.2752,
+        "peak_reserved_memory_percent": -16.4097
+      },
+      "40_through_optional_completion": {
+        "pairs": 99,
+        "accuracy_mm_percent": 0.8567,
+        "completeness_mm_percent": 0.8358,
+        "warm_time_percent": -14.4687,
+        "peak_allocated_memory_percent": -21.2752,
+        "peak_reserved_memory_percent": -17.2854
+      }
+    },
+    "sources": [
+      "results/tco_six120_v1/public/registration.json",
+      "results/tco_six120_forty_v1/public/registration.json",
+      "results/tco_six120_v1/independent_completion_sensitivity.json",
+      "results/tco_six120_forty_v1/completion_only/public/attempts_and_selection.json",
+      "results/tco_six120_forty_v1/completion_only/public/summary.json",
+      "results/tco_six120_v1/{first-pass dataset folders,supplemental_recovery,completion_only}/.../rows.json",
+      "results/tco_six120_forty_v1/{first-pass dataset folders,retry,completion_only}/.../rows.json"
+    ]
+  }
+}
