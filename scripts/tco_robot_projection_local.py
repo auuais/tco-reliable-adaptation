@@ -139,6 +139,9 @@ def score(name):
     container = 'tco-robot-projection-score-' + name
     plan = dict(stimuli=read(INPUT_STAGE / 'inputs.json'), cases=[])
     cmd = docker_base(container) + mount(case / 'windows', '/cases') + mount(output, '/scores', True)
+    cmd[cmd.index('--cpus') + 1] = '2'
+    for variable in ('OMP_NUM_THREADS', 'MKL_NUM_THREADS', 'OPENBLAS_NUM_THREADS'):
+        cmd[cmd.index(f'{variable}=3')] = f'{variable}=2'
     for stimulus, packet in plan['stimuli'].items():
         for kind in ('model', 'reference'):
             path = f'/packets/{stimulus}-{kind}.npz'
@@ -161,6 +164,39 @@ def score(name):
                            stderr=subprocess.STDOUT, timeout=120 + len(plan['cases']) * 240)
     finally:
         ensure_stopped(container)
+    summarize_geometry(name, output)
+
+
+def summarize_geometry(name, scores):
+    performance = read(PUBLIC / f'{name}.json')
+    local_tco = INPUT_STAGE / 'scores/tco-resident-a_01_drive0061.json'
+    reference = {'drive0061': ('resident TCO10', read(local_tco)['native'])} if local_tco.is_file() else {}
+    names = {'office': 'office__seq-02', 'courtyard': 'courtyard'}
+    for row in read(INPUT_STAGE / 'baseline.json')['archived_native']:
+        stimulus, = [key for key, slug in names.items() if row['id'].startswith(slug)]
+        reference[stimulus] = ('archived TCO10 with patch embedder streamed', row)
+    by_id = {row['id']: row for row in performance['rows']}
+
+    def observed(identifier):
+        score_row = read(scores / (identifier + '.json'))
+        if score_row['model_receipt_sha256'] != by_id[identifier]['complete_sha256']:
+            raise RuntimeError('Geometry and performance receipts differ')
+        return score_row['native']
+
+    metrics = ('accuracy_mm', 'completeness_mm')
+    rows = []
+    for pair in performance['pairs']:
+        base, candidate = (observed(pair[f'{side}_id']) for side in ('base', 'candidate'))
+        stimulus = pair['stimulus']
+        report = dict(stimulus=stimulus, budget_mib=pair['budget_mib'], repeat=pair['repeat'],
+                      packed={key: base[key] for key in metrics}, cached={key: candidate[key] for key in metrics},
+                      cached_to_packed_ratio={key: candidate[key] / base[key] for key in metrics})
+        if stimulus in reference:
+            label, distances = reference[stimulus]
+            report.update(tco_reference=label, tco={key: distances[key] for key in metrics},
+                          cached_to_tco_ratio={key: candidate[key] / distances[key] for key in metrics})
+        rows.append(report)
+    seal(PUBLIC / f'{name}_geometry.json', dict(rows=rows))
 
 
 def summarize(case, publication):
