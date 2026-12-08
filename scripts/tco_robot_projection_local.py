@@ -348,7 +348,7 @@ def main():
                         help='Use checkpoint-wide dispatch or dispatch scoped around selected frozen projections')
     parser.add_argument('--raster', choices=STIMULI[:2], help='Isolate one raster in the narrow-dispatch follow-up')
     parser.add_argument('--budgets', choices=(256, 512), type=int, nargs='+',
-                        help='Restrict narrow timing to the budgets with successful exact replay validation')
+                        help='Restrict the narrow proof or timing to eligible memory budgets')
     parser.add_argument('--score-cpus', choices=(1, 2), type=int, default=2)
     parser.add_argument('--resume-from', help='Name of a clean batch stopped by its window watchdog')
     parser.add_argument('--resume-order', nargs='+', help='Ordered, untouched window IDs from one scene')
@@ -360,9 +360,10 @@ def main():
     if args.raster and (args.scope != 'projection' or args.mode not in ('clean', 'verify')
                         or args.mode == 'verify' and not args.proof_only):
         parser.error('Use --raster for narrow clean runs and narrow proof-only verification')
-    if args.budgets and (args.scope != 'projection' or args.mode != 'clean' or not args.raster
+    if args.budgets and (args.scope != 'projection' or not args.raster
+                         or (args.mode != 'clean' and not (args.mode == 'verify' and args.proof_only))
                          or len(args.budgets) != len(set(args.budgets))):
-        parser.error('Select unique budgets only for narrow clean timing of one raster')
+        parser.error('Select unique budgets only for narrow single-raster proof or clean timing')
     if args.mode == 'summarize':
         summarize(PRIVATE / args.name, PUBLIC / f'{args.name}.json')
     elif args.mode == 'score':

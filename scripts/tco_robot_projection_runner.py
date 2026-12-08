@@ -121,13 +121,19 @@ def run(plan_path, out_path):
     worker = ResidentWorker('PackedStorage10', resident_patch_embed=run_plan.get('resident_patch_embed', True))
     results = []
     baselines = {}
+    resource_failures = {}
     for window in run_plan['windows']:
         job = window['job']
         directory = out_path / job['id']
         print('window_begin', job['id'], flush=True)
         admission = None
+        resource_key = (job['room'], window['budget_mib'])
         try:
-            admission = capacity_gate(window, baselines, plans, run_plan.get('capacity_gate'))
+            if resource_key in resource_failures and window['budget_mib']:
+                admission = dict(status='resource_gated', reason='Earlier same-raster, same-budget resource failure',
+                                 prior_failure_id=resource_failures[resource_key])
+            else:
+                admission = capacity_gate(window, baselines, plans, run_plan.get('capacity_gate'))
             if admission is None or admission['status'] == 'admitted':
                 receipt = run_window(worker, window, directory, mode, plans, run_plan.get('scope', 'checkpoint'),
                                      admission)
@@ -139,6 +145,8 @@ def run(plan_path, out_path):
                 directory.mkdir(parents=True, exist_ok=False)
                 write_new(directory / 'projection_failed.json', receipt)
         except (Exception, WindowTimeout) as exc:
+            if isinstance(exc, (torch.OutOfMemoryError, WindowTimeout)):
+                resource_failures[resource_key] = job['id']
             directory.mkdir(parents=True, exist_ok=True)
             receipt = dict(id=job['id'], room=job['room'], seed=job['seed'], budget_mib=window.get('budget_mib', 0),
                            status='failed', mode=mode, error_type=type(exc).__name__, message=str(exc),
