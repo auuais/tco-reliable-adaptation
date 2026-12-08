@@ -1,4 +1,6 @@
 """CPU validation against native non-reentrant checkpoint on PyTorch 2.7.1."""
+from pathlib import Path
+import sys
 import unittest
 
 import torch
@@ -116,6 +118,47 @@ class ProjectionPolicyTest(unittest.TestCase):
         self.assertEqual(select_plan(reports, 2)['plan'], ['two'])
 
 
+class PinnedProjectionTest(unittest.TestCase):
+    def test_resident_original_layer_survives_lora_wrapping(self):
+        root = Path(__file__).resolve().parents[1] / 'third_party' / 'TCO'
+        sys.path.insert(0, str(root))
+        sys.path.insert(0, str(root / 'base_models' / 'vggt'))
+        from peft.lora import LoRAWrapper
+        from vggt.layers.block import Block as NativeBlock
+        from tco_frontier_projection import pack_layer, restore_factor_precision
+
+        def prepare():
+            torch.manual_seed(7)
+            model = Model().eval()
+            blocks = [NativeBlock(8, 2, qk_norm=True), NativeBlock(8, 2, qk_norm=True)]
+            model.aggregator.frame_blocks[0], model.aggregator.global_blocks[0] = blocks
+            for block in blocks:
+                block.requires_grad_(False)
+                for path in ('attn.qkv', 'attn.proj', 'mlp.fc1', 'mlp.fc2'):
+                    pack_layer(block.get_submodule(path))
+            return model, blocks
+
+        def evaluate(model, blocks):
+            torch.manual_seed(19)
+            wrappers = [LoRAWrapper(block) for block in blocks]
+            restore_factor_precision(wrappers, 16)
+            factors = [p for wrapper in wrappers for p in wrapper.get_lora_parameters()]
+            inputs = torch.randn(2, 7, 8, requires_grad=True)
+            with torch.autocast('cpu', torch.bfloat16):
+                output = model(inputs)
+            output.square().mean().backward()
+            return [output.detach(), inputs.grad, *(p.grad for p in factors)]
+
+        native, native_blocks = prepare()
+        expected = evaluate(native, native_blocks)
+        candidate, candidate_blocks = prepare()
+        plan = ('global:0/attn.qkv/aten.addmm.default/0', 'frame:0/mlp.fc1/aten.addmm.default/0')
+        with install_projection_policy(candidate, plan=plan, budget_mib=1) as policy:
+            actual = evaluate(candidate, candidate_blocks)
+            policy.validate_update()
+        for old, new in zip(expected, actual):
+            torch.testing.assert_close(old, new, atol=0, rtol=0)
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
-
