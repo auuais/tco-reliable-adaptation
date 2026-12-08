@@ -25,7 +25,7 @@ def gradient_sample(model):
     return names, flat
 
 
-def run_window(worker, window, directory, mode, plans, scope):
+def run_window(worker, window, directory, mode, plans, scope, admission):
     job = window['job']
     budget = window.get('budget_mib', 0)
     if budget not in (0, 256, 512) or (mode == 'diagnostic' and budget):
@@ -77,6 +77,8 @@ def run_window(worker, window, directory, mode, plans, scope):
         receipt[key] = result[key]
     if policy is not None:
         receipt['projection_policy'] = policy.report()
+    if admission is not None:
+        receipt['capacity_admission'] = admission
     if mode == 'verify':
         np.savez_compressed(directory / 'signed_gradients.npz', names=np.asarray(names), **sampled)
     write_new(directory / 'projection.json', receipt)
@@ -99,12 +101,13 @@ def capacity_gate(window, baselines, plans, limits):
                     cuda_free_bytes=free, cuda_reserved_bytes=reusable_reserved)
     projected = baseline_peak + retained_bound + workspace_mib * MIB
     usable = free + reusable_reserved - limits['physical_margin_mib'] * MIB
-    if projected > limits['allocator_mib'] * MIB or projected > usable:
-        return dict(status='resource_gated', reason='Conservative capacity admission screen rejected projected allocation',
-                    cuda_free_bytes=free, cuda_reserved_bytes=reusable_reserved, projected_peak_bytes=projected,
+    decision = dict(cuda_free_bytes=free, cuda_reserved_bytes=reusable_reserved, projected_peak_bytes=projected,
                     available_bytes_after_margin=usable, baseline_peak_bytes=baseline_peak,
                     retained_bound_bytes=retained_bound, workspace_margin_mib=workspace_mib)
-    return None
+    if projected > limits['allocator_mib'] * MIB or projected > usable:
+        return dict(status='resource_gated', reason='Conservative capacity admission screen rejected projected allocation',
+                    **decision)
+    return dict(status='admitted', **decision)
 
 
 def run(plan_path, out_path):
@@ -123,14 +126,15 @@ def run(plan_path, out_path):
         directory = out_path / job['id']
         print('window_begin', job['id'], flush=True)
         try:
-            gated = capacity_gate(window, baselines, plans, run_plan.get('capacity_gate'))
-            if gated is None:
-                receipt = run_window(worker, window, directory, mode, plans, run_plan.get('scope', 'checkpoint'))
+            admission = capacity_gate(window, baselines, plans, run_plan.get('capacity_gate'))
+            if admission is None or admission['status'] == 'admitted':
+                receipt = run_window(worker, window, directory, mode, plans, run_plan.get('scope', 'checkpoint'),
+                                     admission)
                 if window['budget_mib'] == 0:
                     baselines[job['room']] = max(baselines.get(job['room'], 0), receipt['peak_allocated'])
             else:
                 receipt = dict(id=job['id'], room=job['room'], seed=job['seed'], budget_mib=window['budget_mib'],
-                               mode=mode, **gated)
+                               mode=mode, **admission)
                 directory.mkdir(parents=True, exist_ok=False)
                 write_new(directory / 'projection_failed.json', receipt)
         except (Exception, WindowTimeout) as exc:
@@ -138,6 +142,8 @@ def run(plan_path, out_path):
             receipt = dict(id=job['id'], room=job['room'], seed=job['seed'], budget_mib=window.get('budget_mib', 0),
                            status='failed', mode=mode, error_type=type(exc).__name__, message=str(exc),
                            peak_allocated=torch.cuda.max_memory_allocated(), peak_reserved=torch.cuda.max_memory_reserved())
+            if admission is not None:
+                receipt['capacity_admission'] = admission
             write_new(directory / 'projection_failed.json', receipt)
         results.append(receipt)
         print('window_end', job['id'], receipt['status'], flush=True)
