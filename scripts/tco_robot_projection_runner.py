@@ -9,7 +9,7 @@ import numpy as np
 import torch
 
 from run_profiled_d0 import write_new
-from tco_robot_projection import install_projection_policy, select_plan
+from tco_robot_projection import MIB, install_projection_policy, select_plan
 from tco_robot_resident_worker import ResidentWorker, WindowTimeout
 
 
@@ -25,7 +25,7 @@ def gradient_sample(model):
     return names, flat
 
 
-def run_window(worker, window, directory, mode, plans):
+def run_window(worker, window, directory, mode, plans, scope):
     job = window['job']
     budget = window.get('budget_mib', 0)
     if budget not in (0, 256, 512) or (mode == 'diagnostic' and budget):
@@ -42,7 +42,7 @@ def run_window(worker, window, directory, mode, plans):
         if budget or mode == 'diagnostic':
             policy = install_projection_policy(model, plan=plans[budget]['plan'] if budget else (),
                                                budget_mib=budget, diagnostic=mode == 'diagnostic',
-                                               verify_values=mode == 'verify')
+                                               verify_values=mode == 'verify', scope=scope)
         return policy if policy is not None else nullcontext()
 
     def after_backward():
@@ -83,6 +83,28 @@ def run_window(worker, window, directory, mode, plans):
     return receipt
 
 
+def capacity_gate(window, baselines, plans, limits):
+    budget = window['budget_mib']
+    room = window['job']['room']
+    if limits is None or budget == 0:
+        return None
+    free, _ = torch.cuda.mem_get_info()
+    reusable_reserved = torch.cuda.memory_reserved()
+    baseline_peak = baselines.get(room)
+    retained_bound = plans[budget]['planned_bytes']
+    if baseline_peak is None:
+        return dict(status='resource_gated', reason='No successful zero-budget window at this raster',
+                    cuda_free_bytes=free, cuda_reserved_bytes=reusable_reserved)
+    projected = baseline_peak + retained_bound + limits['workspace_margin_mib'] * MIB
+    usable = free + reusable_reserved - limits['physical_margin_mib'] * MIB
+    if projected > limits['allocator_mib'] * MIB or projected > usable:
+        return dict(status='resource_gated', reason='Projected allocation exceeds calibrated headroom',
+                    cuda_free_bytes=free, cuda_reserved_bytes=reusable_reserved, projected_peak_bytes=projected,
+                    available_bytes_after_margin=usable, baseline_peak_bytes=baseline_peak,
+                    retained_bound_bytes=retained_bound)
+    return None
+
+
 def run(plan_path, out_path):
     run_plan = json.loads(plan_path.read_text(encoding='utf-8'))
     mode = run_plan['mode']
@@ -93,12 +115,22 @@ def run(plan_path, out_path):
     write_new(out_path / 'run_plan.json', run_plan)
     worker = ResidentWorker('PackedStorage10', resident_patch_embed=run_plan.get('resident_patch_embed', True))
     results = []
+    baselines = {}
     for window in run_plan['windows']:
         job = window['job']
         directory = out_path / job['id']
         print('window_begin', job['id'], flush=True)
         try:
-            receipt = run_window(worker, window, directory, mode, plans)
+            gated = capacity_gate(window, baselines, plans, run_plan.get('capacity_gate'))
+            if gated is None:
+                receipt = run_window(worker, window, directory, mode, plans, run_plan.get('scope', 'checkpoint'))
+                if window['budget_mib'] == 0:
+                    baselines[job['room']] = max(baselines.get(job['room'], 0), receipt['peak_allocated'])
+            else:
+                receipt = dict(id=job['id'], room=job['room'], seed=job['seed'], budget_mib=window['budget_mib'],
+                               mode=mode, **gated)
+                directory.mkdir(parents=True, exist_ok=False)
+                write_new(directory / 'projection_failed.json', receipt)
         except (Exception, WindowTimeout) as exc:
             directory.mkdir(parents=True, exist_ok=True)
             receipt = dict(id=job['id'], room=job['room'], seed=job['seed'], budget_mib=window.get('budget_mib', 0),

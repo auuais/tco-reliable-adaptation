@@ -1,6 +1,6 @@
 """Budgeted retention of named projection ATen outputs under eager native checkpoints."""
 from collections import Counter, defaultdict
-from contextlib import ExitStack, contextmanager
+from contextlib import ExitStack, contextmanager, nullcontext
 from contextvars import ContextVar
 from statistics import median
 from types import FunctionType, MethodType
@@ -91,7 +91,7 @@ class ProjectionDispatch(TorchDispatchMode):
 class ProjectionPolicy:
     """Scope model changes to one window and validate each native backward."""
 
-    def __init__(self, model, plan, budget_mib, diagnostic, verify_values):
+    def __init__(self, model, plan, budget_mib, diagnostic, verify_values, scope):
         self.model = model
         self.plan = frozenset(plan)
         self.budget_bytes = budget_mib * MIB
@@ -99,10 +99,13 @@ class ProjectionPolicy:
             raise ValueError('Expected a unique projection plan and a positive budget, or a zero-budget diagnostic')
         if diagnostic and self.plan:
             raise ValueError('Measure replay costs without retention')
+        if scope not in ('checkpoint', 'projection'):
+            raise ValueError(f'Unknown dispatch scope {scope}')
         self.diagnostic = diagnostic
         self.verify_values = verify_values
+        self.scope = scope
         self.projection = ContextVar('checkpoint_projection', default=None)
-        self.inside_checkpoint = ContextVar('projection_policy_active_checkpoint', default=False)
+        self.active_dispatch = ContextVar('projection_policy_active_dispatch', default=None)
         self.stack = ExitStack()
         self.observations = []
         self.pending_events = []
@@ -157,17 +160,18 @@ class ProjectionPolicy:
             end.synchronize()
             row['replay_cuda_ms'] = begin.elapsed_time(end)
         self.pending_events.clear()
-        return dict(plan=sorted(self.plan), budget_bytes=self.budget_bytes,
+        return dict(plan=sorted(self.plan), budget_bytes=self.budget_bytes, scope=self.scope,
                     updates=self.updates, candidates=self.observations)
 
     @contextmanager
     def mode(self, state, replay):
-        token = self.inside_checkpoint.set(True)
+        dispatch = ProjectionDispatch(state, replay)
+        token = self.active_dispatch.set(dispatch)
         try:
-            with ProjectionDispatch(state, replay):
+            with dispatch if self.scope == 'checkpoint' else nullcontext():
                 yield
         finally:
-            self.inside_checkpoint.reset(token)
+            self.active_dispatch.reset(token)
 
     def dispatch(self, block, tokens, pos, use_reentrant):
         if use_reentrant or id(block) not in self.sites:
@@ -190,11 +194,13 @@ class ProjectionPolicy:
         original = module.forward
 
         def scoped(*args, **kwargs):
-            if not self.inside_checkpoint.get():
+            dispatch = self.active_dispatch.get()
+            if dispatch is None:
                 return original(*args, **kwargs)
             token = self.projection.set(path)
             try:
-                return original(*args, **kwargs)
+                with dispatch if self.scope == 'projection' else nullcontext():
+                    return original(*args, **kwargs)
             finally:
                 self.projection.reset(token)
 
@@ -233,8 +239,9 @@ class ProjectionPolicy:
             raise RuntimeError('Projection window ended without validating backward')
 
 
-def install_projection_policy(model, *, plan=(), budget_mib=0, diagnostic=False, verify_values=False):
-    return ProjectionPolicy(model, plan, budget_mib, diagnostic, verify_values)
+def install_projection_policy(model, *, plan=(), budget_mib=0, diagnostic=False, verify_values=False,
+                              scope='checkpoint'):
+    return ProjectionPolicy(model, plan, budget_mib, diagnostic, verify_values, scope)
 
 
 def select_plan(reports, budget_mib):

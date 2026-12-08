@@ -23,3 +23,15 @@ The plans retain 25 and 50 outputs per update, respectively. Different raster an
 The full KITTI [signed verification](verify-a.json) sampled all 384 signed gradients before clipping at updates 1 and 10. Relative L2 differences against the same zero-budget reference were 0.457% and 32.795% for the second zero-budget run, 0.468% and 36.202% for the +256 MiB plan, and 0.485% and 24.590% for the +512 MiB plan. The maximum absolute difference at update 1 was 0.0001220703125 for all three comparisons. Every selected projection replay was used on all ten updates. Independent trajectories show substantial ordinary update-10 variation on this GPU.
 
 In a second [KITTI verification](verify-b.json), each selected GPU projection also executed on the same replay inputs. The native recomputed outputs matched the cached forward outputs element by element in all 250 and 500 comparisons, respectively, across ten updates per budget. This check intentionally re-executes the selected kernels and runs separately from performance timing.
+
+## First clean session
+
+The [initial clean session](clean-a.json) timed the two cache plans after the matching zero-budget KITTI control. All three completed without allocator retries. The cache plans were slower by 2.166 and 2.377 seconds respectively. The +512 policy retained 201.17 MiB of projection outputs and added 806.52 MiB to peak allocated memory in this pair. The retained-storage ceiling and measured allocator peak capture different quantities.
+
+| KITTI 0061, first repeat | Service, s | Peak allocated, MiB | Peak reserved, MiB |
+| --- | ---: | ---: | ---: |
+| Zero-budget resident | 9.701 | 6535.05 | 6662 |
+| +256 MiB budget | 11.867 | 6635.64 | 6788 |
+| +512 MiB budget | 12.078 | 7341.57 | 7436 |
+
+The next window, Office +256, reached the host’s 210-second watchdog with just two updates reported and 175–178 MiB free device memory near timeout. The remaining rows were untouched when the container ended. The [scene-stratified recovery plan](broad_recovery_plan.json) preserves the timeout and separates new warmed-session runs from it. A [projection-scoped follow-up](projection_scope_plan.md) is registered for after the original implementation misses the timing gate.

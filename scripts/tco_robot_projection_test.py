@@ -2,12 +2,13 @@
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 
 import torch
 from torch import nn
 from torch.utils.checkpoint import checkpoint
 
-from tco_robot_projection import MIB, install_projection_policy, select_plan
+from tco_robot_projection import MIB, ProjectionDispatch, install_projection_policy, select_plan
 
 
 class Block(nn.Module):
@@ -156,14 +157,27 @@ class PinnedProjectionTest(unittest.TestCase):
 
         native, native_blocks = prepare()
         expected = evaluate(native, native_blocks)
-        candidate, candidate_blocks = prepare()
         plan = ('global:0/attn.qkv/aten.addmm.default/0', 'frame:0/mlp.fc1/aten.addmm.default/0')
-        with install_projection_policy(candidate, plan=plan, budget_mib=1, verify_values=True) as policy:
-            actual = evaluate(candidate, candidate_blocks)
-            policy.validate_update()
-        self.assertEqual(policy.report()['updates'][0]['exact_replay_values'], 2)
-        for old, new in zip(expected, actual):
-            torch.testing.assert_close(old, new, atol=0, rtol=0)
+        for scope in ('checkpoint', 'projection'):
+            with self.subTest(scope=scope):
+                candidate, candidate_blocks = prepare()
+                operators = set()
+                native_dispatch = ProjectionDispatch.__torch_dispatch__
+
+                def observe(mode, func, types, args=(), kwargs=None):
+                    operators.add(str(func))
+                    return native_dispatch(mode, func, types, args, kwargs)
+
+                with (patch.object(ProjectionDispatch, '__torch_dispatch__', observe),
+                      install_projection_policy(candidate, plan=plan, budget_mib=1, verify_values=True,
+                                                scope=scope) as policy):
+                    actual = evaluate(candidate, candidate_blocks)
+                    policy.validate_update()
+                self.assertEqual(policy.report()['updates'][0]['exact_replay_values'], 2)
+                self.assertIn('aten.addmm.default', operators)
+                self.assertEqual('aten.gelu.default' in operators, scope == 'checkpoint')
+                for old, new in zip(expected, actual):
+                    torch.testing.assert_close(old, new, atol=0, rtol=0)
 
 
 if __name__ == '__main__':

@@ -1,0 +1,19 @@
+{
+  "source": "clean-a",
+  "reason": "The first Office cache case exhausted its 210 s watchdog and stopped the mixed-raster session. Only untouched original case IDs can be entered below.",
+  "session_order": [
+    {"name": "resume-kitti", "stimulus": "drive0061", "original_window_ids": ["16_drive0061_512", "17_drive0061_256", "18_drive0061_0", "19_drive0061_0"]},
+    {"name": "resume-courtyard", "stimulus": "courtyard", "original_window_ids": ["08_courtyard_0", "09_courtyard_256", "11_courtyard_0", "07_courtyard_512", "21_courtyard_0", "10_courtyard_256", "12_courtyard_512"]},
+    {"name": "resume-office", "stimulus": "office", "original_window_ids": ["06_office_0", "13_office_0", "20_office_0", "05_office_512"]}
+  ],
+  "reserved_repeats": [
+    {"id": "14_office_512", "condition": "Explore the first same-raster +512 window only. Consider this repeat only if that window completes without memory pressure and contributes to the latency decision."},
+    {"id": "15_office_256", "condition": "The first Office +256 window hit the real watchdog. Avoid repeating it in the checkpoint-wide experiment."}
+  ],
+  "capacity_gate": {
+    "allocator_mib": 8960,
+    "workspace_margin_mib": 640,
+    "physical_margin_mib": 128,
+    "rule": "After a zero-budget warmup on that raster, require warm zero-budget peak allocated plus the locked worst-scene retained bytes plus 640 MiB to fit both 8960 MiB and physical free plus current PyTorch reserved minus 128 MiB. The workspace margin rounds up the 605 MiB allocated excess beyond retained bytes in the first +512 KITTI pairing. The gate screens for high pressure without guaranteeing capacity or latency."
+  }
+}

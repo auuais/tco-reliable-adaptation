@@ -16,10 +16,14 @@ from tco_robot_stage1 import STAGE as INPUT_STAGE, STIMULI
 
 PUBLIC = ROOT / 'results/tco_robot_latency_v1/stage2'
 PRIVATE = ROOT / '.build/tco_robot_latency_v1/stage2'
+CAPACITY_GATE = dict(allocator_mib=8960, workspace_margin_mib=640, physical_margin_mib=128)
 
 
-def design(registry, mode, projection_plans, patch_embed, proof_only=False):
+def design(registry, mode, projection_plans, patch_embed, proof_only=False, scope='checkpoint', raster=None):
     windows = []
+    stimuli = STIMULI if scope == 'checkpoint' else STIMULI[:2]
+    if raster is not None:
+        stimuli = (raster,)
 
     def add(stimulus, budget, repeat, role='timed'):
         packet = registry[stimulus]
@@ -30,36 +34,65 @@ def design(registry, mode, projection_plans, patch_embed, proof_only=False):
                             instrumented=role != 'unmodified_control'))
 
     if mode == 'diagnostic':
-        for stimulus in STIMULI:
+        for stimulus in stimuli:
             add(stimulus, 0, 0, 'diagnostic')
     elif mode == 'verify':
         if not proof_only:
             add('drive0061', 0, 0, 'warmup')
             add('drive0061', 0, 1, 'verification')
-        for budget in (256, 512):
-            add('drive0061', budget, 1, 'verification')
+        verification_stimuli = stimuli if proof_only and scope == 'projection' else ('drive0061',)
+        for index, stimulus in enumerate(verification_stimuli):
+            if proof_only and scope == 'projection':
+                add(stimulus, 0, 0, 'warmup')
+            for budget in (256, 512) if index == 0 else (512, 256):
+                add(stimulus, budget, 1, 'verification')
         if not proof_only:
             add('drive0061', 0, 2, 'verification')
     else:
-        add('drive0061', 0, 0, 'warmup')
+        add(stimuli[0], 0, 0, 'warmup')
         for repeat in (1, 2):
-            stimuli = STIMULI if repeat == 1 else STIMULI[::-1]
-            for stimulus in stimuli:
-                offset = STIMULI.index(stimulus)
+            for stimulus in stimuli if repeat == 1 else stimuli[::-1]:
+                offset = stimuli.index(stimulus)
                 budgets = (0, 256, 512)
                 budgets = budgets[offset:] + budgets[:offset]
                 for budget in budgets if repeat == 1 else budgets[::-1]:
                     add(stimulus, budget, repeat)
-        for stimulus in STIMULI:
-            add(stimulus, 0, 0, 'unmodified_control')
-    return dict(mode=mode, resident_patch_embed=patch_embed, projection_plans=projection_plans, windows=windows)
+        if scope == 'checkpoint':
+            for stimulus in stimuli:
+                add(stimulus, 0, 0, 'unmodified_control')
+    return dict(mode=mode, scope=scope, resident_patch_embed=patch_embed, projection_plans=projection_plans,
+                windows=windows, capacity_gate=CAPACITY_GATE if scope == 'projection' else None)
 
 
-def launch(name, mode, plans, patch_embed, proof_only=False):
+def resume_design(previous, order):
+    """Preserve original window IDs and inputs for untouched rows in one warmed raster session."""
+    plan = read(previous / 'plan.json')
+    terminal = read(previous / 'terminal.json')
+    if plan['mode'] != 'clean' or terminal['deadline_phase'] != 'window':
+        raise ValueError('Resume requires an original clean session stopped by its window watchdog')
+    original = {window['job']['id']: window for window in plan['windows']}
+    first_unattempted = list(original).index(terminal['last_window']) + 1
+    untouched = set(list(original)[first_unattempted:])
+    if len(set(order)) != len(order) or set(order) - untouched:
+        raise ValueError('Resume may include each originally untouched window at most once')
+    windows = [original[identifier] for identifier in order]
+    stimuli = {window['job']['stimulus'] for window in windows}
+    if len(stimuli) != 1:
+        raise ValueError('Use an isolated warmed session for each raster')
+    stimulus, = stimuli
+    first = windows[0]
+    warmup = dict(first, budget_mib=0, instrumented=True,
+                  job=dict(first['job'], id=f'resume_warmup_{stimulus}', role='warmup', repeat=0))
+    return dict(plan, windows=[warmup, *windows], resumed_from=previous.name,
+                first_unattempted=first_unattempted, original_timed_out_window=terminal['last_window'],
+                capacity_gate=CAPACITY_GATE)
+
+
+def launch(name, mode, plans, patch_embed, proof_only=False, scope='checkpoint', resumed=None, raster=None):
     registry = read(INPUT_STAGE / 'inputs.json')
     case = PRIVATE / name
     case.mkdir(parents=True, exist_ok=False)
-    plan = design(registry, mode, plans, patch_embed, proof_only)
+    plan = resumed or design(registry, mode, plans, patch_embed, proof_only, scope, raster)
     seal(case / 'plan.json', plan)
     container = 'tco-robot-projection-' + name
     cmd = docker_base(container, True)
@@ -250,7 +283,8 @@ def summarize(case, publication):
     aggregates = {}
     for budget in (256, 512):
         gain = [pair['speed_gain_fraction'] for pair in pairs if pair['budget_mib'] == budget]
-        aggregates[str(budget)] = dict(valid_pairs=len(gain), planned_pairs=1 if plan['mode'] == 'verify' else 6,
+        planned = sum(row['budget_mib'] == budget and row['role'] in ('timed', 'verification') for row in rows)
+        aggregates[str(budget)] = dict(valid_pairs=len(gain), planned_pairs=planned,
                                   median_gain=median(gain) if gain else None,
                                   range_gain=[min(gain), max(gain)] if gain else None)
     PUBLIC.mkdir(parents=True, exist_ok=True)
@@ -277,19 +311,30 @@ def main():
     parser.add_argument('--stream-patch-embed', action='store_true')
     parser.add_argument('--proof-only', action='store_true',
                         help='Verify exact selected projections for both budgets without rerunning zero-budget controls')
+    parser.add_argument('--scope', choices=('checkpoint', 'projection'), default='checkpoint',
+                        help='Use checkpoint-wide dispatch or dispatch scoped around selected frozen projections')
+    parser.add_argument('--raster', choices=STIMULI[:2], help='Isolate one raster in the narrow-dispatch follow-up')
+    parser.add_argument('--resume-from', help='Name of a clean batch stopped by its window watchdog')
+    parser.add_argument('--resume-order', nargs='+', help='Ordered, untouched window IDs from one scene')
     args = parser.parse_args()
     if args.proof_only and args.mode != 'verify':
         parser.error('--proof-only requires verification mode')
+    if bool(args.resume_from) != bool(args.resume_order) or args.resume_from and args.mode != 'clean':
+        parser.error('Specify both resume arguments in clean mode')
+    if args.raster and (args.scope != 'projection' or args.mode not in ('clean', 'verify')
+                        or args.mode == 'verify' and not args.proof_only):
+        parser.error('Use --raster for narrow clean runs and narrow proof-only verification')
     if args.mode == 'summarize':
         summarize(PRIVATE / args.name, PUBLIC / f'{args.name}.json')
     elif args.mode == 'score':
         score(args.name)
     else:
-        if args.mode != 'diagnostic' and args.plans is None:
+        if args.mode != 'diagnostic' and args.plans is None and not args.resume_from:
             parser.error('Supply locked projection plans for verification and clean runs')
+        resumed = resume_design(PRIVATE / args.resume_from, args.resume_order) if args.resume_from else None
         with host_lock():
             launch(args.name, args.mode, read(args.plans) if args.plans else {}, not args.stream_patch_embed,
-                   args.proof_only)
+                   args.proof_only, args.scope, resumed, args.raster)
 
 
 if __name__ == '__main__':
