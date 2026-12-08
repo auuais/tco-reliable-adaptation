@@ -45,7 +45,8 @@ def capacity_configuration(plans, scope):
                 retained_by_room=retained_by_room, workspace_by_raster=by_raster)
 
 
-def design(registry, mode, projection_plans, patch_embed, proof_only=False, scope='checkpoint', raster=None):
+def design(registry, mode, projection_plans, patch_embed, proof_only=False, scope='checkpoint', raster=None,
+           doses=(256, 512)):
     windows = []
     stimuli = STIMULI if scope == 'checkpoint' else STIMULI[:2]
     if raster is not None:
@@ -70,7 +71,7 @@ def design(registry, mode, projection_plans, patch_embed, proof_only=False, scop
         for index, stimulus in enumerate(verification_stimuli):
             if proof_only and scope == 'projection':
                 add(stimulus, 0, 0, 'warmup')
-            for budget in (256, 512) if index == 0 else (512, 256):
+            for budget in doses if index == 0 else doses[::-1]:
                 add(stimulus, budget, 1, 'verification')
         if not proof_only:
             add('drive0061', 0, 2, 'verification')
@@ -79,7 +80,7 @@ def design(registry, mode, projection_plans, patch_embed, proof_only=False, scop
         for repeat in (1, 2):
             for stimulus in stimuli if repeat == 1 else stimuli[::-1]:
                 offset = stimuli.index(stimulus)
-                budgets = (0, 256, 512)
+                budgets = (0, *doses)
                 budgets = budgets[offset:] + budgets[:offset]
                 for budget in budgets if repeat == 1 else budgets[::-1]:
                     add(stimulus, budget, repeat)
@@ -115,11 +116,12 @@ def resume_design(previous, order):
                 capacity_gate=capacity_configuration(plan['projection_plans'], 'checkpoint'))
 
 
-def launch(name, mode, plans, patch_embed, proof_only=False, scope='checkpoint', resumed=None, raster=None):
+def launch(name, mode, plans, patch_embed, proof_only=False, scope='checkpoint', resumed=None, raster=None,
+           doses=(256, 512)):
     registry = read(INPUT_STAGE / 'inputs.json')
     case = PRIVATE / name
     case.mkdir(parents=True, exist_ok=False)
-    plan = resumed or design(registry, mode, plans, patch_embed, proof_only, scope, raster)
+    plan = resumed or design(registry, mode, plans, patch_embed, proof_only, scope, raster, doses)
     seal(case / 'plan.json', plan)
     container = 'tco-robot-projection-' + name
     cmd = docker_base(container, True)
@@ -341,6 +343,8 @@ def main():
     parser.add_argument('--scope', choices=('checkpoint', 'projection'), default='checkpoint',
                         help='Use checkpoint-wide dispatch or dispatch scoped around selected frozen projections')
     parser.add_argument('--raster', choices=STIMULI[:2], help='Isolate one raster in the narrow-dispatch follow-up')
+    parser.add_argument('--budgets', choices=(256, 512), type=int, nargs='+',
+                        help='Restrict narrow timing to the budgets with successful exact replay validation')
     parser.add_argument('--resume-from', help='Name of a clean batch stopped by its window watchdog')
     parser.add_argument('--resume-order', nargs='+', help='Ordered, untouched window IDs from one scene')
     args = parser.parse_args()
@@ -351,6 +355,9 @@ def main():
     if args.raster and (args.scope != 'projection' or args.mode not in ('clean', 'verify')
                         or args.mode == 'verify' and not args.proof_only):
         parser.error('Use --raster for narrow clean runs and narrow proof-only verification')
+    if args.budgets and (args.scope != 'projection' or args.mode != 'clean' or not args.raster
+                         or len(args.budgets) != len(set(args.budgets))):
+        parser.error('Select unique budgets only for narrow clean timing of one raster')
     if args.mode == 'summarize':
         summarize(PRIVATE / args.name, PUBLIC / f'{args.name}.json')
     elif args.mode == 'score':
@@ -361,7 +368,7 @@ def main():
         resumed = resume_design(PRIVATE / args.resume_from, args.resume_order) if args.resume_from else None
         with host_lock():
             launch(args.name, args.mode, read(args.plans) if args.plans else {}, not args.stream_patch_embed,
-                   args.proof_only, args.scope, resumed, args.raster)
+                   args.proof_only, args.scope, resumed, args.raster, tuple(sorted(args.budgets or (256, 512))))
 
 
 if __name__ == '__main__':
