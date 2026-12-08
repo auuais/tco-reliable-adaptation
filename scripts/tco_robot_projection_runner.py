@@ -71,6 +71,9 @@ def run_window(worker, window, directory, mode, plans):
                    view_permutations=result['view_permutations'], losses=result['losses'],
                    allocator_retries=after['num_alloc_retries'] - before['num_alloc_retries'],
                    allocator_ooms=after['num_ooms'] - before['num_ooms'])
+    for key in ('cap_bytes', 'cuda_free_before', 'cuda_free_after', 'cuda_device_total',
+                'completed_adam_updates', 'lora_lr', 'readout'):
+        receipt[key] = result[key]
     if policy is not None:
         receipt['projection_policy'] = policy.report()
     if mode == 'verify':

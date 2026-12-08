@@ -1,0 +1,323 @@
+{
+  "aggregates": {
+    "256": {
+      "median_gain": null,
+      "planned_pairs": 6,
+      "range_gain": null,
+      "valid_pairs": 0
+    },
+    "512": {
+      "median_gain": null,
+      "planned_pairs": 6,
+      "range_gain": null,
+      "valid_pairs": 0
+    }
+  },
+  "duplicate_gradients": [],
+  "hook_comparisons": [],
+  "mode": "diagnostic",
+  "pairs": [],
+  "plan": {
+    "mode": "diagnostic",
+    "projection_plans": {},
+    "resident_patch_embed": true,
+    "windows": [
+      {
+        "budget_mib": 0,
+        "instrumented": true,
+        "job": {
+          "dataset": "kitti",
+          "frames": [
+            "2011_09_26/2011_09_26_drive_0061_sync/image_02/data/0000000524.png",
+            "2011_09_26/2011_09_26_drive_0061_sync/image_02/data/0000000525.png",
+            "2011_09_26/2011_09_26_drive_0061_sync/image_02/data/0000000526.png",
+            "2011_09_26/2011_09_26_drive_0061_sync/image_02/data/0000000527.png",
+            "2011_09_26/2011_09_26_drive_0061_sync/image_02/data/0000000528.png"
+          ],
+          "id": "00_drive0061_0",
+          "input_file_sha256": "17459478e0b30313e29669792136efb3a2b5bc0ab1daa5d175650644210c1109",
+          "input_sha256": "fee25793ba297fa76d1c0f21debaf069111257fc858f6212aec74c841a99a5c9",
+          "repeat": 0,
+          "role": "diagnostic",
+          "room": "2011_09_26_drive_0061",
+          "seed": 7,
+          "slug": "kitti__2011_09_26_drive_0061",
+          "stimulus": "drive0061"
+        },
+        "packet": "/packets/drive0061.npz"
+      },
+      {
+        "budget_mib": 0,
+        "instrumented": true,
+        "job": {
+          "dataset": "7scenes",
+          "frames": [
+            0,
+            200,
+            400,
+            600,
+            800
+          ],
+          "id": "01_office_0",
+          "input_file_sha256": "eb4a6304c58008c93ce47c1a0324c239b4f35315d182bf6e4a88388a4cd5fded",
+          "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+          "repeat": 0,
+          "role": "diagnostic",
+          "room": "office/seq-02",
+          "seed": 7,
+          "slug": "office__seq-02",
+          "stimulus": "office"
+        },
+        "packet": "/packets/office.npz"
+      },
+      {
+        "budget_mib": 0,
+        "instrumented": true,
+        "job": {
+          "dataset": "eth3d",
+          "frames": [
+            0,
+            5,
+            10,
+            15,
+            20
+          ],
+          "id": "02_courtyard_0",
+          "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+          "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+          "repeat": 0,
+          "role": "diagnostic",
+          "room": "courtyard",
+          "seed": 7,
+          "slug": "courtyard",
+          "stimulus": "courtyard"
+        },
+        "packet": "/packets/courtyard.npz"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "budget_mib": 0,
+      "error_type": "RuntimeError",
+      "id": "00_drive0061_0",
+      "instrumented": true,
+      "message": "Native adaptation/readout receipt changed",
+      "mode": "diagnostic",
+      "peak_allocated": 6852492288,
+      "peak_reserved": 6985613312,
+      "repeat": 0,
+      "role": "diagnostic",
+      "room": "2011_09_26_drive_0061",
+      "seed": 7,
+      "status": "failed",
+      "stimulus": "drive0061"
+    },
+    {
+      "budget_mib": 0,
+      "error_type": "RuntimeError",
+      "id": "01_office_0",
+      "instrumented": true,
+      "message": "Native adaptation/readout receipt changed",
+      "mode": "diagnostic",
+      "peak_allocated": 7770310656,
+      "peak_reserved": 8910798848,
+      "repeat": 0,
+      "role": "diagnostic",
+      "room": "office/seq-02",
+      "seed": 7,
+      "status": "failed",
+      "stimulus": "office"
+    },
+    {
+      "budget_mib": 0,
+      "error_type": "RuntimeError",
+      "id": "02_courtyard_0",
+      "instrumented": true,
+      "message": "Native adaptation/readout receipt changed",
+      "mode": "diagnostic",
+      "peak_allocated": 7494350848,
+      "peak_reserved": 8615100416,
+      "repeat": 0,
+      "role": "diagnostic",
+      "room": "courtyard",
+      "seed": 7,
+      "status": "failed",
+      "stimulus": "courtyard"
+    }
+  ],
+  "start": {
+    "command": [
+      "docker",
+      "--host",
+      "npipe:////./pipe/dockerDesktopLinuxEngine",
+      "create",
+      "--name",
+      "tco-robot-projection-trace-a",
+      "--pull",
+      "never",
+      "--network",
+      "none",
+      "--shm-size",
+      "8g",
+      "--label",
+      "tco.study=tco_final_global_layernorm_v1",
+      "--env",
+      "PYTHONDONTWRITEBYTECODE=1",
+      "--env",
+      "PYTHONUNBUFFERED=1",
+      "--env",
+      "HF_HUB_OFFLINE=1",
+      "--env",
+      "TRANSFORMERS_OFFLINE=1",
+      "--env",
+      "OMP_NUM_THREADS=3",
+      "--env",
+      "MKL_NUM_THREADS=3",
+      "--env",
+      "OPENBLAS_NUM_THREADS=3",
+      "--workdir",
+      "/workspace",
+      "--gpus",
+      "all",
+      "--env",
+      "PYTORCH_CUDA_ALLOC_CONF=garbage_collection_threshold:0.75,expandable_segments:True",
+      "--mount",
+      "type=volume,source=tco-torch-extensions,target=/root/.cache/torch_extensions",
+      "--mount",
+      "type=bind,source=C:/SVNProjects/Research/tco-research/scripts,target=/workspace/scripts,readonly",
+      "--mount",
+      "type=bind,source=C:/SVNProjects/Research/tco-research/configs,target=/workspace/configs,readonly",
+      "--mount",
+      "type=bind,source=C:/SVNProjects/Research/tco-research/third_party/TCO,target=/workspace/third_party/TCO,readonly",
+      "--mount",
+      "type=bind,source=E:/ResearchData/TCO/preparation/tco_two_track_v1/model/courtyard.npz,target=/packets/courtyard.npz,readonly",
+      "--mount",
+      "type=bind,source=E:/ResearchData/TCO/preparation/tco_six120_v1/kitti/model/kitti__2011_09_26_drive_0061.npz,target=/packets/drive0061.npz,readonly",
+      "--mount",
+      "type=bind,source=E:/ResearchData/TCO/preparation/tco_two_track_v1/model/office__seq-02.npz,target=/packets/office.npz,readonly",
+      "--mount",
+      "type=bind,source=E:/ResearchData/TCO/checkpoints/VGGT-1B,target=/data/checkpoints/VGGT-1B,readonly",
+      "--mount",
+      "type=bind,source=C:/SVNProjects/Research/tco-research/.build/tco_robot_latency_v1/stage2/trace-a,target=/case",
+      "sha256:541dd1e09a32b8da7851929e73810882415aa30967b0ae2acd5473c9cf5ec3f1",
+      "python",
+      "-u",
+      "scripts/tco_robot_projection_runner.py",
+      "run",
+      "/case/plan.json",
+      "/case/windows"
+    ],
+    "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 9076, 16",
+    "image": "sha256:541dd1e09a32b8da7851929e73810882415aa30967b0ae2acd5473c9cf5ec3f1",
+    "script_sha256": {
+      "tco_robot_projection.py": "b926a5e3054df425ed8ed5f302f8b331f58dd5f9c15477534ca10d7d4cb8657b",
+      "tco_robot_projection_runner.py": "eaa60786e444d2ac973b87b0d0457c761b1402fa0fa2652f24d0423eb26ad16a",
+      "tco_robot_resident_worker.py": "829c5a0b043dafb1f6bb3bcca40b056298853ec23cc6b951805a087dcfb1a357"
+    }
+  },
+  "terminal": {
+    "deadline_phase": null,
+    "exit_code": 0,
+    "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 9075, 3",
+    "last_window": null,
+    "seconds": 92.39539560023695,
+    "telemetry": [
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 9076, 11",
+        "offset_seconds": 0.16246030014008284,
+        "window": null
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 9076, 9",
+        "offset_seconds": 5.293296599760652,
+        "window": null
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 8790, 3",
+        "offset_seconds": 10.387494700029492,
+        "window": null
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 8789, 3",
+        "offset_seconds": 15.474691400304437,
+        "window": null
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 8788, 17",
+        "offset_seconds": 20.586069100536406,
+        "window": null
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 8788, 15",
+        "offset_seconds": 25.682401000522077,
+        "window": null
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 8789, 13",
+        "offset_seconds": 30.783994999714196,
+        "window": null
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 5475, 14",
+        "offset_seconds": 35.89388650003821,
+        "window": "00_drive0061_0"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 2185, 39",
+        "offset_seconds": 41.03020980022848,
+        "window": "00_drive0061_0"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 2123, 41",
+        "offset_seconds": 46.1693665003404,
+        "window": "00_drive0061_0"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 2127, 61",
+        "offset_seconds": 51.29786420054734,
+        "window": "00_drive0061_0"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 911, 80",
+        "offset_seconds": 56.39158449973911,
+        "window": "01_office_0"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 287, 79",
+        "offset_seconds": 61.48723059985787,
+        "window": "01_office_0"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 287, 69",
+        "offset_seconds": 66.57666970044374,
+        "window": "01_office_0"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 287, 2",
+        "offset_seconds": 71.67460810020566,
+        "window": "01_office_0"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 1091, 82",
+        "offset_seconds": 76.77819120045751,
+        "window": "02_courtyard_0"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 591, 90",
+        "offset_seconds": 81.8628203002736,
+        "window": "02_courtyard_0"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 591, 87",
+        "offset_seconds": 86.96078130044043,
+        "window": "02_courtyard_0"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 7045, 2",
+        "offset_seconds": 92.0445654001087,
+        "window": null
+      }
+    ]
+  }
+}
