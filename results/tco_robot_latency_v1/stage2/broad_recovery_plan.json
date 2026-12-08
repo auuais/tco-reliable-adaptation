@@ -12,8 +12,8 @@
   ],
   "capacity_gate": {
     "allocator_mib": 8960,
-    "workspace_margin_mib": 640,
+    "workspace_margin_mib": {"256": 128, "512": 640},
     "physical_margin_mib": 128,
-    "rule": "After a zero-budget warmup on that raster, require warm zero-budget peak allocated plus the locked worst-scene retained bytes plus 640 MiB to fit both 8960 MiB and physical free plus current PyTorch reserved minus 128 MiB. The workspace margin rounds up the 605 MiB allocated excess beyond retained bytes in the first +512 KITTI pairing. The gate screens for high pressure without guaranteeing capacity or latency."
+    "rule": "After a zero-budget warmup on that raster, require warm zero-budget peak allocated plus the diagnostic retained bytes for the same raster and dose plus its workspace margin to fit both 8960 MiB and physical free plus current PyTorch reserved minus 128 MiB. The +256 KITTI peak rose only by the retained bytes, so add a 128 MiB floor. The +512 margin rounds up the 605 MiB allocated excess beyond retained bytes in the first KITTI pairing. A rejection is a conservative admission decision distinct from an observed OOM or timeout."
   }
 }

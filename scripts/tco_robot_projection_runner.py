@@ -85,23 +85,25 @@ def run_window(worker, window, directory, mode, plans, scope):
 
 def capacity_gate(window, baselines, plans, limits):
     budget = window['budget_mib']
-    room = window['job']['room']
+    room, stimulus = (window['job'][key] for key in ('room', 'stimulus'))
     if limits is None or budget == 0:
         return None
     free, _ = torch.cuda.mem_get_info()
     reusable_reserved = torch.cuda.memory_reserved()
     baseline_peak = baselines.get(room)
-    retained_bound = plans[budget]['planned_bytes']
+    dose = str(budget)
+    retained_bound = limits['retained_by_room'].get(room, {}).get(dose, plans[budget]['planned_bytes'])
+    workspace_mib = limits['workspace_by_raster'].get(stimulus, {}).get(dose, limits['workspace_margin_mib'][dose])
     if baseline_peak is None:
         return dict(status='resource_gated', reason='No successful zero-budget window at this raster',
                     cuda_free_bytes=free, cuda_reserved_bytes=reusable_reserved)
-    projected = baseline_peak + retained_bound + limits['workspace_margin_mib'] * MIB
+    projected = baseline_peak + retained_bound + workspace_mib * MIB
     usable = free + reusable_reserved - limits['physical_margin_mib'] * MIB
     if projected > limits['allocator_mib'] * MIB or projected > usable:
-        return dict(status='resource_gated', reason='Projected allocation exceeds calibrated headroom',
+        return dict(status='resource_gated', reason='Conservative capacity admission screen rejected projected allocation',
                     cuda_free_bytes=free, cuda_reserved_bytes=reusable_reserved, projected_peak_bytes=projected,
                     available_bytes_after_margin=usable, baseline_peak_bytes=baseline_peak,
-                    retained_bound_bytes=retained_bound)
+                    retained_bound_bytes=retained_bound, workspace_margin_mib=workspace_mib)
     return None
 
 

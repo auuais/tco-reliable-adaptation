@@ -1,5 +1,6 @@
 """Launch and summarize the registered RTX 3080 projection retention pilot."""
 import argparse
+import math
 from pathlib import Path
 from statistics import median
 import subprocess
@@ -16,7 +17,32 @@ from tco_robot_stage1 import STAGE as INPUT_STAGE, STIMULI
 
 PUBLIC = ROOT / 'results/tco_robot_latency_v1/stage2'
 PRIVATE = ROOT / '.build/tco_robot_latency_v1/stage2'
-CAPACITY_GATE = dict(allocator_mib=8960, workspace_margin_mib=640, physical_margin_mib=128)
+
+
+def capacity_configuration(plans, scope):
+    """Use only diagnostic storage and previously completed broad timing pairs for admission."""
+    trace = read(PUBLIC / 'trace-b.json')
+    retained_by_raster = {}
+    retained_by_room = {}
+    for row in trace['rows']:
+        storage = {candidate['key']: candidate['bytes'] for candidate in row['projection_policy']['candidates']}
+        by_budget = {dose: sum(storage[key] for key in plan['plan']) for dose, plan in plans.items()}
+        retained_by_raster[row['stimulus']] = by_budget
+        retained_by_room[row['room']] = by_budget
+    by_raster = {}
+    if scope == 'projection':
+        for name in ('clean-a', 'resume-kitti', 'resume-courtyard', 'resume-office'):
+            published = PUBLIC / f'{name}.json'
+            if not published.is_file():
+                continue
+            for pair in read(published)['pairs']:
+                stimulus, dose = pair['stimulus'], str(pair['budget_mib'])
+                extra = pair['peak_allocated_delta_bytes'] - retained_by_raster[stimulus][dose]
+                observed_mib = max(128, 64 * math.ceil(extra / (64 * (1 << 20))))
+                margins = by_raster.setdefault(stimulus, {})
+                margins[dose] = max(margins.get(dose, 0), observed_mib)
+    return dict(allocator_mib=8960, workspace_margin_mib={'256': 128, '512': 640}, physical_margin_mib=128,
+                retained_by_room=retained_by_room, workspace_by_raster=by_raster)
 
 
 def design(registry, mode, projection_plans, patch_embed, proof_only=False, scope='checkpoint', raster=None):
@@ -61,7 +87,8 @@ def design(registry, mode, projection_plans, patch_embed, proof_only=False, scop
             for stimulus in stimuli:
                 add(stimulus, 0, 0, 'unmodified_control')
     return dict(mode=mode, scope=scope, resident_patch_embed=patch_embed, projection_plans=projection_plans,
-                windows=windows, capacity_gate=CAPACITY_GATE if scope == 'projection' else None)
+                windows=windows, capacity_gate=capacity_configuration(projection_plans, scope)
+                if scope == 'projection' else None)
 
 
 def resume_design(previous, order):
@@ -85,7 +112,7 @@ def resume_design(previous, order):
                   job=dict(first['job'], id=f'resume_warmup_{stimulus}', role='warmup', repeat=0))
     return dict(plan, windows=[warmup, *windows], resumed_from=previous.name,
                 first_unattempted=first_unattempted, original_timed_out_window=terminal['last_window'],
-                capacity_gate=CAPACITY_GATE)
+                capacity_gate=capacity_configuration(plan['projection_plans'], 'checkpoint'))
 
 
 def launch(name, mode, plans, patch_embed, proof_only=False, scope='checkpoint', resumed=None, raster=None):
