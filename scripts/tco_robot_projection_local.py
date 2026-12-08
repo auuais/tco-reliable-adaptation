@@ -193,7 +193,7 @@ def gradient_difference(verify, base, candidate):
         return rows
 
 
-def score(name):
+def score(name, cpus):
     """Send saved maps and their unchanged packets to the existing CPU evaluator."""
     case = PRIVATE / name
     output = PUBLIC / f'{name}_scores'
@@ -201,9 +201,9 @@ def score(name):
     container = 'tco-robot-projection-score-' + name
     plan = dict(stimuli=read(INPUT_STAGE / 'inputs.json'), cases=[])
     cmd = docker_base(container) + mount(case / 'windows', '/cases') + mount(output, '/scores', True)
-    cmd[cmd.index('--cpus') + 1] = '2'
+    cmd[cmd.index('--cpus') + 1] = str(cpus)
     for variable in ('OMP_NUM_THREADS', 'MKL_NUM_THREADS', 'OPENBLAS_NUM_THREADS'):
-        cmd[cmd.index(f'{variable}=3')] = f'{variable}=2'
+        cmd[cmd.index(f'{variable}=3')] = f'{variable}={cpus}'
     for stimulus, packet in plan['stimuli'].items():
         for kind in ('model', 'reference'):
             path = f'/packets/{stimulus}-{kind}.npz'
@@ -219,6 +219,7 @@ def score(name):
     seal(case / 'scorer_plan.json', plan)
     cmd += mount(case / 'scorer_plan.json', '/plan.json')
     cmd += [IMAGE, 'python', '-u', 'scripts/tco_robot_stage1_score.py', '--inside', '/plan.json']
+    seal(case / 'scorer_command.json', dict(command=cmd, cpu_limit=cpus))
     subprocess.run(cmd, check=True, capture_output=True, timeout=60)
     try:
         with (case / 'scorer.log').open('wb') as logfile:
@@ -345,6 +346,7 @@ def main():
     parser.add_argument('--raster', choices=STIMULI[:2], help='Isolate one raster in the narrow-dispatch follow-up')
     parser.add_argument('--budgets', choices=(256, 512), type=int, nargs='+',
                         help='Restrict narrow timing to the budgets with successful exact replay validation')
+    parser.add_argument('--score-cpus', choices=(1, 2), type=int, default=2)
     parser.add_argument('--resume-from', help='Name of a clean batch stopped by its window watchdog')
     parser.add_argument('--resume-order', nargs='+', help='Ordered, untouched window IDs from one scene')
     args = parser.parse_args()
@@ -361,7 +363,7 @@ def main():
     if args.mode == 'summarize':
         summarize(PRIVATE / args.name, PUBLIC / f'{args.name}.json')
     elif args.mode == 'score':
-        score(args.name)
+        score(args.name, args.score_cpus)
     else:
         if args.mode != 'diagnostic' and args.plans is None and not args.resume_from:
             parser.error('Supply locked projection plans for verification and clean runs')
