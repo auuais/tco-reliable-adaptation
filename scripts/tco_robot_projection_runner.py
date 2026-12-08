@@ -56,9 +56,13 @@ def run_window(worker, window, directory, mode, plans):
             names = sample_names
 
     before = torch.cuda.memory_stats()
-    result = worker.run(job, Path(window['packet']), directory, window_context=context, after_backward=after_backward)
+    instrumented = window.get('instrumented', True)
+    if not instrumented and (mode != 'clean' or budget):
+        raise ValueError('Only the separate clean control can omit the instrumentation')
+    hooks = dict(window_context=context, after_backward=after_backward) if instrumented else {}
+    result = worker.run(job, Path(window['packet']), directory, **hooks)
     after = torch.cuda.memory_stats()
-    if update != 10:
+    if instrumented and update != 10:
         raise RuntimeError('Projection callback did not observe ten native backwards')
     receipt = dict(id=job['id'], budget_mib=budget, mode=mode, status='completed',
                    room=job['room'], seed=job['seed'], window_index=result['window_index'], seconds=result['seconds'],

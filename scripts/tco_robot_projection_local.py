@@ -26,7 +26,8 @@ def design(registry, mode, projection_plans, patch_embed):
         index = len(windows)
         job = dict(packet['job'], id=f'{index:02d}_{stimulus}_{budget}',
                    stimulus=stimulus, seed=7, repeat=repeat, role=role)
-        windows.append(dict(job=job, packet=f'/packets/{stimulus}.npz', budget_mib=budget))
+        windows.append(dict(job=job, packet=f'/packets/{stimulus}.npz', budget_mib=budget,
+                            instrumented=role != 'unmodified_control'))
 
     if mode == 'diagnostic':
         for stimulus in STIMULI:
@@ -45,6 +46,8 @@ def design(registry, mode, projection_plans, patch_embed):
                 budgets = budgets[offset:] + budgets[:offset]
                 for budget in budgets if repeat == 1 else budgets[::-1]:
                     add(stimulus, budget, repeat)
+        for stimulus in STIMULI:
+            add(stimulus, 0, 0, 'unmodified_control')
     return dict(mode=mode, resident_patch_embed=patch_embed, projection_plans=projection_plans, windows=windows)
 
 
@@ -165,7 +168,7 @@ def summarize(case, publication):
         job = window['job']
         directory = folder / job['id']
         row = dict(id=job['id'], stimulus=job['stimulus'], repeat=job['repeat'], role=job['role'],
-                   budget_mib=window['budget_mib'])
+                   budget_mib=window['budget_mib'], instrumented=window['instrumented'])
         if (directory / 'projection.json').exists():
             row.update(read(directory / 'projection.json'))
             row['complete_sha256'] = sha(directory / 'complete.json')
@@ -176,7 +179,7 @@ def summarize(case, publication):
             row['status'] = 'timeout' if timed_out else 'no_receipt'
         rows.append(row)
     completed = {(row['stimulus'], row['repeat'], row['budget_mib']): row for row in rows
-                 if row['status'] == 'completed' and row['role'] != 'warmup'}
+                 if row['status'] == 'completed' and row['role'] in ('timed', 'verification')}
     pairs = []
     duplicate_gradients = []
     for stimulus in STIMULI:
@@ -211,9 +214,19 @@ def summarize(case, publication):
                                   median_gain=median(gain) if gain else None,
                                   range_gain=[min(gain), max(gain)] if gain else None)
     PUBLIC.mkdir(parents=True, exist_ok=True)
+    hook_comparisons = []
+    for row in rows:
+        if row['role'] == 'unmodified_control' and row['status'] == 'completed':
+            hooked = [completed[row['stimulus'], repeat, 0]['seconds'] for repeat in (1, 2)
+                      if (row['stimulus'], repeat, 0) in completed]
+            if hooked:
+                hook_comparisons.append(dict(stimulus=row['stimulus'], unmodified_seconds=row['seconds'],
+                                             hooked_seconds=hooked,
+                                             median_difference_seconds=median(hooked) - row['seconds']))
     seal(publication, dict(mode=plan['mode'], plan=plan, start=read(case / 'start.json'),
                            terminal=terminal, rows=rows, pairs=pairs,
-                           duplicate_gradients=duplicate_gradients, aggregates=aggregates))
+                           duplicate_gradients=duplicate_gradients, aggregates=aggregates,
+                           hook_comparisons=hook_comparisons))
 
 
 def main():
