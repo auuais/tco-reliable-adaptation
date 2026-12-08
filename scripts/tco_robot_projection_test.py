@@ -94,6 +94,11 @@ class ProjectionPolicyTest(unittest.TestCase):
                 self.assertEqual(policy.hits, set())
                 policy.validate_update()
 
+    def test_window_exit_requires_validating_cached_updates(self):
+        with self.assertRaisesRegex(RuntimeError, 'without validating'):
+            with install_projection_policy(self.model, plan=(self.KEY,), budget_mib=1):
+                self.evaluate()
+
     def test_budget_uses_full_unique_storage(self):
         with install_projection_policy(self.model, plan=(self.KEY, self.SECOND_KEY), budget_mib=400 / MIB) as policy:
             with self.assertRaisesRegex(RuntimeError, 'would exceed'):

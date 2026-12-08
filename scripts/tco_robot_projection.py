@@ -219,7 +219,7 @@ class ProjectionPolicy:
 
     def __exit__(self, exc_type, exc, tb):
         self.stack.close()
-        pending = self.saved or self.hits
+        pending = bool(self.caches)
         self.clear_update()
         if exc_type is None and pending:
             raise RuntimeError('Projection window ended without validating backward')
