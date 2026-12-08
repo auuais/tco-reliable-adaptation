@@ -31,6 +31,10 @@ def design(registry, mode, projection_plans, patch_embed):
     if mode == 'diagnostic':
         for stimulus in STIMULI:
             add(stimulus, 0, 0, 'diagnostic')
+    elif mode == 'verify':
+        add('drive0061', 0, 0, 'warmup')
+        for index, budget in enumerate((0, 256, 512, 0)):
+            add('drive0061', budget, 1 if index < 3 else 2, 'verification')
     else:
         add('drive0061', 0, 0, 'warmup')
         for repeat in (1, 2):
@@ -40,7 +44,7 @@ def design(registry, mode, projection_plans, patch_embed):
                 budgets = (0, 256, 512)
                 budgets = budgets[offset:] + budgets[:offset]
                 for budget in budgets if repeat == 1 else budgets[::-1]:
-                    add(stimulus, budget, repeat, 'verification' if mode == 'verify' else 'timed')
+                    add(stimulus, budget, repeat)
     return dict(mode=mode, resident_patch_embed=patch_embed, projection_plans=projection_plans, windows=windows)
 
 
@@ -66,17 +70,41 @@ def launch(name, mode, plans, patch_embed):
     start = time.monotonic()
     created = False
     rc = None
+    active = None
+    deadline_phase = None
+    telemetry = []
     try:
         subprocess.run(cmd, check=True, timeout=60, capture_output=True)
         created = True
-        with (case / 'worker.log').open('wb') as log:
-            process = subprocess.run(DOCKER + ['start', '-a', container], stdout=log, stderr=subprocess.STDOUT,
-                                     timeout=100 + 255 * len(plan['windows']))
-        rc = process.returncode
+        logfile = case / 'worker.log'
+        with logfile.open('wb') as output, logfile.open('r', encoding='utf-8', errors='replace') as monitor:
+            process = subprocess.Popen(DOCKER + ['start', '-a', container], stdout=output,
+                                       stderr=subprocess.STDOUT)
+            deadline = time.monotonic() + 150
+            next_sample = time.monotonic()
+            while process.poll() is None:
+                now = time.monotonic()
+                for line in monitor.readlines():
+                    if line.startswith('window_begin '):
+                        active = line.split()[1]
+                        deadline = now + 210
+                    elif line.startswith('window_end '):
+                        active = None
+                        deadline = now + 150
+                if now > deadline:
+                    deadline_phase = 'window' if active is not None else 'initialization_or_teardown'
+                    ensure_stopped(container)
+                    break
+                if now >= next_sample:
+                    telemetry.append(dict(offset_seconds=now - start, window=active, gpu=device()))
+                    next_sample = now + 5
+                time.sleep(0.2)
+            rc = process.wait(timeout=20)
     finally:
         if created:
             ensure_stopped(container)
-        seal(case / 'terminal.json', dict(exit_code=rc, seconds=time.monotonic()-start, gpu=device()))
+        seal(case / 'terminal.json', dict(exit_code=rc, seconds=time.monotonic()-start, gpu=device(),
+                                          deadline_phase=deadline_phase, last_window=active, telemetry=telemetry))
 
 
 def gradient_difference(verify, base, candidate):
@@ -96,9 +124,42 @@ def gradient_difference(verify, base, candidate):
         return rows
 
 
+def score(name):
+    """Send saved maps and their unchanged packets to the existing CPU evaluator."""
+    case = PRIVATE / name
+    output = PUBLIC / f'{name}_scores'
+    output.mkdir(parents=True, exist_ok=True)
+    container = 'tco-robot-projection-score-' + name
+    plan = dict(stimuli=read(INPUT_STAGE / 'inputs.json'), cases=[])
+    cmd = docker_base(container) + mount(case / 'windows', '/cases') + mount(output, '/scores', True)
+    for stimulus, packet in plan['stimuli'].items():
+        for kind in ('model', 'reference'):
+            path = f'/packets/{stimulus}-{kind}.npz'
+            cmd += mount(Path(packet[kind]), path)
+            packet[kind] = path
+    for window in read(case / 'plan.json')['windows']:
+        job = window['job']
+        if job['role'] == 'timed' and (case / 'windows' / job['id'] / 'projection.json').is_file():
+            plan['cases'].append(dict(case_dir=f"/cases/{job['id']}", stimulus=job['stimulus'],
+                                      receipt=f"{job['id']}.json"))
+    if not plan['cases']:
+        raise RuntimeError('No completed clean cases to score')
+    seal(case / 'scorer_plan.json', plan)
+    cmd += mount(case / 'scorer_plan.json', '/plan.json')
+    cmd += [IMAGE, 'python', '-u', 'scripts/tco_robot_stage1_score.py', '--inside', '/plan.json']
+    subprocess.run(cmd, check=True, capture_output=True, timeout=60)
+    try:
+        with (case / 'scorer.log').open('wb') as logfile:
+            subprocess.run(DOCKER + ['start', '-a', container], check=True, stdout=logfile,
+                           stderr=subprocess.STDOUT, timeout=120 + len(plan['cases']) * 240)
+    finally:
+        ensure_stopped(container)
+
+
 def summarize(case, publication):
     folder = case / 'windows'
     plan = read(case / 'plan.json')
+    terminal = read(case / 'terminal.json')
     rows = []
     for window in plan['windows']:
         job = window['job']
@@ -111,7 +172,8 @@ def summarize(case, publication):
         elif (directory / 'projection_failed.json').exists():
             row.update(read(directory / 'projection_failed.json'))
         else:
-            row['status'] = 'no_receipt'
+            timed_out = terminal['deadline_phase'] == 'window' and terminal['last_window'] == row['id']
+            row['status'] = 'timeout' if timed_out else 'no_receipt'
         rows.append(row)
     completed = {(row['stimulus'], row['repeat'], row['budget_mib']): row for row in rows
                  if row['status'] == 'completed' and row['role'] != 'warmup'}
@@ -145,24 +207,26 @@ def summarize(case, publication):
     aggregates = {}
     for budget in (256, 512):
         gain = [pair['speed_gain_fraction'] for pair in pairs if pair['budget_mib'] == budget]
-        aggregates[budget] = dict(valid_pairs=len(gain), planned_pairs=6,
+        aggregates[str(budget)] = dict(valid_pairs=len(gain), planned_pairs=1 if plan['mode'] == 'verify' else 6,
                                   median_gain=median(gain) if gain else None,
                                   range_gain=[min(gain), max(gain)] if gain else None)
     PUBLIC.mkdir(parents=True, exist_ok=True)
     seal(publication, dict(mode=plan['mode'], plan=plan, start=read(case / 'start.json'),
-                           terminal=read(case / 'terminal.json'), rows=rows, pairs=pairs,
+                           terminal=terminal, rows=rows, pairs=pairs,
                            duplicate_gradients=duplicate_gradients, aggregates=aggregates))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('name')
-    parser.add_argument('--mode', choices=('diagnostic', 'verify', 'clean', 'summarize'), required=True)
+    parser.add_argument('--mode', choices=('diagnostic', 'verify', 'clean', 'summarize', 'score'), required=True)
     parser.add_argument('--plans', type=Path)
     parser.add_argument('--stream-patch-embed', action='store_true')
     args = parser.parse_args()
     if args.mode == 'summarize':
         summarize(PRIVATE / args.name, PUBLIC / f'{args.name}.json')
+    elif args.mode == 'score':
+        score(args.name)
     else:
         if args.mode != 'diagnostic' and args.plans is None:
             parser.error('Supply locked projection plans for verification and clean runs')
