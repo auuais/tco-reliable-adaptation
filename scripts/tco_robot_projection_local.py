@@ -1,5 +1,6 @@
 """Launch and summarize the registered RTX 3080 projection retention pilot."""
 import argparse
+from datetime import datetime, timezone
 import math
 from pathlib import Path
 from statistics import median
@@ -219,7 +220,8 @@ def score(name, cpus):
     seal(case / 'scorer_plan.json', plan)
     cmd += mount(case / 'scorer_plan.json', '/plan.json')
     cmd += [IMAGE, 'python', '-u', 'scripts/tco_robot_stage1_score.py', '--inside', '/plan.json']
-    seal(case / 'scorer_command.json', dict(command=cmd, cpu_limit=cpus))
+    started = datetime.now(timezone.utc).isoformat()
+    seal(case / 'scorer_command.json', dict(command=cmd, cpu_limit=cpus, started_utc=started))
     subprocess.run(cmd, check=True, capture_output=True, timeout=60)
     try:
         with (case / 'scorer.log').open('wb') as logfile:
@@ -227,6 +229,7 @@ def score(name, cpus):
                            stderr=subprocess.STDOUT, timeout=120 + len(plan['cases']) * 240)
     finally:
         ensure_stopped(container)
+        seal(case / 'scorer_terminal.json', dict(finished_utc=datetime.now(timezone.utc).isoformat()))
     summarize_geometry(name, output)
 
 

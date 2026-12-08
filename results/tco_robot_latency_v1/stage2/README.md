@@ -39,3 +39,14 @@ The next window, Office +256, reached the host’s 210-second watchdog with just
 The first KITTI geometry comparison gave accuracy and completeness errors of 141.892 and 152.920 mm at zero budget, 149.633 and 157.583 mm at +256, and 138.741 and 149.095 mm at +512. The ratios to the separately measured resident TCO10 were 1.110 and 1.090 at +256 and 1.029 and 1.032 at +512. These are single clean comparisons within a variable KITTI optimization trajectory. [KITTI geometry](clean-a_geometry.json)
 
 The isolated warmed KITTI repeat completed in reverse arm order while two independent one-CPU scorers ran. Zero, +256 and +512 took 11.458, 12.564 and 13.799 seconds, respectively. The unmodified resident anchor took 11.809 seconds under the same session timer. Across the two KITTI pairs, +256 was slower by a median 16.0% (range 9.7–22.3%) and +512 by 22.5% (20.4–24.5%). Both budget arms reproduced the initial KITTI peak allocation deltas and had zero allocator retries in both pairs. [Recovered KITTI repeat](resume-kitti.json)
+
+## Scope confined to the frozen projections
+
+The narrower implementation confines the ATen dispatch mode to selected original packed `Linear` calls. It uses the locked projection lists, native checkpoints, cache budget and backward validation from the broad experiment. On KITTI, all 250 and 500 direct GPU replay comparisons matched exactly again. [Narrow exact checks](narrow-proof-kitti.json)
+
+| Narrow KITTI repeat | Zero, s | +256, s | +512, s |
+| --- | ---: | ---: | ---: |
+| Forward arm order | 9.955 | 9.790 | 10.121 |
+| Reverse arm order | 9.522 | 9.638 | 9.873 |
+
+Both mirrored KITTI blocks ran with the independent CPU scoring workloads paused or finished. The +256 median time was 0.22% lower, with pair changes ranging from 1.21% slower to 1.66% faster. The +512 median was 2.67% slower, with both pairs slower. Peak allocated increases again reached 100.59 and 806.52 MiB. Dispatch confined to the projections removed most of the slowdown seen with the checkpoint-wide implementation in this pilot. The sessions were distinct and cannot isolate every cause of that difference. Neither narrow KITTI plan met the 5% timing threshold for expansion to a separate drive. [Narrow clean KITTI](narrow-clean-kitti.json)
