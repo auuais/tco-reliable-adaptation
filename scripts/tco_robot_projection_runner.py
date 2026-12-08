@@ -125,6 +125,7 @@ def run(plan_path, out_path):
         job = window['job']
         directory = out_path / job['id']
         print('window_begin', job['id'], flush=True)
+        admission = None
         try:
             admission = capacity_gate(window, baselines, plans, run_plan.get('capacity_gate'))
             if admission is None or admission['status'] == 'admitted':
