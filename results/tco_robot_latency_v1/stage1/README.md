@@ -35,3 +35,9 @@ Both distance implementations used the same masked reference support, Umeyama si
 For KITTI, the packed-to-native mean ratios were 1.082 for accuracy error and 1.068 for completeness error in the resident observations, and 0.915 and 0.930 in the fresh observations. The resident sample exceeds the registered 1.05 threshold on both errors. The order reverses in the fresh sample.
 
 Across the intervening Office window, the PackedStorage10 KITTI revisit shifted by 4.421 mm in accuracy and 1.963 mm in completeness. The independent cold PackedStorage10 repeats differed by 2.101 mm and 2.224 mm. The two resident PackedStorage10 means exceeded the cold means by 9.082 mm and 7.679 mm, respectively. The native resident means fell 15.318 mm and 13.748 mm below the cold means. These excursions exceed the variation of two same-seed cold repeats in most components despite identical verified initial factors and view order. They leave geometric equivalence unresolved and do not identify whether residence, warm-up or numerical sensitivity caused the differences. Office and Courtyard lack a fully resident native comparator.
+
+## Reproduction
+
+Run `python scripts/tco_robot_stage1.py` with the session name, arm, mode and ordered five-view packets in the sealed backfill plan. The first window is excluded as warm-up in resident sessions. The mixed fresh-then-resident session measures both the first cold map and the immediate resident map. Score with `python scripts/tco_robot_stage1_score.py` and join receipts with `python scripts/tco_robot_stage1_summary.py`.
+
+The backfill worker's recorded SHA-256 is `36bad82862ac8b98326a4eda695701f64a74cf7d4f77df718061fc2e765d89cb`. The Git checkout's LF-normalized worker hash is `61c3c007ac5c5997c8e0b988574efc0cdfe88d0597f51c84e8c0a9505ee43c94`. Git normalized one CRLF line break.
