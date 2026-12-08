@@ -1,0 +1,458 @@
+{
+  "sources": [
+    {
+      "slug": "kitti__2011_09_26_drive_0061",
+      "room": "2011_09_26_drive_0061",
+      "dataset": "kitti",
+      "frames": [
+        "2011_09_26/2011_09_26_drive_0061_sync/image_02/data/0000000524.png",
+        "2011_09_26/2011_09_26_drive_0061_sync/image_02/data/0000000525.png",
+        "2011_09_26/2011_09_26_drive_0061_sync/image_02/data/0000000526.png",
+        "2011_09_26/2011_09_26_drive_0061_sync/image_02/data/0000000527.png",
+        "2011_09_26/2011_09_26_drive_0061_sync/image_02/data/0000000528.png"
+      ],
+      "raster": [
+        154,
+        518
+      ],
+      "input_file_sha256": "17459478e0b30313e29669792136efb3a2b5bc0ab1daa5d175650644210c1109",
+      "input_sha256": "fee25793ba297fa76d1c0f21debaf069111257fc858f6212aec74c841a99a5c9",
+      "id": "stream_kitti__2011_09_26_drive_0061",
+      "arm": "PackedStorage10",
+      "seed": 7,
+      "steps": 10,
+      "profile": "clean",
+      "readout": "supplied"
+    },
+    {
+      "slug": "office__seq-02",
+      "room": "office/seq-02",
+      "dataset": "7scenes",
+      "frames": [
+        0,
+        200,
+        400,
+        600,
+        800
+      ],
+      "raster": [
+        392,
+        518
+      ],
+      "input_file_sha256": "eb4a6304c58008c93ce47c1a0324c239b4f35315d182bf6e4a88388a4cd5fded",
+      "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+      "id": "stream_office__seq-02",
+      "arm": "PackedStorage10",
+      "seed": 7,
+      "steps": 10,
+      "profile": "clean",
+      "readout": "supplied"
+    },
+    {
+      "slug": "courtyard",
+      "room": "courtyard",
+      "dataset": "eth3d",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "raster": [
+        350,
+        518
+      ],
+      "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+      "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+      "id": "stream_courtyard",
+      "arm": "PackedStorage10",
+      "seed": 7,
+      "steps": 10,
+      "profile": "clean",
+      "readout": "supplied"
+    }
+  ],
+  "repeats_per_packet": 10,
+  "prep_seconds": {
+    "kitti__2011_09_26_drive_0061": [
+      0.0338983004912734,
+      0.033460899256169796,
+      0.030749700032174587,
+      0.028930099681019783,
+      0.02774680033326149,
+      0.028397600166499615,
+      0.047574300318956375,
+      0.031471299938857555,
+      0.02775650005787611,
+      0.028051800094544888
+    ],
+    "office__seq-02": [
+      0.07669970020651817,
+      0.07368000037968159,
+      0.06914149969816208,
+      0.06507719960063696,
+      0.060606699436903,
+      0.05771869979798794,
+      0.08103429991751909,
+      0.06316039990633726,
+      0.05936049949377775,
+      0.06205830071121454
+    ],
+    "courtyard": [
+      0.0720346998423338,
+      0.06478480063378811,
+      0.06875900086015463,
+      0.05898050032556057,
+      0.06346800085157156,
+      0.08142920024693012,
+      0.07011010032147169,
+      0.059380900114774704,
+      0.05398810002952814,
+      0.06725560035556555
+    ]
+  },
+  "historical_service_sensitivity_seconds": 13.34,
+  "historical_service_source": "results/tco_kitti_update_profile_v1/README.md fastest clean PackedStorage10 warm",
+  "ideal_savings_fraction": 0.0032389016572585768,
+  "prep_total_fraction_of_serial": 0.0039815575937085426,
+  "simulated_blocks": [
+    {
+      "policy": "serial",
+      "decoded_capacity": 1,
+      "arrival_interval_seconds": 0.0,
+      "makespan_seconds": 0.3642766000702977,
+      "pipeline_drained_seconds": 0.36745870020240545,
+      "windows": [
+        {
+          "index": 0,
+          "slug": "kitti__2011_09_26_drive_0061",
+          "input_sha256": "fee25793ba297fa76d1c0f21debaf069111257fc858f6212aec74c841a99a5c9",
+          "decoded_bytes": 4786740,
+          "source_ready": 0.0,
+          "prep_started": 3.60049307346344e-06,
+          "prep_completed": 0.037790000438690186,
+          "service_started": 0.03779370058327913,
+          "consumer_returned": 0.07878000009804964,
+          "map_cpu_ready": 0.07876790035516024,
+          "h2d_completed": null,
+          "source_to_map_seconds": 0.07876790035516024,
+          "prep_seconds": 0.03778639994561672,
+          "inter_map_seconds": null,
+          "consumer_receipt": {
+            "map_shape": [
+              5,
+              3,
+              154,
+              518
+            ]
+          },
+          "prep_overlapping_previous_service_seconds": 0.0
+        },
+        {
+          "index": 1,
+          "slug": "office__seq-02",
+          "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+          "decoded_bytes": 12184020,
+          "source_ready": 0.0,
+          "prep_started": 0.07927899993956089,
+          "prep_completed": 0.14802130032330751,
+          "service_started": 0.14802480023354292,
+          "consumer_returned": 0.19635630026459694,
+          "map_cpu_ready": 0.19633099995553493,
+          "h2d_completed": null,
+          "source_to_map_seconds": 0.19633099995553493,
+          "prep_seconds": 0.06874230038374662,
+          "inter_map_seconds": 0.1175630996003747,
+          "consumer_receipt": {
+            "map_shape": [
+              5,
+              3,
+              392,
+              518
+            ]
+          },
+          "prep_overlapping_previous_service_seconds": 0.0
+        },
+        {
+          "index": 2,
+          "slug": "courtyard",
+          "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+          "decoded_bytes": 10878840,
+          "source_ready": 0.0,
+          "prep_started": 0.19798410031944513,
+          "prep_completed": 0.3200655998662114,
+          "service_started": 0.32007130049169064,
+          "consumer_returned": 0.36428700014948845,
+          "map_cpu_ready": 0.3642766000702977,
+          "h2d_completed": null,
+          "source_to_map_seconds": 0.3642766000702977,
+          "prep_seconds": 0.12208149954676628,
+          "inter_map_seconds": 0.16794560011476278,
+          "consumer_receipt": {
+            "map_shape": [
+              5,
+              3,
+              350,
+              518
+            ]
+          },
+          "prep_overlapping_previous_service_seconds": 0.0
+        }
+      ]
+    },
+    {
+      "policy": "lookahead_1",
+      "decoded_capacity": 2,
+      "arrival_interval_seconds": 0.0,
+      "makespan_seconds": 0.29217150062322617,
+      "pipeline_drained_seconds": 0.2935410002246499,
+      "windows": [
+        {
+          "index": 0,
+          "slug": "kitti__2011_09_26_drive_0061",
+          "input_sha256": "fee25793ba297fa76d1c0f21debaf069111257fc858f6212aec74c841a99a5c9",
+          "decoded_bytes": 4786740,
+          "source_ready": 0.0,
+          "prep_started": 0.00803299993276596,
+          "prep_completed": 0.04897430073469877,
+          "service_started": 0.04912550002336502,
+          "consumer_returned": 0.09122700057923794,
+          "map_cpu_ready": 0.09111260063946247,
+          "h2d_completed": null,
+          "source_to_map_seconds": 0.09111260063946247,
+          "prep_seconds": 0.04094130080193281,
+          "inter_map_seconds": null,
+          "consumer_receipt": {
+            "map_shape": [
+              5,
+              3,
+              154,
+              518
+            ]
+          },
+          "prep_overlapping_previous_service_seconds": 0.0
+        },
+        {
+          "index": 1,
+          "slug": "office__seq-02",
+          "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+          "decoded_bytes": 12184020,
+          "source_ready": 0.0,
+          "prep_started": 0.04915839992463589,
+          "prep_completed": 0.15514560043811798,
+          "service_started": 0.15525180008262396,
+          "consumer_returned": 0.19878710061311722,
+          "map_cpu_ready": 0.19877920020371675,
+          "h2d_completed": null,
+          "source_to_map_seconds": 0.19877920020371675,
+          "prep_seconds": 0.1059872005134821,
+          "inter_map_seconds": 0.10766659956425428,
+          "consumer_receipt": {
+            "map_shape": [
+              5,
+              3,
+              392,
+              518
+            ]
+          },
+          "prep_overlapping_previous_service_seconds": 0.041954200714826584
+        },
+        {
+          "index": 2,
+          "slug": "courtyard",
+          "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+          "decoded_bytes": 10878840,
+          "source_ready": 0.0,
+          "prep_started": 0.15528140030801296,
+          "prep_completed": 0.24764810036867857,
+          "service_started": 0.2477147001773119,
+          "consumer_returned": 0.2921831998974085,
+          "map_cpu_ready": 0.29217150062322617,
+          "h2d_completed": null,
+          "source_to_map_seconds": 0.29217150062322617,
+          "prep_seconds": 0.09236670006066561,
+          "inter_map_seconds": 0.09339230041950941,
+          "consumer_receipt": {
+            "map_shape": [
+              5,
+              3,
+              350,
+              518
+            ]
+          },
+          "prep_overlapping_previous_service_seconds": 0.04349779989570379
+        }
+      ]
+    },
+    {
+      "policy": "lookahead_1",
+      "decoded_capacity": 2,
+      "arrival_interval_seconds": 0.0,
+      "makespan_seconds": 0.300110699608922,
+      "pipeline_drained_seconds": 0.30186779983341694,
+      "windows": [
+        {
+          "index": 0,
+          "slug": "kitti__2011_09_26_drive_0061",
+          "input_sha256": "fee25793ba297fa76d1c0f21debaf069111257fc858f6212aec74c841a99a5c9",
+          "decoded_bytes": 4786740,
+          "source_ready": 0.0,
+          "prep_started": 0.001552799716591835,
+          "prep_completed": 0.042278800159692764,
+          "service_started": 0.04237020015716553,
+          "consumer_returned": 0.0831089997664094,
+          "map_cpu_ready": 0.08310220018029213,
+          "h2d_completed": null,
+          "source_to_map_seconds": 0.08310220018029213,
+          "prep_seconds": 0.04072600044310093,
+          "inter_map_seconds": null,
+          "consumer_receipt": {
+            "map_shape": [
+              5,
+              3,
+              154,
+              518
+            ]
+          },
+          "prep_overlapping_previous_service_seconds": 0.0
+        },
+        {
+          "index": 1,
+          "slug": "office__seq-02",
+          "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+          "decoded_bytes": 12184020,
+          "source_ready": 0.0,
+          "prep_started": 0.044003499671816826,
+          "prep_completed": 0.14118119981139898,
+          "service_started": 0.14127730019390583,
+          "consumer_returned": 0.18172429967671633,
+          "map_cpu_ready": 0.18171599972993135,
+          "h2d_completed": null,
+          "source_to_map_seconds": 0.18171599972993135,
+          "prep_seconds": 0.09717770013958216,
+          "inter_map_seconds": 0.09861379954963923,
+          "consumer_receipt": {
+            "map_shape": [
+              5,
+              3,
+              392,
+              518
+            ]
+          },
+          "prep_overlapping_previous_service_seconds": 0.039098700508475304
+        },
+        {
+          "index": 2,
+          "slug": "courtyard",
+          "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+          "decoded_bytes": 10878840,
+          "source_ready": 0.0,
+          "prep_started": 0.1413059001788497,
+          "prep_completed": 0.2581136003136635,
+          "service_started": 0.2581786997616291,
+          "consumer_returned": 0.3001560000702739,
+          "map_cpu_ready": 0.300110699608922,
+          "h2d_completed": null,
+          "source_to_map_seconds": 0.300110699608922,
+          "prep_seconds": 0.11680770013481379,
+          "inter_map_seconds": 0.11839469987899065,
+          "consumer_receipt": {
+            "map_shape": [
+              5,
+              3,
+              350,
+              518
+            ]
+          },
+          "prep_overlapping_previous_service_seconds": 0.04041009955108166
+        }
+      ]
+    },
+    {
+      "policy": "serial",
+      "decoded_capacity": 1,
+      "arrival_interval_seconds": 0.0,
+      "makespan_seconds": 0.3241745997220278,
+      "pipeline_drained_seconds": 0.32503659930080175,
+      "windows": [
+        {
+          "index": 0,
+          "slug": "kitti__2011_09_26_drive_0061",
+          "input_sha256": "fee25793ba297fa76d1c0f21debaf069111257fc858f6212aec74c841a99a5c9",
+          "decoded_bytes": 4786740,
+          "source_ready": 0.0,
+          "prep_started": 6.599351763725281e-06,
+          "prep_completed": 0.04421059973537922,
+          "service_started": 0.04421599954366684,
+          "consumer_returned": 0.08519219979643822,
+          "map_cpu_ready": 0.0851813992485404,
+          "h2d_completed": null,
+          "source_to_map_seconds": 0.0851813992485404,
+          "prep_seconds": 0.044204000383615494,
+          "inter_map_seconds": null,
+          "consumer_receipt": {
+            "map_shape": [
+              5,
+              3,
+              154,
+              518
+            ]
+          },
+          "prep_overlapping_previous_service_seconds": 0.0
+        },
+        {
+          "index": 1,
+          "slug": "office__seq-02",
+          "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+          "decoded_bytes": 12184020,
+          "source_ready": 0.0,
+          "prep_started": 0.08566119987517595,
+          "prep_completed": 0.168321100063622,
+          "service_started": 0.1683257995173335,
+          "consumer_returned": 0.2091942997649312,
+          "map_cpu_ready": 0.20918309967964888,
+          "h2d_completed": null,
+          "source_to_map_seconds": 0.20918309967964888,
+          "prep_seconds": 0.08265990018844604,
+          "inter_map_seconds": 0.12400170043110847,
+          "consumer_receipt": {
+            "map_shape": [
+              5,
+              3,
+              392,
+              518
+            ]
+          },
+          "prep_overlapping_previous_service_seconds": 0.0
+        },
+        {
+          "index": 2,
+          "slug": "courtyard",
+          "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+          "decoded_bytes": 10878840,
+          "source_ready": 0.0,
+          "prep_started": 0.2101461999118328,
+          "prep_completed": 0.28373829927295446,
+          "service_started": 0.28374340012669563,
+          "consumer_returned": 0.32418609969317913,
+          "map_cpu_ready": 0.3241745997220278,
+          "h2d_completed": null,
+          "source_to_map_seconds": 0.3241745997220278,
+          "prep_seconds": 0.07359209936112165,
+          "inter_map_seconds": 0.1149915000423789,
+          "consumer_receipt": {
+            "map_shape": [
+              5,
+              3,
+              350,
+              518
+            ]
+          },
+          "prep_overlapping_previous_service_seconds": 0.0
+        }
+      ]
+    }
+  ],
+  "overlap_reduced_from_shared_clock_offsets": true
+}

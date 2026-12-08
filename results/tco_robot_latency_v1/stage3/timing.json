@@ -1,0 +1,3233 @@
+{
+  "plan": {
+    "sources": [
+      {
+        "slug": "kitti__2011_09_26_drive_0061",
+        "room": "2011_09_26_drive_0061",
+        "dataset": "kitti",
+        "frames": [
+          "2011_09_26/2011_09_26_drive_0061_sync/image_02/data/0000000524.png",
+          "2011_09_26/2011_09_26_drive_0061_sync/image_02/data/0000000525.png",
+          "2011_09_26/2011_09_26_drive_0061_sync/image_02/data/0000000526.png",
+          "2011_09_26/2011_09_26_drive_0061_sync/image_02/data/0000000527.png",
+          "2011_09_26/2011_09_26_drive_0061_sync/image_02/data/0000000528.png"
+        ],
+        "raster": [
+          154,
+          518
+        ],
+        "input_file_sha256": "17459478e0b30313e29669792136efb3a2b5bc0ab1daa5d175650644210c1109",
+        "input_sha256": "fee25793ba297fa76d1c0f21debaf069111257fc858f6212aec74c841a99a5c9",
+        "id": "stream_kitti__2011_09_26_drive_0061",
+        "arm": "PackedStorage10",
+        "seed": 7,
+        "steps": 10,
+        "profile": "clean",
+        "readout": "native"
+      },
+      {
+        "slug": "office__seq-02",
+        "room": "office/seq-02",
+        "dataset": "7scenes",
+        "frames": [
+          0,
+          200,
+          400,
+          600,
+          800
+        ],
+        "raster": [
+          392,
+          518
+        ],
+        "input_file_sha256": "eb4a6304c58008c93ce47c1a0324c239b4f35315d182bf6e4a88388a4cd5fded",
+        "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+        "id": "stream_office__seq-02",
+        "arm": "PackedStorage10",
+        "seed": 7,
+        "steps": 10,
+        "profile": "clean",
+        "readout": "native"
+      },
+      {
+        "slug": "courtyard",
+        "room": "courtyard",
+        "dataset": "eth3d",
+        "frames": [
+          0,
+          5,
+          10,
+          15,
+          20
+        ],
+        "raster": [
+          350,
+          518
+        ],
+        "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+        "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+        "id": "stream_courtyard",
+        "arm": "PackedStorage10",
+        "seed": 7,
+        "steps": 10,
+        "profile": "clean",
+        "readout": "native"
+      }
+    ],
+    "lookahead_blocks": [
+      false,
+      true,
+      true,
+      false
+    ],
+    "arrival_interval_seconds": 0.0,
+    "scope": "model packet replay",
+    "resident_patch_embed": true
+  },
+  "terminal": {
+    "deadline_phase": null,
+    "exit_code": 0,
+    "final_gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 9108, 7",
+    "occupied_seconds": 231.64897189941257,
+    "stopped_verified": true,
+    "telemetry": [
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 9111, 13",
+        "offset_seconds": 0.16209519933909178,
+        "window": null
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 9113, 9",
+        "offset_seconds": 5.273549200035632,
+        "window": null
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 8828, 1",
+        "offset_seconds": 10.373252399265766,
+        "window": null
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 8824, 7",
+        "offset_seconds": 15.466121600009501,
+        "window": null
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 8826, 14",
+        "offset_seconds": 20.550473799929023,
+        "window": null
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 8828, 12",
+        "offset_seconds": 25.630157900042832,
+        "window": null
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 6076, 20",
+        "offset_seconds": 30.729211699217558,
+        "window": null
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 2196, 67",
+        "offset_seconds": 35.823488399386406,
+        "window": "warmup/stream_kitti__2011_09_26_drive_0061"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 2156, 72",
+        "offset_seconds": 40.917894300073385,
+        "window": "warmup/stream_kitti__2011_09_26_drive_0061"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 2178, 64",
+        "offset_seconds": 45.99571199994534,
+        "window": "block_0/stream_kitti__2011_09_26_drive_0061"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 2160, 65",
+        "offset_seconds": 51.09515749942511,
+        "window": "block_0/stream_kitti__2011_09_26_drive_0061"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 972, 93",
+        "offset_seconds": 56.18870489951223,
+        "window": "block_0/stream_office__seq-02"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 344, 92",
+        "offset_seconds": 61.28586519975215,
+        "window": "block_0/stream_office__seq-02"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 644, 92",
+        "offset_seconds": 66.36418280005455,
+        "window": "block_0/stream_office__seq-02"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 364, 92",
+        "offset_seconds": 71.44894760008901,
+        "window": "block_0/stream_office__seq-02"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 366, 83",
+        "offset_seconds": 76.54484659992158,
+        "window": "block_0/stream_courtyard"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 368, 80",
+        "offset_seconds": 81.63736389949918,
+        "window": "block_0/stream_courtyard"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 368, 84",
+        "offset_seconds": 86.72614869941026,
+        "window": "block_0/stream_courtyard"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 2224, 72",
+        "offset_seconds": 91.82755699940026,
+        "window": "block_1/stream_kitti__2011_09_26_drive_0061"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 2162, 74",
+        "offset_seconds": 96.91042069997638,
+        "window": "block_1/stream_kitti__2011_09_26_drive_0061"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 979, 80",
+        "offset_seconds": 102.00717519968748,
+        "window": "block_1/stream_office__seq-02"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 341, 77",
+        "offset_seconds": 107.08898209966719,
+        "window": "block_1/stream_office__seq-02"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 642, 67",
+        "offset_seconds": 112.1956873992458,
+        "window": "block_1/stream_office__seq-02"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 363, 93",
+        "offset_seconds": 117.27942879963666,
+        "window": "block_1/stream_office__seq-02"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 1245, 81",
+        "offset_seconds": 122.37213929928839,
+        "window": "block_1/stream_courtyard"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 365, 92",
+        "offset_seconds": 127.47276380006224,
+        "window": "block_1/stream_courtyard"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 369, 90",
+        "offset_seconds": 132.5631488999352,
+        "window": "block_1/stream_courtyard"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 2715, 67",
+        "offset_seconds": 137.65281419921666,
+        "window": "block_2/stream_kitti__2011_09_26_drive_0061"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 2163, 52",
+        "offset_seconds": 142.75410120002925,
+        "window": "block_2/stream_kitti__2011_09_26_drive_0061"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 985, 80",
+        "offset_seconds": 147.84597910009325,
+        "window": "block_2/stream_office__seq-02"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 347, 86",
+        "offset_seconds": 152.9546142993495,
+        "window": "block_2/stream_office__seq-02"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 641, 82",
+        "offset_seconds": 158.03932059928775,
+        "window": "block_2/stream_office__seq-02"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 362, 92",
+        "offset_seconds": 163.15904339961708,
+        "window": "block_2/stream_office__seq-02"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 1244, 83",
+        "offset_seconds": 168.24362180009484,
+        "window": "block_2/stream_courtyard"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 365, 92",
+        "offset_seconds": 173.3576245000586,
+        "window": "block_2/stream_courtyard"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 366, 70",
+        "offset_seconds": 178.44078249949962,
+        "window": "block_2/stream_courtyard"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 4962, 70",
+        "offset_seconds": 183.57802699971944,
+        "window": "block_3/stream_kitti__2011_09_26_drive_0061"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 2160, 22",
+        "offset_seconds": 188.65498709958047,
+        "window": "block_3/stream_kitti__2011_09_26_drive_0061"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 5387, 74",
+        "offset_seconds": 193.78007549978793,
+        "window": "block_3/stream_office__seq-02"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 347, 59",
+        "offset_seconds": 198.87430029921234,
+        "window": "block_3/stream_office__seq-02"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 767, 92",
+        "offset_seconds": 204.01707489974797,
+        "window": "block_3/stream_office__seq-02"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 367, 50",
+        "offset_seconds": 209.10216959938407,
+        "window": "block_3/stream_office__seq-02"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 1275, 79",
+        "offset_seconds": 214.19529449939728,
+        "window": "block_3/stream_courtyard"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 369, 61",
+        "offset_seconds": 219.2987784994766,
+        "window": "block_3/stream_courtyard"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 369, 90",
+        "offset_seconds": 224.39957810007036,
+        "window": "block_3/stream_courtyard"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 364, 2",
+        "offset_seconds": 229.4800287000835,
+        "window": null
+      }
+    ],
+    "timeout_window": null
+  },
+  "start": {
+    "code_sha256": {
+      "tco_robot_resident_worker.py": "36bad82862ac8b98326a4eda695701f64a74cf7d4f77df718061fc2e765d89cb",
+      "tco_robot_stream.py": "7fa85c62ebf53fb93c093f3625de6da63d89ad5e7c52e626f14ea573077ecf32",
+      "tco_robot_stream_gpu.py": "5f4756992e9f8e3367c1a0fb1326ff3464cc282d6f7c99650f2000ca2952f4e4"
+    },
+    "command": [
+      "docker",
+      "--host",
+      "npipe:////./pipe/dockerDesktopLinuxEngine",
+      "create",
+      "--name",
+      "tco-robot-stream-native-abba",
+      "--pull",
+      "never",
+      "--network",
+      "none",
+      "--shm-size",
+      "8g",
+      "--label",
+      "tco.study=tco_final_global_layernorm_v1",
+      "--env",
+      "PYTHONDONTWRITEBYTECODE=1",
+      "--env",
+      "PYTHONUNBUFFERED=1",
+      "--env",
+      "HF_HUB_OFFLINE=1",
+      "--env",
+      "TRANSFORMERS_OFFLINE=1",
+      "--env",
+      "OMP_NUM_THREADS=3",
+      "--env",
+      "MKL_NUM_THREADS=3",
+      "--env",
+      "OPENBLAS_NUM_THREADS=3",
+      "--workdir",
+      "/workspace",
+      "--gpus",
+      "all",
+      "--env",
+      "PYTORCH_CUDA_ALLOC_CONF=garbage_collection_threshold:0.75,expandable_segments:True",
+      "--mount",
+      "type=volume,source=tco-torch-extensions,target=/root/.cache/torch_extensions",
+      "--mount",
+      "type=bind,source=C:/SVNProjects/Research/tco-research/scripts,target=/workspace/scripts,readonly",
+      "--mount",
+      "type=bind,source=C:/SVNProjects/Research/tco-research/configs,target=/workspace/configs,readonly",
+      "--mount",
+      "type=bind,source=C:/SVNProjects/Research/tco-research/third_party/TCO,target=/workspace/third_party/TCO,readonly",
+      "--mount",
+      "type=bind,source=E:/ResearchData/TCO/preparation/tco_six120_v1/kitti/model/kitti__2011_09_26_drive_0061.npz,target=/packets/kitti/kitti__2011_09_26_drive_0061.npz,readonly",
+      "--mount",
+      "type=bind,source=E:/ResearchData/TCO/preparation/tco_two_track_v1/model/office__seq-02.npz,target=/packets/rooms/office__seq-02.npz,readonly",
+      "--mount",
+      "type=bind,source=E:/ResearchData/TCO/preparation/tco_two_track_v1/model/courtyard.npz,target=/packets/rooms/courtyard.npz,readonly",
+      "--mount",
+      "type=bind,source=C:/SVNProjects/Research/tco-research/manifests/tco_six120_v1/kitti.json,target=/workspace/manifests/tco_six120_v1/kitti.json,readonly",
+      "--mount",
+      "type=bind,source=C:/SVNProjects/Research/tco-research/manifests/tco_frontier_depth_storage_v1.json,target=/workspace/manifests/tco_frontier_depth_storage_v1.json,readonly",
+      "--mount",
+      "type=bind,source=E:/ResearchData/TCO/checkpoints/VGGT-1B,target=/data/checkpoints/VGGT-1B,readonly",
+      "--mount",
+      "type=bind,source=C:/SVNProjects/Research/tco-research/.build/tco_robot_latency_v1/stage3/tco-robot-stream-native-abba,target=/case",
+      "sha256:541dd1e09a32b8da7851929e73810882415aa30967b0ae2acd5473c9cf5ec3f1",
+      "python",
+      "-u",
+      "scripts/tco_robot_stream_gpu.py",
+      "--kitti-model",
+      "/packets/kitti",
+      "--two-track-model",
+      "/packets/rooms",
+      "--out",
+      "/case/windows",
+      "--arrival-interval",
+      "0.0"
+    ],
+    "initial_gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 9111, 19"
+  },
+  "startup": {
+    "worker_initialize_seconds": 24.26541742304107,
+    "excluded_warmup": {
+      "policy": "serial",
+      "decoded_capacity": 1,
+      "arrival_interval_seconds": 0.0,
+      "makespan_seconds": 11.820015224977396,
+      "pipeline_drained_seconds": 12.203479999967385,
+      "windows": [
+        {
+          "index": 0,
+          "slug": "kitti__2011_09_26_drive_0061",
+          "input_sha256": "fee25793ba297fa76d1c0f21debaf069111257fc858f6212aec74c841a99a5c9",
+          "decoded_bytes": 4786740,
+          "source_ready": 0.0,
+          "admitted": 4.099973011761904e-06,
+          "prep_started": 4.099973011761904e-06,
+          "prep_completed": 0.04661715298425406,
+          "service_started": 0.04662095301318914,
+          "consumer_returned": 12.203463798970915,
+          "map_cpu_ready": 11.820015224977396,
+          "h2d_completed": 0.06347305397503078,
+          "source_to_map_seconds": 11.820015224977396,
+          "admitted_to_map_seconds": 11.820011125004385,
+          "source_to_admission_seconds": 4.099973011761904e-06,
+          "prepared_to_service_seconds": 3.8000289350748062e-06,
+          "prep_seconds": 0.0466130530112423,
+          "inter_map_seconds": null,
+          "consumer_receipt": {
+            "slug": "kitti__2011_09_26_drive_0061",
+            "room": "2011_09_26_drive_0061",
+            "dataset": "kitti",
+            "frames": [
+              "2011_09_26/2011_09_26_drive_0061_sync/image_02/data/0000000524.png",
+              "2011_09_26/2011_09_26_drive_0061_sync/image_02/data/0000000525.png",
+              "2011_09_26/2011_09_26_drive_0061_sync/image_02/data/0000000526.png",
+              "2011_09_26/2011_09_26_drive_0061_sync/image_02/data/0000000527.png",
+              "2011_09_26/2011_09_26_drive_0061_sync/image_02/data/0000000528.png"
+            ],
+            "raster": [
+              154,
+              518
+            ],
+            "input_file_sha256": "17459478e0b30313e29669792136efb3a2b5bc0ab1daa5d175650644210c1109",
+            "input_sha256": "fee25793ba297fa76d1c0f21debaf069111257fc858f6212aec74c841a99a5c9",
+            "id": "stream_kitti__2011_09_26_drive_0061",
+            "arm": "PackedStorage10",
+            "seed": 7,
+            "steps": 10,
+            "profile": "clean",
+            "readout": "native",
+            "initial_factor_sha256": "91b955052c14b040b0501f96b388f1bd4011a728c24f3eb3087ee6d5eb5d34ef",
+            "initial_optimizer_states": 0,
+            "completed_adam_updates": 10,
+            "active_counts": [
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384
+            ],
+            "adam_state_counts": {
+              "prefix_10": 192,
+              "suffix_10": 192
+            },
+            "view_permutations": [
+              [
+                0,
+                3,
+                2,
+                4,
+                1
+              ],
+              [
+                0,
+                2,
+                4,
+                3,
+                1
+              ],
+              [
+                1,
+                0,
+                3,
+                2,
+                4
+              ],
+              [
+                3,
+                1,
+                2,
+                0,
+                4
+              ],
+              [
+                4,
+                3,
+                0,
+                1,
+                2
+              ],
+              [
+                1,
+                0,
+                4,
+                2,
+                3
+              ],
+              [
+                4,
+                1,
+                3,
+                0,
+                2
+              ],
+              [
+                0,
+                4,
+                1,
+                3,
+                2
+              ],
+              [
+                0,
+                4,
+                1,
+                2,
+                3
+              ],
+              [
+                1,
+                0,
+                4,
+                3,
+                2
+              ]
+            ],
+            "losses": [
+              0.37382981181144714,
+              0.34747710824012756,
+              0.27096638083457947,
+              0.14897601306438446,
+              0.17309200763702393,
+              0.14736449718475342,
+              0.06501852720975876,
+              0.0735943391919136,
+              0.0779518112540245,
+              0.06750895082950592
+            ],
+            "camera_head_calls": 12,
+            "cache": {
+              "builds": 0,
+              "hits": 0,
+              "bytes": 0
+            },
+            "lora_lr": 0.0003,
+            "rank": 4,
+            "alpha": 16,
+            "window_index": 0,
+            "seconds": 11.773244059004355,
+            "validated_seconds": 11.780730140046217,
+            "gpu_event_through_audit_seconds": 11.763892578125,
+            "packet_ready_seconds": 11.773244059004355,
+            "decode_seconds": 0.0,
+            "service_started_at": 510951.476635188,
+            "packet_available_at": 510951.476635188,
+            "peak_allocated": 6852500992,
+            "peak_reserved": 6985613312,
+            "cuda_free_before": 6015680512,
+            "cuda_free_after": 1886879744,
+            "cuda_device_total": 10736893952,
+            "cap_bytes": 9395240960,
+            "cap_mib": 8960,
+            "allocation_retries": 0,
+            "oom_count": 0,
+            "init_seconds": 23.39278535498306,
+            "checkpoint_seconds": 20.883720134967007,
+            "init_peak_allocated": 3431493632,
+            "init_peak_reserved": 3445620736,
+            "frozen_gpu_bytes": 3422921680,
+            "frozen_cpu_bytes": 0,
+            "resident_patch_embed": true,
+            "service_through_reset_seconds": 12.138374347006902,
+            "frozen_state_restored": true,
+            "output_sha256": "e5d96833daa61ab637aaf8f90b74d518bd6652eedd45039beb7496147752c080",
+            "packed_projections": {
+              "frozen_linear_elements": 604422144,
+              "packed_projection_modules": 192,
+              "persistent_weight_bytes_saved": 1208844288,
+              "fp32_factors_reinitialized": 384
+            },
+            "depth_storage_paths": [
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed"
+            ]
+          },
+          "prep_overlapping_previous_service_seconds": 0.0
+        }
+      ]
+    }
+  },
+  "validation": {
+    "paired_maps": [
+      [
+        {
+          "map_rms": 0.010009357260380406
+        },
+        {
+          "map_rms": 0.0479423057142919
+        },
+        {
+          "map_rms": 0.03146073703863291
+        }
+      ],
+      [
+        {
+          "map_rms": 0.004303498731169681
+        },
+        {
+          "map_rms": 0.005387965884748801
+        },
+        {
+          "map_rms": 0.022266796108953425
+        }
+      ]
+    ],
+    "duplicate_serial": [
+      {
+        "map_rms": 0.003595722880036538
+      },
+      {
+        "map_rms": 0.025776881171668146
+      },
+      {
+        "map_rms": 0.01806416063061928
+      }
+    ],
+    "duplicate_lookahead": [
+      {
+        "map_rms": 0.008630000624491607
+      },
+      {
+        "map_rms": 0.0208935902416275
+      },
+      {
+        "map_rms": 0.02169351693482095
+      }
+    ],
+    "serial_hideable_prep_fraction": [
+      0.004099299004427797,
+      0.004148712443433444
+    ],
+    "cross_block_save_excluded": true,
+    "paired_makespan_reductions": [
+      -0.008713391197410658,
+      -0.022237484622658288
+    ]
+  },
+  "blocks": [
+    {
+      "policy": "serial",
+      "decoded_capacity": 1,
+      "arrival_interval_seconds": 0.0,
+      "makespan_seconds": 45.56270664400654,
+      "pipeline_drained_seconds": 46.31152267899597,
+      "windows": [
+        {
+          "index": 0,
+          "slug": "kitti__2011_09_26_drive_0061",
+          "input_sha256": "fee25793ba297fa76d1c0f21debaf069111257fc858f6212aec74c841a99a5c9",
+          "decoded_bytes": 4786740,
+          "source_ready": 0.0,
+          "admitted": 8.90000956133008e-06,
+          "prep_started": 8.90000956133008e-06,
+          "prep_completed": 0.04701916303019971,
+          "service_started": 0.047023663006257266,
+          "consumer_returned": 10.522186507005244,
+          "map_cpu_ready": 10.14263304299675,
+          "h2d_completed": 0.06551575602497905,
+          "source_to_map_seconds": 10.14263304299675,
+          "admitted_to_map_seconds": 10.142624142987188,
+          "source_to_admission_seconds": 8.90000956133008e-06,
+          "prepared_to_service_seconds": 4.499976057559252e-06,
+          "prep_seconds": 0.047010263020638376,
+          "inter_map_seconds": null,
+          "consumer_receipt": {
+            "slug": "kitti__2011_09_26_drive_0061",
+            "room": "2011_09_26_drive_0061",
+            "dataset": "kitti",
+            "frames": [
+              "2011_09_26/2011_09_26_drive_0061_sync/image_02/data/0000000524.png",
+              "2011_09_26/2011_09_26_drive_0061_sync/image_02/data/0000000525.png",
+              "2011_09_26/2011_09_26_drive_0061_sync/image_02/data/0000000526.png",
+              "2011_09_26/2011_09_26_drive_0061_sync/image_02/data/0000000527.png",
+              "2011_09_26/2011_09_26_drive_0061_sync/image_02/data/0000000528.png"
+            ],
+            "raster": [
+              154,
+              518
+            ],
+            "input_file_sha256": "17459478e0b30313e29669792136efb3a2b5bc0ab1daa5d175650644210c1109",
+            "input_sha256": "fee25793ba297fa76d1c0f21debaf069111257fc858f6212aec74c841a99a5c9",
+            "id": "stream_kitti__2011_09_26_drive_0061",
+            "arm": "PackedStorage10",
+            "seed": 7,
+            "steps": 10,
+            "profile": "clean",
+            "readout": "native",
+            "initial_factor_sha256": "91b955052c14b040b0501f96b388f1bd4011a728c24f3eb3087ee6d5eb5d34ef",
+            "initial_optimizer_states": 0,
+            "completed_adam_updates": 10,
+            "active_counts": [
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384
+            ],
+            "adam_state_counts": {
+              "prefix_10": 192,
+              "suffix_10": 192
+            },
+            "view_permutations": [
+              [
+                0,
+                3,
+                2,
+                4,
+                1
+              ],
+              [
+                0,
+                2,
+                4,
+                3,
+                1
+              ],
+              [
+                1,
+                0,
+                3,
+                2,
+                4
+              ],
+              [
+                3,
+                1,
+                2,
+                0,
+                4
+              ],
+              [
+                4,
+                3,
+                0,
+                1,
+                2
+              ],
+              [
+                1,
+                0,
+                4,
+                2,
+                3
+              ],
+              [
+                4,
+                1,
+                3,
+                0,
+                2
+              ],
+              [
+                0,
+                4,
+                1,
+                3,
+                2
+              ],
+              [
+                0,
+                4,
+                1,
+                2,
+                3
+              ],
+              [
+                1,
+                0,
+                4,
+                3,
+                2
+              ]
+            ],
+            "losses": [
+              0.37382981181144714,
+              0.34707140922546387,
+              0.2707372009754181,
+              0.14056755602359772,
+              0.18413685262203217,
+              0.16506007313728333,
+              0.08580353111028671,
+              0.05218813940882683,
+              0.06419797986745834,
+              0.05022742971777916
+            ],
+            "camera_head_calls": 12,
+            "cache": {
+              "builds": 0,
+              "hits": 0,
+              "bytes": 0
+            },
+            "lora_lr": 0.0003,
+            "rank": 4,
+            "alpha": 16,
+            "window_index": 1,
+            "seconds": 10.095435374008957,
+            "validated_seconds": 10.102548122988082,
+            "gpu_event_through_audit_seconds": 10.084791015625,
+            "packet_ready_seconds": 10.095435374008957,
+            "decode_seconds": 0.0,
+            "service_started_at": 510963.684945656,
+            "packet_available_at": 510963.684945656,
+            "peak_allocated": 6852500992,
+            "peak_reserved": 6985613312,
+            "cuda_free_before": 1881702400,
+            "cuda_free_after": 1935507456,
+            "cuda_device_total": 10736893952,
+            "cap_bytes": 9395240960,
+            "cap_mib": 8960,
+            "allocation_retries": 0,
+            "oom_count": 0,
+            "init_seconds": 23.39278535498306,
+            "checkpoint_seconds": 20.883720134967007,
+            "init_peak_allocated": 3431493632,
+            "init_peak_reserved": 3445620736,
+            "frozen_gpu_bytes": 3422921680,
+            "frozen_cpu_bytes": 0,
+            "resident_patch_embed": true,
+            "service_through_reset_seconds": 10.458272507006768,
+            "frozen_state_restored": true,
+            "output_sha256": "2c9af7f019b18c4de41d873ab392f9bf2066ccba10599a75d5c75c613b538a1c",
+            "packed_projections": {
+              "frozen_linear_elements": 604422144,
+              "packed_projection_modules": 192,
+              "persistent_weight_bytes_saved": 1208844288,
+              "fp32_factors_reinitialized": 384
+            },
+            "depth_storage_paths": [
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed"
+            ]
+          },
+          "prep_overlapping_previous_service_seconds": 0.0,
+          "native_map_sha256": "1db8de1ea7503b04ac795a1fdd29b9aa23b665d7817e25a7a6fe8f70c330c9bd",
+          "service_start_through_h2d_upper_bound_seconds": 0.01849209301872179,
+          "map_ready_to_consumer_return_seconds": 0.3795534640084952
+        },
+        {
+          "index": 1,
+          "slug": "office__seq-02",
+          "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+          "decoded_bytes": 12184020,
+          "source_ready": 0.0,
+          "admitted": 10.52221531100804,
+          "prep_started": 10.52221531100804,
+          "prep_completed": 10.618104410998058,
+          "service_started": 10.618108411028516,
+          "consumer_returned": 29.229590606002603,
+          "map_cpu_ready": 28.782557244005147,
+          "h2d_completed": 10.634083143027965,
+          "source_to_map_seconds": 28.782557244005147,
+          "admitted_to_map_seconds": 18.260341932997108,
+          "source_to_admission_seconds": 10.52221531100804,
+          "prepared_to_service_seconds": 4.00003045797348e-06,
+          "prep_seconds": 0.09588909999001771,
+          "inter_map_seconds": 18.639924201008398,
+          "consumer_receipt": {
+            "slug": "office__seq-02",
+            "room": "office/seq-02",
+            "dataset": "7scenes",
+            "frames": [
+              0,
+              200,
+              400,
+              600,
+              800
+            ],
+            "raster": [
+              392,
+              518
+            ],
+            "input_file_sha256": "eb4a6304c58008c93ce47c1a0324c239b4f35315d182bf6e4a88388a4cd5fded",
+            "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+            "id": "stream_office__seq-02",
+            "arm": "PackedStorage10",
+            "seed": 7,
+            "steps": 10,
+            "profile": "clean",
+            "readout": "native",
+            "initial_factor_sha256": "91b955052c14b040b0501f96b388f1bd4011a728c24f3eb3087ee6d5eb5d34ef",
+            "initial_optimizer_states": 0,
+            "completed_adam_updates": 10,
+            "active_counts": [
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384
+            ],
+            "adam_state_counts": {
+              "prefix_10": 192,
+              "suffix_10": 192
+            },
+            "view_permutations": [
+              [
+                0,
+                3,
+                2,
+                4,
+                1
+              ],
+              [
+                0,
+                2,
+                4,
+                3,
+                1
+              ],
+              [
+                1,
+                0,
+                3,
+                2,
+                4
+              ],
+              [
+                3,
+                1,
+                2,
+                0,
+                4
+              ],
+              [
+                4,
+                3,
+                0,
+                1,
+                2
+              ],
+              [
+                1,
+                0,
+                4,
+                2,
+                3
+              ],
+              [
+                4,
+                1,
+                3,
+                0,
+                2
+              ],
+              [
+                0,
+                4,
+                1,
+                3,
+                2
+              ],
+              [
+                0,
+                4,
+                1,
+                2,
+                3
+              ],
+              [
+                1,
+                0,
+                4,
+                3,
+                2
+              ]
+            ],
+            "losses": [
+              0.5888082385063171,
+              0.532197892665863,
+              0.4150516092777252,
+              0.28923264145851135,
+              0.19342440366744995,
+              0.17858022451400757,
+              0.17549683153629303,
+              0.17935946583747864,
+              0.15301309525966644,
+              0.1310882568359375
+            ],
+            "camera_head_calls": 12,
+            "cache": {
+              "builds": 0,
+              "hits": 0,
+              "bytes": 0
+            },
+            "lora_lr": 0.0003,
+            "rank": 4,
+            "alpha": 16,
+            "window_index": 2,
+            "seconds": 18.164243805978913,
+            "validated_seconds": 18.17540615895996,
+            "gpu_event_through_audit_seconds": 18.159837890625,
+            "packet_ready_seconds": 18.164243805978913,
+            "decode_seconds": 0.0,
+            "service_started_at": 510974.256061425,
+            "packet_available_at": 510974.256061425,
+            "peak_allocated": 7770319360,
+            "peak_reserved": 8910798848,
+            "cuda_free_before": 1935507456,
+            "cuda_free_after": 126488576,
+            "cuda_device_total": 10736893952,
+            "cap_bytes": 9395240960,
+            "cap_mib": 8960,
+            "allocation_retries": 2,
+            "oom_count": 0,
+            "init_seconds": 23.39278535498306,
+            "checkpoint_seconds": 20.883720134967007,
+            "init_peak_allocated": 3431493632,
+            "init_peak_reserved": 3445620736,
+            "frozen_gpu_bytes": 3422921680,
+            "frozen_cpu_bytes": 0,
+            "resident_patch_embed": true,
+            "service_through_reset_seconds": 18.56640343699837,
+            "frozen_state_restored": true,
+            "output_sha256": "ac98d9b92c7c3aac352ee91912b993d72174b78bc4e25e0a35f364d29b9b8b6d",
+            "packed_projections": {
+              "frozen_linear_elements": 604422144,
+              "packed_projection_modules": 192,
+              "persistent_weight_bytes_saved": 1208844288,
+              "fp32_factors_reinitialized": 384
+            },
+            "depth_storage_paths": [
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed"
+            ]
+          },
+          "prep_overlapping_previous_service_seconds": 0.0,
+          "native_map_sha256": "ef4293ee1bbc422f967de006ff2ea2ad2471f8ff36f7ed2dfe8933cd7c897fb3",
+          "service_start_through_h2d_upper_bound_seconds": 0.015974731999449432,
+          "map_ready_to_consumer_return_seconds": 0.44703336199745536
+        },
+        {
+          "index": 2,
+          "slug": "courtyard",
+          "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+          "decoded_bytes": 10878840,
+          "source_ready": 0.0,
+          "admitted": 29.229649510991294,
+          "prep_started": 29.229649510991294,
+          "prep_completed": 29.320535568986088,
+          "service_started": 29.320539470005315,
+          "consumer_returned": 46.31148337502964,
+          "map_cpu_ready": 45.56270664400654,
+          "h2d_completed": 29.336673446989153,
+          "source_to_map_seconds": 45.56270664400654,
+          "admitted_to_map_seconds": 16.333057133015245,
+          "source_to_admission_seconds": 29.229649510991294,
+          "prepared_to_service_seconds": 3.901019226759672e-06,
+          "prep_seconds": 0.0908860579947941,
+          "inter_map_seconds": 16.78014940000139,
+          "consumer_receipt": {
+            "slug": "courtyard",
+            "room": "courtyard",
+            "dataset": "eth3d",
+            "frames": [
+              0,
+              5,
+              10,
+              15,
+              20
+            ],
+            "raster": [
+              350,
+              518
+            ],
+            "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+            "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+            "id": "stream_courtyard",
+            "arm": "PackedStorage10",
+            "seed": 7,
+            "steps": 10,
+            "profile": "clean",
+            "readout": "native",
+            "initial_factor_sha256": "91b955052c14b040b0501f96b388f1bd4011a728c24f3eb3087ee6d5eb5d34ef",
+            "initial_optimizer_states": 0,
+            "completed_adam_updates": 10,
+            "active_counts": [
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384
+            ],
+            "adam_state_counts": {
+              "prefix_10": 192,
+              "suffix_10": 192
+            },
+            "view_permutations": [
+              [
+                0,
+                3,
+                2,
+                4,
+                1
+              ],
+              [
+                0,
+                2,
+                4,
+                3,
+                1
+              ],
+              [
+                1,
+                0,
+                3,
+                2,
+                4
+              ],
+              [
+                3,
+                1,
+                2,
+                0,
+                4
+              ],
+              [
+                4,
+                3,
+                0,
+                1,
+                2
+              ],
+              [
+                1,
+                0,
+                4,
+                2,
+                3
+              ],
+              [
+                4,
+                1,
+                3,
+                0,
+                2
+              ],
+              [
+                0,
+                4,
+                1,
+                3,
+                2
+              ],
+              [
+                0,
+                4,
+                1,
+                2,
+                3
+              ],
+              [
+                1,
+                0,
+                4,
+                3,
+                2
+              ]
+            ],
+            "losses": [
+              1.1492220163345337,
+              1.0915052890777588,
+              1.04525625705719,
+              0.9746575355529785,
+              0.8764052987098694,
+              0.787977397441864,
+              0.7867221832275391,
+              0.765007734298706,
+              0.7477573752403259,
+              0.7091580629348755
+            ],
+            "camera_head_calls": 12,
+            "cache": {
+              "builds": 0,
+              "hits": 0,
+              "bytes": 0
+            },
+            "lora_lr": 0.0003,
+            "rank": 4,
+            "alpha": 16,
+            "window_index": 3,
+            "seconds": 16.241995460004546,
+            "validated_seconds": 16.275427523010876,
+            "gpu_event_through_audit_seconds": 16.259611328125,
+            "packet_ready_seconds": 16.241995460004546,
+            "decode_seconds": 0.0,
+            "service_started_at": 510992.958459171,
+            "packet_available_at": 510992.958459171,
+            "peak_allocated": 7494359552,
+            "peak_reserved": 8868855808,
+            "cuda_free_before": 126488576,
+            "cuda_free_after": 128585728,
+            "cuda_device_total": 10736893952,
+            "cap_bytes": 9395240960,
+            "cap_mib": 8960,
+            "allocation_retries": 0,
+            "oom_count": 0,
+            "init_seconds": 23.39278535498306,
+            "checkpoint_seconds": 20.883720134967007,
+            "init_peak_allocated": 3431493632,
+            "init_peak_reserved": 3445620736,
+            "frozen_gpu_bytes": 3422921680,
+            "frozen_cpu_bytes": 0,
+            "resident_patch_embed": true,
+            "service_through_reset_seconds": 16.94502027297858,
+            "frozen_state_restored": true,
+            "output_sha256": "11b1c0324ec3a435274de5e3c7d05d3d529d75116047cc3a20dcba1096ccf6ff",
+            "packed_projections": {
+              "frozen_linear_elements": 604422144,
+              "packed_projection_modules": 192,
+              "persistent_weight_bytes_saved": 1208844288,
+              "fp32_factors_reinitialized": 384
+            },
+            "depth_storage_paths": [
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed"
+            ]
+          },
+          "prep_overlapping_previous_service_seconds": 0.0,
+          "native_map_sha256": "1824f6feb81a6012c8516e652d19be06f86ff378d9a192f91798602fec0e1ca4",
+          "service_start_through_h2d_upper_bound_seconds": 0.016133976983837783,
+          "map_ready_to_consumer_return_seconds": 0.7487767310230993
+        }
+      ],
+      "block": 0,
+      "allocation_retries": 2,
+      "oom_count": 0,
+      "total_prep_seconds": 0.2337854210054502,
+      "total_prep_overlapping_service_seconds": 0.0,
+      "total_prep_fraction_of_makespan": 0.0051310696450076465
+    },
+    {
+      "policy": "lookahead_1",
+      "decoded_capacity": 2,
+      "arrival_interval_seconds": 0.0,
+      "makespan_seconds": 45.95971233100863,
+      "pipeline_drained_seconds": 46.368403781962115,
+      "windows": [
+        {
+          "index": 0,
+          "slug": "kitti__2011_09_26_drive_0061",
+          "input_sha256": "fee25793ba297fa76d1c0f21debaf069111257fc858f6212aec74c841a99a5c9",
+          "decoded_bytes": 4786740,
+          "source_ready": 0.0,
+          "admitted": 0.00037923199124634266,
+          "prep_started": 0.00037923199124634266,
+          "prep_completed": 0.04663159401388839,
+          "service_started": 0.04680650896625593,
+          "consumer_returned": 10.714594288961962,
+          "map_cpu_ready": 10.307655724987853,
+          "h2d_completed": 0.062398543988820165,
+          "source_to_map_seconds": 10.307655724987853,
+          "admitted_to_map_seconds": 10.307276492996607,
+          "source_to_admission_seconds": 0.00037923199124634266,
+          "prepared_to_service_seconds": 0.00017491495236754417,
+          "prep_seconds": 0.046252362022642046,
+          "inter_map_seconds": null,
+          "consumer_receipt": {
+            "slug": "kitti__2011_09_26_drive_0061",
+            "room": "2011_09_26_drive_0061",
+            "dataset": "kitti",
+            "frames": [
+              "2011_09_26/2011_09_26_drive_0061_sync/image_02/data/0000000524.png",
+              "2011_09_26/2011_09_26_drive_0061_sync/image_02/data/0000000525.png",
+              "2011_09_26/2011_09_26_drive_0061_sync/image_02/data/0000000526.png",
+              "2011_09_26/2011_09_26_drive_0061_sync/image_02/data/0000000527.png",
+              "2011_09_26/2011_09_26_drive_0061_sync/image_02/data/0000000528.png"
+            ],
+            "raster": [
+              154,
+              518
+            ],
+            "input_file_sha256": "17459478e0b30313e29669792136efb3a2b5bc0ab1daa5d175650644210c1109",
+            "input_sha256": "fee25793ba297fa76d1c0f21debaf069111257fc858f6212aec74c841a99a5c9",
+            "id": "stream_kitti__2011_09_26_drive_0061",
+            "arm": "PackedStorage10",
+            "seed": 7,
+            "steps": 10,
+            "profile": "clean",
+            "readout": "native",
+            "initial_factor_sha256": "91b955052c14b040b0501f96b388f1bd4011a728c24f3eb3087ee6d5eb5d34ef",
+            "initial_optimizer_states": 0,
+            "completed_adam_updates": 10,
+            "active_counts": [
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384
+            ],
+            "adam_state_counts": {
+              "prefix_10": 192,
+              "suffix_10": 192
+            },
+            "view_permutations": [
+              [
+                0,
+                3,
+                2,
+                4,
+                1
+              ],
+              [
+                0,
+                2,
+                4,
+                3,
+                1
+              ],
+              [
+                1,
+                0,
+                3,
+                2,
+                4
+              ],
+              [
+                3,
+                1,
+                2,
+                0,
+                4
+              ],
+              [
+                4,
+                3,
+                0,
+                1,
+                2
+              ],
+              [
+                1,
+                0,
+                4,
+                2,
+                3
+              ],
+              [
+                4,
+                1,
+                3,
+                0,
+                2
+              ],
+              [
+                0,
+                4,
+                1,
+                3,
+                2
+              ],
+              [
+                0,
+                4,
+                1,
+                2,
+                3
+              ],
+              [
+                1,
+                0,
+                4,
+                3,
+                2
+              ]
+            ],
+            "losses": [
+              0.37382981181144714,
+              0.34827202558517456,
+              0.2693836987018585,
+              0.14309507608413696,
+              0.18044613301753998,
+              0.14145509898662567,
+              0.05947790667414665,
+              0.07009880989789963,
+              0.06916382163763046,
+              0.05312433838844299
+            ],
+            "camera_head_calls": 12,
+            "cache": {
+              "builds": 0,
+              "hits": 0,
+              "bytes": 0
+            },
+            "lora_lr": 0.0003,
+            "rank": 4,
+            "alpha": 16,
+            "window_index": 4,
+            "seconds": 10.260529589024372,
+            "validated_seconds": 10.267474459018558,
+            "gpu_event_through_audit_seconds": 10.2526806640625,
+            "packet_ready_seconds": 10.260529589024372,
+            "decode_seconds": 0.0,
+            "service_started_at": 511010.20210232,
+            "packet_available_at": 511010.20210232,
+            "peak_allocated": 6852500992,
+            "peak_reserved": 8866758656,
+            "cuda_free_before": 128585728,
+            "cuda_free_after": 1962807296,
+            "cuda_device_total": 10736893952,
+            "cap_bytes": 9395240960,
+            "cap_mib": 8960,
+            "allocation_retries": 0,
+            "oom_count": 0,
+            "init_seconds": 23.39278535498306,
+            "checkpoint_seconds": 20.883720134967007,
+            "init_peak_allocated": 3431493632,
+            "init_peak_reserved": 3445620736,
+            "frozen_gpu_bytes": 3422921680,
+            "frozen_cpu_bytes": 0,
+            "resident_patch_embed": true,
+            "service_through_reset_seconds": 10.650540065020323,
+            "frozen_state_restored": true,
+            "output_sha256": "adff79584fed9fb81aa1e1c27a7f49e6d8b5dfbfb153dcacb4a8afcedc2bd678",
+            "packed_projections": {
+              "frozen_linear_elements": 604422144,
+              "packed_projection_modules": 192,
+              "persistent_weight_bytes_saved": 1208844288,
+              "fp32_factors_reinitialized": 384
+            },
+            "depth_storage_paths": [
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed"
+            ]
+          },
+          "prep_overlapping_previous_service_seconds": 0.0,
+          "native_map_sha256": "a98cc8d1d45ca7f53a8dcf2e95fe306b0ce4a8de9c494c4e3d965dd80fc58f78",
+          "service_start_through_h2d_upper_bound_seconds": 0.015592035022564232,
+          "map_ready_to_consumer_return_seconds": 0.40693856397410855
+        },
+        {
+          "index": 1,
+          "slug": "office__seq-02",
+          "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+          "decoded_bytes": 12184020,
+          "source_ready": 0.0,
+          "admitted": 0.04696622199844569,
+          "prep_started": 0.04696622199844569,
+          "prep_completed": 0.1762217929936014,
+          "service_started": 10.71469229698414,
+          "consumer_returned": 29.756384826963767,
+          "map_cpu_ready": 29.076835330983158,
+          "h2d_completed": 10.733106206986122,
+          "source_to_map_seconds": 29.076835330983158,
+          "admitted_to_map_seconds": 29.029869108984713,
+          "source_to_admission_seconds": 0.04696622199844569,
+          "prepared_to_service_seconds": 10.538470503990538,
+          "prep_seconds": 0.12925557099515572,
+          "inter_map_seconds": 18.769179605995305,
+          "consumer_receipt": {
+            "slug": "office__seq-02",
+            "room": "office/seq-02",
+            "dataset": "7scenes",
+            "frames": [
+              0,
+              200,
+              400,
+              600,
+              800
+            ],
+            "raster": [
+              392,
+              518
+            ],
+            "input_file_sha256": "eb4a6304c58008c93ce47c1a0324c239b4f35315d182bf6e4a88388a4cd5fded",
+            "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+            "id": "stream_office__seq-02",
+            "arm": "PackedStorage10",
+            "seed": 7,
+            "steps": 10,
+            "profile": "clean",
+            "readout": "native",
+            "initial_factor_sha256": "91b955052c14b040b0501f96b388f1bd4011a728c24f3eb3087ee6d5eb5d34ef",
+            "initial_optimizer_states": 0,
+            "completed_adam_updates": 10,
+            "active_counts": [
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384
+            ],
+            "adam_state_counts": {
+              "prefix_10": 192,
+              "suffix_10": 192
+            },
+            "view_permutations": [
+              [
+                0,
+                3,
+                2,
+                4,
+                1
+              ],
+              [
+                0,
+                2,
+                4,
+                3,
+                1
+              ],
+              [
+                1,
+                0,
+                3,
+                2,
+                4
+              ],
+              [
+                3,
+                1,
+                2,
+                0,
+                4
+              ],
+              [
+                4,
+                3,
+                0,
+                1,
+                2
+              ],
+              [
+                1,
+                0,
+                4,
+                2,
+                3
+              ],
+              [
+                4,
+                1,
+                3,
+                0,
+                2
+              ],
+              [
+                0,
+                4,
+                1,
+                3,
+                2
+              ],
+              [
+                0,
+                4,
+                1,
+                2,
+                3
+              ],
+              [
+                1,
+                0,
+                4,
+                3,
+                2
+              ]
+            ],
+            "losses": [
+              0.5888082385063171,
+              0.5357177257537842,
+              0.4158969223499298,
+              0.28033700585365295,
+              0.17176498472690582,
+              0.23137550055980682,
+              0.2006525844335556,
+              0.1454879343509674,
+              0.10724646598100662,
+              0.13237489759922028
+            ],
+            "camera_head_calls": 12,
+            "cache": {
+              "builds": 0,
+              "hits": 0,
+              "bytes": 0
+            },
+            "lora_lr": 0.0003,
+            "rank": 4,
+            "alpha": 16,
+            "window_index": 5,
+            "seconds": 18.36189701402327,
+            "validated_seconds": 18.389363459020387,
+            "gpu_event_through_audit_seconds": 18.37267578125,
+            "packet_ready_seconds": 18.36189701402327,
+            "decode_seconds": 0.0,
+            "service_started_at": 511020.869914501,
+            "packet_available_at": 511020.869914501,
+            "peak_allocated": 7770319360,
+            "peak_reserved": 8910798848,
+            "cuda_free_before": 1995182080,
+            "cuda_free_after": 126357504,
+            "cuda_device_total": 10736893952,
+            "cap_bytes": 9395240960,
+            "cap_mib": 8960,
+            "allocation_retries": 2,
+            "oom_count": 0,
+            "init_seconds": 23.39278535498306,
+            "checkpoint_seconds": 20.883720134967007,
+            "init_peak_allocated": 3431493632,
+            "init_peak_reserved": 3445620736,
+            "frozen_gpu_bytes": 3422921680,
+            "frozen_cpu_bytes": 0,
+            "resident_patch_embed": true,
+            "service_through_reset_seconds": 18.990882995014545,
+            "frozen_state_restored": true,
+            "output_sha256": "72fd1ed3618c17fd6a5095673f862f970e54631cd2c6e2b1d08d04c228a95fe8",
+            "packed_projections": {
+              "frozen_linear_elements": 604422144,
+              "packed_projection_modules": 192,
+              "persistent_weight_bytes_saved": 1208844288,
+              "fp32_factors_reinitialized": 384
+            },
+            "depth_storage_paths": [
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed"
+            ]
+          },
+          "prep_overlapping_previous_service_seconds": 0.12925557099515572,
+          "native_map_sha256": "5d2619b18c364725b705a2fcef0de4975121612060d2b5984a5489f7309b3797",
+          "service_start_through_h2d_upper_bound_seconds": 0.018413910001982003,
+          "map_ready_to_consumer_return_seconds": 0.6795494959806092
+        },
+        {
+          "index": 2,
+          "slug": "courtyard",
+          "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+          "decoded_bytes": 10878840,
+          "source_ready": 0.0,
+          "admitted": 10.714745901001152,
+          "prep_started": 10.714745901001152,
+          "prep_completed": 10.829271190974396,
+          "service_started": 29.75643783196574,
+          "consumer_returned": 46.368217765993904,
+          "map_cpu_ready": 45.95971233100863,
+          "h2d_completed": 29.775171429966576,
+          "source_to_map_seconds": 45.95971233100863,
+          "admitted_to_map_seconds": 35.24496643000748,
+          "source_to_admission_seconds": 10.714745901001152,
+          "prepared_to_service_seconds": 18.927166640991345,
+          "prep_seconds": 0.11452528997324407,
+          "inter_map_seconds": 16.882877000025474,
+          "consumer_receipt": {
+            "slug": "courtyard",
+            "room": "courtyard",
+            "dataset": "eth3d",
+            "frames": [
+              0,
+              5,
+              10,
+              15,
+              20
+            ],
+            "raster": [
+              350,
+              518
+            ],
+            "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+            "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+            "id": "stream_courtyard",
+            "arm": "PackedStorage10",
+            "seed": 7,
+            "steps": 10,
+            "profile": "clean",
+            "readout": "native",
+            "initial_factor_sha256": "91b955052c14b040b0501f96b388f1bd4011a728c24f3eb3087ee6d5eb5d34ef",
+            "initial_optimizer_states": 0,
+            "completed_adam_updates": 10,
+            "active_counts": [
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384
+            ],
+            "adam_state_counts": {
+              "prefix_10": 192,
+              "suffix_10": 192
+            },
+            "view_permutations": [
+              [
+                0,
+                3,
+                2,
+                4,
+                1
+              ],
+              [
+                0,
+                2,
+                4,
+                3,
+                1
+              ],
+              [
+                1,
+                0,
+                3,
+                2,
+                4
+              ],
+              [
+                3,
+                1,
+                2,
+                0,
+                4
+              ],
+              [
+                4,
+                3,
+                0,
+                1,
+                2
+              ],
+              [
+                1,
+                0,
+                4,
+                2,
+                3
+              ],
+              [
+                4,
+                1,
+                3,
+                0,
+                2
+              ],
+              [
+                0,
+                4,
+                1,
+                3,
+                2
+              ],
+              [
+                0,
+                4,
+                1,
+                2,
+                3
+              ],
+              [
+                1,
+                0,
+                4,
+                3,
+                2
+              ]
+            ],
+            "losses": [
+              1.1492220163345337,
+              1.1112393140792847,
+              1.0462682247161865,
+              0.9533281326293945,
+              0.8685095906257629,
+              0.7818212509155273,
+              0.7742683291435242,
+              0.7276564836502075,
+              0.7012503743171692,
+              0.6645479202270508
+            ],
+            "camera_head_calls": 12,
+            "cache": {
+              "builds": 0,
+              "hits": 0,
+              "bytes": 0
+            },
+            "lora_lr": 0.0003,
+            "rank": 4,
+            "alpha": 16,
+            "window_index": 6,
+            "seconds": 16.203130487003364,
+            "validated_seconds": 16.211444095999468,
+            "gpu_event_through_audit_seconds": 16.1933037109375,
+            "packet_ready_seconds": 16.203130487003364,
+            "decode_seconds": 0.0,
+            "service_started_at": 511039.911558028,
+            "packet_available_at": 511039.911558028,
+            "peak_allocated": 7494359552,
+            "peak_reserved": 8868855808,
+            "cuda_free_before": 11014144,
+            "cuda_free_after": 157249536,
+            "cuda_device_total": 10736893952,
+            "cap_bytes": 9395240960,
+            "cap_mib": 8960,
+            "allocation_retries": 0,
+            "oom_count": 0,
+            "init_seconds": 23.39278535498306,
+            "checkpoint_seconds": 20.883720134967007,
+            "init_peak_allocated": 3431493632,
+            "init_peak_reserved": 3445620736,
+            "frozen_gpu_bytes": 3422921680,
+            "frozen_cpu_bytes": 0,
+            "resident_patch_embed": true,
+            "service_through_reset_seconds": 16.57209965097718,
+            "frozen_state_restored": true,
+            "output_sha256": "f2dbd219448533cc94125b2b6aac710d25d6c5e7b1f6ee24442b65afcf875038",
+            "packed_projections": {
+              "frozen_linear_elements": 604422144,
+              "packed_projection_modules": 192,
+              "persistent_weight_bytes_saved": 1208844288,
+              "fp32_factors_reinitialized": 384
+            },
+            "depth_storage_paths": [
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed"
+            ]
+          },
+          "prep_overlapping_previous_service_seconds": 0.11452528997324407,
+          "native_map_sha256": "0a7259806e71223a91d2ea594dfb62ca59d2da654ab4cc0b0e17fa7e6e75cfd4",
+          "service_start_through_h2d_upper_bound_seconds": 0.018733598000835627,
+          "map_ready_to_consumer_return_seconds": 0.4085054349852726
+        }
+      ],
+      "block": 1,
+      "allocation_retries": 2,
+      "oom_count": 0,
+      "total_prep_seconds": 0.29003322299104184,
+      "total_prep_overlapping_service_seconds": 0.2437808609683998,
+      "total_prep_fraction_of_makespan": 0.006310597005093934
+    },
+    {
+      "policy": "lookahead_1",
+      "decoded_capacity": 2,
+      "arrival_interval_seconds": 0.0,
+      "makespan_seconds": 46.00893132202327,
+      "pipeline_drained_seconds": 46.416653930034954,
+      "windows": [
+        {
+          "index": 0,
+          "slug": "kitti__2011_09_26_drive_0061",
+          "input_sha256": "fee25793ba297fa76d1c0f21debaf069111257fc858f6212aec74c841a99a5c9",
+          "decoded_bytes": 4786740,
+          "source_ready": 0.0,
+          "admitted": 0.00046454003313556314,
+          "prep_started": 0.00046454003313556314,
+          "prep_completed": 0.04660277400398627,
+          "service_started": 0.04674808704294264,
+          "consumer_returned": 10.133565402007662,
+          "map_cpu_ready": 9.7517214770196,
+          "h2d_completed": 0.06223360699368641,
+          "source_to_map_seconds": 9.7517214770196,
+          "admitted_to_map_seconds": 9.751256936986465,
+          "source_to_admission_seconds": 0.00046454003313556314,
+          "prepared_to_service_seconds": 0.00014531303895637393,
+          "prep_seconds": 0.046138233970850706,
+          "inter_map_seconds": null,
+          "consumer_receipt": {
+            "slug": "kitti__2011_09_26_drive_0061",
+            "room": "2011_09_26_drive_0061",
+            "dataset": "kitti",
+            "frames": [
+              "2011_09_26/2011_09_26_drive_0061_sync/image_02/data/0000000524.png",
+              "2011_09_26/2011_09_26_drive_0061_sync/image_02/data/0000000525.png",
+              "2011_09_26/2011_09_26_drive_0061_sync/image_02/data/0000000526.png",
+              "2011_09_26/2011_09_26_drive_0061_sync/image_02/data/0000000527.png",
+              "2011_09_26/2011_09_26_drive_0061_sync/image_02/data/0000000528.png"
+            ],
+            "raster": [
+              154,
+              518
+            ],
+            "input_file_sha256": "17459478e0b30313e29669792136efb3a2b5bc0ab1daa5d175650644210c1109",
+            "input_sha256": "fee25793ba297fa76d1c0f21debaf069111257fc858f6212aec74c841a99a5c9",
+            "id": "stream_kitti__2011_09_26_drive_0061",
+            "arm": "PackedStorage10",
+            "seed": 7,
+            "steps": 10,
+            "profile": "clean",
+            "readout": "native",
+            "initial_factor_sha256": "91b955052c14b040b0501f96b388f1bd4011a728c24f3eb3087ee6d5eb5d34ef",
+            "initial_optimizer_states": 0,
+            "completed_adam_updates": 10,
+            "active_counts": [
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384
+            ],
+            "adam_state_counts": {
+              "prefix_10": 192,
+              "suffix_10": 192
+            },
+            "view_permutations": [
+              [
+                0,
+                3,
+                2,
+                4,
+                1
+              ],
+              [
+                0,
+                2,
+                4,
+                3,
+                1
+              ],
+              [
+                1,
+                0,
+                3,
+                2,
+                4
+              ],
+              [
+                3,
+                1,
+                2,
+                0,
+                4
+              ],
+              [
+                4,
+                3,
+                0,
+                1,
+                2
+              ],
+              [
+                1,
+                0,
+                4,
+                2,
+                3
+              ],
+              [
+                4,
+                1,
+                3,
+                0,
+                2
+              ],
+              [
+                0,
+                4,
+                1,
+                3,
+                2
+              ],
+              [
+                0,
+                4,
+                1,
+                2,
+                3
+              ],
+              [
+                1,
+                0,
+                4,
+                3,
+                2
+              ]
+            ],
+            "losses": [
+              0.37382981181144714,
+              0.3471949100494385,
+              0.27238044142723083,
+              0.14656499028205872,
+              0.17173297703266144,
+              0.13923442363739014,
+              0.05708887800574303,
+              0.07081184536218643,
+              0.08813196420669556,
+              0.08150005340576172
+            ],
+            "camera_head_calls": 12,
+            "cache": {
+              "builds": 0,
+              "hits": 0,
+              "bytes": 0
+            },
+            "lora_lr": 0.0003,
+            "rank": 4,
+            "alpha": 16,
+            "window_index": 7,
+            "seconds": 9.704714667983353,
+            "validated_seconds": 9.711987310962286,
+            "gpu_event_through_audit_seconds": 9.697212890625,
+            "packet_ready_seconds": 9.704714667983353,
+            "decode_seconds": 0.0,
+            "service_started_at": 511056.768851399,
+            "packet_available_at": 511056.768851399,
+            "peak_allocated": 6852500992,
+            "peak_reserved": 8866758656,
+            "cuda_free_before": 79826944,
+            "cuda_free_after": 1995313152,
+            "cuda_device_total": 10736893952,
+            "cap_bytes": 9395240960,
+            "cap_mib": 8960,
+            "allocation_retries": 0,
+            "oom_count": 0,
+            "init_seconds": 23.39278535498306,
+            "checkpoint_seconds": 20.883720134967007,
+            "init_peak_allocated": 3431493632,
+            "init_peak_reserved": 3445620736,
+            "frozen_gpu_bytes": 3422921680,
+            "frozen_cpu_bytes": 0,
+            "resident_patch_embed": true,
+            "service_through_reset_seconds": 10.06971460499335,
+            "frozen_state_restored": true,
+            "output_sha256": "b8c08ad848e75c39561ceb9829e68403bafcdf4a42827cd63526332806e132eb",
+            "packed_projections": {
+              "frozen_linear_elements": 604422144,
+              "packed_projection_modules": 192,
+              "persistent_weight_bytes_saved": 1208844288,
+              "fp32_factors_reinitialized": 384
+            },
+            "depth_storage_paths": [
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed"
+            ]
+          },
+          "prep_overlapping_previous_service_seconds": 0.0,
+          "native_map_sha256": "341b6e772e298fed300f106a88134a116f1e765ade5279d04f1df1c01a285674",
+          "service_start_through_h2d_upper_bound_seconds": 0.015485519950743765,
+          "map_ready_to_consumer_return_seconds": 0.3818439249880612
+        },
+        {
+          "index": 1,
+          "slug": "office__seq-02",
+          "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+          "decoded_bytes": 12184020,
+          "source_ready": 0.0,
+          "admitted": 0.04681599303148687,
+          "prep_started": 0.04681599303148687,
+          "prep_completed": 0.15960501099471003,
+          "service_started": 10.133652810007334,
+          "consumer_returned": 28.951510762039106,
+          "map_cpu_ready": 28.535946107993368,
+          "h2d_completed": 10.149544813029934,
+          "source_to_map_seconds": 28.535946107993368,
+          "admitted_to_map_seconds": 28.48913011496188,
+          "source_to_admission_seconds": 0.04681599303148687,
+          "prepared_to_service_seconds": 9.974047799012624,
+          "prep_seconds": 0.11278901796322316,
+          "inter_map_seconds": 18.784224630973767,
+          "consumer_receipt": {
+            "slug": "office__seq-02",
+            "room": "office/seq-02",
+            "dataset": "7scenes",
+            "frames": [
+              0,
+              200,
+              400,
+              600,
+              800
+            ],
+            "raster": [
+              392,
+              518
+            ],
+            "input_file_sha256": "eb4a6304c58008c93ce47c1a0324c239b4f35315d182bf6e4a88388a4cd5fded",
+            "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+            "id": "stream_office__seq-02",
+            "arm": "PackedStorage10",
+            "seed": 7,
+            "steps": 10,
+            "profile": "clean",
+            "readout": "native",
+            "initial_factor_sha256": "91b955052c14b040b0501f96b388f1bd4011a728c24f3eb3087ee6d5eb5d34ef",
+            "initial_optimizer_states": 0,
+            "completed_adam_updates": 10,
+            "active_counts": [
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384
+            ],
+            "adam_state_counts": {
+              "prefix_10": 192,
+              "suffix_10": 192
+            },
+            "view_permutations": [
+              [
+                0,
+                3,
+                2,
+                4,
+                1
+              ],
+              [
+                0,
+                2,
+                4,
+                3,
+                1
+              ],
+              [
+                1,
+                0,
+                3,
+                2,
+                4
+              ],
+              [
+                3,
+                1,
+                2,
+                0,
+                4
+              ],
+              [
+                4,
+                3,
+                0,
+                1,
+                2
+              ],
+              [
+                1,
+                0,
+                4,
+                2,
+                3
+              ],
+              [
+                4,
+                1,
+                3,
+                0,
+                2
+              ],
+              [
+                0,
+                4,
+                1,
+                3,
+                2
+              ],
+              [
+                0,
+                4,
+                1,
+                2,
+                3
+              ],
+              [
+                1,
+                0,
+                4,
+                3,
+                2
+              ]
+            ],
+            "losses": [
+              0.5888082385063171,
+              0.5408967137336731,
+              0.42032235860824585,
+              0.2638304829597473,
+              0.18915489315986633,
+              0.17842403054237366,
+              0.16742591559886932,
+              0.1666017770767212,
+              0.13785654306411743,
+              0.12131589651107788
+            ],
+            "camera_head_calls": 12,
+            "cache": {
+              "builds": 0,
+              "hits": 0,
+              "bytes": 0
+            },
+            "lora_lr": 0.0003,
+            "rank": 4,
+            "alpha": 16,
+            "window_index": 8,
+            "seconds": 18.402023473987356,
+            "validated_seconds": 18.410844405007083,
+            "gpu_event_through_audit_seconds": 18.39526171875,
+            "packet_ready_seconds": 18.402023473987356,
+            "decode_seconds": 0.0,
+            "service_started_at": 511066.855767224,
+            "packet_available_at": 511066.855767224,
+            "peak_allocated": 7770319360,
+            "peak_reserved": 8910798848,
+            "cuda_free_before": 1995313152,
+            "cuda_free_after": 101126144,
+            "cuda_device_total": 10736893952,
+            "cap_bytes": 9395240960,
+            "cap_mib": 8960,
+            "allocation_retries": 2,
+            "oom_count": 0,
+            "init_seconds": 23.39278535498306,
+            "checkpoint_seconds": 20.883720134967007,
+            "init_peak_allocated": 3431493632,
+            "init_peak_reserved": 3445620736,
+            "frozen_gpu_bytes": 3422921680,
+            "frozen_cpu_bytes": 0,
+            "resident_patch_embed": true,
+            "service_through_reset_seconds": 18.77114117704332,
+            "frozen_state_restored": true,
+            "output_sha256": "04e93ee9ca2430837f70545f847686d0c99b05274ad7db1ecd5046965df54106",
+            "packed_projections": {
+              "frozen_linear_elements": 604422144,
+              "packed_projection_modules": 192,
+              "persistent_weight_bytes_saved": 1208844288,
+              "fp32_factors_reinitialized": 384
+            },
+            "depth_storage_paths": [
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed"
+            ]
+          },
+          "prep_overlapping_previous_service_seconds": 0.11278901796322316,
+          "native_map_sha256": "366f37c9fa5218d166ad0e0f1dda277860d174ac120048d712b09389d3c6d87f",
+          "service_start_through_h2d_upper_bound_seconds": 0.015892003022599965,
+          "map_ready_to_consumer_return_seconds": 0.4155646540457383
+        },
+        {
+          "index": 2,
+          "slug": "courtyard",
+          "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+          "decoded_bytes": 10878840,
+          "source_ready": 0.0,
+          "admitted": 10.133701814047527,
+          "prep_started": 10.133701814047527,
+          "prep_completed": 10.242719742993359,
+          "service_started": 28.95155616599368,
+          "consumer_returned": 46.416418509033974,
+          "map_cpu_ready": 46.00893132202327,
+          "h2d_completed": 28.967889020044822,
+          "source_to_map_seconds": 46.00893132202327,
+          "admitted_to_map_seconds": 35.875229507975746,
+          "source_to_admission_seconds": 10.133701814047527,
+          "prepared_to_service_seconds": 18.70883642300032,
+          "prep_seconds": 0.10901792894583195,
+          "inter_map_seconds": 17.472985214029904,
+          "consumer_receipt": {
+            "slug": "courtyard",
+            "room": "courtyard",
+            "dataset": "eth3d",
+            "frames": [
+              0,
+              5,
+              10,
+              15,
+              20
+            ],
+            "raster": [
+              350,
+              518
+            ],
+            "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+            "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+            "id": "stream_courtyard",
+            "arm": "PackedStorage10",
+            "seed": 7,
+            "steps": 10,
+            "profile": "clean",
+            "readout": "native",
+            "initial_factor_sha256": "91b955052c14b040b0501f96b388f1bd4011a728c24f3eb3087ee6d5eb5d34ef",
+            "initial_optimizer_states": 0,
+            "completed_adam_updates": 10,
+            "active_counts": [
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384
+            ],
+            "adam_state_counts": {
+              "prefix_10": 192,
+              "suffix_10": 192
+            },
+            "view_permutations": [
+              [
+                0,
+                3,
+                2,
+                4,
+                1
+              ],
+              [
+                0,
+                2,
+                4,
+                3,
+                1
+              ],
+              [
+                1,
+                0,
+                3,
+                2,
+                4
+              ],
+              [
+                3,
+                1,
+                2,
+                0,
+                4
+              ],
+              [
+                4,
+                3,
+                0,
+                1,
+                2
+              ],
+              [
+                1,
+                0,
+                4,
+                2,
+                3
+              ],
+              [
+                4,
+                1,
+                3,
+                0,
+                2
+              ],
+              [
+                0,
+                4,
+                1,
+                3,
+                2
+              ],
+              [
+                0,
+                4,
+                1,
+                2,
+                3
+              ],
+              [
+                1,
+                0,
+                4,
+                3,
+                2
+              ]
+            ],
+            "losses": [
+              1.1492220163345337,
+              1.091407299041748,
+              1.0530329942703247,
+              0.94796222448349,
+              0.8463095426559448,
+              0.7780270576477051,
+              0.7829917073249817,
+              0.752544641494751,
+              0.7473297119140625,
+              0.6951043605804443
+            ],
+            "camera_head_calls": 12,
+            "cache": {
+              "builds": 0,
+              "hits": 0,
+              "bytes": 0
+            },
+            "lora_lr": 0.0003,
+            "rank": 4,
+            "alpha": 16,
+            "window_index": 9,
+            "seconds": 17.057287249015644,
+            "validated_seconds": 17.065529315033928,
+            "gpu_event_through_audit_seconds": 17.049751953125,
+            "packet_ready_seconds": 17.057287249015644,
+            "decode_seconds": 0.0,
+            "service_started_at": 511085.673488663,
+            "packet_available_at": 511085.673488663,
+            "peak_allocated": 7494359552,
+            "peak_reserved": 8868855808,
+            "cuda_free_before": 126488576,
+            "cuda_free_after": 128585728,
+            "cuda_device_total": 10736893952,
+            "cap_bytes": 9395240960,
+            "cap_mib": 8960,
+            "allocation_retries": 0,
+            "oom_count": 0,
+            "init_seconds": 23.39278535498306,
+            "checkpoint_seconds": 20.883720134967007,
+            "init_peak_allocated": 3431493632,
+            "init_peak_reserved": 3445620736,
+            "frozen_gpu_bytes": 3422921680,
+            "frozen_cpu_bytes": 0,
+            "resident_patch_embed": true,
+            "service_through_reset_seconds": 17.42494643200189,
+            "frozen_state_restored": true,
+            "output_sha256": "2afc1bded0df153684903a145c52e100695e89b61bce17e362ed2669aa6aadbd",
+            "packed_projections": {
+              "frozen_linear_elements": 604422144,
+              "packed_projection_modules": 192,
+              "persistent_weight_bytes_saved": 1208844288,
+              "fp32_factors_reinitialized": 384
+            },
+            "depth_storage_paths": [
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed"
+            ]
+          },
+          "prep_overlapping_previous_service_seconds": 0.10901792894583195,
+          "native_map_sha256": "41c2cbbcdfe8e66c854f04c79669a4363780a227e98c15992470c321ade43a7c",
+          "service_start_through_h2d_upper_bound_seconds": 0.01633285405114293,
+          "map_ready_to_consumer_return_seconds": 0.40748718701070175
+        }
+      ],
+      "block": 2,
+      "allocation_retries": 2,
+      "oom_count": 0,
+      "total_prep_seconds": 0.2679451808799058,
+      "total_prep_overlapping_service_seconds": 0.2218069469090551,
+      "total_prep_fraction_of_makespan": 0.005823764499212514
+    },
+    {
+      "policy": "serial",
+      "decoded_capacity": 1,
+      "arrival_interval_seconds": 0.0,
+      "makespan_seconds": 45.008065165020525,
+      "pipeline_drained_seconds": 45.650000751018524,
+      "windows": [
+        {
+          "index": 0,
+          "slug": "kitti__2011_09_26_drive_0061",
+          "input_sha256": "fee25793ba297fa76d1c0f21debaf069111257fc858f6212aec74c841a99a5c9",
+          "decoded_bytes": 4786740,
+          "source_ready": 0.0,
+          "admitted": 4.999979864805937e-06,
+          "prep_started": 4.999979864805937e-06,
+          "prep_completed": 0.04500228399410844,
+          "service_started": 0.04500698402989656,
+          "consumer_returned": 10.202483733999543,
+          "map_cpu_ready": 9.816348533029668,
+          "h2d_completed": 0.059313813981134444,
+          "source_to_map_seconds": 9.816348533029668,
+          "admitted_to_map_seconds": 9.816343533049803,
+          "source_to_admission_seconds": 4.999979864805937e-06,
+          "prepared_to_service_seconds": 4.700035788118839e-06,
+          "prep_seconds": 0.04499728401424363,
+          "inter_map_seconds": null,
+          "consumer_receipt": {
+            "slug": "kitti__2011_09_26_drive_0061",
+            "room": "2011_09_26_drive_0061",
+            "dataset": "kitti",
+            "frames": [
+              "2011_09_26/2011_09_26_drive_0061_sync/image_02/data/0000000524.png",
+              "2011_09_26/2011_09_26_drive_0061_sync/image_02/data/0000000525.png",
+              "2011_09_26/2011_09_26_drive_0061_sync/image_02/data/0000000526.png",
+              "2011_09_26/2011_09_26_drive_0061_sync/image_02/data/0000000527.png",
+              "2011_09_26/2011_09_26_drive_0061_sync/image_02/data/0000000528.png"
+            ],
+            "raster": [
+              154,
+              518
+            ],
+            "input_file_sha256": "17459478e0b30313e29669792136efb3a2b5bc0ab1daa5d175650644210c1109",
+            "input_sha256": "fee25793ba297fa76d1c0f21debaf069111257fc858f6212aec74c841a99a5c9",
+            "id": "stream_kitti__2011_09_26_drive_0061",
+            "arm": "PackedStorage10",
+            "seed": 7,
+            "steps": 10,
+            "profile": "clean",
+            "readout": "native",
+            "initial_factor_sha256": "91b955052c14b040b0501f96b388f1bd4011a728c24f3eb3087ee6d5eb5d34ef",
+            "initial_optimizer_states": 0,
+            "completed_adam_updates": 10,
+            "active_counts": [
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384
+            ],
+            "adam_state_counts": {
+              "prefix_10": 192,
+              "suffix_10": 192
+            },
+            "view_permutations": [
+              [
+                0,
+                3,
+                2,
+                4,
+                1
+              ],
+              [
+                0,
+                2,
+                4,
+                3,
+                1
+              ],
+              [
+                1,
+                0,
+                3,
+                2,
+                4
+              ],
+              [
+                3,
+                1,
+                2,
+                0,
+                4
+              ],
+              [
+                4,
+                3,
+                0,
+                1,
+                2
+              ],
+              [
+                1,
+                0,
+                4,
+                2,
+                3
+              ],
+              [
+                4,
+                1,
+                3,
+                0,
+                2
+              ],
+              [
+                0,
+                4,
+                1,
+                3,
+                2
+              ],
+              [
+                0,
+                4,
+                1,
+                2,
+                3
+              ],
+              [
+                1,
+                0,
+                4,
+                3,
+                2
+              ]
+            ],
+            "losses": [
+              0.37382981181144714,
+              0.34737634658813477,
+              0.2722240090370178,
+              0.14921589195728302,
+              0.17009323835372925,
+              0.15789365768432617,
+              0.08220043033361435,
+              0.056660618633031845,
+              0.06421050429344177,
+              0.04801476001739502
+            ],
+            "camera_head_calls": 12,
+            "cache": {
+              "builds": 0,
+              "hits": 0,
+              "bytes": 0
+            },
+            "lora_lr": 0.0003,
+            "rank": 4,
+            "alpha": 16,
+            "window_index": 10,
+            "seconds": 9.77116903301794,
+            "validated_seconds": 9.778529952978715,
+            "gpu_event_through_audit_seconds": 9.7643701171875,
+            "packet_ready_seconds": 9.77116903301794,
+            "decode_seconds": 0.0,
+            "service_started_at": 511103.373254047,
+            "packet_available_at": 511103.373254047,
+            "peak_allocated": 6852500992,
+            "peak_reserved": 8866758656,
+            "cuda_free_before": 128585728,
+            "cuda_free_after": 1941377024,
+            "cuda_device_total": 10736893952,
+            "cap_bytes": 9395240960,
+            "cap_mib": 8960,
+            "allocation_retries": 0,
+            "oom_count": 0,
+            "init_seconds": 23.39278535498306,
+            "checkpoint_seconds": 20.883720134967007,
+            "init_peak_allocated": 3431493632,
+            "init_peak_reserved": 3445620736,
+            "frozen_gpu_bytes": 3422921680,
+            "frozen_cpu_bytes": 0,
+            "resident_patch_embed": true,
+            "service_through_reset_seconds": 10.140284902008716,
+            "frozen_state_restored": true,
+            "output_sha256": "01fcf68fb67ecb5ee1919d405de71c5746468d878f822646d4128778f27bcfe4",
+            "packed_projections": {
+              "frozen_linear_elements": 604422144,
+              "packed_projection_modules": 192,
+              "persistent_weight_bytes_saved": 1208844288,
+              "fp32_factors_reinitialized": 384
+            },
+            "depth_storage_paths": [
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed"
+            ]
+          },
+          "prep_overlapping_previous_service_seconds": 0.0,
+          "native_map_sha256": "b323ac9c846d9154debd2cc6a96eda60abffcfded59ee6b77538d6487522f916",
+          "service_start_through_h2d_upper_bound_seconds": 0.014306829951237887,
+          "map_ready_to_consumer_return_seconds": 0.38613520096987486
+        },
+        {
+          "index": 1,
+          "slug": "office__seq-02",
+          "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+          "decoded_bytes": 12184020,
+          "source_ready": 0.0,
+          "admitted": 10.20251803699648,
+          "prep_started": 10.20251803699648,
+          "prep_completed": 10.29844421101734,
+          "service_started": 10.298448510991875,
+          "consumer_returned": 28.849711602029856,
+          "map_cpu_ready": 28.42242207902018,
+          "h2d_completed": 10.314017621974926,
+          "source_to_map_seconds": 28.42242207902018,
+          "admitted_to_map_seconds": 18.2199040420237,
+          "source_to_admission_seconds": 10.20251803699648,
+          "prepared_to_service_seconds": 4.299974534660578e-06,
+          "prep_seconds": 0.09592617402086034,
+          "inter_map_seconds": 18.60607354599051,
+          "consumer_receipt": {
+            "slug": "office__seq-02",
+            "room": "office/seq-02",
+            "dataset": "7scenes",
+            "frames": [
+              0,
+              200,
+              400,
+              600,
+              800
+            ],
+            "raster": [
+              392,
+              518
+            ],
+            "input_file_sha256": "eb4a6304c58008c93ce47c1a0324c239b4f35315d182bf6e4a88388a4cd5fded",
+            "input_sha256": "bfced8029ef2b80df36db09797543ca7d5933a75c05e1409796362a1d4aeba94",
+            "id": "stream_office__seq-02",
+            "arm": "PackedStorage10",
+            "seed": 7,
+            "steps": 10,
+            "profile": "clean",
+            "readout": "native",
+            "initial_factor_sha256": "91b955052c14b040b0501f96b388f1bd4011a728c24f3eb3087ee6d5eb5d34ef",
+            "initial_optimizer_states": 0,
+            "completed_adam_updates": 10,
+            "active_counts": [
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384
+            ],
+            "adam_state_counts": {
+              "prefix_10": 192,
+              "suffix_10": 192
+            },
+            "view_permutations": [
+              [
+                0,
+                3,
+                2,
+                4,
+                1
+              ],
+              [
+                0,
+                2,
+                4,
+                3,
+                1
+              ],
+              [
+                1,
+                0,
+                3,
+                2,
+                4
+              ],
+              [
+                3,
+                1,
+                2,
+                0,
+                4
+              ],
+              [
+                4,
+                3,
+                0,
+                1,
+                2
+              ],
+              [
+                1,
+                0,
+                4,
+                2,
+                3
+              ],
+              [
+                4,
+                1,
+                3,
+                0,
+                2
+              ],
+              [
+                0,
+                4,
+                1,
+                3,
+                2
+              ],
+              [
+                0,
+                4,
+                1,
+                2,
+                3
+              ],
+              [
+                1,
+                0,
+                4,
+                3,
+                2
+              ]
+            ],
+            "losses": [
+              0.5888082385063171,
+              0.5414552092552185,
+              0.41150495409965515,
+              0.22857549786567688,
+              0.16851955652236938,
+              0.14316177368164062,
+              0.15514972805976868,
+              0.14742910861968994,
+              0.12207522988319397,
+              0.08769059181213379
+            ],
+            "camera_head_calls": 12,
+            "cache": {
+              "builds": 0,
+              "hits": 0,
+              "bytes": 0
+            },
+            "lora_lr": 0.0003,
+            "rank": 4,
+            "alpha": 16,
+            "window_index": 11,
+            "seconds": 18.123777950997464,
+            "validated_seconds": 18.13286963599967,
+            "gpu_event_through_audit_seconds": 18.117890625,
+            "packet_ready_seconds": 18.123777950997464,
+            "decode_seconds": 0.0,
+            "service_started_at": 511113.626718675,
+            "packet_available_at": 511113.626718675,
+            "peak_allocated": 7770319360,
+            "peak_reserved": 8910798848,
+            "cuda_free_before": 2023976960,
+            "cuda_free_after": 126357504,
+            "cuda_device_total": 10736893952,
+            "cap_bytes": 9395240960,
+            "cap_mib": 8960,
+            "allocation_retries": 2,
+            "oom_count": 0,
+            "init_seconds": 23.39278535498306,
+            "checkpoint_seconds": 20.883720134967007,
+            "init_peak_allocated": 3431493632,
+            "init_peak_reserved": 3445620736,
+            "frozen_gpu_bytes": 3422921680,
+            "frozen_cpu_bytes": 0,
+            "resident_patch_embed": true,
+            "service_through_reset_seconds": 18.507077472982928,
+            "frozen_state_restored": true,
+            "output_sha256": "61fae1bd29ac7dcb66798113686fda9137a8fa33a7d6abbb59c4cb8b910541ca",
+            "packed_projections": {
+              "frozen_linear_elements": 604422144,
+              "packed_projection_modules": 192,
+              "persistent_weight_bytes_saved": 1208844288,
+              "fp32_factors_reinitialized": 384
+            },
+            "depth_storage_paths": [
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed"
+            ]
+          },
+          "prep_overlapping_previous_service_seconds": 0.0,
+          "native_map_sha256": "b89dda1cef0c59fc63e559f25ee9f4bd77843cc5cb9f603ddb78622a475b9a9f",
+          "service_start_through_h2d_upper_bound_seconds": 0.01556911098305136,
+          "map_ready_to_consumer_return_seconds": 0.4272895230096765
+        },
+        {
+          "index": 2,
+          "slug": "courtyard",
+          "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+          "decoded_bytes": 10878840,
+          "source_ready": 0.0,
+          "admitted": 28.849743805010803,
+          "prep_started": 28.849743805010803,
+          "prep_completed": 28.940543150994927,
+          "service_started": 28.940547051024623,
+          "consumer_returned": 45.649962146999314,
+          "map_cpu_ready": 45.008065165020525,
+          "h2d_completed": 28.95575986598851,
+          "source_to_map_seconds": 45.008065165020525,
+          "admitted_to_map_seconds": 16.158321360009722,
+          "source_to_admission_seconds": 28.849743805010803,
+          "prepared_to_service_seconds": 3.900029696524143e-06,
+          "prep_seconds": 0.09079934598412365,
+          "inter_map_seconds": 16.585643086000346,
+          "consumer_receipt": {
+            "slug": "courtyard",
+            "room": "courtyard",
+            "dataset": "eth3d",
+            "frames": [
+              0,
+              5,
+              10,
+              15,
+              20
+            ],
+            "raster": [
+              350,
+              518
+            ],
+            "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+            "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+            "id": "stream_courtyard",
+            "arm": "PackedStorage10",
+            "seed": 7,
+            "steps": 10,
+            "profile": "clean",
+            "readout": "native",
+            "initial_factor_sha256": "91b955052c14b040b0501f96b388f1bd4011a728c24f3eb3087ee6d5eb5d34ef",
+            "initial_optimizer_states": 0,
+            "completed_adam_updates": 10,
+            "active_counts": [
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384,
+              384
+            ],
+            "adam_state_counts": {
+              "prefix_10": 192,
+              "suffix_10": 192
+            },
+            "view_permutations": [
+              [
+                0,
+                3,
+                2,
+                4,
+                1
+              ],
+              [
+                0,
+                2,
+                4,
+                3,
+                1
+              ],
+              [
+                1,
+                0,
+                3,
+                2,
+                4
+              ],
+              [
+                3,
+                1,
+                2,
+                0,
+                4
+              ],
+              [
+                4,
+                3,
+                0,
+                1,
+                2
+              ],
+              [
+                1,
+                0,
+                4,
+                2,
+                3
+              ],
+              [
+                4,
+                1,
+                3,
+                0,
+                2
+              ],
+              [
+                0,
+                4,
+                1,
+                3,
+                2
+              ],
+              [
+                0,
+                4,
+                1,
+                2,
+                3
+              ],
+              [
+                1,
+                0,
+                4,
+                3,
+                2
+              ]
+            ],
+            "losses": [
+              1.1492220163345337,
+              1.0948817729949951,
+              1.0400053262710571,
+              0.9830618500709534,
+              0.878100574016571,
+              0.7898474335670471,
+              0.7705573439598083,
+              0.754351019859314,
+              0.7751028537750244,
+              0.7112878561019897
+            ],
+            "camera_head_calls": 12,
+            "cache": {
+              "builds": 0,
+              "hits": 0,
+              "bytes": 0
+            },
+            "lora_lr": 0.0003,
+            "rank": 4,
+            "alpha": 16,
+            "window_index": 12,
+            "seconds": 16.067354800004978,
+            "validated_seconds": 16.081160386966076,
+            "gpu_event_through_audit_seconds": 16.0661962890625,
+            "packet_ready_seconds": 16.067354800004978,
+            "decode_seconds": 0.0,
+            "service_started_at": 511132.268784912,
+            "packet_available_at": 511132.268784912,
+            "peak_allocated": 7494359552,
+            "peak_reserved": 8868855808,
+            "cuda_free_before": 126488576,
+            "cuda_free_after": 79564800,
+            "cuda_device_total": 10736893952,
+            "cap_bytes": 9395240960,
+            "cap_mib": 8960,
+            "allocation_retries": 0,
+            "oom_count": 0,
+            "init_seconds": 23.39278535498306,
+            "checkpoint_seconds": 20.883720134967007,
+            "init_peak_allocated": 3431493632,
+            "init_peak_reserved": 3445620736,
+            "frozen_gpu_bytes": 3422921680,
+            "frozen_cpu_bytes": 0,
+            "resident_patch_embed": true,
+            "service_through_reset_seconds": 16.589068349974696,
+            "frozen_state_restored": true,
+            "output_sha256": "e97346e0d19dcd47b34b279a8b46b7ba2b1f15efc19d7364b7e9bd98f0ef7971",
+            "packed_projections": {
+              "frozen_linear_elements": 604422144,
+              "packed_projection_modules": 192,
+              "persistent_weight_bytes_saved": 1208844288,
+              "fp32_factors_reinitialized": 384
+            },
+            "depth_storage_paths": [
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed",
+              "compressed"
+            ]
+          },
+          "prep_overlapping_previous_service_seconds": 0.0,
+          "native_map_sha256": "38e9d9cffc8730b531bc3c1b7f95b06b2a55f003e3060dec637acb6fbeaf883f",
+          "service_start_through_h2d_upper_bound_seconds": 0.015212814963888377,
+          "map_ready_to_consumer_return_seconds": 0.641896981978789
+        }
+      ],
+      "block": 3,
+      "allocation_retries": 2,
+      "oom_count": 0,
+      "total_prep_seconds": 0.23172280401922762,
+      "total_prep_overlapping_service_seconds": 0.0,
+      "total_prep_fraction_of_makespan": 0.005148472905236515
+    }
+  ],
+  "pairs": [
+    {
+      "serial": 0,
+      "lookahead": 1,
+      "makespan_reduction": -0.008713391197410658,
+      "drain_included_reduction": -0.0012282278723678708,
+      "per_interval_reductions": [
+        -0.0069343310408909176,
+        -0.006121971716418262
+      ],
+      "per_packet_source_to_map_delta_seconds": [
+        0.16502268199110404,
+        0.29427808697801083,
+        0.3970056870020926
+      ]
+    },
+    {
+      "serial": 3,
+      "lookahead": 2,
+      "makespan_reduction": -0.022237484622658288,
+      "drain_included_reduction": -0.016794154795261917,
+      "per_interval_reductions": [
+        -0.009574888787948765,
+        -0.0535006163721532
+      ],
+      "per_packet_source_to_map_delta_seconds": [
+        -0.06462705601006746,
+        0.11352402897318825,
+        1.000866157002747
+      ]
+    }
+  ],
+  "paired_median_makespan_reduction": -0.015475437910034473,
+  "paired_median_interval_reduction": -0.008254609914419841,
+  "eligible_on_prep_bound": false
+}
