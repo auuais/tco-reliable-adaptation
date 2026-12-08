@@ -1,0 +1,4916 @@
+{
+  "aggregates": {
+    "256": {
+      "median_gain": -0.09978635414504078,
+      "planned_pairs": 2,
+      "range_gain": [
+        -0.15123147555548155,
+        -0.048341232734600004
+      ],
+      "valid_pairs": 2
+    },
+    "512": {
+      "median_gain": null,
+      "planned_pairs": 2,
+      "range_gain": null,
+      "valid_pairs": 0
+    }
+  },
+  "duplicate_gradients": [],
+  "hook_comparisons": [
+    {
+      "hooked_seconds": [
+        16.91847360203974,
+        17.172906545980368
+      ],
+      "median_difference_seconds": -3.765355137962615,
+      "stimulus": "courtyard",
+      "unmodified_seconds": 20.81104521197267
+    }
+  ],
+  "mode": "clean",
+  "pairs": [
+    {
+      "base_id": "08_courtyard_0",
+      "base_seconds": 16.91847360203974,
+      "budget_mib": 256,
+      "candidate_id": "09_courtyard_256",
+      "candidate_seconds": 19.477079329022672,
+      "difference_seconds": 2.5586057269829325,
+      "output_equal": false,
+      "peak_allocated_delta_bytes": 1287132672,
+      "peak_reserved_delta_bytes": 310378496,
+      "repeat": 1,
+      "speed_gain_fraction": -0.15123147555548155,
+      "stimulus": "courtyard"
+    },
+    {
+      "base_id": "11_courtyard_0",
+      "base_seconds": 17.172906545980368,
+      "budget_mib": 256,
+      "candidate_id": "10_courtyard_256",
+      "candidate_seconds": 18.00306601804914,
+      "difference_seconds": 0.8301594720687717,
+      "output_equal": false,
+      "peak_allocated_delta_bytes": 1287132672,
+      "peak_reserved_delta_bytes": 0,
+      "repeat": 2,
+      "speed_gain_fraction": -0.048341232734600004,
+      "stimulus": "courtyard"
+    }
+  ],
+  "plan": {
+    "capacity_gate": {
+      "allocator_mib": 8960,
+      "physical_margin_mib": 128,
+      "retained_by_room": {
+        "2011_09_26_drive_0061": {
+          "256": 105472000,
+          "512": 210944000
+        },
+        "courtyard": {
+          "256": 238080000,
+          "512": 476160000
+        },
+        "office/seq-02": {
+          "256": 266496000,
+          "512": 532992000
+        }
+      },
+      "workspace_by_raster": {},
+      "workspace_margin_mib": {
+        "256": 128,
+        "512": 640
+      }
+    },
+    "first_unattempted": 5,
+    "mode": "clean",
+    "original_timed_out_window": "04_office_256",
+    "projection_plans": {
+      "256": {
+        "budget_mib": 256,
+        "plan": [
+          "global:19/mlp.fc2/aten.addmm.default/0",
+          "frame:19/attn.proj/aten.addmm.default/0",
+          "frame:13/attn.proj/aten.addmm.default/0",
+          "frame:5/attn.proj/aten.addmm.default/0",
+          "frame:7/attn.proj/aten.addmm.default/0",
+          "frame:14/attn.proj/aten.addmm.default/0",
+          "frame:3/attn.proj/aten.addmm.default/0",
+          "frame:21/attn.proj/aten.addmm.default/0",
+          "frame:15/attn.proj/aten.addmm.default/0",
+          "global:22/attn.proj/aten.addmm.default/0",
+          "frame:8/attn.proj/aten.addmm.default/0",
+          "frame:20/attn.proj/aten.addmm.default/0",
+          "frame:2/attn.proj/aten.addmm.default/0",
+          "frame:1/attn.proj/aten.addmm.default/0",
+          "frame:0/attn.proj/aten.addmm.default/0",
+          "frame:9/attn.proj/aten.addmm.default/0",
+          "frame:18/attn.proj/aten.addmm.default/0",
+          "frame:12/attn.proj/aten.addmm.default/0",
+          "frame:16/attn.proj/aten.addmm.default/0",
+          "global:6/attn.proj/aten.addmm.default/0",
+          "frame:11/attn.proj/aten.addmm.default/0",
+          "frame:10/attn.proj/aten.addmm.default/0",
+          "frame:4/attn.proj/aten.addmm.default/0",
+          "frame:6/attn.proj/aten.addmm.default/0",
+          "frame:22/attn.proj/aten.addmm.default/0"
+        ],
+        "planned_bytes": 266496000,
+        "ranking": [
+          {
+            "bytes": 10659840,
+            "key": "global:19/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.772544026374817,
+            "replay_cuda_ms_per_mib": 0.17435975821400695
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:19/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.763327956199646,
+            "replay_cuda_ms_per_mib": 0.1734532014551813
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:13/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.716223955154419,
+            "replay_cuda_ms_per_mib": 0.16881972431105907
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:5/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.7121280431747437,
+            "replay_cuda_ms_per_mib": 0.16841682192228025
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:7/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.6220159530639648,
+            "replay_cuda_ms_per_mib": 0.1595527700228146
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:14/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.5124479532241821,
+            "replay_cuda_ms_per_mib": 0.14877489952944883
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:3/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.4899200201034546,
+            "replay_cuda_ms_per_mib": 0.14655889534927352
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:21/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.4759360551834106,
+            "replay_cuda_ms_per_mib": 0.14518333530334415
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:15/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.3302719593048096,
+            "replay_cuda_ms_per_mib": 0.1308548017606268
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:22/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.2707840204238892,
+            "replay_cuda_ms_per_mib": 0.12500315436254203
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:8/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.2583359479904175,
+            "replay_cuda_ms_per_mib": 0.12377867538349543
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:20/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.2267520427703857,
+            "replay_cuda_ms_per_mib": 0.12067186280469501
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:2/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.2005759477615356,
+            "replay_cuda_ms_per_mib": 0.11809700004878122
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:1/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.178655982017517,
+            "replay_cuda_ms_per_mib": 0.11594079976810158
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:0/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.1636799573898315,
+            "replay_cuda_ms_per_mib": 0.114467653829701
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:9/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.154047966003418,
+            "replay_cuda_ms_per_mib": 0.11352018416786744
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:18/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.1519999504089355,
+            "replay_cuda_ms_per_mib": 0.11331872711035063
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:12/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.1386879682540894,
+            "replay_cuda_ms_per_mib": 0.11200926796274616
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:16/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.1358400583267212,
+            "replay_cuda_ms_per_mib": 0.11172912773550073
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:6/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.1335680484771729,
+            "replay_cuda_ms_per_mib": 0.11150563704520894
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:11/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.1325440406799316,
+            "replay_cuda_ms_per_mib": 0.11140490851645053
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:10/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.1130880117416382,
+            "replay_cuda_ms_per_mib": 0.10949107819629562
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:4/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.1110399961471558,
+            "replay_cuda_ms_per_mib": 0.10928962113877883
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:6/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.0977280139923096,
+            "replay_cuda_ms_per_mib": 0.10798016199117436
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:22/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.0947840213775635,
+            "replay_cuda_ms_per_mib": 0.10769057040255764
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:17/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.0816320180892944,
+            "replay_cuda_ms_per_mib": 0.1063968478888989
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:1/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.024224042892456,
+            "replay_cuda_ms_per_mib": 0.10074980018461815
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:4/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.0086400508880615,
+            "replay_cuda_ms_per_mib": 0.0992168503467219
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:23/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.9983999729156494,
+            "replay_cuda_ms_per_mib": 0.09820956505913785
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:23/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.9947519898414612,
+            "replay_cuda_ms_per_mib": 0.09785072407278159
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:2/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.963808000087738,
+            "replay_cuda_ms_per_mib": 0.09480685802976405
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:19/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.9625599980354309,
+            "replay_cuda_ms_per_mib": 0.09468409586823066
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:20/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.9338880181312561,
+            "replay_cuda_ms_per_mib": 0.09186372051550493
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:0/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8921279907226562,
+            "replay_cuda_ms_per_mib": 0.08775591378482228
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:10/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8386560082435608,
+            "replay_cuda_ms_per_mib": 0.08249603769850204
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:0/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8273919820785522,
+            "replay_cuda_ms_per_mib": 0.08138802974528699
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:4/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8271679878234863,
+            "replay_cuda_ms_per_mib": 0.08136599611251201
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:3/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.826367974281311,
+            "replay_cuda_ms_per_mib": 0.08128730121652858
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:2/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.822272002696991,
+            "replay_cuda_ms_per_mib": 0.08088439296462235
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:1/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.822272002696991,
+            "replay_cuda_ms_per_mib": 0.08088439296462235
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:2/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.822272002696991,
+            "replay_cuda_ms_per_mib": 0.08088439296462235
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:5/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.822272002696991,
+            "replay_cuda_ms_per_mib": 0.08088439296462235
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:10/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:12/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:14/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:16/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:18/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:19/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:21/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:22/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:23/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:5/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:6/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:8/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:9/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:18/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:20/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:21/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:22/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:23/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:4/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:7/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:8/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:9/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:3/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.821183979511261,
+            "replay_cuda_ms_per_mib": 0.0807773674370347
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:13/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8209919929504395,
+            "replay_cuda_ms_per_mib": 0.08075848230367436
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:7/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8202880024909973,
+            "replay_cuda_ms_per_mib": 0.0806892329059348
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:11/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8202239871025085,
+            "replay_cuda_ms_per_mib": 0.08068293590710554
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:15/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8202239871025085,
+            "replay_cuda_ms_per_mib": 0.08068293590710554
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:17/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8202239871025085,
+            "replay_cuda_ms_per_mib": 0.08068293590710554
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:20/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8202239871025085,
+            "replay_cuda_ms_per_mib": 0.08068293590710554
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:0/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8202239871025085,
+            "replay_cuda_ms_per_mib": 0.08068293590710554
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:10/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8202239871025085,
+            "replay_cuda_ms_per_mib": 0.08068293590710554
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:11/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8202239871025085,
+            "replay_cuda_ms_per_mib": 0.08068293590710554
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:12/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8202239871025085,
+            "replay_cuda_ms_per_mib": 0.08068293590710554
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:13/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8202239871025085,
+            "replay_cuda_ms_per_mib": 0.08068293590710554
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:14/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8202239871025085,
+            "replay_cuda_ms_per_mib": 0.08068293590710554
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:15/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8202239871025085,
+            "replay_cuda_ms_per_mib": 0.08068293590710554
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:16/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8202239871025085,
+            "replay_cuda_ms_per_mib": 0.08068293590710554
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:17/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8202239871025085,
+            "replay_cuda_ms_per_mib": 0.08068293590710554
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:6/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8201919794082642,
+            "replay_cuda_ms_per_mib": 0.08067978740769093
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:16/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.7823359966278076,
+            "replay_cuda_ms_per_mib": 0.07695600965868156
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:21/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.7802879810333252,
+            "replay_cuda_ms_per_mib": 0.07675455260116475
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:3/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.7782400250434875,
+            "replay_cuda_ms_per_mib": 0.07655310140677533
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:15/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.7619519829750061,
+            "replay_cuda_ms_per_mib": 0.07495089630801213
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:12/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.7536640167236328,
+            "replay_cuda_ms_per_mib": 0.07413563430595581
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:5/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6379520297050476,
+            "replay_cuda_ms_per_mib": 0.06275339850316702
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:11/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.5592960119247437,
+            "replay_cuda_ms_per_mib": 0.05501624555340418
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:1/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.5332159996032715,
+            "replay_cuda_ms_per_mib": 0.05245083415886167
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:18/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.5038080215454102,
+            "replay_cuda_ms_per_mib": 0.049558060908981745
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:17/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4055039882659912,
+            "replay_cuda_ms_per_mib": 0.03988819250570365
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:15/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.7741439938545227,
+            "replay_cuda_ms_per_mib": 0.025383395763913904
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:7/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.2396160066127777,
+            "replay_cuda_ms_per_mib": 0.023570296904081113
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:13/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.2385919988155365,
+            "replay_cuda_ms_per_mib": 0.023469568375322707
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:9/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.2385919988155365,
+            "replay_cuda_ms_per_mib": 0.023469568375322707
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:14/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.23654399812221527,
+            "replay_cuda_ms_per_mib": 0.023268112783587747
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:8/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.2314240038394928,
+            "replay_cuda_ms_per_mib": 0.02276447453714127
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:16/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.7342079877853394,
+            "replay_cuda_ms_per_mib": 0.01805545099645023
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:22/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.7342079877853394,
+            "replay_cuda_ms_per_mib": 0.01805545099645023
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:15/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.7321599721908569,
+            "replay_cuda_ms_per_mib": 0.018005086732071025
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:20/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.7301120162010193,
+            "replay_cuda_ms_per_mib": 0.017954723933473672
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:21/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.7086719870567322,
+            "replay_cuda_ms_per_mib": 0.01742747633876306
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:14/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.5212159752845764,
+            "replay_cuda_ms_per_mib": 0.01709014276949748
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:4/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.52019202709198,
+            "replay_cuda_ms_per_mib": 0.017056568547620478
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:8/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.52019202709198,
+            "replay_cuda_ms_per_mib": 0.017056568547620478
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:2/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.5191680192947388,
+            "replay_cuda_ms_per_mib": 0.017022992371367677
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:1/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.5007359981536865,
+            "replay_cuda_ms_per_mib": 0.016418625107568845
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:3/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.48844799399375916,
+            "replay_cuda_ms_per_mib": 0.016015713924098923
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:4/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.48844799399375916,
+            "replay_cuda_ms_per_mib": 0.016015713924098923
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:0/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.48742398619651794,
+            "replay_cuda_ms_per_mib": 0.015982137747846122
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:0/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.48742398619651794,
+            "replay_cuda_ms_per_mib": 0.015982137747846122
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:2/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.48742398619651794,
+            "replay_cuda_ms_per_mib": 0.015982137747846122
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:3/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.48742398619651794,
+            "replay_cuda_ms_per_mib": 0.015982137747846122
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:1/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4864000082015991,
+            "replay_cuda_ms_per_mib": 0.01594856254878122
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:20/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.48550400137901306,
+            "replay_cuda_ms_per_mib": 0.01591918339456002
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:12/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4853760004043579,
+            "replay_cuda_ms_per_mib": 0.015914986372528417
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:16/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4853760004043579,
+            "replay_cuda_ms_per_mib": 0.015914986372528417
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:21/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4853760004043579,
+            "replay_cuda_ms_per_mib": 0.015914986372528417
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:14/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4853760004043579,
+            "replay_cuda_ms_per_mib": 0.015914986372528417
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:19/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4853760004043579,
+            "replay_cuda_ms_per_mib": 0.015914986372528417
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:22/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4853760004043579,
+            "replay_cuda_ms_per_mib": 0.015914986372528417
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:5/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4853760004043579,
+            "replay_cuda_ms_per_mib": 0.015914986372528417
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:11/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4845440089702606,
+            "replay_cuda_ms_per_mib": 0.015887706217916967
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:17/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.48447999358177185,
+            "replay_cuda_ms_per_mib": 0.015885607218307216
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:10/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4843519926071167,
+            "replay_cuda_ms_per_mib": 0.015881410196275616
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:11/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4843519926071167,
+            "replay_cuda_ms_per_mib": 0.015881410196275616
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:15/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4843519926071167,
+            "replay_cuda_ms_per_mib": 0.015881410196275616
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:18/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4843519926071167,
+            "replay_cuda_ms_per_mib": 0.015881410196275616
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:22/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4843519926071167,
+            "replay_cuda_ms_per_mib": 0.015881410196275616
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:23/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4843519926071167,
+            "replay_cuda_ms_per_mib": 0.015881410196275616
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:6/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4843519926071167,
+            "replay_cuda_ms_per_mib": 0.015881410196275616
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:9/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4843519926071167,
+            "replay_cuda_ms_per_mib": 0.015881410196275616
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:10/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4843519926071167,
+            "replay_cuda_ms_per_mib": 0.015881410196275616
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:12/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4843519926071167,
+            "replay_cuda_ms_per_mib": 0.015881410196275616
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:13/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4843519926071167,
+            "replay_cuda_ms_per_mib": 0.015881410196275616
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:16/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4843519926071167,
+            "replay_cuda_ms_per_mib": 0.015881410196275616
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:18/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4843519926071167,
+            "replay_cuda_ms_per_mib": 0.015881410196275616
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:20/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4843519926071167,
+            "replay_cuda_ms_per_mib": 0.015881410196275616
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:21/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4843519926071167,
+            "replay_cuda_ms_per_mib": 0.015881410196275616
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:23/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4843519926071167,
+            "replay_cuda_ms_per_mib": 0.015881410196275616
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:6/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4843519926071167,
+            "replay_cuda_ms_per_mib": 0.015881410196275616
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:7/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4843519926071167,
+            "replay_cuda_ms_per_mib": 0.015881410196275616
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:8/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4843519926071167,
+            "replay_cuda_ms_per_mib": 0.015881410196275616
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:9/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4843519926071167,
+            "replay_cuda_ms_per_mib": 0.015881410196275616
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:13/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4833280146121979,
+            "replay_cuda_ms_per_mib": 0.015847834997210715
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:19/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4833280146121979,
+            "replay_cuda_ms_per_mib": 0.015847834997210715
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:5/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4833280146121979,
+            "replay_cuda_ms_per_mib": 0.015847834997210715
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:7/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4833280146121979,
+            "replay_cuda_ms_per_mib": 0.015847834997210715
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:17/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4833280146121979,
+            "replay_cuda_ms_per_mib": 0.015847834997210715
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:4/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6278079748153687,
+            "replay_cuda_ms_per_mib": 0.015438889678456712
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:2/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6277120113372803,
+            "replay_cuda_ms_per_mib": 0.015436529769677593
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:0/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6266880035400391,
+            "replay_cuda_ms_per_mib": 0.015411347637487992
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:1/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6266880035400391,
+            "replay_cuda_ms_per_mib": 0.015411347637487992
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:2/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6266880035400391,
+            "replay_cuda_ms_per_mib": 0.015411347637487992
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:3/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6266880035400391,
+            "replay_cuda_ms_per_mib": 0.015411347637487992
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:5/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6266880035400391,
+            "replay_cuda_ms_per_mib": 0.015411347637487992
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:1/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6266880035400391,
+            "replay_cuda_ms_per_mib": 0.015411347637487992
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:4/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6266880035400391,
+            "replay_cuda_ms_per_mib": 0.015411347637487992
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:0/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6259199976921082,
+            "replay_cuda_ms_per_mib": 0.015392461038345791
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:3/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6256639957427979,
+            "replay_cuda_ms_per_mib": 0.01538616550529839
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:11/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6236159801483154,
+            "replay_cuda_ms_per_mib": 0.015335801240919189
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:12/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6236159801483154,
+            "replay_cuda_ms_per_mib": 0.015335801240919189
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:13/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6236159801483154,
+            "replay_cuda_ms_per_mib": 0.015335801240919189
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:6/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6236159801483154,
+            "replay_cuda_ms_per_mib": 0.015335801240919189
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:7/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6236159801483154,
+            "replay_cuda_ms_per_mib": 0.015335801240919189
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:11/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6236159801483154,
+            "replay_cuda_ms_per_mib": 0.015335801240919189
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:17/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6228160262107849,
+            "replay_cuda_ms_per_mib": 0.015316128982705181
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:13/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6227200031280518,
+            "replay_cuda_ms_per_mib": 0.015313767608144213
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:10/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6225919723510742,
+            "replay_cuda_ms_per_mib": 0.015310619108729587
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:15/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6225919723510742,
+            "replay_cuda_ms_per_mib": 0.015310619108729587
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:16/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6225919723510742,
+            "replay_cuda_ms_per_mib": 0.015310619108729587
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:8/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6225919723510742,
+            "replay_cuda_ms_per_mib": 0.015310619108729587
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:9/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6225919723510742,
+            "replay_cuda_ms_per_mib": 0.015310619108729587
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:10/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6225919723510742,
+            "replay_cuda_ms_per_mib": 0.015310619108729587
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:12/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6225919723510742,
+            "replay_cuda_ms_per_mib": 0.015310619108729587
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:14/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6225919723510742,
+            "replay_cuda_ms_per_mib": 0.015310619108729587
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:6/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6225919723510742,
+            "replay_cuda_ms_per_mib": 0.015310619108729587
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:7/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6225919723510742,
+            "replay_cuda_ms_per_mib": 0.015310619108729587
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:14/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6215680241584778,
+            "replay_cuda_ms_per_mib": 0.015285438442321836
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:19/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6215680241584778,
+            "replay_cuda_ms_per_mib": 0.015285438442321836
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:20/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6215680241584778,
+            "replay_cuda_ms_per_mib": 0.015285438442321836
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:17/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6215680241584778,
+            "replay_cuda_ms_per_mib": 0.015285438442321836
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:5/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6215680241584778,
+            "replay_cuda_ms_per_mib": 0.015285438442321836
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:8/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6215680241584778,
+            "replay_cuda_ms_per_mib": 0.015285438442321836
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:9/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6215680241584778,
+            "replay_cuda_ms_per_mib": 0.015285438442321836
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:19/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6212159991264343,
+            "replay_cuda_ms_per_mib": 0.015276781534713466
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:18/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6205440163612366,
+            "replay_cuda_ms_per_mib": 0.015260256310132234
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:22/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6205440163612366,
+            "replay_cuda_ms_per_mib": 0.015260256310132234
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:23/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6205440163612366,
+            "replay_cuda_ms_per_mib": 0.015260256310132234
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:18/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6205440163612366,
+            "replay_cuda_ms_per_mib": 0.015260256310132234
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:21/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6205440163612366,
+            "replay_cuda_ms_per_mib": 0.015260256310132234
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:23/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6205440163612366,
+            "replay_cuda_ms_per_mib": 0.015260256310132234
+          }
+        ]
+      },
+      "512": {
+        "budget_mib": 512,
+        "plan": [
+          "global:19/mlp.fc2/aten.addmm.default/0",
+          "frame:19/attn.proj/aten.addmm.default/0",
+          "frame:13/attn.proj/aten.addmm.default/0",
+          "frame:5/attn.proj/aten.addmm.default/0",
+          "frame:7/attn.proj/aten.addmm.default/0",
+          "frame:14/attn.proj/aten.addmm.default/0",
+          "frame:3/attn.proj/aten.addmm.default/0",
+          "frame:21/attn.proj/aten.addmm.default/0",
+          "frame:15/attn.proj/aten.addmm.default/0",
+          "global:22/attn.proj/aten.addmm.default/0",
+          "frame:8/attn.proj/aten.addmm.default/0",
+          "frame:20/attn.proj/aten.addmm.default/0",
+          "frame:2/attn.proj/aten.addmm.default/0",
+          "frame:1/attn.proj/aten.addmm.default/0",
+          "frame:0/attn.proj/aten.addmm.default/0",
+          "frame:9/attn.proj/aten.addmm.default/0",
+          "frame:18/attn.proj/aten.addmm.default/0",
+          "frame:12/attn.proj/aten.addmm.default/0",
+          "frame:16/attn.proj/aten.addmm.default/0",
+          "global:6/attn.proj/aten.addmm.default/0",
+          "frame:11/attn.proj/aten.addmm.default/0",
+          "frame:10/attn.proj/aten.addmm.default/0",
+          "frame:4/attn.proj/aten.addmm.default/0",
+          "frame:6/attn.proj/aten.addmm.default/0",
+          "frame:22/attn.proj/aten.addmm.default/0",
+          "frame:17/attn.proj/aten.addmm.default/0",
+          "frame:1/mlp.fc2/aten.addmm.default/0",
+          "global:4/attn.proj/aten.addmm.default/0",
+          "frame:23/attn.proj/aten.addmm.default/0",
+          "global:23/attn.proj/aten.addmm.default/0",
+          "global:2/attn.proj/aten.addmm.default/0",
+          "global:19/attn.proj/aten.addmm.default/0",
+          "global:20/attn.proj/aten.addmm.default/0",
+          "global:0/attn.proj/aten.addmm.default/0",
+          "global:10/attn.proj/aten.addmm.default/0",
+          "frame:0/mlp.fc2/aten.addmm.default/0",
+          "frame:4/mlp.fc2/aten.addmm.default/0",
+          "frame:3/mlp.fc2/aten.addmm.default/0",
+          "frame:2/mlp.fc2/aten.addmm.default/0",
+          "global:1/mlp.fc2/aten.addmm.default/0",
+          "global:2/mlp.fc2/aten.addmm.default/0",
+          "global:5/mlp.fc2/aten.addmm.default/0",
+          "frame:10/mlp.fc2/aten.addmm.default/0",
+          "frame:12/mlp.fc2/aten.addmm.default/0",
+          "frame:14/mlp.fc2/aten.addmm.default/0",
+          "frame:16/mlp.fc2/aten.addmm.default/0",
+          "frame:18/mlp.fc2/aten.addmm.default/0",
+          "frame:19/mlp.fc2/aten.addmm.default/0",
+          "frame:21/mlp.fc2/aten.addmm.default/0",
+          "frame:22/mlp.fc2/aten.addmm.default/0"
+        ],
+        "planned_bytes": 532992000,
+        "ranking": [
+          {
+            "bytes": 10659840,
+            "key": "global:19/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.772544026374817,
+            "replay_cuda_ms_per_mib": 0.17435975821400695
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:19/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.763327956199646,
+            "replay_cuda_ms_per_mib": 0.1734532014551813
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:13/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.716223955154419,
+            "replay_cuda_ms_per_mib": 0.16881972431105907
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:5/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.7121280431747437,
+            "replay_cuda_ms_per_mib": 0.16841682192228025
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:7/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.6220159530639648,
+            "replay_cuda_ms_per_mib": 0.1595527700228146
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:14/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.5124479532241821,
+            "replay_cuda_ms_per_mib": 0.14877489952944883
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:3/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.4899200201034546,
+            "replay_cuda_ms_per_mib": 0.14655889534927352
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:21/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.4759360551834106,
+            "replay_cuda_ms_per_mib": 0.14518333530334415
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:15/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.3302719593048096,
+            "replay_cuda_ms_per_mib": 0.1308548017606268
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:22/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.2707840204238892,
+            "replay_cuda_ms_per_mib": 0.12500315436254203
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:8/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.2583359479904175,
+            "replay_cuda_ms_per_mib": 0.12377867538349543
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:20/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.2267520427703857,
+            "replay_cuda_ms_per_mib": 0.12067186280469501
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:2/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.2005759477615356,
+            "replay_cuda_ms_per_mib": 0.11809700004878122
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:1/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.178655982017517,
+            "replay_cuda_ms_per_mib": 0.11594079976810158
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:0/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.1636799573898315,
+            "replay_cuda_ms_per_mib": 0.114467653829701
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:9/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.154047966003418,
+            "replay_cuda_ms_per_mib": 0.11352018416786744
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:18/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.1519999504089355,
+            "replay_cuda_ms_per_mib": 0.11331872711035063
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:12/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.1386879682540894,
+            "replay_cuda_ms_per_mib": 0.11200926796274616
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:16/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.1358400583267212,
+            "replay_cuda_ms_per_mib": 0.11172912773550073
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:6/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.1335680484771729,
+            "replay_cuda_ms_per_mib": 0.11150563704520894
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:11/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.1325440406799316,
+            "replay_cuda_ms_per_mib": 0.11140490851645053
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:10/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.1130880117416382,
+            "replay_cuda_ms_per_mib": 0.10949107819629562
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:4/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.1110399961471558,
+            "replay_cuda_ms_per_mib": 0.10928962113877883
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:6/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.0977280139923096,
+            "replay_cuda_ms_per_mib": 0.10798016199117436
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:22/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.0947840213775635,
+            "replay_cuda_ms_per_mib": 0.10769057040255764
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:17/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.0816320180892944,
+            "replay_cuda_ms_per_mib": 0.1063968478888989
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:1/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.024224042892456,
+            "replay_cuda_ms_per_mib": 0.10074980018461815
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:4/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 1.0086400508880615,
+            "replay_cuda_ms_per_mib": 0.0992168503467219
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:23/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.9983999729156494,
+            "replay_cuda_ms_per_mib": 0.09820956505913785
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:23/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.9947519898414612,
+            "replay_cuda_ms_per_mib": 0.09785072407278159
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:2/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.963808000087738,
+            "replay_cuda_ms_per_mib": 0.09480685802976405
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:19/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.9625599980354309,
+            "replay_cuda_ms_per_mib": 0.09468409586823066
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:20/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.9338880181312561,
+            "replay_cuda_ms_per_mib": 0.09186372051550493
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:0/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8921279907226562,
+            "replay_cuda_ms_per_mib": 0.08775591378482228
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:10/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8386560082435608,
+            "replay_cuda_ms_per_mib": 0.08249603769850204
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:0/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8273919820785522,
+            "replay_cuda_ms_per_mib": 0.08138802974528699
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:4/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8271679878234863,
+            "replay_cuda_ms_per_mib": 0.08136599611251201
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:3/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.826367974281311,
+            "replay_cuda_ms_per_mib": 0.08128730121652858
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:2/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.822272002696991,
+            "replay_cuda_ms_per_mib": 0.08088439296462235
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:1/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.822272002696991,
+            "replay_cuda_ms_per_mib": 0.08088439296462235
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:2/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.822272002696991,
+            "replay_cuda_ms_per_mib": 0.08088439296462235
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:5/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.822272002696991,
+            "replay_cuda_ms_per_mib": 0.08088439296462235
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:10/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:12/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:14/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:16/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:18/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:19/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:21/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:22/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:23/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:5/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:6/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:8/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:9/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:18/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:20/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:21/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:22/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:23/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:4/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:7/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:8/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:9/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8212479948997498,
+            "replay_cuda_ms_per_mib": 0.08078366443586395
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:3/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.821183979511261,
+            "replay_cuda_ms_per_mib": 0.0807773674370347
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:13/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8209919929504395,
+            "replay_cuda_ms_per_mib": 0.08075848230367436
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:7/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8202880024909973,
+            "replay_cuda_ms_per_mib": 0.0806892329059348
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:11/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8202239871025085,
+            "replay_cuda_ms_per_mib": 0.08068293590710554
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:15/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8202239871025085,
+            "replay_cuda_ms_per_mib": 0.08068293590710554
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:17/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8202239871025085,
+            "replay_cuda_ms_per_mib": 0.08068293590710554
+          },
+          {
+            "bytes": 10659840,
+            "key": "frame:20/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8202239871025085,
+            "replay_cuda_ms_per_mib": 0.08068293590710554
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:0/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8202239871025085,
+            "replay_cuda_ms_per_mib": 0.08068293590710554
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:10/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8202239871025085,
+            "replay_cuda_ms_per_mib": 0.08068293590710554
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:11/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8202239871025085,
+            "replay_cuda_ms_per_mib": 0.08068293590710554
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:12/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8202239871025085,
+            "replay_cuda_ms_per_mib": 0.08068293590710554
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:13/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8202239871025085,
+            "replay_cuda_ms_per_mib": 0.08068293590710554
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:14/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8202239871025085,
+            "replay_cuda_ms_per_mib": 0.08068293590710554
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:15/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8202239871025085,
+            "replay_cuda_ms_per_mib": 0.08068293590710554
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:16/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8202239871025085,
+            "replay_cuda_ms_per_mib": 0.08068293590710554
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:17/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8202239871025085,
+            "replay_cuda_ms_per_mib": 0.08068293590710554
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:6/mlp.fc2/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.8201919794082642,
+            "replay_cuda_ms_per_mib": 0.08067978740769093
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:16/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.7823359966278076,
+            "replay_cuda_ms_per_mib": 0.07695600965868156
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:21/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.7802879810333252,
+            "replay_cuda_ms_per_mib": 0.07675455260116475
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:3/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.7782400250434875,
+            "replay_cuda_ms_per_mib": 0.07655310140677533
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:15/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.7619519829750061,
+            "replay_cuda_ms_per_mib": 0.07495089630801213
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:12/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.7536640167236328,
+            "replay_cuda_ms_per_mib": 0.07413563430595581
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:5/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6379520297050476,
+            "replay_cuda_ms_per_mib": 0.06275339850316702
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:11/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.5592960119247437,
+            "replay_cuda_ms_per_mib": 0.05501624555340418
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:1/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.5332159996032715,
+            "replay_cuda_ms_per_mib": 0.05245083415886167
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:18/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.5038080215454102,
+            "replay_cuda_ms_per_mib": 0.049558060908981745
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:17/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4055039882659912,
+            "replay_cuda_ms_per_mib": 0.03988819250570365
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:15/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.7741439938545227,
+            "replay_cuda_ms_per_mib": 0.025383395763913904
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:7/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.2396160066127777,
+            "replay_cuda_ms_per_mib": 0.023570296904081113
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:13/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.2385919988155365,
+            "replay_cuda_ms_per_mib": 0.023469568375322707
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:9/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.2385919988155365,
+            "replay_cuda_ms_per_mib": 0.023469568375322707
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:14/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.23654399812221527,
+            "replay_cuda_ms_per_mib": 0.023268112783587747
+          },
+          {
+            "bytes": 10659840,
+            "key": "global:8/attn.proj/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.2314240038394928,
+            "replay_cuda_ms_per_mib": 0.02276447453714127
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:16/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.7342079877853394,
+            "replay_cuda_ms_per_mib": 0.01805545099645023
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:22/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.7342079877853394,
+            "replay_cuda_ms_per_mib": 0.01805545099645023
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:15/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.7321599721908569,
+            "replay_cuda_ms_per_mib": 0.018005086732071025
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:20/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.7301120162010193,
+            "replay_cuda_ms_per_mib": 0.017954723933473672
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:21/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.7086719870567322,
+            "replay_cuda_ms_per_mib": 0.01742747633876306
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:14/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.5212159752845764,
+            "replay_cuda_ms_per_mib": 0.01709014276949748
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:4/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.52019202709198,
+            "replay_cuda_ms_per_mib": 0.017056568547620478
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:8/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.52019202709198,
+            "replay_cuda_ms_per_mib": 0.017056568547620478
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:2/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.5191680192947388,
+            "replay_cuda_ms_per_mib": 0.017022992371367677
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:1/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.5007359981536865,
+            "replay_cuda_ms_per_mib": 0.016418625107568845
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:3/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.48844799399375916,
+            "replay_cuda_ms_per_mib": 0.016015713924098923
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:4/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.48844799399375916,
+            "replay_cuda_ms_per_mib": 0.016015713924098923
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:0/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.48742398619651794,
+            "replay_cuda_ms_per_mib": 0.015982137747846122
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:0/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.48742398619651794,
+            "replay_cuda_ms_per_mib": 0.015982137747846122
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:2/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.48742398619651794,
+            "replay_cuda_ms_per_mib": 0.015982137747846122
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:3/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.48742398619651794,
+            "replay_cuda_ms_per_mib": 0.015982137747846122
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:1/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4864000082015991,
+            "replay_cuda_ms_per_mib": 0.01594856254878122
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:20/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.48550400137901306,
+            "replay_cuda_ms_per_mib": 0.01591918339456002
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:12/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4853760004043579,
+            "replay_cuda_ms_per_mib": 0.015914986372528417
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:16/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4853760004043579,
+            "replay_cuda_ms_per_mib": 0.015914986372528417
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:21/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4853760004043579,
+            "replay_cuda_ms_per_mib": 0.015914986372528417
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:14/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4853760004043579,
+            "replay_cuda_ms_per_mib": 0.015914986372528417
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:19/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4853760004043579,
+            "replay_cuda_ms_per_mib": 0.015914986372528417
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:22/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4853760004043579,
+            "replay_cuda_ms_per_mib": 0.015914986372528417
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:5/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4853760004043579,
+            "replay_cuda_ms_per_mib": 0.015914986372528417
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:11/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4845440089702606,
+            "replay_cuda_ms_per_mib": 0.015887706217916967
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:17/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.48447999358177185,
+            "replay_cuda_ms_per_mib": 0.015885607218307216
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:10/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4843519926071167,
+            "replay_cuda_ms_per_mib": 0.015881410196275616
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:11/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4843519926071167,
+            "replay_cuda_ms_per_mib": 0.015881410196275616
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:15/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4843519926071167,
+            "replay_cuda_ms_per_mib": 0.015881410196275616
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:18/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4843519926071167,
+            "replay_cuda_ms_per_mib": 0.015881410196275616
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:22/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4843519926071167,
+            "replay_cuda_ms_per_mib": 0.015881410196275616
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:23/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4843519926071167,
+            "replay_cuda_ms_per_mib": 0.015881410196275616
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:6/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4843519926071167,
+            "replay_cuda_ms_per_mib": 0.015881410196275616
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:9/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4843519926071167,
+            "replay_cuda_ms_per_mib": 0.015881410196275616
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:10/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4843519926071167,
+            "replay_cuda_ms_per_mib": 0.015881410196275616
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:12/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4843519926071167,
+            "replay_cuda_ms_per_mib": 0.015881410196275616
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:13/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4843519926071167,
+            "replay_cuda_ms_per_mib": 0.015881410196275616
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:16/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4843519926071167,
+            "replay_cuda_ms_per_mib": 0.015881410196275616
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:18/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4843519926071167,
+            "replay_cuda_ms_per_mib": 0.015881410196275616
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:20/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4843519926071167,
+            "replay_cuda_ms_per_mib": 0.015881410196275616
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:21/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4843519926071167,
+            "replay_cuda_ms_per_mib": 0.015881410196275616
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:23/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4843519926071167,
+            "replay_cuda_ms_per_mib": 0.015881410196275616
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:6/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4843519926071167,
+            "replay_cuda_ms_per_mib": 0.015881410196275616
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:7/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4843519926071167,
+            "replay_cuda_ms_per_mib": 0.015881410196275616
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:8/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4843519926071167,
+            "replay_cuda_ms_per_mib": 0.015881410196275616
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:9/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4843519926071167,
+            "replay_cuda_ms_per_mib": 0.015881410196275616
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:13/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4833280146121979,
+            "replay_cuda_ms_per_mib": 0.015847834997210715
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:19/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4833280146121979,
+            "replay_cuda_ms_per_mib": 0.015847834997210715
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:5/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4833280146121979,
+            "replay_cuda_ms_per_mib": 0.015847834997210715
+          },
+          {
+            "bytes": 31979520,
+            "key": "frame:7/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4833280146121979,
+            "replay_cuda_ms_per_mib": 0.015847834997210715
+          },
+          {
+            "bytes": 31979520,
+            "key": "global:17/attn.qkv/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.4833280146121979,
+            "replay_cuda_ms_per_mib": 0.015847834997210715
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:4/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6278079748153687,
+            "replay_cuda_ms_per_mib": 0.015438889678456712
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:2/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6277120113372803,
+            "replay_cuda_ms_per_mib": 0.015436529769677593
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:0/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6266880035400391,
+            "replay_cuda_ms_per_mib": 0.015411347637487992
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:1/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6266880035400391,
+            "replay_cuda_ms_per_mib": 0.015411347637487992
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:2/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6266880035400391,
+            "replay_cuda_ms_per_mib": 0.015411347637487992
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:3/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6266880035400391,
+            "replay_cuda_ms_per_mib": 0.015411347637487992
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:5/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6266880035400391,
+            "replay_cuda_ms_per_mib": 0.015411347637487992
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:1/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6266880035400391,
+            "replay_cuda_ms_per_mib": 0.015411347637487992
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:4/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6266880035400391,
+            "replay_cuda_ms_per_mib": 0.015411347637487992
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:0/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6259199976921082,
+            "replay_cuda_ms_per_mib": 0.015392461038345791
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:3/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6256639957427979,
+            "replay_cuda_ms_per_mib": 0.01538616550529839
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:11/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6236159801483154,
+            "replay_cuda_ms_per_mib": 0.015335801240919189
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:12/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6236159801483154,
+            "replay_cuda_ms_per_mib": 0.015335801240919189
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:13/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6236159801483154,
+            "replay_cuda_ms_per_mib": 0.015335801240919189
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:6/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6236159801483154,
+            "replay_cuda_ms_per_mib": 0.015335801240919189
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:7/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6236159801483154,
+            "replay_cuda_ms_per_mib": 0.015335801240919189
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:11/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6236159801483154,
+            "replay_cuda_ms_per_mib": 0.015335801240919189
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:17/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6228160262107849,
+            "replay_cuda_ms_per_mib": 0.015316128982705181
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:13/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6227200031280518,
+            "replay_cuda_ms_per_mib": 0.015313767608144213
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:10/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6225919723510742,
+            "replay_cuda_ms_per_mib": 0.015310619108729587
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:15/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6225919723510742,
+            "replay_cuda_ms_per_mib": 0.015310619108729587
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:16/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6225919723510742,
+            "replay_cuda_ms_per_mib": 0.015310619108729587
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:8/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6225919723510742,
+            "replay_cuda_ms_per_mib": 0.015310619108729587
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:9/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6225919723510742,
+            "replay_cuda_ms_per_mib": 0.015310619108729587
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:10/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6225919723510742,
+            "replay_cuda_ms_per_mib": 0.015310619108729587
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:12/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6225919723510742,
+            "replay_cuda_ms_per_mib": 0.015310619108729587
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:14/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6225919723510742,
+            "replay_cuda_ms_per_mib": 0.015310619108729587
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:6/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6225919723510742,
+            "replay_cuda_ms_per_mib": 0.015310619108729587
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:7/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6225919723510742,
+            "replay_cuda_ms_per_mib": 0.015310619108729587
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:14/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6215680241584778,
+            "replay_cuda_ms_per_mib": 0.015285438442321836
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:19/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6215680241584778,
+            "replay_cuda_ms_per_mib": 0.015285438442321836
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:20/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6215680241584778,
+            "replay_cuda_ms_per_mib": 0.015285438442321836
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:17/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6215680241584778,
+            "replay_cuda_ms_per_mib": 0.015285438442321836
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:5/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6215680241584778,
+            "replay_cuda_ms_per_mib": 0.015285438442321836
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:8/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6215680241584778,
+            "replay_cuda_ms_per_mib": 0.015285438442321836
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:9/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6215680241584778,
+            "replay_cuda_ms_per_mib": 0.015285438442321836
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:19/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6212159991264343,
+            "replay_cuda_ms_per_mib": 0.015276781534713466
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:18/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6205440163612366,
+            "replay_cuda_ms_per_mib": 0.015260256310132234
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:22/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6205440163612366,
+            "replay_cuda_ms_per_mib": 0.015260256310132234
+          },
+          {
+            "bytes": 42639360,
+            "key": "frame:23/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6205440163612366,
+            "replay_cuda_ms_per_mib": 0.015260256310132234
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:18/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6205440163612366,
+            "replay_cuda_ms_per_mib": 0.015260256310132234
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:21/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6205440163612366,
+            "replay_cuda_ms_per_mib": 0.015260256310132234
+          },
+          {
+            "bytes": 42639360,
+            "key": "global:23/mlp.fc1/aten.addmm.default/0",
+            "median_replay_cuda_ms": 0.6205440163612366,
+            "replay_cuda_ms_per_mib": 0.015260256310132234
+          }
+        ]
+      }
+    },
+    "resident_patch_embed": true,
+    "resumed_from": "clean-a",
+    "windows": [
+      {
+        "budget_mib": 0,
+        "instrumented": true,
+        "job": {
+          "dataset": "eth3d",
+          "frames": [
+            0,
+            5,
+            10,
+            15,
+            20
+          ],
+          "id": "resume_warmup_courtyard",
+          "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+          "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+          "repeat": 0,
+          "role": "warmup",
+          "room": "courtyard",
+          "seed": 7,
+          "slug": "courtyard",
+          "stimulus": "courtyard"
+        },
+        "packet": "/packets/courtyard.npz"
+      },
+      {
+        "budget_mib": 0,
+        "instrumented": true,
+        "job": {
+          "dataset": "eth3d",
+          "frames": [
+            0,
+            5,
+            10,
+            15,
+            20
+          ],
+          "id": "08_courtyard_0",
+          "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+          "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+          "repeat": 1,
+          "role": "timed",
+          "room": "courtyard",
+          "seed": 7,
+          "slug": "courtyard",
+          "stimulus": "courtyard"
+        },
+        "packet": "/packets/courtyard.npz"
+      },
+      {
+        "budget_mib": 256,
+        "instrumented": true,
+        "job": {
+          "dataset": "eth3d",
+          "frames": [
+            0,
+            5,
+            10,
+            15,
+            20
+          ],
+          "id": "09_courtyard_256",
+          "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+          "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+          "repeat": 1,
+          "role": "timed",
+          "room": "courtyard",
+          "seed": 7,
+          "slug": "courtyard",
+          "stimulus": "courtyard"
+        },
+        "packet": "/packets/courtyard.npz"
+      },
+      {
+        "budget_mib": 0,
+        "instrumented": true,
+        "job": {
+          "dataset": "eth3d",
+          "frames": [
+            0,
+            5,
+            10,
+            15,
+            20
+          ],
+          "id": "11_courtyard_0",
+          "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+          "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+          "repeat": 2,
+          "role": "timed",
+          "room": "courtyard",
+          "seed": 7,
+          "slug": "courtyard",
+          "stimulus": "courtyard"
+        },
+        "packet": "/packets/courtyard.npz"
+      },
+      {
+        "budget_mib": 512,
+        "instrumented": true,
+        "job": {
+          "dataset": "eth3d",
+          "frames": [
+            0,
+            5,
+            10,
+            15,
+            20
+          ],
+          "id": "07_courtyard_512",
+          "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+          "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+          "repeat": 1,
+          "role": "timed",
+          "room": "courtyard",
+          "seed": 7,
+          "slug": "courtyard",
+          "stimulus": "courtyard"
+        },
+        "packet": "/packets/courtyard.npz"
+      },
+      {
+        "budget_mib": 0,
+        "instrumented": false,
+        "job": {
+          "dataset": "eth3d",
+          "frames": [
+            0,
+            5,
+            10,
+            15,
+            20
+          ],
+          "id": "21_courtyard_0",
+          "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+          "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+          "repeat": 0,
+          "role": "unmodified_control",
+          "room": "courtyard",
+          "seed": 7,
+          "slug": "courtyard",
+          "stimulus": "courtyard"
+        },
+        "packet": "/packets/courtyard.npz"
+      },
+      {
+        "budget_mib": 256,
+        "instrumented": true,
+        "job": {
+          "dataset": "eth3d",
+          "frames": [
+            0,
+            5,
+            10,
+            15,
+            20
+          ],
+          "id": "10_courtyard_256",
+          "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+          "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+          "repeat": 2,
+          "role": "timed",
+          "room": "courtyard",
+          "seed": 7,
+          "slug": "courtyard",
+          "stimulus": "courtyard"
+        },
+        "packet": "/packets/courtyard.npz"
+      },
+      {
+        "budget_mib": 512,
+        "instrumented": true,
+        "job": {
+          "dataset": "eth3d",
+          "frames": [
+            0,
+            5,
+            10,
+            15,
+            20
+          ],
+          "id": "12_courtyard_512",
+          "input_file_sha256": "446c8f921184f9f2ea8b6700518caa1263de92f5e284db39a620fc0c1ccaa1a4",
+          "input_sha256": "11118e2d92cf2e139310182ddaf52552087b41a777be387918284ca1ef9fe66a",
+          "repeat": 2,
+          "role": "timed",
+          "room": "courtyard",
+          "seed": 7,
+          "slug": "courtyard",
+          "stimulus": "courtyard"
+        },
+        "packet": "/packets/courtyard.npz"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "allocator_ooms": 0,
+      "allocator_retries": 0,
+      "budget_mib": 0,
+      "cap_bytes": 9395240960,
+      "complete_sha256": "865de48f405ff06ab3d617fc723e0b02d016c2dee2776b56ead01cef4a2b5921",
+      "completed_adam_updates": 10,
+      "cuda_device_total": 10736893952,
+      "cuda_free_after": 441245696,
+      "cuda_free_before": 6015680512,
+      "id": "resume_warmup_courtyard",
+      "initial_factor_sha256": "91b955052c14b040b0501f96b388f1bd4011a728c24f3eb3087ee6d5eb5d34ef",
+      "instrumented": true,
+      "lora_lr": 0.0003,
+      "losses": [
+        1.1492220163345337,
+        1.0926008224487305,
+        1.0405293703079224,
+        0.9782745242118835,
+        0.8753493428230286,
+        0.7810018658638,
+        0.7504732608795166,
+        0.7242447137832642,
+        0.7276309132575989,
+        0.6743035316467285
+      ],
+      "mode": "clean",
+      "output_sha256": "ccdc36739311bdaaa6013266ee97e66664e4ee2471b124ee9eda65e6b78ede78",
+      "peak_allocated": 7494359552,
+      "peak_reserved": 8615100416,
+      "readout": "native",
+      "repeat": 0,
+      "role": "warmup",
+      "room": "courtyard",
+      "seconds": 19.285790822003037,
+      "seed": 7,
+      "status": "completed",
+      "stimulus": "courtyard",
+      "view_permutations": [
+        [
+          0,
+          3,
+          2,
+          4,
+          1
+        ],
+        [
+          0,
+          2,
+          4,
+          3,
+          1
+        ],
+        [
+          1,
+          0,
+          3,
+          2,
+          4
+        ],
+        [
+          3,
+          1,
+          2,
+          0,
+          4
+        ],
+        [
+          4,
+          3,
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          0,
+          4,
+          2,
+          3
+        ],
+        [
+          4,
+          1,
+          3,
+          0,
+          2
+        ],
+        [
+          0,
+          4,
+          1,
+          3,
+          2
+        ],
+        [
+          0,
+          4,
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          0,
+          4,
+          3,
+          2
+        ]
+      ],
+      "window_index": 0
+    },
+    {
+      "allocator_ooms": 0,
+      "allocator_retries": 0,
+      "budget_mib": 0,
+      "cap_bytes": 9395240960,
+      "complete_sha256": "aade76b5dbed165284e6d27c0160481e97308343d8d621cd62313711b72b1320",
+      "completed_adam_updates": 10,
+      "cuda_device_total": 10736893952,
+      "cuda_free_after": 407060480,
+      "cuda_free_before": 406642688,
+      "id": "08_courtyard_0",
+      "initial_factor_sha256": "91b955052c14b040b0501f96b388f1bd4011a728c24f3eb3087ee6d5eb5d34ef",
+      "instrumented": true,
+      "lora_lr": 0.0003,
+      "losses": [
+        1.1492220163345337,
+        1.0911078453063965,
+        1.0243922472000122,
+        0.9504180550575256,
+        0.8577987551689148,
+        0.7925402522087097,
+        0.778093695640564,
+        0.7762386798858643,
+        0.7396090626716614,
+        0.6933448314666748
+      ],
+      "mode": "clean",
+      "output_sha256": "3587f12a26dbb074255d5b22831ac653f88a86ad188f640bfe5eac76875f03f3",
+      "peak_allocated": 7494359552,
+      "peak_reserved": 8678014976,
+      "readout": "native",
+      "repeat": 1,
+      "role": "timed",
+      "room": "courtyard",
+      "seconds": 16.91847360203974,
+      "seed": 7,
+      "status": "completed",
+      "stimulus": "courtyard",
+      "view_permutations": [
+        [
+          0,
+          3,
+          2,
+          4,
+          1
+        ],
+        [
+          0,
+          2,
+          4,
+          3,
+          1
+        ],
+        [
+          1,
+          0,
+          3,
+          2,
+          4
+        ],
+        [
+          3,
+          1,
+          2,
+          0,
+          4
+        ],
+        [
+          4,
+          3,
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          0,
+          4,
+          2,
+          3
+        ],
+        [
+          4,
+          1,
+          3,
+          0,
+          2
+        ],
+        [
+          0,
+          4,
+          1,
+          3,
+          2
+        ],
+        [
+          0,
+          4,
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          0,
+          4,
+          3,
+          2
+        ]
+      ],
+      "window_index": 1
+    },
+    {
+      "allocator_ooms": 0,
+      "allocator_retries": 0,
+      "budget_mib": 256,
+      "cap_bytes": 9395240960,
+      "capacity_admission": {
+        "available_bytes_after_margin": 8868519936,
+        "baseline_peak_bytes": 7494359552,
+        "cuda_free_bytes": 324722688,
+        "cuda_reserved_bytes": 8678014976,
+        "projected_peak_bytes": 7866657280,
+        "retained_bound_bytes": 238080000,
+        "status": "admitted",
+        "workspace_margin_mib": 128
+      },
+      "complete_sha256": "88f6e0603c5c6a3340b759ece82932cc390e56bbbca711dfcf57bf0705d721c0",
+      "completed_adam_updates": 10,
+      "cuda_device_total": 10736893952,
+      "cuda_free_after": 0,
+      "cuda_free_before": 407474176,
+      "id": "09_courtyard_256",
+      "initial_factor_sha256": "91b955052c14b040b0501f96b388f1bd4011a728c24f3eb3087ee6d5eb5d34ef",
+      "instrumented": true,
+      "lora_lr": 0.0003,
+      "losses": [
+        1.1492220163345337,
+        1.0920047760009766,
+        1.0457433462142944,
+        0.967933177947998,
+        0.8578023314476013,
+        0.8015007376670837,
+        0.8038074970245361,
+        0.7688618302345276,
+        0.7300427556037903,
+        0.6996143460273743
+      ],
+      "mode": "clean",
+      "output_sha256": "79710e46b38af191f5f30e2b6b85b2f4d29b5462720df75b23a26762feeafd79",
+      "peak_allocated": 8781492224,
+      "peak_reserved": 8988393472,
+      "projection_policy": {
+        "budget_bytes": 268435456,
+        "candidates": [],
+        "plan": [
+          "frame:0/attn.proj/aten.addmm.default/0",
+          "frame:1/attn.proj/aten.addmm.default/0",
+          "frame:10/attn.proj/aten.addmm.default/0",
+          "frame:11/attn.proj/aten.addmm.default/0",
+          "frame:12/attn.proj/aten.addmm.default/0",
+          "frame:13/attn.proj/aten.addmm.default/0",
+          "frame:14/attn.proj/aten.addmm.default/0",
+          "frame:15/attn.proj/aten.addmm.default/0",
+          "frame:16/attn.proj/aten.addmm.default/0",
+          "frame:18/attn.proj/aten.addmm.default/0",
+          "frame:19/attn.proj/aten.addmm.default/0",
+          "frame:2/attn.proj/aten.addmm.default/0",
+          "frame:20/attn.proj/aten.addmm.default/0",
+          "frame:21/attn.proj/aten.addmm.default/0",
+          "frame:22/attn.proj/aten.addmm.default/0",
+          "frame:3/attn.proj/aten.addmm.default/0",
+          "frame:4/attn.proj/aten.addmm.default/0",
+          "frame:5/attn.proj/aten.addmm.default/0",
+          "frame:6/attn.proj/aten.addmm.default/0",
+          "frame:7/attn.proj/aten.addmm.default/0",
+          "frame:8/attn.proj/aten.addmm.default/0",
+          "frame:9/attn.proj/aten.addmm.default/0",
+          "global:19/mlp.fc2/aten.addmm.default/0",
+          "global:22/attn.proj/aten.addmm.default/0",
+          "global:6/attn.proj/aten.addmm.default/0"
+        ],
+        "scope": "checkpoint",
+        "updates": [
+          {
+            "distinct_storages": 25,
+            "exact_replay_values": 0,
+            "hits": [
+              "frame:0/attn.proj/aten.addmm.default/0",
+              "frame:1/attn.proj/aten.addmm.default/0",
+              "frame:10/attn.proj/aten.addmm.default/0",
+              "frame:11/attn.proj/aten.addmm.default/0",
+              "frame:12/attn.proj/aten.addmm.default/0",
+              "frame:13/attn.proj/aten.addmm.default/0",
+              "frame:14/attn.proj/aten.addmm.default/0",
+              "frame:15/attn.proj/aten.addmm.default/0",
+              "frame:16/attn.proj/aten.addmm.default/0",
+              "frame:18/attn.proj/aten.addmm.default/0",
+              "frame:19/attn.proj/aten.addmm.default/0",
+              "frame:2/attn.proj/aten.addmm.default/0",
+              "frame:20/attn.proj/aten.addmm.default/0",
+              "frame:21/attn.proj/aten.addmm.default/0",
+              "frame:22/attn.proj/aten.addmm.default/0",
+              "frame:3/attn.proj/aten.addmm.default/0",
+              "frame:4/attn.proj/aten.addmm.default/0",
+              "frame:5/attn.proj/aten.addmm.default/0",
+              "frame:6/attn.proj/aten.addmm.default/0",
+              "frame:7/attn.proj/aten.addmm.default/0",
+              "frame:8/attn.proj/aten.addmm.default/0",
+              "frame:9/attn.proj/aten.addmm.default/0",
+              "global:19/mlp.fc2/aten.addmm.default/0",
+              "global:22/attn.proj/aten.addmm.default/0",
+              "global:6/attn.proj/aten.addmm.default/0"
+            ],
+            "retained_bytes": 238080000,
+            "saved": [
+              "frame:0/attn.proj/aten.addmm.default/0",
+              "frame:1/attn.proj/aten.addmm.default/0",
+              "frame:10/attn.proj/aten.addmm.default/0",
+              "frame:11/attn.proj/aten.addmm.default/0",
+              "frame:12/attn.proj/aten.addmm.default/0",
+              "frame:13/attn.proj/aten.addmm.default/0",
+              "frame:14/attn.proj/aten.addmm.default/0",
+              "frame:15/attn.proj/aten.addmm.default/0",
+              "frame:16/attn.proj/aten.addmm.default/0",
+              "frame:18/attn.proj/aten.addmm.default/0",
+              "frame:19/attn.proj/aten.addmm.default/0",
+              "frame:2/attn.proj/aten.addmm.default/0",
+              "frame:20/attn.proj/aten.addmm.default/0",
+              "frame:21/attn.proj/aten.addmm.default/0",
+              "frame:22/attn.proj/aten.addmm.default/0",
+              "frame:3/attn.proj/aten.addmm.default/0",
+              "frame:4/attn.proj/aten.addmm.default/0",
+              "frame:5/attn.proj/aten.addmm.default/0",
+              "frame:6/attn.proj/aten.addmm.default/0",
+              "frame:7/attn.proj/aten.addmm.default/0",
+              "frame:8/attn.proj/aten.addmm.default/0",
+              "frame:9/attn.proj/aten.addmm.default/0",
+              "global:19/mlp.fc2/aten.addmm.default/0",
+              "global:22/attn.proj/aten.addmm.default/0",
+              "global:6/attn.proj/aten.addmm.default/0"
+            ]
+          },
+          {
+            "distinct_storages": 25,
+            "exact_replay_values": 0,
+            "hits": [
+              "frame:0/attn.proj/aten.addmm.default/0",
+              "frame:1/attn.proj/aten.addmm.default/0",
+              "frame:10/attn.proj/aten.addmm.default/0",
+              "frame:11/attn.proj/aten.addmm.default/0",
+              "frame:12/attn.proj/aten.addmm.default/0",
+              "frame:13/attn.proj/aten.addmm.default/0",
+              "frame:14/attn.proj/aten.addmm.default/0",
+              "frame:15/attn.proj/aten.addmm.default/0",
+              "frame:16/attn.proj/aten.addmm.default/0",
+              "frame:18/attn.proj/aten.addmm.default/0",
+              "frame:19/attn.proj/aten.addmm.default/0",
+              "frame:2/attn.proj/aten.addmm.default/0",
+              "frame:20/attn.proj/aten.addmm.default/0",
+              "frame:21/attn.proj/aten.addmm.default/0",
+              "frame:22/attn.proj/aten.addmm.default/0",
+              "frame:3/attn.proj/aten.addmm.default/0",
+              "frame:4/attn.proj/aten.addmm.default/0",
+              "frame:5/attn.proj/aten.addmm.default/0",
+              "frame:6/attn.proj/aten.addmm.default/0",
+              "frame:7/attn.proj/aten.addmm.default/0",
+              "frame:8/attn.proj/aten.addmm.default/0",
+              "frame:9/attn.proj/aten.addmm.default/0",
+              "global:19/mlp.fc2/aten.addmm.default/0",
+              "global:22/attn.proj/aten.addmm.default/0",
+              "global:6/attn.proj/aten.addmm.default/0"
+            ],
+            "retained_bytes": 238080000,
+            "saved": [
+              "frame:0/attn.proj/aten.addmm.default/0",
+              "frame:1/attn.proj/aten.addmm.default/0",
+              "frame:10/attn.proj/aten.addmm.default/0",
+              "frame:11/attn.proj/aten.addmm.default/0",
+              "frame:12/attn.proj/aten.addmm.default/0",
+              "frame:13/attn.proj/aten.addmm.default/0",
+              "frame:14/attn.proj/aten.addmm.default/0",
+              "frame:15/attn.proj/aten.addmm.default/0",
+              "frame:16/attn.proj/aten.addmm.default/0",
+              "frame:18/attn.proj/aten.addmm.default/0",
+              "frame:19/attn.proj/aten.addmm.default/0",
+              "frame:2/attn.proj/aten.addmm.default/0",
+              "frame:20/attn.proj/aten.addmm.default/0",
+              "frame:21/attn.proj/aten.addmm.default/0",
+              "frame:22/attn.proj/aten.addmm.default/0",
+              "frame:3/attn.proj/aten.addmm.default/0",
+              "frame:4/attn.proj/aten.addmm.default/0",
+              "frame:5/attn.proj/aten.addmm.default/0",
+              "frame:6/attn.proj/aten.addmm.default/0",
+              "frame:7/attn.proj/aten.addmm.default/0",
+              "frame:8/attn.proj/aten.addmm.default/0",
+              "frame:9/attn.proj/aten.addmm.default/0",
+              "global:19/mlp.fc2/aten.addmm.default/0",
+              "global:22/attn.proj/aten.addmm.default/0",
+              "global:6/attn.proj/aten.addmm.default/0"
+            ]
+          },
+          {
+            "distinct_storages": 25,
+            "exact_replay_values": 0,
+            "hits": [
+              "frame:0/attn.proj/aten.addmm.default/0",
+              "frame:1/attn.proj/aten.addmm.default/0",
+              "frame:10/attn.proj/aten.addmm.default/0",
+              "frame:11/attn.proj/aten.addmm.default/0",
+              "frame:12/attn.proj/aten.addmm.default/0",
+              "frame:13/attn.proj/aten.addmm.default/0",
+              "frame:14/attn.proj/aten.addmm.default/0",
+              "frame:15/attn.proj/aten.addmm.default/0",
+              "frame:16/attn.proj/aten.addmm.default/0",
+              "frame:18/attn.proj/aten.addmm.default/0",
+              "frame:19/attn.proj/aten.addmm.default/0",
+              "frame:2/attn.proj/aten.addmm.default/0",
+              "frame:20/attn.proj/aten.addmm.default/0",
+              "frame:21/attn.proj/aten.addmm.default/0",
+              "frame:22/attn.proj/aten.addmm.default/0",
+              "frame:3/attn.proj/aten.addmm.default/0",
+              "frame:4/attn.proj/aten.addmm.default/0",
+              "frame:5/attn.proj/aten.addmm.default/0",
+              "frame:6/attn.proj/aten.addmm.default/0",
+              "frame:7/attn.proj/aten.addmm.default/0",
+              "frame:8/attn.proj/aten.addmm.default/0",
+              "frame:9/attn.proj/aten.addmm.default/0",
+              "global:19/mlp.fc2/aten.addmm.default/0",
+              "global:22/attn.proj/aten.addmm.default/0",
+              "global:6/attn.proj/aten.addmm.default/0"
+            ],
+            "retained_bytes": 238080000,
+            "saved": [
+              "frame:0/attn.proj/aten.addmm.default/0",
+              "frame:1/attn.proj/aten.addmm.default/0",
+              "frame:10/attn.proj/aten.addmm.default/0",
+              "frame:11/attn.proj/aten.addmm.default/0",
+              "frame:12/attn.proj/aten.addmm.default/0",
+              "frame:13/attn.proj/aten.addmm.default/0",
+              "frame:14/attn.proj/aten.addmm.default/0",
+              "frame:15/attn.proj/aten.addmm.default/0",
+              "frame:16/attn.proj/aten.addmm.default/0",
+              "frame:18/attn.proj/aten.addmm.default/0",
+              "frame:19/attn.proj/aten.addmm.default/0",
+              "frame:2/attn.proj/aten.addmm.default/0",
+              "frame:20/attn.proj/aten.addmm.default/0",
+              "frame:21/attn.proj/aten.addmm.default/0",
+              "frame:22/attn.proj/aten.addmm.default/0",
+              "frame:3/attn.proj/aten.addmm.default/0",
+              "frame:4/attn.proj/aten.addmm.default/0",
+              "frame:5/attn.proj/aten.addmm.default/0",
+              "frame:6/attn.proj/aten.addmm.default/0",
+              "frame:7/attn.proj/aten.addmm.default/0",
+              "frame:8/attn.proj/aten.addmm.default/0",
+              "frame:9/attn.proj/aten.addmm.default/0",
+              "global:19/mlp.fc2/aten.addmm.default/0",
+              "global:22/attn.proj/aten.addmm.default/0",
+              "global:6/attn.proj/aten.addmm.default/0"
+            ]
+          },
+          {
+            "distinct_storages": 25,
+            "exact_replay_values": 0,
+            "hits": [
+              "frame:0/attn.proj/aten.addmm.default/0",
+              "frame:1/attn.proj/aten.addmm.default/0",
+              "frame:10/attn.proj/aten.addmm.default/0",
+              "frame:11/attn.proj/aten.addmm.default/0",
+              "frame:12/attn.proj/aten.addmm.default/0",
+              "frame:13/attn.proj/aten.addmm.default/0",
+              "frame:14/attn.proj/aten.addmm.default/0",
+              "frame:15/attn.proj/aten.addmm.default/0",
+              "frame:16/attn.proj/aten.addmm.default/0",
+              "frame:18/attn.proj/aten.addmm.default/0",
+              "frame:19/attn.proj/aten.addmm.default/0",
+              "frame:2/attn.proj/aten.addmm.default/0",
+              "frame:20/attn.proj/aten.addmm.default/0",
+              "frame:21/attn.proj/aten.addmm.default/0",
+              "frame:22/attn.proj/aten.addmm.default/0",
+              "frame:3/attn.proj/aten.addmm.default/0",
+              "frame:4/attn.proj/aten.addmm.default/0",
+              "frame:5/attn.proj/aten.addmm.default/0",
+              "frame:6/attn.proj/aten.addmm.default/0",
+              "frame:7/attn.proj/aten.addmm.default/0",
+              "frame:8/attn.proj/aten.addmm.default/0",
+              "frame:9/attn.proj/aten.addmm.default/0",
+              "global:19/mlp.fc2/aten.addmm.default/0",
+              "global:22/attn.proj/aten.addmm.default/0",
+              "global:6/attn.proj/aten.addmm.default/0"
+            ],
+            "retained_bytes": 238080000,
+            "saved": [
+              "frame:0/attn.proj/aten.addmm.default/0",
+              "frame:1/attn.proj/aten.addmm.default/0",
+              "frame:10/attn.proj/aten.addmm.default/0",
+              "frame:11/attn.proj/aten.addmm.default/0",
+              "frame:12/attn.proj/aten.addmm.default/0",
+              "frame:13/attn.proj/aten.addmm.default/0",
+              "frame:14/attn.proj/aten.addmm.default/0",
+              "frame:15/attn.proj/aten.addmm.default/0",
+              "frame:16/attn.proj/aten.addmm.default/0",
+              "frame:18/attn.proj/aten.addmm.default/0",
+              "frame:19/attn.proj/aten.addmm.default/0",
+              "frame:2/attn.proj/aten.addmm.default/0",
+              "frame:20/attn.proj/aten.addmm.default/0",
+              "frame:21/attn.proj/aten.addmm.default/0",
+              "frame:22/attn.proj/aten.addmm.default/0",
+              "frame:3/attn.proj/aten.addmm.default/0",
+              "frame:4/attn.proj/aten.addmm.default/0",
+              "frame:5/attn.proj/aten.addmm.default/0",
+              "frame:6/attn.proj/aten.addmm.default/0",
+              "frame:7/attn.proj/aten.addmm.default/0",
+              "frame:8/attn.proj/aten.addmm.default/0",
+              "frame:9/attn.proj/aten.addmm.default/0",
+              "global:19/mlp.fc2/aten.addmm.default/0",
+              "global:22/attn.proj/aten.addmm.default/0",
+              "global:6/attn.proj/aten.addmm.default/0"
+            ]
+          },
+          {
+            "distinct_storages": 25,
+            "exact_replay_values": 0,
+            "hits": [
+              "frame:0/attn.proj/aten.addmm.default/0",
+              "frame:1/attn.proj/aten.addmm.default/0",
+              "frame:10/attn.proj/aten.addmm.default/0",
+              "frame:11/attn.proj/aten.addmm.default/0",
+              "frame:12/attn.proj/aten.addmm.default/0",
+              "frame:13/attn.proj/aten.addmm.default/0",
+              "frame:14/attn.proj/aten.addmm.default/0",
+              "frame:15/attn.proj/aten.addmm.default/0",
+              "frame:16/attn.proj/aten.addmm.default/0",
+              "frame:18/attn.proj/aten.addmm.default/0",
+              "frame:19/attn.proj/aten.addmm.default/0",
+              "frame:2/attn.proj/aten.addmm.default/0",
+              "frame:20/attn.proj/aten.addmm.default/0",
+              "frame:21/attn.proj/aten.addmm.default/0",
+              "frame:22/attn.proj/aten.addmm.default/0",
+              "frame:3/attn.proj/aten.addmm.default/0",
+              "frame:4/attn.proj/aten.addmm.default/0",
+              "frame:5/attn.proj/aten.addmm.default/0",
+              "frame:6/attn.proj/aten.addmm.default/0",
+              "frame:7/attn.proj/aten.addmm.default/0",
+              "frame:8/attn.proj/aten.addmm.default/0",
+              "frame:9/attn.proj/aten.addmm.default/0",
+              "global:19/mlp.fc2/aten.addmm.default/0",
+              "global:22/attn.proj/aten.addmm.default/0",
+              "global:6/attn.proj/aten.addmm.default/0"
+            ],
+            "retained_bytes": 238080000,
+            "saved": [
+              "frame:0/attn.proj/aten.addmm.default/0",
+              "frame:1/attn.proj/aten.addmm.default/0",
+              "frame:10/attn.proj/aten.addmm.default/0",
+              "frame:11/attn.proj/aten.addmm.default/0",
+              "frame:12/attn.proj/aten.addmm.default/0",
+              "frame:13/attn.proj/aten.addmm.default/0",
+              "frame:14/attn.proj/aten.addmm.default/0",
+              "frame:15/attn.proj/aten.addmm.default/0",
+              "frame:16/attn.proj/aten.addmm.default/0",
+              "frame:18/attn.proj/aten.addmm.default/0",
+              "frame:19/attn.proj/aten.addmm.default/0",
+              "frame:2/attn.proj/aten.addmm.default/0",
+              "frame:20/attn.proj/aten.addmm.default/0",
+              "frame:21/attn.proj/aten.addmm.default/0",
+              "frame:22/attn.proj/aten.addmm.default/0",
+              "frame:3/attn.proj/aten.addmm.default/0",
+              "frame:4/attn.proj/aten.addmm.default/0",
+              "frame:5/attn.proj/aten.addmm.default/0",
+              "frame:6/attn.proj/aten.addmm.default/0",
+              "frame:7/attn.proj/aten.addmm.default/0",
+              "frame:8/attn.proj/aten.addmm.default/0",
+              "frame:9/attn.proj/aten.addmm.default/0",
+              "global:19/mlp.fc2/aten.addmm.default/0",
+              "global:22/attn.proj/aten.addmm.default/0",
+              "global:6/attn.proj/aten.addmm.default/0"
+            ]
+          },
+          {
+            "distinct_storages": 25,
+            "exact_replay_values": 0,
+            "hits": [
+              "frame:0/attn.proj/aten.addmm.default/0",
+              "frame:1/attn.proj/aten.addmm.default/0",
+              "frame:10/attn.proj/aten.addmm.default/0",
+              "frame:11/attn.proj/aten.addmm.default/0",
+              "frame:12/attn.proj/aten.addmm.default/0",
+              "frame:13/attn.proj/aten.addmm.default/0",
+              "frame:14/attn.proj/aten.addmm.default/0",
+              "frame:15/attn.proj/aten.addmm.default/0",
+              "frame:16/attn.proj/aten.addmm.default/0",
+              "frame:18/attn.proj/aten.addmm.default/0",
+              "frame:19/attn.proj/aten.addmm.default/0",
+              "frame:2/attn.proj/aten.addmm.default/0",
+              "frame:20/attn.proj/aten.addmm.default/0",
+              "frame:21/attn.proj/aten.addmm.default/0",
+              "frame:22/attn.proj/aten.addmm.default/0",
+              "frame:3/attn.proj/aten.addmm.default/0",
+              "frame:4/attn.proj/aten.addmm.default/0",
+              "frame:5/attn.proj/aten.addmm.default/0",
+              "frame:6/attn.proj/aten.addmm.default/0",
+              "frame:7/attn.proj/aten.addmm.default/0",
+              "frame:8/attn.proj/aten.addmm.default/0",
+              "frame:9/attn.proj/aten.addmm.default/0",
+              "global:19/mlp.fc2/aten.addmm.default/0",
+              "global:22/attn.proj/aten.addmm.default/0",
+              "global:6/attn.proj/aten.addmm.default/0"
+            ],
+            "retained_bytes": 238080000,
+            "saved": [
+              "frame:0/attn.proj/aten.addmm.default/0",
+              "frame:1/attn.proj/aten.addmm.default/0",
+              "frame:10/attn.proj/aten.addmm.default/0",
+              "frame:11/attn.proj/aten.addmm.default/0",
+              "frame:12/attn.proj/aten.addmm.default/0",
+              "frame:13/attn.proj/aten.addmm.default/0",
+              "frame:14/attn.proj/aten.addmm.default/0",
+              "frame:15/attn.proj/aten.addmm.default/0",
+              "frame:16/attn.proj/aten.addmm.default/0",
+              "frame:18/attn.proj/aten.addmm.default/0",
+              "frame:19/attn.proj/aten.addmm.default/0",
+              "frame:2/attn.proj/aten.addmm.default/0",
+              "frame:20/attn.proj/aten.addmm.default/0",
+              "frame:21/attn.proj/aten.addmm.default/0",
+              "frame:22/attn.proj/aten.addmm.default/0",
+              "frame:3/attn.proj/aten.addmm.default/0",
+              "frame:4/attn.proj/aten.addmm.default/0",
+              "frame:5/attn.proj/aten.addmm.default/0",
+              "frame:6/attn.proj/aten.addmm.default/0",
+              "frame:7/attn.proj/aten.addmm.default/0",
+              "frame:8/attn.proj/aten.addmm.default/0",
+              "frame:9/attn.proj/aten.addmm.default/0",
+              "global:19/mlp.fc2/aten.addmm.default/0",
+              "global:22/attn.proj/aten.addmm.default/0",
+              "global:6/attn.proj/aten.addmm.default/0"
+            ]
+          },
+          {
+            "distinct_storages": 25,
+            "exact_replay_values": 0,
+            "hits": [
+              "frame:0/attn.proj/aten.addmm.default/0",
+              "frame:1/attn.proj/aten.addmm.default/0",
+              "frame:10/attn.proj/aten.addmm.default/0",
+              "frame:11/attn.proj/aten.addmm.default/0",
+              "frame:12/attn.proj/aten.addmm.default/0",
+              "frame:13/attn.proj/aten.addmm.default/0",
+              "frame:14/attn.proj/aten.addmm.default/0",
+              "frame:15/attn.proj/aten.addmm.default/0",
+              "frame:16/attn.proj/aten.addmm.default/0",
+              "frame:18/attn.proj/aten.addmm.default/0",
+              "frame:19/attn.proj/aten.addmm.default/0",
+              "frame:2/attn.proj/aten.addmm.default/0",
+              "frame:20/attn.proj/aten.addmm.default/0",
+              "frame:21/attn.proj/aten.addmm.default/0",
+              "frame:22/attn.proj/aten.addmm.default/0",
+              "frame:3/attn.proj/aten.addmm.default/0",
+              "frame:4/attn.proj/aten.addmm.default/0",
+              "frame:5/attn.proj/aten.addmm.default/0",
+              "frame:6/attn.proj/aten.addmm.default/0",
+              "frame:7/attn.proj/aten.addmm.default/0",
+              "frame:8/attn.proj/aten.addmm.default/0",
+              "frame:9/attn.proj/aten.addmm.default/0",
+              "global:19/mlp.fc2/aten.addmm.default/0",
+              "global:22/attn.proj/aten.addmm.default/0",
+              "global:6/attn.proj/aten.addmm.default/0"
+            ],
+            "retained_bytes": 238080000,
+            "saved": [
+              "frame:0/attn.proj/aten.addmm.default/0",
+              "frame:1/attn.proj/aten.addmm.default/0",
+              "frame:10/attn.proj/aten.addmm.default/0",
+              "frame:11/attn.proj/aten.addmm.default/0",
+              "frame:12/attn.proj/aten.addmm.default/0",
+              "frame:13/attn.proj/aten.addmm.default/0",
+              "frame:14/attn.proj/aten.addmm.default/0",
+              "frame:15/attn.proj/aten.addmm.default/0",
+              "frame:16/attn.proj/aten.addmm.default/0",
+              "frame:18/attn.proj/aten.addmm.default/0",
+              "frame:19/attn.proj/aten.addmm.default/0",
+              "frame:2/attn.proj/aten.addmm.default/0",
+              "frame:20/attn.proj/aten.addmm.default/0",
+              "frame:21/attn.proj/aten.addmm.default/0",
+              "frame:22/attn.proj/aten.addmm.default/0",
+              "frame:3/attn.proj/aten.addmm.default/0",
+              "frame:4/attn.proj/aten.addmm.default/0",
+              "frame:5/attn.proj/aten.addmm.default/0",
+              "frame:6/attn.proj/aten.addmm.default/0",
+              "frame:7/attn.proj/aten.addmm.default/0",
+              "frame:8/attn.proj/aten.addmm.default/0",
+              "frame:9/attn.proj/aten.addmm.default/0",
+              "global:19/mlp.fc2/aten.addmm.default/0",
+              "global:22/attn.proj/aten.addmm.default/0",
+              "global:6/attn.proj/aten.addmm.default/0"
+            ]
+          },
+          {
+            "distinct_storages": 25,
+            "exact_replay_values": 0,
+            "hits": [
+              "frame:0/attn.proj/aten.addmm.default/0",
+              "frame:1/attn.proj/aten.addmm.default/0",
+              "frame:10/attn.proj/aten.addmm.default/0",
+              "frame:11/attn.proj/aten.addmm.default/0",
+              "frame:12/attn.proj/aten.addmm.default/0",
+              "frame:13/attn.proj/aten.addmm.default/0",
+              "frame:14/attn.proj/aten.addmm.default/0",
+              "frame:15/attn.proj/aten.addmm.default/0",
+              "frame:16/attn.proj/aten.addmm.default/0",
+              "frame:18/attn.proj/aten.addmm.default/0",
+              "frame:19/attn.proj/aten.addmm.default/0",
+              "frame:2/attn.proj/aten.addmm.default/0",
+              "frame:20/attn.proj/aten.addmm.default/0",
+              "frame:21/attn.proj/aten.addmm.default/0",
+              "frame:22/attn.proj/aten.addmm.default/0",
+              "frame:3/attn.proj/aten.addmm.default/0",
+              "frame:4/attn.proj/aten.addmm.default/0",
+              "frame:5/attn.proj/aten.addmm.default/0",
+              "frame:6/attn.proj/aten.addmm.default/0",
+              "frame:7/attn.proj/aten.addmm.default/0",
+              "frame:8/attn.proj/aten.addmm.default/0",
+              "frame:9/attn.proj/aten.addmm.default/0",
+              "global:19/mlp.fc2/aten.addmm.default/0",
+              "global:22/attn.proj/aten.addmm.default/0",
+              "global:6/attn.proj/aten.addmm.default/0"
+            ],
+            "retained_bytes": 238080000,
+            "saved": [
+              "frame:0/attn.proj/aten.addmm.default/0",
+              "frame:1/attn.proj/aten.addmm.default/0",
+              "frame:10/attn.proj/aten.addmm.default/0",
+              "frame:11/attn.proj/aten.addmm.default/0",
+              "frame:12/attn.proj/aten.addmm.default/0",
+              "frame:13/attn.proj/aten.addmm.default/0",
+              "frame:14/attn.proj/aten.addmm.default/0",
+              "frame:15/attn.proj/aten.addmm.default/0",
+              "frame:16/attn.proj/aten.addmm.default/0",
+              "frame:18/attn.proj/aten.addmm.default/0",
+              "frame:19/attn.proj/aten.addmm.default/0",
+              "frame:2/attn.proj/aten.addmm.default/0",
+              "frame:20/attn.proj/aten.addmm.default/0",
+              "frame:21/attn.proj/aten.addmm.default/0",
+              "frame:22/attn.proj/aten.addmm.default/0",
+              "frame:3/attn.proj/aten.addmm.default/0",
+              "frame:4/attn.proj/aten.addmm.default/0",
+              "frame:5/attn.proj/aten.addmm.default/0",
+              "frame:6/attn.proj/aten.addmm.default/0",
+              "frame:7/attn.proj/aten.addmm.default/0",
+              "frame:8/attn.proj/aten.addmm.default/0",
+              "frame:9/attn.proj/aten.addmm.default/0",
+              "global:19/mlp.fc2/aten.addmm.default/0",
+              "global:22/attn.proj/aten.addmm.default/0",
+              "global:6/attn.proj/aten.addmm.default/0"
+            ]
+          },
+          {
+            "distinct_storages": 25,
+            "exact_replay_values": 0,
+            "hits": [
+              "frame:0/attn.proj/aten.addmm.default/0",
+              "frame:1/attn.proj/aten.addmm.default/0",
+              "frame:10/attn.proj/aten.addmm.default/0",
+              "frame:11/attn.proj/aten.addmm.default/0",
+              "frame:12/attn.proj/aten.addmm.default/0",
+              "frame:13/attn.proj/aten.addmm.default/0",
+              "frame:14/attn.proj/aten.addmm.default/0",
+              "frame:15/attn.proj/aten.addmm.default/0",
+              "frame:16/attn.proj/aten.addmm.default/0",
+              "frame:18/attn.proj/aten.addmm.default/0",
+              "frame:19/attn.proj/aten.addmm.default/0",
+              "frame:2/attn.proj/aten.addmm.default/0",
+              "frame:20/attn.proj/aten.addmm.default/0",
+              "frame:21/attn.proj/aten.addmm.default/0",
+              "frame:22/attn.proj/aten.addmm.default/0",
+              "frame:3/attn.proj/aten.addmm.default/0",
+              "frame:4/attn.proj/aten.addmm.default/0",
+              "frame:5/attn.proj/aten.addmm.default/0",
+              "frame:6/attn.proj/aten.addmm.default/0",
+              "frame:7/attn.proj/aten.addmm.default/0",
+              "frame:8/attn.proj/aten.addmm.default/0",
+              "frame:9/attn.proj/aten.addmm.default/0",
+              "global:19/mlp.fc2/aten.addmm.default/0",
+              "global:22/attn.proj/aten.addmm.default/0",
+              "global:6/attn.proj/aten.addmm.default/0"
+            ],
+            "retained_bytes": 238080000,
+            "saved": [
+              "frame:0/attn.proj/aten.addmm.default/0",
+              "frame:1/attn.proj/aten.addmm.default/0",
+              "frame:10/attn.proj/aten.addmm.default/0",
+              "frame:11/attn.proj/aten.addmm.default/0",
+              "frame:12/attn.proj/aten.addmm.default/0",
+              "frame:13/attn.proj/aten.addmm.default/0",
+              "frame:14/attn.proj/aten.addmm.default/0",
+              "frame:15/attn.proj/aten.addmm.default/0",
+              "frame:16/attn.proj/aten.addmm.default/0",
+              "frame:18/attn.proj/aten.addmm.default/0",
+              "frame:19/attn.proj/aten.addmm.default/0",
+              "frame:2/attn.proj/aten.addmm.default/0",
+              "frame:20/attn.proj/aten.addmm.default/0",
+              "frame:21/attn.proj/aten.addmm.default/0",
+              "frame:22/attn.proj/aten.addmm.default/0",
+              "frame:3/attn.proj/aten.addmm.default/0",
+              "frame:4/attn.proj/aten.addmm.default/0",
+              "frame:5/attn.proj/aten.addmm.default/0",
+              "frame:6/attn.proj/aten.addmm.default/0",
+              "frame:7/attn.proj/aten.addmm.default/0",
+              "frame:8/attn.proj/aten.addmm.default/0",
+              "frame:9/attn.proj/aten.addmm.default/0",
+              "global:19/mlp.fc2/aten.addmm.default/0",
+              "global:22/attn.proj/aten.addmm.default/0",
+              "global:6/attn.proj/aten.addmm.default/0"
+            ]
+          },
+          {
+            "distinct_storages": 25,
+            "exact_replay_values": 0,
+            "hits": [
+              "frame:0/attn.proj/aten.addmm.default/0",
+              "frame:1/attn.proj/aten.addmm.default/0",
+              "frame:10/attn.proj/aten.addmm.default/0",
+              "frame:11/attn.proj/aten.addmm.default/0",
+              "frame:12/attn.proj/aten.addmm.default/0",
+              "frame:13/attn.proj/aten.addmm.default/0",
+              "frame:14/attn.proj/aten.addmm.default/0",
+              "frame:15/attn.proj/aten.addmm.default/0",
+              "frame:16/attn.proj/aten.addmm.default/0",
+              "frame:18/attn.proj/aten.addmm.default/0",
+              "frame:19/attn.proj/aten.addmm.default/0",
+              "frame:2/attn.proj/aten.addmm.default/0",
+              "frame:20/attn.proj/aten.addmm.default/0",
+              "frame:21/attn.proj/aten.addmm.default/0",
+              "frame:22/attn.proj/aten.addmm.default/0",
+              "frame:3/attn.proj/aten.addmm.default/0",
+              "frame:4/attn.proj/aten.addmm.default/0",
+              "frame:5/attn.proj/aten.addmm.default/0",
+              "frame:6/attn.proj/aten.addmm.default/0",
+              "frame:7/attn.proj/aten.addmm.default/0",
+              "frame:8/attn.proj/aten.addmm.default/0",
+              "frame:9/attn.proj/aten.addmm.default/0",
+              "global:19/mlp.fc2/aten.addmm.default/0",
+              "global:22/attn.proj/aten.addmm.default/0",
+              "global:6/attn.proj/aten.addmm.default/0"
+            ],
+            "retained_bytes": 238080000,
+            "saved": [
+              "frame:0/attn.proj/aten.addmm.default/0",
+              "frame:1/attn.proj/aten.addmm.default/0",
+              "frame:10/attn.proj/aten.addmm.default/0",
+              "frame:11/attn.proj/aten.addmm.default/0",
+              "frame:12/attn.proj/aten.addmm.default/0",
+              "frame:13/attn.proj/aten.addmm.default/0",
+              "frame:14/attn.proj/aten.addmm.default/0",
+              "frame:15/attn.proj/aten.addmm.default/0",
+              "frame:16/attn.proj/aten.addmm.default/0",
+              "frame:18/attn.proj/aten.addmm.default/0",
+              "frame:19/attn.proj/aten.addmm.default/0",
+              "frame:2/attn.proj/aten.addmm.default/0",
+              "frame:20/attn.proj/aten.addmm.default/0",
+              "frame:21/attn.proj/aten.addmm.default/0",
+              "frame:22/attn.proj/aten.addmm.default/0",
+              "frame:3/attn.proj/aten.addmm.default/0",
+              "frame:4/attn.proj/aten.addmm.default/0",
+              "frame:5/attn.proj/aten.addmm.default/0",
+              "frame:6/attn.proj/aten.addmm.default/0",
+              "frame:7/attn.proj/aten.addmm.default/0",
+              "frame:8/attn.proj/aten.addmm.default/0",
+              "frame:9/attn.proj/aten.addmm.default/0",
+              "global:19/mlp.fc2/aten.addmm.default/0",
+              "global:22/attn.proj/aten.addmm.default/0",
+              "global:6/attn.proj/aten.addmm.default/0"
+            ]
+          }
+        ]
+      },
+      "readout": "native",
+      "repeat": 1,
+      "role": "timed",
+      "room": "courtyard",
+      "seconds": 19.477079329022672,
+      "seed": 7,
+      "status": "completed",
+      "stimulus": "courtyard",
+      "view_permutations": [
+        [
+          0,
+          3,
+          2,
+          4,
+          1
+        ],
+        [
+          0,
+          2,
+          4,
+          3,
+          1
+        ],
+        [
+          1,
+          0,
+          3,
+          2,
+          4
+        ],
+        [
+          3,
+          1,
+          2,
+          0,
+          4
+        ],
+        [
+          4,
+          3,
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          0,
+          4,
+          2,
+          3
+        ],
+        [
+          4,
+          1,
+          3,
+          0,
+          2
+        ],
+        [
+          0,
+          4,
+          1,
+          3,
+          2
+        ],
+        [
+          0,
+          4,
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          0,
+          4,
+          3,
+          2
+        ]
+      ],
+      "window_index": 2
+    },
+    {
+      "allocator_ooms": 0,
+      "allocator_retries": 0,
+      "budget_mib": 0,
+      "cap_bytes": 9395240960,
+      "complete_sha256": "72eb25abe127921dc456abc03549dd1bc732cce813ea416257b77fd773b9ac65",
+      "completed_adam_updates": 10,
+      "cuda_device_total": 10736893952,
+      "cuda_free_after": 469975040,
+      "cuda_free_before": 68018176,
+      "id": "11_courtyard_0",
+      "initial_factor_sha256": "91b955052c14b040b0501f96b388f1bd4011a728c24f3eb3087ee6d5eb5d34ef",
+      "instrumented": true,
+      "lora_lr": 0.0003,
+      "losses": [
+        1.1492220163345337,
+        1.0919039249420166,
+        1.0490778684616089,
+        0.965135931968689,
+        0.881797194480896,
+        0.8003785610198975,
+        0.7965189814567566,
+        0.7512423396110535,
+        0.7714305520057678,
+        0.7442904114723206
+      ],
+      "mode": "clean",
+      "output_sha256": "67a2e8b5d1573d87714a38931d47b88368f5fdb4877d10fd5e78cc288ac76b82",
+      "peak_allocated": 7494359552,
+      "peak_reserved": 8988393472,
+      "readout": "native",
+      "repeat": 2,
+      "role": "timed",
+      "room": "courtyard",
+      "seconds": 17.172906545980368,
+      "seed": 7,
+      "status": "completed",
+      "stimulus": "courtyard",
+      "view_permutations": [
+        [
+          0,
+          3,
+          2,
+          4,
+          1
+        ],
+        [
+          0,
+          2,
+          4,
+          3,
+          1
+        ],
+        [
+          1,
+          0,
+          3,
+          2,
+          4
+        ],
+        [
+          3,
+          1,
+          2,
+          0,
+          4
+        ],
+        [
+          4,
+          3,
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          0,
+          4,
+          2,
+          3
+        ],
+        [
+          4,
+          1,
+          3,
+          0,
+          2
+        ],
+        [
+          0,
+          4,
+          1,
+          3,
+          2
+        ],
+        [
+          0,
+          4,
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          0,
+          4,
+          3,
+          2
+        ]
+      ],
+      "window_index": 3
+    },
+    {
+      "budget_mib": 512,
+      "capacity_admission": {
+        "available_bytes_after_margin": 8873435136,
+        "baseline_peak_bytes": 7494359552,
+        "cuda_free_bytes": 392552448,
+        "cuda_reserved_bytes": 8615100416,
+        "projected_peak_bytes": 8641608192,
+        "retained_bound_bytes": 476160000,
+        "status": "admitted",
+        "workspace_margin_mib": 640
+      },
+      "error_type": "OutOfMemoryError",
+      "id": "07_courtyard_512",
+      "instrumented": true,
+      "message": "CUDA out of memory. Tried to allocate 38.00 MiB. GPU 0 has a total capacity of 10.00 GiB of which 0 bytes is free. 8.75 GiB allowed; Of the allocated memory 8.65 GiB is allocated by PyTorch, and 69.95 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)",
+      "mode": "clean",
+      "peak_allocated": 9292537344,
+      "peak_reserved": 9365880832,
+      "repeat": 1,
+      "role": "timed",
+      "room": "courtyard",
+      "seed": 7,
+      "status": "failed",
+      "stimulus": "courtyard"
+    },
+    {
+      "allocator_ooms": -1,
+      "allocator_retries": -1,
+      "budget_mib": 0,
+      "cap_bytes": 9395240960,
+      "complete_sha256": "ecd8730ac13ebb1a3a79955d55f8896d9aff02f34f20d07a05fd72bdb831744f",
+      "completed_adam_updates": 10,
+      "cuda_device_total": 10736893952,
+      "cuda_free_after": 484544512,
+      "cuda_free_before": 5948571648,
+      "id": "21_courtyard_0",
+      "initial_factor_sha256": "91b955052c14b040b0501f96b388f1bd4011a728c24f3eb3087ee6d5eb5d34ef",
+      "instrumented": false,
+      "lora_lr": 0.0003,
+      "losses": [
+        1.1492220163345337,
+        1.091792106628418,
+        1.049781322479248,
+        0.9679667353630066,
+        0.8686721920967102,
+        0.7766610980033875,
+        0.7704352140426636,
+        0.7346265912055969,
+        0.7289378643035889,
+        0.7151983976364136
+      ],
+      "mode": "clean",
+      "output_sha256": "7318a0b2421c6d4b542365ba78e92c4062cb37bb0d4dd74447cb2f36ddbf7aa5",
+      "peak_allocated": 7494359552,
+      "peak_reserved": 8552185856,
+      "readout": "native",
+      "repeat": 0,
+      "role": "unmodified_control",
+      "room": "courtyard",
+      "seconds": 20.81104521197267,
+      "seed": 7,
+      "status": "completed",
+      "stimulus": "courtyard",
+      "view_permutations": [
+        [
+          0,
+          3,
+          2,
+          4,
+          1
+        ],
+        [
+          0,
+          2,
+          4,
+          3,
+          1
+        ],
+        [
+          1,
+          0,
+          3,
+          2,
+          4
+        ],
+        [
+          3,
+          1,
+          2,
+          0,
+          4
+        ],
+        [
+          4,
+          3,
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          0,
+          4,
+          2,
+          3
+        ],
+        [
+          4,
+          1,
+          3,
+          0,
+          2
+        ],
+        [
+          0,
+          4,
+          1,
+          3,
+          2
+        ],
+        [
+          0,
+          4,
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          0,
+          4,
+          3,
+          2
+        ]
+      ],
+      "window_index": 5
+    },
+    {
+      "allocator_ooms": 0,
+      "allocator_retries": 0,
+      "budget_mib": 256,
+      "cap_bytes": 9395240960,
+      "capacity_admission": {
+        "available_bytes_after_margin": 8966868992,
+        "baseline_peak_bytes": 7494359552,
+        "cuda_free_bytes": 548900864,
+        "cuda_reserved_bytes": 8552185856,
+        "projected_peak_bytes": 7866657280,
+        "retained_bound_bytes": 238080000,
+        "status": "admitted",
+        "workspace_margin_mib": 128
+      },
+      "complete_sha256": "8aefb36f06970e2ae9edf154ed9c87b7ef54f636a6d4d97628da378025ea0f58",
+      "completed_adam_updates": 10,
+      "cuda_device_total": 10736893952,
+      "cuda_free_after": 68018176,
+      "cuda_free_before": 504094720,
+      "id": "10_courtyard_256",
+      "initial_factor_sha256": "91b955052c14b040b0501f96b388f1bd4011a728c24f3eb3087ee6d5eb5d34ef",
+      "instrumented": true,
+      "lora_lr": 0.0003,
+      "losses": [
+        1.1492220163345337,
+        1.0914530754089355,
+        1.0518289804458618,
+        0.9587399363517761,
+        0.8553892374038696,
+        0.7747684121131897,
+        0.7832399010658264,
+        0.7627236843109131,
+        0.7373710870742798,
+        0.7167639136314392
+      ],
+      "mode": "clean",
+      "output_sha256": "38b98f9e4e02403f4fffde62e9da0dc178f551f6fc24369c03bafb2e7250e6ea",
+      "peak_allocated": 8781492224,
+      "peak_reserved": 8988393472,
+      "projection_policy": {
+        "budget_bytes": 268435456,
+        "candidates": [],
+        "plan": [
+          "frame:0/attn.proj/aten.addmm.default/0",
+          "frame:1/attn.proj/aten.addmm.default/0",
+          "frame:10/attn.proj/aten.addmm.default/0",
+          "frame:11/attn.proj/aten.addmm.default/0",
+          "frame:12/attn.proj/aten.addmm.default/0",
+          "frame:13/attn.proj/aten.addmm.default/0",
+          "frame:14/attn.proj/aten.addmm.default/0",
+          "frame:15/attn.proj/aten.addmm.default/0",
+          "frame:16/attn.proj/aten.addmm.default/0",
+          "frame:18/attn.proj/aten.addmm.default/0",
+          "frame:19/attn.proj/aten.addmm.default/0",
+          "frame:2/attn.proj/aten.addmm.default/0",
+          "frame:20/attn.proj/aten.addmm.default/0",
+          "frame:21/attn.proj/aten.addmm.default/0",
+          "frame:22/attn.proj/aten.addmm.default/0",
+          "frame:3/attn.proj/aten.addmm.default/0",
+          "frame:4/attn.proj/aten.addmm.default/0",
+          "frame:5/attn.proj/aten.addmm.default/0",
+          "frame:6/attn.proj/aten.addmm.default/0",
+          "frame:7/attn.proj/aten.addmm.default/0",
+          "frame:8/attn.proj/aten.addmm.default/0",
+          "frame:9/attn.proj/aten.addmm.default/0",
+          "global:19/mlp.fc2/aten.addmm.default/0",
+          "global:22/attn.proj/aten.addmm.default/0",
+          "global:6/attn.proj/aten.addmm.default/0"
+        ],
+        "scope": "checkpoint",
+        "updates": [
+          {
+            "distinct_storages": 25,
+            "exact_replay_values": 0,
+            "hits": [
+              "frame:0/attn.proj/aten.addmm.default/0",
+              "frame:1/attn.proj/aten.addmm.default/0",
+              "frame:10/attn.proj/aten.addmm.default/0",
+              "frame:11/attn.proj/aten.addmm.default/0",
+              "frame:12/attn.proj/aten.addmm.default/0",
+              "frame:13/attn.proj/aten.addmm.default/0",
+              "frame:14/attn.proj/aten.addmm.default/0",
+              "frame:15/attn.proj/aten.addmm.default/0",
+              "frame:16/attn.proj/aten.addmm.default/0",
+              "frame:18/attn.proj/aten.addmm.default/0",
+              "frame:19/attn.proj/aten.addmm.default/0",
+              "frame:2/attn.proj/aten.addmm.default/0",
+              "frame:20/attn.proj/aten.addmm.default/0",
+              "frame:21/attn.proj/aten.addmm.default/0",
+              "frame:22/attn.proj/aten.addmm.default/0",
+              "frame:3/attn.proj/aten.addmm.default/0",
+              "frame:4/attn.proj/aten.addmm.default/0",
+              "frame:5/attn.proj/aten.addmm.default/0",
+              "frame:6/attn.proj/aten.addmm.default/0",
+              "frame:7/attn.proj/aten.addmm.default/0",
+              "frame:8/attn.proj/aten.addmm.default/0",
+              "frame:9/attn.proj/aten.addmm.default/0",
+              "global:19/mlp.fc2/aten.addmm.default/0",
+              "global:22/attn.proj/aten.addmm.default/0",
+              "global:6/attn.proj/aten.addmm.default/0"
+            ],
+            "retained_bytes": 238080000,
+            "saved": [
+              "frame:0/attn.proj/aten.addmm.default/0",
+              "frame:1/attn.proj/aten.addmm.default/0",
+              "frame:10/attn.proj/aten.addmm.default/0",
+              "frame:11/attn.proj/aten.addmm.default/0",
+              "frame:12/attn.proj/aten.addmm.default/0",
+              "frame:13/attn.proj/aten.addmm.default/0",
+              "frame:14/attn.proj/aten.addmm.default/0",
+              "frame:15/attn.proj/aten.addmm.default/0",
+              "frame:16/attn.proj/aten.addmm.default/0",
+              "frame:18/attn.proj/aten.addmm.default/0",
+              "frame:19/attn.proj/aten.addmm.default/0",
+              "frame:2/attn.proj/aten.addmm.default/0",
+              "frame:20/attn.proj/aten.addmm.default/0",
+              "frame:21/attn.proj/aten.addmm.default/0",
+              "frame:22/attn.proj/aten.addmm.default/0",
+              "frame:3/attn.proj/aten.addmm.default/0",
+              "frame:4/attn.proj/aten.addmm.default/0",
+              "frame:5/attn.proj/aten.addmm.default/0",
+              "frame:6/attn.proj/aten.addmm.default/0",
+              "frame:7/attn.proj/aten.addmm.default/0",
+              "frame:8/attn.proj/aten.addmm.default/0",
+              "frame:9/attn.proj/aten.addmm.default/0",
+              "global:19/mlp.fc2/aten.addmm.default/0",
+              "global:22/attn.proj/aten.addmm.default/0",
+              "global:6/attn.proj/aten.addmm.default/0"
+            ]
+          },
+          {
+            "distinct_storages": 25,
+            "exact_replay_values": 0,
+            "hits": [
+              "frame:0/attn.proj/aten.addmm.default/0",
+              "frame:1/attn.proj/aten.addmm.default/0",
+              "frame:10/attn.proj/aten.addmm.default/0",
+              "frame:11/attn.proj/aten.addmm.default/0",
+              "frame:12/attn.proj/aten.addmm.default/0",
+              "frame:13/attn.proj/aten.addmm.default/0",
+              "frame:14/attn.proj/aten.addmm.default/0",
+              "frame:15/attn.proj/aten.addmm.default/0",
+              "frame:16/attn.proj/aten.addmm.default/0",
+              "frame:18/attn.proj/aten.addmm.default/0",
+              "frame:19/attn.proj/aten.addmm.default/0",
+              "frame:2/attn.proj/aten.addmm.default/0",
+              "frame:20/attn.proj/aten.addmm.default/0",
+              "frame:21/attn.proj/aten.addmm.default/0",
+              "frame:22/attn.proj/aten.addmm.default/0",
+              "frame:3/attn.proj/aten.addmm.default/0",
+              "frame:4/attn.proj/aten.addmm.default/0",
+              "frame:5/attn.proj/aten.addmm.default/0",
+              "frame:6/attn.proj/aten.addmm.default/0",
+              "frame:7/attn.proj/aten.addmm.default/0",
+              "frame:8/attn.proj/aten.addmm.default/0",
+              "frame:9/attn.proj/aten.addmm.default/0",
+              "global:19/mlp.fc2/aten.addmm.default/0",
+              "global:22/attn.proj/aten.addmm.default/0",
+              "global:6/attn.proj/aten.addmm.default/0"
+            ],
+            "retained_bytes": 238080000,
+            "saved": [
+              "frame:0/attn.proj/aten.addmm.default/0",
+              "frame:1/attn.proj/aten.addmm.default/0",
+              "frame:10/attn.proj/aten.addmm.default/0",
+              "frame:11/attn.proj/aten.addmm.default/0",
+              "frame:12/attn.proj/aten.addmm.default/0",
+              "frame:13/attn.proj/aten.addmm.default/0",
+              "frame:14/attn.proj/aten.addmm.default/0",
+              "frame:15/attn.proj/aten.addmm.default/0",
+              "frame:16/attn.proj/aten.addmm.default/0",
+              "frame:18/attn.proj/aten.addmm.default/0",
+              "frame:19/attn.proj/aten.addmm.default/0",
+              "frame:2/attn.proj/aten.addmm.default/0",
+              "frame:20/attn.proj/aten.addmm.default/0",
+              "frame:21/attn.proj/aten.addmm.default/0",
+              "frame:22/attn.proj/aten.addmm.default/0",
+              "frame:3/attn.proj/aten.addmm.default/0",
+              "frame:4/attn.proj/aten.addmm.default/0",
+              "frame:5/attn.proj/aten.addmm.default/0",
+              "frame:6/attn.proj/aten.addmm.default/0",
+              "frame:7/attn.proj/aten.addmm.default/0",
+              "frame:8/attn.proj/aten.addmm.default/0",
+              "frame:9/attn.proj/aten.addmm.default/0",
+              "global:19/mlp.fc2/aten.addmm.default/0",
+              "global:22/attn.proj/aten.addmm.default/0",
+              "global:6/attn.proj/aten.addmm.default/0"
+            ]
+          },
+          {
+            "distinct_storages": 25,
+            "exact_replay_values": 0,
+            "hits": [
+              "frame:0/attn.proj/aten.addmm.default/0",
+              "frame:1/attn.proj/aten.addmm.default/0",
+              "frame:10/attn.proj/aten.addmm.default/0",
+              "frame:11/attn.proj/aten.addmm.default/0",
+              "frame:12/attn.proj/aten.addmm.default/0",
+              "frame:13/attn.proj/aten.addmm.default/0",
+              "frame:14/attn.proj/aten.addmm.default/0",
+              "frame:15/attn.proj/aten.addmm.default/0",
+              "frame:16/attn.proj/aten.addmm.default/0",
+              "frame:18/attn.proj/aten.addmm.default/0",
+              "frame:19/attn.proj/aten.addmm.default/0",
+              "frame:2/attn.proj/aten.addmm.default/0",
+              "frame:20/attn.proj/aten.addmm.default/0",
+              "frame:21/attn.proj/aten.addmm.default/0",
+              "frame:22/attn.proj/aten.addmm.default/0",
+              "frame:3/attn.proj/aten.addmm.default/0",
+              "frame:4/attn.proj/aten.addmm.default/0",
+              "frame:5/attn.proj/aten.addmm.default/0",
+              "frame:6/attn.proj/aten.addmm.default/0",
+              "frame:7/attn.proj/aten.addmm.default/0",
+              "frame:8/attn.proj/aten.addmm.default/0",
+              "frame:9/attn.proj/aten.addmm.default/0",
+              "global:19/mlp.fc2/aten.addmm.default/0",
+              "global:22/attn.proj/aten.addmm.default/0",
+              "global:6/attn.proj/aten.addmm.default/0"
+            ],
+            "retained_bytes": 238080000,
+            "saved": [
+              "frame:0/attn.proj/aten.addmm.default/0",
+              "frame:1/attn.proj/aten.addmm.default/0",
+              "frame:10/attn.proj/aten.addmm.default/0",
+              "frame:11/attn.proj/aten.addmm.default/0",
+              "frame:12/attn.proj/aten.addmm.default/0",
+              "frame:13/attn.proj/aten.addmm.default/0",
+              "frame:14/attn.proj/aten.addmm.default/0",
+              "frame:15/attn.proj/aten.addmm.default/0",
+              "frame:16/attn.proj/aten.addmm.default/0",
+              "frame:18/attn.proj/aten.addmm.default/0",
+              "frame:19/attn.proj/aten.addmm.default/0",
+              "frame:2/attn.proj/aten.addmm.default/0",
+              "frame:20/attn.proj/aten.addmm.default/0",
+              "frame:21/attn.proj/aten.addmm.default/0",
+              "frame:22/attn.proj/aten.addmm.default/0",
+              "frame:3/attn.proj/aten.addmm.default/0",
+              "frame:4/attn.proj/aten.addmm.default/0",
+              "frame:5/attn.proj/aten.addmm.default/0",
+              "frame:6/attn.proj/aten.addmm.default/0",
+              "frame:7/attn.proj/aten.addmm.default/0",
+              "frame:8/attn.proj/aten.addmm.default/0",
+              "frame:9/attn.proj/aten.addmm.default/0",
+              "global:19/mlp.fc2/aten.addmm.default/0",
+              "global:22/attn.proj/aten.addmm.default/0",
+              "global:6/attn.proj/aten.addmm.default/0"
+            ]
+          },
+          {
+            "distinct_storages": 25,
+            "exact_replay_values": 0,
+            "hits": [
+              "frame:0/attn.proj/aten.addmm.default/0",
+              "frame:1/attn.proj/aten.addmm.default/0",
+              "frame:10/attn.proj/aten.addmm.default/0",
+              "frame:11/attn.proj/aten.addmm.default/0",
+              "frame:12/attn.proj/aten.addmm.default/0",
+              "frame:13/attn.proj/aten.addmm.default/0",
+              "frame:14/attn.proj/aten.addmm.default/0",
+              "frame:15/attn.proj/aten.addmm.default/0",
+              "frame:16/attn.proj/aten.addmm.default/0",
+              "frame:18/attn.proj/aten.addmm.default/0",
+              "frame:19/attn.proj/aten.addmm.default/0",
+              "frame:2/attn.proj/aten.addmm.default/0",
+              "frame:20/attn.proj/aten.addmm.default/0",
+              "frame:21/attn.proj/aten.addmm.default/0",
+              "frame:22/attn.proj/aten.addmm.default/0",
+              "frame:3/attn.proj/aten.addmm.default/0",
+              "frame:4/attn.proj/aten.addmm.default/0",
+              "frame:5/attn.proj/aten.addmm.default/0",
+              "frame:6/attn.proj/aten.addmm.default/0",
+              "frame:7/attn.proj/aten.addmm.default/0",
+              "frame:8/attn.proj/aten.addmm.default/0",
+              "frame:9/attn.proj/aten.addmm.default/0",
+              "global:19/mlp.fc2/aten.addmm.default/0",
+              "global:22/attn.proj/aten.addmm.default/0",
+              "global:6/attn.proj/aten.addmm.default/0"
+            ],
+            "retained_bytes": 238080000,
+            "saved": [
+              "frame:0/attn.proj/aten.addmm.default/0",
+              "frame:1/attn.proj/aten.addmm.default/0",
+              "frame:10/attn.proj/aten.addmm.default/0",
+              "frame:11/attn.proj/aten.addmm.default/0",
+              "frame:12/attn.proj/aten.addmm.default/0",
+              "frame:13/attn.proj/aten.addmm.default/0",
+              "frame:14/attn.proj/aten.addmm.default/0",
+              "frame:15/attn.proj/aten.addmm.default/0",
+              "frame:16/attn.proj/aten.addmm.default/0",
+              "frame:18/attn.proj/aten.addmm.default/0",
+              "frame:19/attn.proj/aten.addmm.default/0",
+              "frame:2/attn.proj/aten.addmm.default/0",
+              "frame:20/attn.proj/aten.addmm.default/0",
+              "frame:21/attn.proj/aten.addmm.default/0",
+              "frame:22/attn.proj/aten.addmm.default/0",
+              "frame:3/attn.proj/aten.addmm.default/0",
+              "frame:4/attn.proj/aten.addmm.default/0",
+              "frame:5/attn.proj/aten.addmm.default/0",
+              "frame:6/attn.proj/aten.addmm.default/0",
+              "frame:7/attn.proj/aten.addmm.default/0",
+              "frame:8/attn.proj/aten.addmm.default/0",
+              "frame:9/attn.proj/aten.addmm.default/0",
+              "global:19/mlp.fc2/aten.addmm.default/0",
+              "global:22/attn.proj/aten.addmm.default/0",
+              "global:6/attn.proj/aten.addmm.default/0"
+            ]
+          },
+          {
+            "distinct_storages": 25,
+            "exact_replay_values": 0,
+            "hits": [
+              "frame:0/attn.proj/aten.addmm.default/0",
+              "frame:1/attn.proj/aten.addmm.default/0",
+              "frame:10/attn.proj/aten.addmm.default/0",
+              "frame:11/attn.proj/aten.addmm.default/0",
+              "frame:12/attn.proj/aten.addmm.default/0",
+              "frame:13/attn.proj/aten.addmm.default/0",
+              "frame:14/attn.proj/aten.addmm.default/0",
+              "frame:15/attn.proj/aten.addmm.default/0",
+              "frame:16/attn.proj/aten.addmm.default/0",
+              "frame:18/attn.proj/aten.addmm.default/0",
+              "frame:19/attn.proj/aten.addmm.default/0",
+              "frame:2/attn.proj/aten.addmm.default/0",
+              "frame:20/attn.proj/aten.addmm.default/0",
+              "frame:21/attn.proj/aten.addmm.default/0",
+              "frame:22/attn.proj/aten.addmm.default/0",
+              "frame:3/attn.proj/aten.addmm.default/0",
+              "frame:4/attn.proj/aten.addmm.default/0",
+              "frame:5/attn.proj/aten.addmm.default/0",
+              "frame:6/attn.proj/aten.addmm.default/0",
+              "frame:7/attn.proj/aten.addmm.default/0",
+              "frame:8/attn.proj/aten.addmm.default/0",
+              "frame:9/attn.proj/aten.addmm.default/0",
+              "global:19/mlp.fc2/aten.addmm.default/0",
+              "global:22/attn.proj/aten.addmm.default/0",
+              "global:6/attn.proj/aten.addmm.default/0"
+            ],
+            "retained_bytes": 238080000,
+            "saved": [
+              "frame:0/attn.proj/aten.addmm.default/0",
+              "frame:1/attn.proj/aten.addmm.default/0",
+              "frame:10/attn.proj/aten.addmm.default/0",
+              "frame:11/attn.proj/aten.addmm.default/0",
+              "frame:12/attn.proj/aten.addmm.default/0",
+              "frame:13/attn.proj/aten.addmm.default/0",
+              "frame:14/attn.proj/aten.addmm.default/0",
+              "frame:15/attn.proj/aten.addmm.default/0",
+              "frame:16/attn.proj/aten.addmm.default/0",
+              "frame:18/attn.proj/aten.addmm.default/0",
+              "frame:19/attn.proj/aten.addmm.default/0",
+              "frame:2/attn.proj/aten.addmm.default/0",
+              "frame:20/attn.proj/aten.addmm.default/0",
+              "frame:21/attn.proj/aten.addmm.default/0",
+              "frame:22/attn.proj/aten.addmm.default/0",
+              "frame:3/attn.proj/aten.addmm.default/0",
+              "frame:4/attn.proj/aten.addmm.default/0",
+              "frame:5/attn.proj/aten.addmm.default/0",
+              "frame:6/attn.proj/aten.addmm.default/0",
+              "frame:7/attn.proj/aten.addmm.default/0",
+              "frame:8/attn.proj/aten.addmm.default/0",
+              "frame:9/attn.proj/aten.addmm.default/0",
+              "global:19/mlp.fc2/aten.addmm.default/0",
+              "global:22/attn.proj/aten.addmm.default/0",
+              "global:6/attn.proj/aten.addmm.default/0"
+            ]
+          },
+          {
+            "distinct_storages": 25,
+            "exact_replay_values": 0,
+            "hits": [
+              "frame:0/attn.proj/aten.addmm.default/0",
+              "frame:1/attn.proj/aten.addmm.default/0",
+              "frame:10/attn.proj/aten.addmm.default/0",
+              "frame:11/attn.proj/aten.addmm.default/0",
+              "frame:12/attn.proj/aten.addmm.default/0",
+              "frame:13/attn.proj/aten.addmm.default/0",
+              "frame:14/attn.proj/aten.addmm.default/0",
+              "frame:15/attn.proj/aten.addmm.default/0",
+              "frame:16/attn.proj/aten.addmm.default/0",
+              "frame:18/attn.proj/aten.addmm.default/0",
+              "frame:19/attn.proj/aten.addmm.default/0",
+              "frame:2/attn.proj/aten.addmm.default/0",
+              "frame:20/attn.proj/aten.addmm.default/0",
+              "frame:21/attn.proj/aten.addmm.default/0",
+              "frame:22/attn.proj/aten.addmm.default/0",
+              "frame:3/attn.proj/aten.addmm.default/0",
+              "frame:4/attn.proj/aten.addmm.default/0",
+              "frame:5/attn.proj/aten.addmm.default/0",
+              "frame:6/attn.proj/aten.addmm.default/0",
+              "frame:7/attn.proj/aten.addmm.default/0",
+              "frame:8/attn.proj/aten.addmm.default/0",
+              "frame:9/attn.proj/aten.addmm.default/0",
+              "global:19/mlp.fc2/aten.addmm.default/0",
+              "global:22/attn.proj/aten.addmm.default/0",
+              "global:6/attn.proj/aten.addmm.default/0"
+            ],
+            "retained_bytes": 238080000,
+            "saved": [
+              "frame:0/attn.proj/aten.addmm.default/0",
+              "frame:1/attn.proj/aten.addmm.default/0",
+              "frame:10/attn.proj/aten.addmm.default/0",
+              "frame:11/attn.proj/aten.addmm.default/0",
+              "frame:12/attn.proj/aten.addmm.default/0",
+              "frame:13/attn.proj/aten.addmm.default/0",
+              "frame:14/attn.proj/aten.addmm.default/0",
+              "frame:15/attn.proj/aten.addmm.default/0",
+              "frame:16/attn.proj/aten.addmm.default/0",
+              "frame:18/attn.proj/aten.addmm.default/0",
+              "frame:19/attn.proj/aten.addmm.default/0",
+              "frame:2/attn.proj/aten.addmm.default/0",
+              "frame:20/attn.proj/aten.addmm.default/0",
+              "frame:21/attn.proj/aten.addmm.default/0",
+              "frame:22/attn.proj/aten.addmm.default/0",
+              "frame:3/attn.proj/aten.addmm.default/0",
+              "frame:4/attn.proj/aten.addmm.default/0",
+              "frame:5/attn.proj/aten.addmm.default/0",
+              "frame:6/attn.proj/aten.addmm.default/0",
+              "frame:7/attn.proj/aten.addmm.default/0",
+              "frame:8/attn.proj/aten.addmm.default/0",
+              "frame:9/attn.proj/aten.addmm.default/0",
+              "global:19/mlp.fc2/aten.addmm.default/0",
+              "global:22/attn.proj/aten.addmm.default/0",
+              "global:6/attn.proj/aten.addmm.default/0"
+            ]
+          },
+          {
+            "distinct_storages": 25,
+            "exact_replay_values": 0,
+            "hits": [
+              "frame:0/attn.proj/aten.addmm.default/0",
+              "frame:1/attn.proj/aten.addmm.default/0",
+              "frame:10/attn.proj/aten.addmm.default/0",
+              "frame:11/attn.proj/aten.addmm.default/0",
+              "frame:12/attn.proj/aten.addmm.default/0",
+              "frame:13/attn.proj/aten.addmm.default/0",
+              "frame:14/attn.proj/aten.addmm.default/0",
+              "frame:15/attn.proj/aten.addmm.default/0",
+              "frame:16/attn.proj/aten.addmm.default/0",
+              "frame:18/attn.proj/aten.addmm.default/0",
+              "frame:19/attn.proj/aten.addmm.default/0",
+              "frame:2/attn.proj/aten.addmm.default/0",
+              "frame:20/attn.proj/aten.addmm.default/0",
+              "frame:21/attn.proj/aten.addmm.default/0",
+              "frame:22/attn.proj/aten.addmm.default/0",
+              "frame:3/attn.proj/aten.addmm.default/0",
+              "frame:4/attn.proj/aten.addmm.default/0",
+              "frame:5/attn.proj/aten.addmm.default/0",
+              "frame:6/attn.proj/aten.addmm.default/0",
+              "frame:7/attn.proj/aten.addmm.default/0",
+              "frame:8/attn.proj/aten.addmm.default/0",
+              "frame:9/attn.proj/aten.addmm.default/0",
+              "global:19/mlp.fc2/aten.addmm.default/0",
+              "global:22/attn.proj/aten.addmm.default/0",
+              "global:6/attn.proj/aten.addmm.default/0"
+            ],
+            "retained_bytes": 238080000,
+            "saved": [
+              "frame:0/attn.proj/aten.addmm.default/0",
+              "frame:1/attn.proj/aten.addmm.default/0",
+              "frame:10/attn.proj/aten.addmm.default/0",
+              "frame:11/attn.proj/aten.addmm.default/0",
+              "frame:12/attn.proj/aten.addmm.default/0",
+              "frame:13/attn.proj/aten.addmm.default/0",
+              "frame:14/attn.proj/aten.addmm.default/0",
+              "frame:15/attn.proj/aten.addmm.default/0",
+              "frame:16/attn.proj/aten.addmm.default/0",
+              "frame:18/attn.proj/aten.addmm.default/0",
+              "frame:19/attn.proj/aten.addmm.default/0",
+              "frame:2/attn.proj/aten.addmm.default/0",
+              "frame:20/attn.proj/aten.addmm.default/0",
+              "frame:21/attn.proj/aten.addmm.default/0",
+              "frame:22/attn.proj/aten.addmm.default/0",
+              "frame:3/attn.proj/aten.addmm.default/0",
+              "frame:4/attn.proj/aten.addmm.default/0",
+              "frame:5/attn.proj/aten.addmm.default/0",
+              "frame:6/attn.proj/aten.addmm.default/0",
+              "frame:7/attn.proj/aten.addmm.default/0",
+              "frame:8/attn.proj/aten.addmm.default/0",
+              "frame:9/attn.proj/aten.addmm.default/0",
+              "global:19/mlp.fc2/aten.addmm.default/0",
+              "global:22/attn.proj/aten.addmm.default/0",
+              "global:6/attn.proj/aten.addmm.default/0"
+            ]
+          },
+          {
+            "distinct_storages": 25,
+            "exact_replay_values": 0,
+            "hits": [
+              "frame:0/attn.proj/aten.addmm.default/0",
+              "frame:1/attn.proj/aten.addmm.default/0",
+              "frame:10/attn.proj/aten.addmm.default/0",
+              "frame:11/attn.proj/aten.addmm.default/0",
+              "frame:12/attn.proj/aten.addmm.default/0",
+              "frame:13/attn.proj/aten.addmm.default/0",
+              "frame:14/attn.proj/aten.addmm.default/0",
+              "frame:15/attn.proj/aten.addmm.default/0",
+              "frame:16/attn.proj/aten.addmm.default/0",
+              "frame:18/attn.proj/aten.addmm.default/0",
+              "frame:19/attn.proj/aten.addmm.default/0",
+              "frame:2/attn.proj/aten.addmm.default/0",
+              "frame:20/attn.proj/aten.addmm.default/0",
+              "frame:21/attn.proj/aten.addmm.default/0",
+              "frame:22/attn.proj/aten.addmm.default/0",
+              "frame:3/attn.proj/aten.addmm.default/0",
+              "frame:4/attn.proj/aten.addmm.default/0",
+              "frame:5/attn.proj/aten.addmm.default/0",
+              "frame:6/attn.proj/aten.addmm.default/0",
+              "frame:7/attn.proj/aten.addmm.default/0",
+              "frame:8/attn.proj/aten.addmm.default/0",
+              "frame:9/attn.proj/aten.addmm.default/0",
+              "global:19/mlp.fc2/aten.addmm.default/0",
+              "global:22/attn.proj/aten.addmm.default/0",
+              "global:6/attn.proj/aten.addmm.default/0"
+            ],
+            "retained_bytes": 238080000,
+            "saved": [
+              "frame:0/attn.proj/aten.addmm.default/0",
+              "frame:1/attn.proj/aten.addmm.default/0",
+              "frame:10/attn.proj/aten.addmm.default/0",
+              "frame:11/attn.proj/aten.addmm.default/0",
+              "frame:12/attn.proj/aten.addmm.default/0",
+              "frame:13/attn.proj/aten.addmm.default/0",
+              "frame:14/attn.proj/aten.addmm.default/0",
+              "frame:15/attn.proj/aten.addmm.default/0",
+              "frame:16/attn.proj/aten.addmm.default/0",
+              "frame:18/attn.proj/aten.addmm.default/0",
+              "frame:19/attn.proj/aten.addmm.default/0",
+              "frame:2/attn.proj/aten.addmm.default/0",
+              "frame:20/attn.proj/aten.addmm.default/0",
+              "frame:21/attn.proj/aten.addmm.default/0",
+              "frame:22/attn.proj/aten.addmm.default/0",
+              "frame:3/attn.proj/aten.addmm.default/0",
+              "frame:4/attn.proj/aten.addmm.default/0",
+              "frame:5/attn.proj/aten.addmm.default/0",
+              "frame:6/attn.proj/aten.addmm.default/0",
+              "frame:7/attn.proj/aten.addmm.default/0",
+              "frame:8/attn.proj/aten.addmm.default/0",
+              "frame:9/attn.proj/aten.addmm.default/0",
+              "global:19/mlp.fc2/aten.addmm.default/0",
+              "global:22/attn.proj/aten.addmm.default/0",
+              "global:6/attn.proj/aten.addmm.default/0"
+            ]
+          },
+          {
+            "distinct_storages": 25,
+            "exact_replay_values": 0,
+            "hits": [
+              "frame:0/attn.proj/aten.addmm.default/0",
+              "frame:1/attn.proj/aten.addmm.default/0",
+              "frame:10/attn.proj/aten.addmm.default/0",
+              "frame:11/attn.proj/aten.addmm.default/0",
+              "frame:12/attn.proj/aten.addmm.default/0",
+              "frame:13/attn.proj/aten.addmm.default/0",
+              "frame:14/attn.proj/aten.addmm.default/0",
+              "frame:15/attn.proj/aten.addmm.default/0",
+              "frame:16/attn.proj/aten.addmm.default/0",
+              "frame:18/attn.proj/aten.addmm.default/0",
+              "frame:19/attn.proj/aten.addmm.default/0",
+              "frame:2/attn.proj/aten.addmm.default/0",
+              "frame:20/attn.proj/aten.addmm.default/0",
+              "frame:21/attn.proj/aten.addmm.default/0",
+              "frame:22/attn.proj/aten.addmm.default/0",
+              "frame:3/attn.proj/aten.addmm.default/0",
+              "frame:4/attn.proj/aten.addmm.default/0",
+              "frame:5/attn.proj/aten.addmm.default/0",
+              "frame:6/attn.proj/aten.addmm.default/0",
+              "frame:7/attn.proj/aten.addmm.default/0",
+              "frame:8/attn.proj/aten.addmm.default/0",
+              "frame:9/attn.proj/aten.addmm.default/0",
+              "global:19/mlp.fc2/aten.addmm.default/0",
+              "global:22/attn.proj/aten.addmm.default/0",
+              "global:6/attn.proj/aten.addmm.default/0"
+            ],
+            "retained_bytes": 238080000,
+            "saved": [
+              "frame:0/attn.proj/aten.addmm.default/0",
+              "frame:1/attn.proj/aten.addmm.default/0",
+              "frame:10/attn.proj/aten.addmm.default/0",
+              "frame:11/attn.proj/aten.addmm.default/0",
+              "frame:12/attn.proj/aten.addmm.default/0",
+              "frame:13/attn.proj/aten.addmm.default/0",
+              "frame:14/attn.proj/aten.addmm.default/0",
+              "frame:15/attn.proj/aten.addmm.default/0",
+              "frame:16/attn.proj/aten.addmm.default/0",
+              "frame:18/attn.proj/aten.addmm.default/0",
+              "frame:19/attn.proj/aten.addmm.default/0",
+              "frame:2/attn.proj/aten.addmm.default/0",
+              "frame:20/attn.proj/aten.addmm.default/0",
+              "frame:21/attn.proj/aten.addmm.default/0",
+              "frame:22/attn.proj/aten.addmm.default/0",
+              "frame:3/attn.proj/aten.addmm.default/0",
+              "frame:4/attn.proj/aten.addmm.default/0",
+              "frame:5/attn.proj/aten.addmm.default/0",
+              "frame:6/attn.proj/aten.addmm.default/0",
+              "frame:7/attn.proj/aten.addmm.default/0",
+              "frame:8/attn.proj/aten.addmm.default/0",
+              "frame:9/attn.proj/aten.addmm.default/0",
+              "global:19/mlp.fc2/aten.addmm.default/0",
+              "global:22/attn.proj/aten.addmm.default/0",
+              "global:6/attn.proj/aten.addmm.default/0"
+            ]
+          },
+          {
+            "distinct_storages": 25,
+            "exact_replay_values": 0,
+            "hits": [
+              "frame:0/attn.proj/aten.addmm.default/0",
+              "frame:1/attn.proj/aten.addmm.default/0",
+              "frame:10/attn.proj/aten.addmm.default/0",
+              "frame:11/attn.proj/aten.addmm.default/0",
+              "frame:12/attn.proj/aten.addmm.default/0",
+              "frame:13/attn.proj/aten.addmm.default/0",
+              "frame:14/attn.proj/aten.addmm.default/0",
+              "frame:15/attn.proj/aten.addmm.default/0",
+              "frame:16/attn.proj/aten.addmm.default/0",
+              "frame:18/attn.proj/aten.addmm.default/0",
+              "frame:19/attn.proj/aten.addmm.default/0",
+              "frame:2/attn.proj/aten.addmm.default/0",
+              "frame:20/attn.proj/aten.addmm.default/0",
+              "frame:21/attn.proj/aten.addmm.default/0",
+              "frame:22/attn.proj/aten.addmm.default/0",
+              "frame:3/attn.proj/aten.addmm.default/0",
+              "frame:4/attn.proj/aten.addmm.default/0",
+              "frame:5/attn.proj/aten.addmm.default/0",
+              "frame:6/attn.proj/aten.addmm.default/0",
+              "frame:7/attn.proj/aten.addmm.default/0",
+              "frame:8/attn.proj/aten.addmm.default/0",
+              "frame:9/attn.proj/aten.addmm.default/0",
+              "global:19/mlp.fc2/aten.addmm.default/0",
+              "global:22/attn.proj/aten.addmm.default/0",
+              "global:6/attn.proj/aten.addmm.default/0"
+            ],
+            "retained_bytes": 238080000,
+            "saved": [
+              "frame:0/attn.proj/aten.addmm.default/0",
+              "frame:1/attn.proj/aten.addmm.default/0",
+              "frame:10/attn.proj/aten.addmm.default/0",
+              "frame:11/attn.proj/aten.addmm.default/0",
+              "frame:12/attn.proj/aten.addmm.default/0",
+              "frame:13/attn.proj/aten.addmm.default/0",
+              "frame:14/attn.proj/aten.addmm.default/0",
+              "frame:15/attn.proj/aten.addmm.default/0",
+              "frame:16/attn.proj/aten.addmm.default/0",
+              "frame:18/attn.proj/aten.addmm.default/0",
+              "frame:19/attn.proj/aten.addmm.default/0",
+              "frame:2/attn.proj/aten.addmm.default/0",
+              "frame:20/attn.proj/aten.addmm.default/0",
+              "frame:21/attn.proj/aten.addmm.default/0",
+              "frame:22/attn.proj/aten.addmm.default/0",
+              "frame:3/attn.proj/aten.addmm.default/0",
+              "frame:4/attn.proj/aten.addmm.default/0",
+              "frame:5/attn.proj/aten.addmm.default/0",
+              "frame:6/attn.proj/aten.addmm.default/0",
+              "frame:7/attn.proj/aten.addmm.default/0",
+              "frame:8/attn.proj/aten.addmm.default/0",
+              "frame:9/attn.proj/aten.addmm.default/0",
+              "global:19/mlp.fc2/aten.addmm.default/0",
+              "global:22/attn.proj/aten.addmm.default/0",
+              "global:6/attn.proj/aten.addmm.default/0"
+            ]
+          }
+        ]
+      },
+      "readout": "native",
+      "repeat": 2,
+      "role": "timed",
+      "room": "courtyard",
+      "seconds": 18.00306601804914,
+      "seed": 7,
+      "status": "completed",
+      "stimulus": "courtyard",
+      "view_permutations": [
+        [
+          0,
+          3,
+          2,
+          4,
+          1
+        ],
+        [
+          0,
+          2,
+          4,
+          3,
+          1
+        ],
+        [
+          1,
+          0,
+          3,
+          2,
+          4
+        ],
+        [
+          3,
+          1,
+          2,
+          0,
+          4
+        ],
+        [
+          4,
+          3,
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          0,
+          4,
+          2,
+          3
+        ],
+        [
+          4,
+          1,
+          3,
+          0,
+          2
+        ],
+        [
+          0,
+          4,
+          1,
+          3,
+          2
+        ],
+        [
+          0,
+          4,
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          0,
+          4,
+          3,
+          2
+        ]
+      ],
+      "window_index": 6
+    },
+    {
+      "budget_mib": 512,
+      "capacity_admission": {
+        "available_bytes_after_margin": 8951271424,
+        "baseline_peak_bytes": 7494359552,
+        "cuda_free_bytes": 97095680,
+        "cuda_reserved_bytes": 8988393472,
+        "projected_peak_bytes": 8641608192,
+        "retained_bound_bytes": 476160000,
+        "status": "admitted",
+        "workspace_margin_mib": 640
+      },
+      "error_type": "OutOfMemoryError",
+      "id": "12_courtyard_512",
+      "instrumented": true,
+      "message": "CUDA out of memory. Tried to allocate 38.00 MiB. GPU 0 has a total capacity of 10.00 GiB of which 0 bytes is free. 8.75 GiB allowed; Of the allocated memory 8.65 GiB is allocated by PyTorch, and 69.95 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)",
+      "mode": "clean",
+      "peak_allocated": 9292537344,
+      "peak_reserved": 9365880832,
+      "repeat": 2,
+      "role": "timed",
+      "room": "courtyard",
+      "seed": 7,
+      "status": "failed",
+      "stimulus": "courtyard"
+    }
+  ],
+  "start": {
+    "command": [
+      "docker",
+      "--host",
+      "npipe:////./pipe/dockerDesktopLinuxEngine",
+      "create",
+      "--name",
+      "tco-robot-projection-resume-courtyard",
+      "--pull",
+      "never",
+      "--network",
+      "none",
+      "--shm-size",
+      "8g",
+      "--label",
+      "tco.study=tco_final_global_layernorm_v1",
+      "--env",
+      "PYTHONDONTWRITEBYTECODE=1",
+      "--env",
+      "PYTHONUNBUFFERED=1",
+      "--env",
+      "HF_HUB_OFFLINE=1",
+      "--env",
+      "TRANSFORMERS_OFFLINE=1",
+      "--env",
+      "OMP_NUM_THREADS=3",
+      "--env",
+      "MKL_NUM_THREADS=3",
+      "--env",
+      "OPENBLAS_NUM_THREADS=3",
+      "--workdir",
+      "/workspace",
+      "--gpus",
+      "all",
+      "--env",
+      "PYTORCH_CUDA_ALLOC_CONF=garbage_collection_threshold:0.75,expandable_segments:True",
+      "--mount",
+      "type=volume,source=tco-torch-extensions,target=/root/.cache/torch_extensions",
+      "--mount",
+      "type=bind,source=C:/SVNProjects/Research/tco-research/scripts,target=/workspace/scripts,readonly",
+      "--mount",
+      "type=bind,source=C:/SVNProjects/Research/tco-research/configs,target=/workspace/configs,readonly",
+      "--mount",
+      "type=bind,source=C:/SVNProjects/Research/tco-research/third_party/TCO,target=/workspace/third_party/TCO,readonly",
+      "--mount",
+      "type=bind,source=E:/ResearchData/TCO/preparation/tco_two_track_v1/model/courtyard.npz,target=/packets/courtyard.npz,readonly",
+      "--mount",
+      "type=bind,source=E:/ResearchData/TCO/preparation/tco_six120_v1/kitti/model/kitti__2011_09_26_drive_0061.npz,target=/packets/drive0061.npz,readonly",
+      "--mount",
+      "type=bind,source=E:/ResearchData/TCO/preparation/tco_two_track_v1/model/office__seq-02.npz,target=/packets/office.npz,readonly",
+      "--mount",
+      "type=bind,source=E:/ResearchData/TCO/checkpoints/VGGT-1B,target=/data/checkpoints/VGGT-1B,readonly",
+      "--mount",
+      "type=bind,source=C:/SVNProjects/Research/tco-research/.build/tco_robot_latency_v1/stage2/resume-courtyard,target=/case",
+      "sha256:541dd1e09a32b8da7851929e73810882415aa30967b0ae2acd5473c9cf5ec3f1",
+      "python",
+      "-u",
+      "scripts/tco_robot_projection_runner.py",
+      "run",
+      "/case/plan.json",
+      "/case/windows"
+    ],
+    "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 9111, 14",
+    "image": "sha256:541dd1e09a32b8da7851929e73810882415aa30967b0ae2acd5473c9cf5ec3f1",
+    "script_sha256": {
+      "tco_robot_projection.py": "64dc7636d6ba3c49755ca3b48e9f4f6dc44aea8cd1154e149041f3e41ba84bef",
+      "tco_robot_projection_runner.py": "502446497e1e4e2da34b49ae77dc6cdb254eb1c2fa4695426e19a11229244e18",
+      "tco_robot_resident_worker.py": "36bad82862ac8b98326a4eda695701f64a74cf7d4f77df718061fc2e765d89cb"
+    }
+  },
+  "terminal": {
+    "deadline_phase": null,
+    "exit_code": 0,
+    "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 9114, 2",
+    "last_window": null,
+    "seconds": 162.942148800008,
+    "telemetry": [
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 9111, 15",
+        "offset_seconds": 0.14601289946585894,
+        "window": null
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 9112, 12",
+        "offset_seconds": 5.261413199827075,
+        "window": null
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 8824, 2",
+        "offset_seconds": 10.422118599526584,
+        "window": null
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 8824, 2",
+        "offset_seconds": 15.508961499668658,
+        "window": null
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 8825, 15",
+        "offset_seconds": 20.608655899763107,
+        "window": null
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 8829, 9",
+        "offset_seconds": 25.696637599729,
+        "window": null
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 8828, 14",
+        "offset_seconds": 30.78077089972794,
+        "window": null
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 1466, 62",
+        "offset_seconds": 35.863335999660194,
+        "window": "resume_warmup_courtyard"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 668, 91",
+        "offset_seconds": 40.94429720006883,
+        "window": "resume_warmup_courtyard"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 668, 82",
+        "offset_seconds": 46.03812759928405,
+        "window": "resume_warmup_courtyard"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 553, 91",
+        "offset_seconds": 51.123504700139165,
+        "window": "resume_warmup_courtyard"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 1177, 90",
+        "offset_seconds": 56.26564859971404,
+        "window": "08_courtyard_0"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 524, 91",
+        "offset_seconds": 61.364574699662626,
+        "window": "08_courtyard_0"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 560, 89",
+        "offset_seconds": 66.44728579930961,
+        "window": "08_courtyard_0"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 498, 2",
+        "offset_seconds": 71.56485129985958,
+        "window": "08_courtyard_0"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 433, 79",
+        "offset_seconds": 76.69939189963043,
+        "window": "09_courtyard_256"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 223, 63",
+        "offset_seconds": 81.7858870998025,
+        "window": "09_courtyard_256"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 203, 81",
+        "offset_seconds": 86.88459039945155,
+        "window": "09_courtyard_256"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 203, 86",
+        "offset_seconds": 91.96367929968983,
+        "window": "09_courtyard_256"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 1079, 71",
+        "offset_seconds": 97.05225900001824,
+        "window": "11_courtyard_0"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 559, 88",
+        "offset_seconds": 102.1455128993839,
+        "window": "11_courtyard_0"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 559, 89",
+        "offset_seconds": 107.2415523994714,
+        "window": "11_courtyard_0"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 554, 2",
+        "offset_seconds": 112.35162669979036,
+        "window": "07_courtyard_512"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 5511, 5",
+        "offset_seconds": 117.44836769998074,
+        "window": "21_courtyard_0"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 1227, 91",
+        "offset_seconds": 122.54139389935881,
+        "window": "21_courtyard_0"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 669, 90",
+        "offset_seconds": 127.64585640002042,
+        "window": "21_courtyard_0"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 667, 91",
+        "offset_seconds": 132.74285549949855,
+        "window": "21_courtyard_0"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 666, 90",
+        "offset_seconds": 137.83258639927953,
+        "window": "21_courtyard_0"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 376, 87",
+        "offset_seconds": 142.92316219955683,
+        "window": "10_courtyard_256"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 253, 74",
+        "offset_seconds": 148.02321289945394,
+        "window": "10_courtyard_256"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 253, 85",
+        "offset_seconds": 153.10037339944392,
+        "window": "10_courtyard_256"
+      },
+      {
+        "gpu": "NVIDIA GeForce RTX 3080, 610.88, 10240, 253, 3",
+        "offset_seconds": 158.19229559972882,
+        "window": "10_courtyard_256"
+      }
+    ]
+  }
+}

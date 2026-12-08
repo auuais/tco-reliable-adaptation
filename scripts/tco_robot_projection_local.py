@@ -233,14 +233,17 @@ def score(name, cpus):
     summarize_geometry(name, output)
 
 
-def summarize_geometry(name, scores):
+def summarize_geometry(name, scores, output=None):
     performance = read(PUBLIC / f'{name}.json')
-    local_tco = INPUT_STAGE / 'scores/tco-resident-a_01_drive0061.json'
-    reference = {'drive0061': ('resident TCO10', read(local_tco)['native'])} if local_tco.is_file() else {}
+    baselines = read(INPUT_STAGE / 'baseline.json')
+    metrics = ('accuracy_mm', 'completeness_mm')
+    reference = {group['stimulus']: (f"resident TCO10 median ({group['count']} windows)",
+                                     {metric: median(group[metric]) for metric in metrics})
+                 for group in baselines['groups'] if group['arm'] == 'TCO10' and group['mode'] == 'resident'}
     names = {'office': 'office__seq-02', 'courtyard': 'courtyard'}
-    for row in read(INPUT_STAGE / 'baseline.json')['archived_native']:
+    for row in baselines['archived_native']:
         stimulus, = [key for key, slug in names.items() if row['id'].startswith(slug)]
-        reference[stimulus] = ('archived TCO10 with patch embedder streamed', row)
+        reference.setdefault(stimulus, ('archived TCO10 with patch embedder streamed', row))
     by_id = {row['id']: row for row in performance['rows']}
 
     def observed(identifier):
@@ -249,7 +252,6 @@ def summarize_geometry(name, scores):
             raise RuntimeError('Geometry and performance receipts differ')
         return score_row['native']
 
-    metrics = ('accuracy_mm', 'completeness_mm')
     rows = []
     for pair in performance['pairs']:
         base, candidate = (observed(pair[f'{side}_id']) for side in ('base', 'candidate'))
@@ -262,7 +264,8 @@ def summarize_geometry(name, scores):
             report.update(tco_reference=label, tco={key: distances[key] for key in metrics},
                           cached_to_tco_ratio={key: candidate[key] / distances[key] for key in metrics})
         rows.append(report)
-    seal(PUBLIC / f'{name}_geometry.json', dict(rows=rows))
+    seal(output or PUBLIC / f'{name}_geometry.json',
+         dict(stage1_baseline_sha256=sha(INPUT_STAGE / 'baseline.json'), rows=rows))
 
 
 def summarize(case, publication):
@@ -339,7 +342,7 @@ def summarize(case, publication):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('name')
-    parser.add_argument('--mode', choices=('diagnostic', 'verify', 'clean', 'summarize', 'score'), required=True)
+    parser.add_argument('--mode', choices=('diagnostic', 'verify', 'clean', 'summarize', 'score', 'geometry'), required=True)
     parser.add_argument('--plans', type=Path)
     parser.add_argument('--stream-patch-embed', action='store_true')
     parser.add_argument('--proof-only', action='store_true',
@@ -368,6 +371,8 @@ def main():
         summarize(PRIVATE / args.name, PUBLIC / f'{args.name}.json')
     elif args.mode == 'score':
         score(args.name, args.score_cpus)
+    elif args.mode == 'geometry':
+        summarize_geometry(args.name, PUBLIC / f'{args.name}_scores', PUBLIC / f'{args.name}_geometry_final.json')
     else:
         if args.mode != 'diagnostic' and args.plans is None and not args.resume_from:
             parser.error('Supply locked projection plans for verification and clean runs')
