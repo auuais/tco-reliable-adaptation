@@ -18,7 +18,7 @@ PUBLIC = ROOT / 'results/tco_robot_latency_v1/stage2'
 PRIVATE = ROOT / '.build/tco_robot_latency_v1/stage2'
 
 
-def design(registry, mode, projection_plans, patch_embed):
+def design(registry, mode, projection_plans, patch_embed, proof_only=False):
     windows = []
 
     def add(stimulus, budget, repeat, role='timed'):
@@ -33,9 +33,13 @@ def design(registry, mode, projection_plans, patch_embed):
         for stimulus in STIMULI:
             add(stimulus, 0, 0, 'diagnostic')
     elif mode == 'verify':
-        add('drive0061', 0, 0, 'warmup')
-        for index, budget in enumerate((0, 256, 512, 0)):
-            add('drive0061', budget, 1 if index < 3 else 2, 'verification')
+        if not proof_only:
+            add('drive0061', 0, 0, 'warmup')
+            add('drive0061', 0, 1, 'verification')
+        for budget in (256, 512):
+            add('drive0061', budget, 1, 'verification')
+        if not proof_only:
+            add('drive0061', 0, 2, 'verification')
     else:
         add('drive0061', 0, 0, 'warmup')
         for repeat in (1, 2):
@@ -51,11 +55,11 @@ def design(registry, mode, projection_plans, patch_embed):
     return dict(mode=mode, resident_patch_embed=patch_embed, projection_plans=projection_plans, windows=windows)
 
 
-def launch(name, mode, plans, patch_embed):
+def launch(name, mode, plans, patch_embed, proof_only=False):
     registry = read(INPUT_STAGE / 'inputs.json')
     case = PRIVATE / name
     case.mkdir(parents=True, exist_ok=False)
-    plan = design(registry, mode, plans, patch_embed)
+    plan = design(registry, mode, plans, patch_embed, proof_only)
     seal(case / 'plan.json', plan)
     container = 'tco-robot-projection-' + name
     cmd = docker_base(container, True)
@@ -235,7 +239,11 @@ def main():
     parser.add_argument('--mode', choices=('diagnostic', 'verify', 'clean', 'summarize', 'score'), required=True)
     parser.add_argument('--plans', type=Path)
     parser.add_argument('--stream-patch-embed', action='store_true')
+    parser.add_argument('--proof-only', action='store_true',
+                        help='Verify exact selected projections for both budgets without rerunning zero-budget controls')
     args = parser.parse_args()
+    if args.proof_only and args.mode != 'verify':
+        parser.error('--proof-only requires verification mode')
     if args.mode == 'summarize':
         summarize(PRIVATE / args.name, PUBLIC / f'{args.name}.json')
     elif args.mode == 'score':
@@ -244,7 +252,8 @@ def main():
         if args.mode != 'diagnostic' and args.plans is None:
             parser.error('Supply locked projection plans for verification and clean runs')
         with host_lock():
-            launch(args.name, args.mode, read(args.plans) if args.plans else {}, not args.stream_patch_embed)
+            launch(args.name, args.mode, read(args.plans) if args.plans else {}, not args.stream_patch_embed,
+                   args.proof_only)
 
 
 if __name__ == '__main__':

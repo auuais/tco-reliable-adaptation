@@ -41,7 +41,8 @@ def run_window(worker, window, directory, mode, plans):
         model_ref = model
         if budget or mode == 'diagnostic':
             policy = install_projection_policy(model, plan=plans[budget]['plan'] if budget else (),
-                                               budget_mib=budget, diagnostic=mode == 'diagnostic')
+                                               budget_mib=budget, diagnostic=mode == 'diagnostic',
+                                               verify_values=mode == 'verify')
         return policy if policy is not None else nullcontext()
 
     def after_backward():

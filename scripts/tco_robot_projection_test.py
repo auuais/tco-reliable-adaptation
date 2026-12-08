@@ -80,9 +80,9 @@ class ProjectionPolicyTest(unittest.TestCase):
 
     def test_missing_fails_validation(self):
         target = 'global:0/attn.qkv/aten.addmm.default/1'
-        with install_projection_policy(self.model, plan=(target,), budget_mib=1) as policy:
-            self.evaluate()
-            with self.assertRaisesRegex(RuntimeError, 'Missing forward'):
+        with self.assertRaisesRegex(RuntimeError, 'Missing forward'):
+            with install_projection_policy(self.model, plan=(target,), budget_mib=1) as policy:
+                self.evaluate()
                 policy.validate_update()
 
     def test_forward_hit_without_replay_fails_validation(self):
@@ -100,8 +100,8 @@ class ProjectionPolicyTest(unittest.TestCase):
                 self.evaluate()
 
     def test_budget_uses_full_unique_storage(self):
-        with install_projection_policy(self.model, plan=(self.KEY, self.SECOND_KEY), budget_mib=400 / MIB) as policy:
-            with self.assertRaisesRegex(RuntimeError, 'would exceed'):
+        with self.assertRaisesRegex(RuntimeError, 'would exceed'):
+            with install_projection_policy(self.model, plan=(self.KEY, self.SECOND_KEY), budget_mib=400 / MIB) as policy:
                 self.evaluate()
         self.assertEqual(policy.cached_bytes, 0)
 
@@ -158,9 +158,10 @@ class PinnedProjectionTest(unittest.TestCase):
         expected = evaluate(native, native_blocks)
         candidate, candidate_blocks = prepare()
         plan = ('global:0/attn.qkv/aten.addmm.default/0', 'frame:0/mlp.fc1/aten.addmm.default/0')
-        with install_projection_policy(candidate, plan=plan, budget_mib=1) as policy:
+        with install_projection_policy(candidate, plan=plan, budget_mib=1, verify_values=True) as policy:
             actual = evaluate(candidate, candidate_blocks)
             policy.validate_update()
+        self.assertEqual(policy.report()['updates'][0]['exact_replay_values'], 2)
         for old, new in zip(expected, actual):
             torch.testing.assert_close(old, new, atol=0, rtol=0)
 

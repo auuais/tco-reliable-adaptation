@@ -53,6 +53,10 @@ class ProjectionDispatch(TorchDispatchMode):
             value, version, pattern = cache[key]
             if version != value._version or pattern != signature(args, kwargs):
                 raise RuntimeError(f'Mutated output or differing replay signature for {key}')
+            if policy.verify_values:
+                if not torch.equal(value, func(*args, **kwargs)):
+                    raise RuntimeError(f'Retained projection differs from direct replay for {key}')
+                policy.exact_values += 1
             policy.hits.add(key)
             return value
         measured = self.replay and key in observations and args[0].device.type == 'cuda'
@@ -87,7 +91,7 @@ class ProjectionDispatch(TorchDispatchMode):
 class ProjectionPolicy:
     """Scope model changes to one window and validate each native backward."""
 
-    def __init__(self, model, plan, budget_mib, diagnostic):
+    def __init__(self, model, plan, budget_mib, diagnostic, verify_values):
         self.model = model
         self.plan = frozenset(plan)
         self.budget_bytes = budget_mib * MIB
@@ -96,6 +100,7 @@ class ProjectionPolicy:
         if diagnostic and self.plan:
             raise ValueError('Measure replay costs without retention')
         self.diagnostic = diagnostic
+        self.verify_values = verify_values
         self.projection = ContextVar('checkpoint_projection', default=None)
         self.inside_checkpoint = ContextVar('projection_policy_active_checkpoint', default=False)
         self.stack = ExitStack()
@@ -107,6 +112,7 @@ class ProjectionPolicy:
         self.caches = []
         self.storages = {}
         self.cached_bytes = 0
+        self.exact_values = 0
         self.sites = {}
         self.paths = defaultdict(set)
         for key in self.plan:
@@ -132,7 +138,8 @@ class ProjectionPolicy:
             raise RuntimeError(f'Projection plan validation failed. Missing forward {sorted(self.plan - self.saved)}. '
                                f'Missing replay {sorted(self.plan - self.hits)}.')
         self.updates.append(dict(saved=sorted(self.saved), hits=sorted(self.hits),
-                                 retained_bytes=self.cached_bytes, distinct_storages=len(self.storages)))
+                                 retained_bytes=self.cached_bytes, distinct_storages=len(self.storages),
+                                 exact_replay_values=self.exact_values))
         self.clear_update()
 
     def clear_update(self):
@@ -143,6 +150,7 @@ class ProjectionPolicy:
         self.saved.clear()
         self.hits.clear()
         self.cached_bytes = 0
+        self.exact_values = 0
 
     def report(self):
         for row, begin, end in self.pending_events:
@@ -225,8 +233,8 @@ class ProjectionPolicy:
             raise RuntimeError('Projection window ended without validating backward')
 
 
-def install_projection_policy(model, *, plan=(), budget_mib=0, diagnostic=False):
-    return ProjectionPolicy(model, plan, budget_mib, diagnostic)
+def install_projection_policy(model, *, plan=(), budget_mib=0, diagnostic=False, verify_values=False):
+    return ProjectionPolicy(model, plan, budget_mib, diagnostic, verify_values)
 
 
 def select_plan(reports, budget_mib):
