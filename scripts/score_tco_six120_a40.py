@@ -385,7 +385,7 @@ def main():
         fingerprint += [sha(marker) if marker.is_file() else None for marker in markers]
         pending_audits = []
         for attempt in attempts:
-            if not attempt["complete_sha256"] or attempt["job"]["cohort"] != "primary":
+            if not attempt["complete_sha256"]:
                 continue
             file = attempt["id"] + "/" + attempt["attempt"] + ".json"
             score = read(args.work / "scoring/scores" / file)

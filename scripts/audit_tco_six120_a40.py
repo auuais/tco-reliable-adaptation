@@ -4,7 +4,7 @@ from collections import Counter, defaultdict
 import gzip
 import hashlib
 import json
-from math import fsum, isclose
+from math import copysign, fsum, isclose
 from pathlib import Path
 from time import perf_counter, time
 from uuid import uuid4
@@ -19,6 +19,10 @@ CHECKPOINT = "f164acf60724910d8fe1578bb499d800850c7bb0948db7555c413f9fbe60467e"
 CHECKPOINT_CONFIG = "a73e929a168b900546a84fe88cd70dfaaf2f8e39cf77355b12984eaa686f3855"
 DATASETS = ("argoverse2", "arkitscenes", "kitti", "scenenn", "sun3d", "tum_rgbd")
 SCHEMA = "tco-six120-a40-evidence-v1"
+# Windows and Linux NumPy differ by a few ULPs for exp and percentile arithmetic.
+REPLAY_ABSOLUTE_TOLERANCE = 1e-12
+REPLAY_RELATIVE_TOLERANCE = 1e-13
+FLOAT_SUMMARY_FIELDS = frozenset(("effect_percent", "ci95_percent", "one_sided_95_upper_percent"))
 
 
 def local_replay(task):
@@ -269,6 +273,31 @@ def replay_coverage(evidence):
     return output
 
 
+def verify_summary(actual, expected, path=()):
+    """Compare discrete evidence exactly and allow round-off in percentage summaries only."""
+    message = "Regenerated report differs at " + ".".join(map(str, path))
+    require(type(actual) is type(expected), message)
+    if isinstance(actual, dict):
+        require(actual.keys() == expected.keys(), message)
+        for key in expected:
+            verify_summary(actual[key], expected[key], (*path, key))
+    elif isinstance(actual, list):
+        require(len(actual) == len(expected), message)
+        for index, (actual_item, expected_item) in enumerate(zip(actual, expected)):
+            verify_summary(actual_item, expected_item, (*path, index))
+    elif type(actual) is float:
+        require(copysign(1., actual) == copysign(1., expected), message)
+        field_path = path[:-1] if path and isinstance(path[-1], int) else path
+        field = field_path[-1] if field_path else None
+        if field in FLOAT_SUMMARY_FIELDS:
+            require(isclose(actual, expected, abs_tol=REPLAY_ABSOLUTE_TOLERANCE,
+                            rel_tol=REPLAY_RELATIVE_TOLERANCE), message)
+        else:
+            require(actual == expected, message)
+    else:
+        require(actual == expected, message)
+
+
 def independently_verify_primary(rows, recovered, estimates, eligible):
     from report_tco_six120_a40 import ADAPTED, FROZEN, arm_name
 
@@ -311,11 +340,222 @@ def independently_verify_primary(rows, recovered, estimates, eligible):
                    f"{arm_name(arm)} vs {arm_name(control)}", 1)
 
 
+def high_rate_tco40_audit(evidence):
+    """Attribute TCO40 error differences to datasets and windows on matched support."""
+    jobs = {job["job_id"]: job for job in evidence["schedule"]}
+    windows = evidence["windows"]
+    scores = defaultdict(dict)
+    for attempt in evidence["attempts"]:
+        job, score = jobs[attempt["id"]], attempt.get("score", {})
+        if job["cohort"] == "primary" and score.get("status") == "scored":
+            scores[job["arm"], job["lr"]][job["slug"]] = score["geometry"]
+    target = scores["TCO40", .001]
+    comparisons = {}
+    for name, control, head in (
+        ("TCO40 at 0.0003", scores["TCO40", .0003], "native"),
+        ("TCO10 at 0.001", scores["TCO10", .001], "native"),
+        ("Frozen VGGT direct", scores["FrozenVGGT", None], "direct"),
+        ("Frozen VGGT depth with predicted cameras", scores["FrozenVGGT", None], "depth"),
+    ):
+        matched = sorted(target.keys() & control.keys())
+        datasets, cases = {}, {}
+        for dataset in DATASETS:
+            slugs = [slug for slug in matched if windows[slug]["dataset"] == dataset]
+            group = {slug: (str(windows[slug]["site_group"]), windows[slug]["recording"]) for slug in slugs}
+            windows_per_recording = Counter(group.values())
+            recordings_per_site = Counter(site for site, _ in windows_per_recording)
+            weights = {slug: 1 / (windows_per_recording[site, recording] * recordings_per_site[site]
+                                  * len(recordings_per_site)) for slug, (site, recording) in group.items()}
+            baseline = {endpoint: fsum(weights[slug] * control[slug][head][endpoint] for slug in slugs)
+                        for endpoint in ENDPOINTS}
+            worst, most_contribution = {}, {}
+            for slug in slugs:
+                cases[slug] = dict(dataset=dataset, endpoints={})
+                for endpoint in ENDPOINTS:
+                    high = target[slug]["native"][endpoint]
+                    reference = control[slug][head][endpoint]
+                    cases[slug]["endpoints"][endpoint] = dict(
+                        high_rate_mm=high, comparator_mm=reference,
+                        change_percent=100 * (high / reference - 1),
+                        contribution_to_dataset_points=100 * weights[slug] * (high - reference) / baseline[endpoint],
+                    )
+            changes = {endpoint: fsum(cases[slug]["endpoints"][endpoint]["contribution_to_dataset_points"]
+                                       for slug in slugs) for endpoint in ENDPOINTS} if slugs else {}
+            for endpoint in changes:
+                worst[endpoint] = max(slugs, key=lambda slug: cases[slug]["endpoints"][endpoint]["change_percent"])
+                most_contribution[endpoint] = max(
+                    slugs, key=lambda slug: cases[slug]["endpoints"][endpoint]["contribution_to_dataset_points"])
+            wins = sum(all(cases[slug]["endpoints"][ep]["change_percent"] < 0 for ep in ENDPOINTS) for slug in slugs)
+            losses = sum(all(cases[slug]["endpoints"][ep]["change_percent"] > 0 for ep in ENDPOINTS) for slug in slugs)
+            datasets[dataset] = dict(windows=len(slugs), sites=len(recordings_per_site), both_improved=wins,
+                                     both_worsened=losses, endpoint_change_percent=changes,
+                                     worst_relative_window=worst, largest_weighted_error_increase=most_contribution)
+        macro = {}
+        if all(dataset["windows"] for dataset in datasets.values()):
+            for endpoint in ENDPOINTS:
+                changes = {name: data["endpoint_change_percent"][endpoint] for name, data in datasets.items()}
+                worst = max(matched, key=lambda slug: cases[slug]["endpoints"][endpoint]["change_percent"])
+                contribution = {slug: data["endpoints"][endpoint]["contribution_to_dataset_points"] / len(DATASETS)
+                                for slug, data in cases.items()}
+                largest = max(contribution, key=contribution.get)
+                macro[endpoint] = dict(
+                    change_percent=fsum(changes.values()) / len(DATASETS), worst_relative_window=worst,
+                    worst_relative_change_percent=cases[worst]["endpoints"][endpoint]["change_percent"],
+                    largest_weighted_error_increase_window=largest,
+                    largest_weighted_error_increase_points=contribution[largest],
+                    dataset_contributions_points={key: value / len(DATASETS) for key, value in changes.items()},
+                )
+        comparisons[name] = dict(matched_windows=len(matched), registered_windows=len(windows),
+                                 both_improved=sum(item["both_improved"] for item in datasets.values()),
+                                 both_worsened=sum(item["both_worsened"] for item in datasets.values()),
+                                 equal_dataset=macro, datasets=datasets, windows=cases)
+        if macro:
+            comparisons[name]["sensitivity_leave_one_dataset_out"] = {
+                excluded: {endpoint: fsum(datasets[dataset]["endpoint_change_percent"][endpoint]
+                                          for dataset in DATASETS if dataset != excluded) / (len(DATASETS) - 1)
+                           for endpoint in ENDPOINTS}
+                for excluded in DATASETS}
+    return dict(target="Standard TCO40 at 0.001", definitions="Positive changes mean larger errors. Every matched "
+                "window contributes with weights for recording, physical site, and dataset.",
+                comparisons=comparisons)
+
+
+def write_release(destination, evidence, rebuilt, counts):
+    require("export_verification" in evidence and
+            sum(cohort["terminal_jobs"] for cohort in counts.values()) == 1140 and
+            all(cohort["completed"] == cohort["scored"] == cohort["geometry_verified"]
+                for cohort in counts.values()), "Wait for final archive verification and independent geometry replay")
+    comparisons = rebuilt["through_retry"]
+    attribution = high_rate_tco40_audit(evidence)
+    publish(destination / "high_rate_tco40_audit.json", attribution)
+    lines = ["# SIX120 A40 comparison", "",
+             "The study used a single NVIDIA A40, six datasets, and 120 registered five-view windows. "
+             "Standard TCO and PackedStorage used the same LoRA scope, update counts, camera priors, learning rates, "
+             "and seed 7. Frozen VGGT used the RGB images and emitted both point maps from one forward pass.",
+             "",
+             "## Direct VGGT baseline", "",
+             "Accuracy and completeness appear in that order. Positive gains mean lower error. Positive packed error "
+             "changes mean higher error. The quality verdict requires both one-sided 95% upper bounds at or below 5%. "
+             "Time and memory values average the paired geometric savings across datasets.",
+             "",
+             "| Updates | Learning rate | Standard gain % | Packed gain % | Packed error change % | "
+             "95% upper bounds % | Both ≤5% | Warm / occupied / allocated saved % |",
+             "| ---: | ---: | ---: | ---: | ---: | ---: | :---: | ---: |"]
+
+    def pair(values, field):
+        return " / ".join(f"{values[metric][field]:+.2f}" for metric in ENDPOINTS)
+
+    depth_rows, matched_counts, window_limits = [], set(), []
+    for steps in (10, 40):
+        for rate in ("0.0003", "0.0010"):
+            standard, packed = f"TCO{steps}@{rate}", f"PackedStorage{steps}@{rate}"
+            standard_direct = comparisons[f"{standard} vs frozen direct"]["equal_dataset"]
+            packed_direct = comparisons[f"{packed} vs frozen direct"]["equal_dataset"]
+            paired = comparisons[f"{packed} vs {standard}"]
+            packed_vs_standard = paired["equal_dataset"]
+            matched_counts.update(values["accuracy_mm"]["matched_windows"]
+                                  for values in (standard_direct, packed_direct, packed_vs_standard))
+            resources = " / ".join(f"{packed_vs_standard[key]['effect_percent']:.2f}"
+                                   for key in ("scene_seconds", "occupied_seconds", "peak_allocated"))
+            verdict = "Yes" if packed_vs_standard["both_upper_95_within_5pct"] else "No"
+            lines.append(f"| {steps} | {rate.rstrip('0')} | {pair(standard_direct, 'effect_percent')} | "
+                         f"{pair(packed_direct, 'effect_percent')} | {pair(packed_vs_standard, 'effect_percent')} | "
+                         f"{pair(packed_vs_standard, 'one_sided_95_upper_percent')} | {verdict} | {resources} |")
+            depth = [pair(comparisons[f"{arm} vs frozen depth"]["equal_dataset"], "effect_percent")
+                     for arm in (standard, packed)]
+            depth_rows.append(f"At {rate.rstrip('0')} for {steps} updates, standard gained **{depth[0]}%** "
+                              f"and packed gained **{depth[1]}%**.")
+            if rate == "0.0003":
+                window_effects = {metric: {slug: effect for dataset in paired["datasets"].values()
+                                           for slug, effect in dataset.get(metric, {}).get("window_effect_percent", {}).items()}
+                                  for metric in ENDPOINTS}
+                matched = set.intersection(*(set(effects) for effects in window_effects.values()))
+                within = sum(all(effects[slug] <= 5 for effects in window_effects.values()) for slug in matched)
+                window_limits.append(f"**{within}/{len(matched)}** windows at {steps} updates")
+    matched_text = str(min(matched_counts)) if len(matched_counts) == 1 else f"{min(matched_counts)}–{max(matched_counts)}"
+    lines.extend(["", f"Each comparison uses {matched_text} matched windows."])
+    lines.extend(["", "At learning rate 0.0003, both errors stayed within the +5% limits on "
+                  + " and ".join(window_limits) + "."])
+    if (destination / "benchmark.png").is_file():
+        lines.extend(["", "![Accuracy, completeness, warm time and memory in the SIX120 A40 comparison](benchmark.png)"])
+    lines.extend(["", "## Frozen predicted-camera depth sensitivity", "",
+                  "Accuracy and completeness gains in the same four configurations are shown below.", ""])
+    lines.extend(f"- {row}" for row in depth_rows)
+
+    low = attribution["comparisons"]["TCO40 at 0.0003"]
+    high = attribution["comparisons"]["TCO10 at 0.001"]
+    dataset_names = dict(argoverse2="Argoverse 2", arkitscenes="ARKitScenes", kitti="KITTI", scenenn="SceneNN",
+                         sun3d="SUN3D", tum_rgbd="TUM RGB-D")
+    lines.extend(["", "## Standard TCO40 at learning rate 0.001", "",
+                  f"Against TCO40 at 0.0003, accuracy and completeness errors changed by "
+                  f"**{pair(low['equal_dataset'], 'change_percent')}%**. Both improved on "
+                  f"**{low['both_improved']}/{low['matched_windows']}** matched windows and both worsened on "
+                  f"**{low['both_worsened']}/{low['matched_windows']}**. Against TCO10 at 0.001, the corresponding "
+                  f"changes were **{pair(high['equal_dataset'], 'change_percent')}%** with both improving on "
+                  f"**{high['both_improved']}/{high['matched_windows']}**.",
+                  "",
+                  "| Endpoint | Largest dataset increase vs 0.0003 | Worst relative window change | "
+                  "Largest window contribution to macro change |",
+                  "| --- | --- | --- | --- |"])
+    for endpoint, label in zip(ENDPOINTS, ("Accuracy", "Completeness")):
+        row = low["equal_dataset"][endpoint]
+        largest_dataset = max(row["dataset_contributions_points"], key=row["dataset_contributions_points"].get)
+        dataset_pct = low["datasets"][largest_dataset]["endpoint_change_percent"][endpoint]
+        lines.append(f"| {label} | {dataset_names[largest_dataset]} {dataset_pct:+.2f}% | "
+                     f"`{row['worst_relative_window']}` {row['worst_relative_change_percent']:+.2f}% | "
+                     f"`{row['largest_weighted_error_increase_window']}` "
+                     f"{row['largest_weighted_error_increase_points']:+.2f} pp |")
+    largest_completeness = max(low["equal_dataset"]["completeness_mm"]["dataset_contributions_points"],
+                               key=low["equal_dataset"]["completeness_mm"]["dataset_contributions_points"].get)
+    sensitivity = low["sensitivity_leave_one_dataset_out"][largest_completeness]
+    lines.extend(["", f"Leaving out {dataset_names[largest_completeness]} as a sensitivity check changed the "
+                  f"high-versus-low-rate results to {sensitivity['accuracy_mm']:+.2f}% accuracy error and "
+                  f"{sensitivity['completeness_mm']:+.2f}% completeness error.", "",
+                  "The [rate audit](high_rate_tco40_audit.json) includes every matched window, both frozen "
+                  "comparisons, and leave-one-dataset-out sensitivity.", "",
+                  "## Coverage and verification", ""])
+
+    primary = counts["primary"]
+    scored_first = sum(v["scored_first"] for arm, v in rebuilt["coverage"].items() if arm.endswith(" primary"))
+    diagnostics = sum(data["scored"] for cohort, data in counts.items() if cohort != "primary")
+    unique_mismatches = sorted({item["slug"] for item in rebuilt["matched_execution"]["mismatches"]})
+    repeat = rebuilt["diagnostics"]["comparisons"]["TCO10 repeated seed 7 vs primary seed 7"]["equal_dataset"]
+    repeat_errors = " / ".join(f"{-repeat[metric]['effect_percent']:+.2f}" for metric in ENDPOINTS)
+    lines.extend([
+        f"Primary coverage was **{primary['scored']:,}/1,080** scores, with {scored_first:,} scored on first attempts. "
+        f"Diagnostic coverage was **{diagnostics}/60** scores. The independent CPU replay verified every released "
+        "score. The six-window pilot qualified both raster shapes and remains in the registered primary roster.",
+        "",
+        f"The LoRA initialization and view-order audit recorded {len(unique_mismatches)} windows with mismatches.",
+        "",
+        f"The six pilot repeats at learning rate 0.001 varied despite matching seeds, initial adapters, and view "
+        f"orders. For TCO10, mean accuracy and completeness errors changed by **{repeat_errors}%** relative to "
+        "the first fits on those six windows.",
+        "",
+        "Windows were weighted within recordings, recordings within physical sites, and datasets equally. "
+        "Confidence bounds used 10,000 paired site bootstrap draws. Driving scores use measured LiDAR support.",
+        "",
+        "[Full scoring report](scoring_report.md) · [Rental receipt](rental.json) · "
+        "[Per-window evidence and receipts](evidence.json.gz) · "
+        "[Registered plan](../../docs/TCO_SIX120_A40_PLAN.md)",
+        "",
+        "```sh",
+        "python scripts/audit_tco_six120_a40.py --rebuild regenerated_primary_summary.json",
+        "```",
+        "",
+    ])
+    temp = destination / ("README.md." + uuid4().hex + ".tmp")
+    temp.write_text("\n".join(lines), encoding="utf-8")
+    temp.replace(destination / "README.md")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--evidence", type=Path, default=PUBLIC / "evidence.json.gz")
     parser.add_argument("--report", type=Path, default=PUBLIC / "scoring_report.json")
     parser.add_argument("--rebuild", type=Path, help="Write regenerated primary summaries")
+    parser.add_argument("--high-rate-audit", type=Path, help="Write TCO40 high-rate attribution on all matched support")
+    parser.add_argument("--release", type=Path, help="Write the final release README and rate audit")
     args = parser.parse_args()
     with gzip.open(args.evidence, "rt", encoding="utf-8") as stream:
         evidence = json.load(stream)
@@ -323,11 +563,17 @@ def main():
     rebuilt = replay_public(evidence)
     if args.rebuild:
         publish(args.rebuild, rebuilt)
+    if args.high_rate_audit:
+        publish(args.high_rate_audit, high_rate_tco40_audit(evidence))
     if args.report.is_file():
         expected = read(args.report)
         require(expected["public_evidence_sha256"] == sha(args.evidence),
                 "The report and evidence archive came from different snapshots")
-        require(all(expected[key] == value for key, value in rebuilt.items()), "Public metrics do not reproduce report")
+        for key, value in rebuilt.items():
+            require(key in expected, f"Missing regenerated report section {key}")
+            verify_summary(value, expected[key], (key,))
+    if args.release:
+        write_release(args.release, evidence, rebuilt, counts)
     print(json.dumps(counts, indent=2, sort_keys=True))
 
 

@@ -334,3 +334,5 @@ jobs:
         env:
           OPENBLAS_NUM_THREADS: '1'
         run: python scripts/replay_joint_reprojection_fit.py
+      - name: Reproduce the six-dataset A40 comparisons from public scoring evidence
+        run: python -B scripts/audit_tco_six120_a40.py

@@ -486,6 +486,12 @@ def report(work, rows, attempts):
         publish(work / "scoring/all_primary_locally_verified.json",
                 dict(primary, manifest_sha256=document["manifest_sha256"], evidence_sha256=evidence_sha,
                      report_sha256=sha(work / "scoring/report.json"), execution_mismatches=len(audit["mismatches"])))
+    if "export_verification" in evidence and all(
+            cohort["completed"] == cohort["scored"] == cohort["geometry_verified"]
+            for cohort in independent.values()):
+        publish(work / "scoring/all_geometry_locally_verified.json",
+                dict(cohorts=independent, manifest_sha256=document["manifest_sha256"], evidence_sha256=evidence_sha,
+                     report_sha256=sha(work / "scoring/report.json"), execution_mismatches=len(audit["mismatches"])))
 
 
 if __name__ == "__main__":
