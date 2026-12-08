@@ -1,0 +1,37 @@
+{
+  "purpose": "Compare independent fresh same-seed numerical variation with the observed resident repeats. Add a second warmed ordinary KITTI endpoint without another model startup.",
+  "gpu_dependency": "Run only after explicit GPU release following Stage 3.",
+  "placement": "All frozen checkpoint parameters resident on GPU, including patch embedding.",
+  "readout": "native",
+  "worker_sha256": "36bad82862ac8b98326a4eda695701f64a74cf7d4f77df718061fc2e765d89cb",
+  "sessions": [
+    {
+      "name": "packed-fresh-drive0061-b",
+      "arm": "PackedStorage10",
+      "mode": "fresh",
+      "cold_only": true,
+      "windows": ["drive0061"]
+    },
+    {
+      "name": "tco-fresh-resident-drive0061-b",
+      "arm": "TCO10",
+      "mode": "fresh-then-resident",
+      "cold_only": false,
+      "windows": ["drive0061", "drive0061"]
+    },
+    {
+      "name": "packed-fresh-office-a",
+      "arm": "PackedStorage10",
+      "mode": "fresh",
+      "cold_only": true,
+      "windows": ["office"]
+    },
+    {
+      "name": "packed-fresh-courtyard-a",
+      "arm": "PackedStorage10",
+      "mode": "fresh",
+      "cold_only": true,
+      "windows": ["courtyard"]
+    }
+  ]
+}
