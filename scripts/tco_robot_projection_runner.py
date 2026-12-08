@@ -1,0 +1,131 @@
+"""Run projection diagnostics, correctness checks or clean timing on one resident PackedStorage model."""
+import argparse
+from contextlib import nullcontext
+from pathlib import Path
+import gc
+import json
+
+import numpy as np
+import torch
+
+from run_profiled_d0 import write_new
+from tco_robot_projection import install_projection_policy, select_plan
+from tco_robot_resident_worker import ResidentWorker, WindowTimeout
+
+
+def gradient_sample(model):
+    factors = [(name, parameter) for name, parameter in model.named_parameters()
+               if name.endswith(('.lora_A', '.lora_B'))]
+    if len(factors) != 384 or any(p.grad is None or p.dtype != torch.float32 for _, p in factors):
+        raise RuntimeError('Expected all 384 signed FP32 LoRA gradients')
+    names, parameters = zip(*factors)
+    flat = torch.cat([p.grad.detach().flatten() for p in parameters]).cpu().numpy()
+    if not np.isfinite(flat).all():
+        raise RuntimeError('Nonfinite signed LoRA gradients')
+    return names, flat
+
+
+def run_window(worker, window, directory, mode, plans):
+    job = window['job']
+    budget = window.get('budget_mib', 0)
+    if budget not in (0, 256, 512) or (mode == 'diagnostic' and budget):
+        raise ValueError(f'Unexpected {mode} projection budget {budget}')
+    policy = None
+    model_ref = None
+    sampled = {}
+    names = None
+    update = 0
+
+    def context(model):
+        nonlocal policy, model_ref
+        model_ref = model
+        if budget or mode == 'diagnostic':
+            policy = install_projection_policy(model, plan=plans[budget]['plan'] if budget else (),
+                                               budget_mib=budget, diagnostic=mode == 'diagnostic')
+        return policy if policy is not None else nullcontext()
+
+    def after_backward():
+        nonlocal update, names
+        if policy is not None:
+            policy.validate_update()
+        update += 1
+        if mode == 'verify' and update in (1, 10):
+            sample_names, sampled[f'update_{update}'] = gradient_sample(model_ref)
+            if names is not None and names != sample_names:
+                raise RuntimeError('LoRA gradient order changed')
+            names = sample_names
+
+    before = torch.cuda.memory_stats()
+    result = worker.run(job, Path(window['packet']), directory, window_context=context, after_backward=after_backward)
+    after = torch.cuda.memory_stats()
+    if update != 10:
+        raise RuntimeError('Projection callback did not observe ten native backwards')
+    receipt = dict(id=job['id'], budget_mib=budget, mode=mode, status='completed',
+                   room=job['room'], seed=job['seed'], window_index=result['window_index'], seconds=result['seconds'],
+                   peak_allocated=result['peak_allocated'], peak_reserved=result['peak_reserved'],
+                   initial_factor_sha256=result['initial_factor_sha256'], output_sha256=result['output_sha256'],
+                   view_permutations=result['view_permutations'], losses=result['losses'],
+                   allocator_retries=after['num_alloc_retries'] - before['num_alloc_retries'],
+                   allocator_ooms=after['num_ooms'] - before['num_ooms'])
+    if policy is not None:
+        receipt['projection_policy'] = policy.report()
+    if mode == 'verify':
+        np.savez_compressed(directory / 'signed_gradients.npz', names=np.asarray(names), **sampled)
+    write_new(directory / 'projection.json', receipt)
+    return receipt
+
+
+def run(plan_path, out_path):
+    run_plan = json.loads(plan_path.read_text(encoding='utf-8'))
+    mode = run_plan['mode']
+    if mode not in ('diagnostic', 'verify', 'clean'):
+        raise ValueError(f'Unknown projection runner mode {mode}')
+    plans = {int(key): value for key, value in run_plan.get('projection_plans', {}).items()}
+    out_path.mkdir(parents=True, exist_ok=False)
+    write_new(out_path / 'run_plan.json', run_plan)
+    worker = ResidentWorker('PackedStorage10', resident_patch_embed=run_plan.get('resident_patch_embed', True))
+    results = []
+    for window in run_plan['windows']:
+        job = window['job']
+        directory = out_path / job['id']
+        print('window_begin', job['id'], flush=True)
+        try:
+            receipt = run_window(worker, window, directory, mode, plans)
+        except (Exception, WindowTimeout) as exc:
+            directory.mkdir(parents=True, exist_ok=True)
+            receipt = dict(id=job['id'], room=job['room'], seed=job['seed'], budget_mib=window.get('budget_mib', 0),
+                           status='failed', mode=mode, error_type=type(exc).__name__, message=str(exc),
+                           peak_allocated=torch.cuda.max_memory_allocated(), peak_reserved=torch.cuda.max_memory_reserved())
+            write_new(directory / 'projection_failed.json', receipt)
+        results.append(receipt)
+        print('window_end', job['id'], receipt['status'], flush=True)
+        if receipt['status'] == 'failed':
+            gc.collect()
+            torch.cuda.empty_cache()
+    write_new(out_path / 'projection_batch.json', dict(mode=mode, rows=results))
+
+
+def rank(diagnostics_path, out_path):
+    report = json.loads(diagnostics_path.read_text(encoding='utf-8'))
+    if report['mode'] != 'diagnostic' or any(row['status'] != 'completed' for row in report['rows']):
+        raise ValueError('Expected one successful isolated diagnostic per registered scene')
+    diagnostics = [row['projection_policy'] for row in report['rows']]
+    write_new(out_path, {str(budget): select_plan(diagnostics, budget) for budget in (256, 512)})
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    subcommands = parser.add_subparsers(dest='command', required=True)
+    for name, first in (('run', 'plan'), ('rank', 'diagnostics')):
+        command = subcommands.add_parser(name)
+        command.add_argument(first, type=Path)
+        command.add_argument('out', type=Path)
+    args = parser.parse_args()
+    if args.command == 'run':
+        run(args.plan, args.out)
+    else:
+        rank(args.diagnostics, args.out)
+
+
+if __name__ == '__main__':
+    main()
