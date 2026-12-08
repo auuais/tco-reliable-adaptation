@@ -199,7 +199,9 @@ class ProjectionPolicy:
                 return original(*args, **kwargs)
             token = self.projection.set(path)
             try:
-                with dispatch if self.scope == 'projection' else nullcontext():
+                if self.scope == 'checkpoint':
+                    return original(*args, **kwargs)
+                with dispatch:
                     return original(*args, **kwargs)
             finally:
                 self.projection.reset(token)
