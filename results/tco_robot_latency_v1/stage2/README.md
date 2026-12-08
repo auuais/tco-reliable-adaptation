@@ -35,3 +35,5 @@ The [initial clean session](clean-a.json) timed the two cache plans after the ma
 | +512 MiB budget | 12.078 | 7341.57 | 7436 |
 
 The next window, Office +256, reached the host’s 210-second watchdog with just two updates reported and 175–178 MiB free device memory near timeout. The remaining rows were untouched when the container ended. The [scene-stratified recovery plan](broad_recovery_plan.json) preserves the timeout and separates new warmed-session runs from it. A [projection-scoped follow-up](projection_scope_plan.md) is registered for after the original implementation misses the timing gate.
+
+The first [KITTI geometry comparison](clean-a_geometry.json) gave accuracy and completeness errors of 141.892 and 152.920 mm at zero budget, 149.633 and 157.583 mm at +256, and 138.741 and 149.095 mm at +512. The ratios to the separately measured resident TCO10 were 1.110 and 1.090 at +256 and 1.029 and 1.032 at +512. These are single clean comparisons within a variable KITTI optimization trajectory.
