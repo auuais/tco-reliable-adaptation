@@ -48,13 +48,22 @@ def bind_common_lifetimes(model):
     model.forward_original_vggt = clear_initial_operands
 
 
-def warm_a40():
+def warm_a40(*, capped=False):
     if (torch.cuda.device_count() != 1 or torch.cuda.get_device_name() != "NVIDIA A40"
             or torch.cuda.get_device_capability() != (8, 6) or not torch.cuda.is_bf16_supported()
             or torch.cuda.get_device_properties(0).total_memory < 44 * 2**30
-            or os.environ.get("PYTORCH_CUDA_ALLOC_CONF") != ALLOCATOR
-            or torch.cuda.get_per_process_memory_fraction() != 1.0):
-        raise ValueError("Expected one full-memory NVIDIA A40 with BF16 and the registered allocator")
+            or os.environ.get("PYTORCH_CUDA_ALLOC_CONF") != ALLOCATOR):
+        raise ValueError("Expected one NVIDIA A40 with BF16 and the registered allocator")
+    # A fresh-model comparison may construct multiple workers in one process.
+    # Accept an already-installed matching cap, but reject unrelated allocator settings.
+    fraction = CAP / torch.cuda.get_device_properties(0).total_memory if capped else 1.0
+    previous = torch.cuda.get_per_process_memory_fraction()
+    if previous != 1.0 and abs(previous - fraction) > 1e-7:
+        raise ValueError("Unexpected initial A40 allocator fraction")
+    if capped:
+        torch.cuda.set_per_process_memory_fraction(fraction)
+    if abs(torch.cuda.get_per_process_memory_fraction() - fraction) > 1e-7:
+        raise ValueError("A40 allocator cap readback failed")
     warm = torch.ones((256, 256), device="cuda")
     (warm @ warm).sum().item()
     del warm

@@ -40,6 +40,26 @@ def source_packets(kitti_model, two_track_model):
     return packets
 
 
+def packets_from_registry(path):
+    """Load the same three model-only windows from a relocatable run plan."""
+    registry = json.loads(Path(path).read_text(encoding="utf-8"))
+    windows = registry["windows"]
+    if tuple(w["job"]["slug"] for w in windows) != SOURCE_ORDER:
+        raise ValueError("Unexpected streaming roster or window order")
+    policy = dict(arm="PackedStorage10", readout="native", seed=7, steps=10, profile="clean")
+    packets = []
+    for row in windows:
+        job = row["job"]
+        packet = Path(row["packet"])
+        if (set(row) != {"packet", "job"} or not packet.is_absolute() or not job.get("id")
+                or not all(name in job for name in JOB_KEYS)
+                or any(job.get(name) != value for name, value in policy.items())):
+            raise ValueError("Unexpected registered packet, arm or timing profile")
+        # Only the registered model-side metadata is handed to the consumer.
+        packets.append(Packet(packet, {key: job[key] for key in (*JOB_KEYS, "id", *policy)}))
+    return packets
+
+
 def load_packet(packet, to_model=lambda arrays: arrays):
     """Hash the NPZ and decoded arrays before handing the RGB/priors to a worker."""
     job = packet.job

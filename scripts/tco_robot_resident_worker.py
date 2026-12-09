@@ -29,6 +29,7 @@ STEPS = 10
 SEED = 7
 DEADLINE = 210
 ARMS = ("TCO10", "PackedStorage10")
+DEVICE_PROFILES = ("rtx3080", "a40-full", "a40-8960mib")
 
 
 class WindowTimeout(BaseException):
@@ -82,19 +83,33 @@ def forward_with_callback(model, after_backward):
 class ResidentWorker:
     """Reuse frozen weights only. Optimizer, adapters, RNG and scene state die every window."""
 
-    def __init__(self, arm, *, resident_patch_embed=True):
-        if arm not in ARMS:
-            raise ValueError(arm)
+    def __init__(self, arm, *, resident_patch_embed=True, device_profile="rtx3080", checkpoint=None):
+        if arm not in ARMS or device_profile not in DEVICE_PROFILES:
+            raise ValueError(f"Unregistered arm/device: {arm}, {device_profile}")
+        if device_profile != "rtx3080" and (
+                not checkpoint or not Path(checkpoint).is_absolute() or not Path(checkpoint).is_dir()):
+            raise ValueError("An A40 plan requires an absolute path to the staged VGGT checkpoint directory")
         from gsplat.cuda._backend import _C
         if native.sha(_C.__file__) != native.GSPLAT:
             raise ValueError("Unexpected gsplat build")
         self.arm = arm
         self.resident_patch_embed = resident_patch_embed
-        self.fraction = warm_local()
+        self.device_profile = device_profile
+        if device_profile == "rtx3080":
+            self.fraction = warm_local()
+        else:
+            from run_tco_official_7scenes_a40_model import warm_a40
+            self.fraction = warm_a40(capped=device_profile == "a40-8960mib")
+        gpu = torch.cuda.get_device_properties(0)
+        self.cap_bytes = gpu.total_memory if device_profile == "a40-full" else CAP
+        self.runtime = dict(device_profile=device_profile, gpu=gpu.name, allocator_fraction=self.fraction,
+                            cap_bytes=self.cap_bytes, cap_mib=self.cap_bytes / 2**20,
+                            torch_version=str(torch.__version__), cuda_version=torch.version.cuda,
+                            gsplat_sha256=native.GSPLAT)
         start = time.perf_counter()
         native.seed_model(SEED)
         torch.cuda.reset_peak_memory_stats()
-        model = native.base.tco_module.TCO_VGGT_LoRA.from_pretrained(CHECKPOINT, enable_track=False).eval()
+        model = native.base.tco_module.TCO_VGGT_LoRA.from_pretrained(checkpoint or CHECKPOINT, enable_track=False).eval()
         self.checkpoint_seconds = time.perf_counter() - start
         self.tapes = []
         self.packed = {}
@@ -183,13 +198,13 @@ class ResidentWorker:
                               service_started_at=start, packet_available_at=packet_ready,
                               peak_allocated=allocated, peak_reserved=reserved, cuda_free_before=free,
                               cuda_free_after=torch.cuda.mem_get_info()[0], cuda_device_total=total,
-                              cap_bytes=CAP, cap_mib=8960, allocation_retries=stats["num_alloc_retries"],
+                              **self.runtime, allocation_retries=stats["num_alloc_retries"],
                               oom_count=stats["num_ooms"],
                               init_seconds=self.init_seconds, checkpoint_seconds=self.checkpoint_seconds,
                               init_peak_allocated=self.init_allocated, init_peak_reserved=self.init_reserved,
                               frozen_gpu_bytes=self.frozen_gpu_bytes, frozen_cpu_bytes=self.frozen_cpu_bytes,
                               resident_patch_embed=self.resident_patch_embed)
-                if validated-start > DEADLINE or not 0 < allocated <= reserved <= CAP:
+                if validated-start > DEADLINE or not 0 < allocated <= reserved <= self.cap_bytes:
                     raise RuntimeError("Window exceeded timing or memory contract")
             result.update(service_through_reset_seconds=native.clock()-start, frozen_state_restored=True)
         finally:
@@ -198,6 +213,8 @@ class ResidentWorker:
         result.update(output_sha256=signature(arrays), packed_projections=dict(self.packed),
                       depth_storage_paths=[t["path"] for t in self.tapes])
         if out_path is not None:
+            if self.device_profile != "rtx3080":
+                print("window_compute_end", job["id"], flush=True)
             np.savez_compressed(out_path / "prediction.npz", **arrays)
             native.write_new(out_path / "complete.json", result)
         return dict(result, **{f"canonical_{readout}": arrays["canonical"]})
@@ -315,7 +332,9 @@ def main():
                 del worker
                 gc.collect()
                 torch.cuda.empty_cache()
-                worker = ResidentWorker(plan["arm"], resident_patch_embed=plan.get("resident_patch_embed", True))
+                worker = ResidentWorker(plan["arm"], resident_patch_embed=plan.get("resident_patch_embed", True),
+                                        device_profile=plan.get("device_profile", "rtx3080"),
+                                        checkpoint=plan.get("checkpoint"))
             print("window_begin", job["id"], flush=True)
             worker.run(job, Path(window["packet"]), directory)
             print("window_end", job["id"], flush=True)

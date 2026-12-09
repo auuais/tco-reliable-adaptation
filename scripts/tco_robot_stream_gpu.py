@@ -8,7 +8,7 @@ from time import perf_counter
 
 import numpy as np
 
-from tco_robot_stream import array_signature, load_packet, replay, source_packets
+from tco_robot_stream import array_signature, load_packet, packets_from_registry, replay, source_packets
 
 
 def write_json(path, content):
@@ -24,8 +24,11 @@ def compare(first, second):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--kitti-model", type=Path, required=True)
-    parser.add_argument("--two-track-model", type=Path, required=True)
+    parser.add_argument("--kitti-model", type=Path)
+    parser.add_argument("--two-track-model", type=Path)
+    parser.add_argument("--input-registry", type=Path)
+    parser.add_argument("--device-profile", choices=("rtx3080", "a40-full", "a40-8960mib"), default="rtx3080")
+    parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--arrival-interval", type=float, default=0.0)
     parser.add_argument("--stream-patch-embed", action="store_true")
     parser.add_argument("--out", type=Path, required=True)
@@ -33,15 +36,24 @@ def main():
     if not math.isfinite(args.arrival_interval) or args.arrival_interval < 0:
         parser.error("The arrival interval must be finite and nonnegative")
 
+    if args.input_registry:
+        if args.kitti_model or args.two_track_model:
+            parser.error("--input-registry cannot be combined with model packet directories")
+        packets = packets_from_registry(args.input_registry)
+    else:
+        if not args.kitti_model or not args.two_track_model:
+            parser.error("Supply --input-registry or both model packet directories")
+        packets = source_packets(args.kitti_model, args.two_track_model)
+
     import torch
     from tco_robot_resident_worker import ResidentWorker, WindowTimeout
 
-    packets = source_packets(args.kitti_model, args.two_track_model)
     policies = (False, True, True, False)
     args.out.mkdir(parents=True, exist_ok=False)
     write_json(args.out / "plan.json", dict(sources=[packet.job for packet in packets], lookahead_blocks=list(policies),
                                            arrival_interval_seconds=args.arrival_interval, scope="model packet replay",
-                                           resident_patch_embed=not args.stream_patch_embed))
+                                           resident_patch_embed=not args.stream_patch_embed,
+                                           device_profile=args.device_profile))
 
     def prepare(packet):
         return load_packet(packet, lambda arrays: {**arrays, "images": torch.from_numpy(arrays["images"])})
@@ -62,7 +74,8 @@ def main():
     phase = "initialize"
     try:
         started = perf_counter()
-        worker = ResidentWorker("PackedStorage10", resident_patch_embed=not args.stream_patch_embed)
+        worker = ResidentWorker("PackedStorage10", resident_patch_embed=not args.stream_patch_embed,
+                                device_profile=args.device_profile, checkpoint=args.checkpoint)
         startup = perf_counter() - started
         phase = "warmup"
         warmup = replay(packets[:1], prepare, lambda job, supplied: consume(job, supplied, []), lookahead=False)

@@ -56,13 +56,11 @@ def run_window(worker, window, directory, mode, plans, scope, admission):
                 raise RuntimeError('LoRA gradient order changed')
             names = sample_names
 
-    before = torch.cuda.memory_stats()
     instrumented = window.get('instrumented', True)
     if not instrumented and (mode != 'clean' or budget):
         raise ValueError('Only the separate clean control can omit the instrumentation')
     hooks = dict(window_context=context, after_backward=after_backward) if instrumented else {}
     result = worker.run(job, Path(window['packet']), directory, **hooks)
-    after = torch.cuda.memory_stats()
     if instrumented and update != 10:
         raise RuntimeError('Projection callback did not observe ten native backwards')
     receipt = dict(id=job['id'], budget_mib=budget, mode=mode, status='completed',
@@ -70,9 +68,8 @@ def run_window(worker, window, directory, mode, plans, scope, admission):
                    peak_allocated=result['peak_allocated'], peak_reserved=result['peak_reserved'],
                    initial_factor_sha256=result['initial_factor_sha256'], output_sha256=result['output_sha256'],
                    view_permutations=result['view_permutations'], losses=result['losses'],
-                   allocator_retries=after['num_alloc_retries'] - before['num_alloc_retries'],
-                   allocator_ooms=after['num_ooms'] - before['num_ooms'])
-    for key in ('cap_bytes', 'cuda_free_before', 'cuda_free_after', 'cuda_device_total',
+                   allocator_retries=result['allocation_retries'], allocator_ooms=result['oom_count'])
+    for key in ('device_profile', 'gpu', 'allocator_fraction', 'cap_bytes', 'cuda_free_before', 'cuda_free_after', 'cuda_device_total',
                 'completed_adam_updates', 'lora_lr', 'readout'):
         receipt[key] = result[key]
     if policy is not None:
@@ -85,7 +82,7 @@ def run_window(worker, window, directory, mode, plans, scope, admission):
     return receipt
 
 
-def capacity_gate(window, baselines, plans, limits):
+def capacity_gate(window, baselines, plans, limits, cap_bytes):
     budget = window['budget_mib']
     room, stimulus = (window['job'][key] for key in ('room', 'stimulus'))
     if limits is None or budget == 0:
@@ -102,9 +99,10 @@ def capacity_gate(window, baselines, plans, limits):
     projected = baseline_peak + retained_bound + workspace_mib * MIB
     usable = free + reusable_reserved - limits['physical_margin_mib'] * MIB
     decision = dict(cuda_free_bytes=free, cuda_reserved_bytes=reusable_reserved, projected_peak_bytes=projected,
+                    cap_bytes=cap_bytes,
                     available_bytes_after_margin=usable, baseline_peak_bytes=baseline_peak,
                     retained_bound_bytes=retained_bound, workspace_margin_mib=workspace_mib)
-    if projected > limits['allocator_mib'] * MIB or projected > usable:
+    if projected > cap_bytes or projected > usable:
         return dict(status='resource_gated', reason='Conservative capacity admission screen rejected projected allocation',
                     **decision)
     return dict(status='admitted', **decision)
@@ -118,7 +116,12 @@ def run(plan_path, out_path):
     plans = {int(key): value for key, value in run_plan.get('projection_plans', {}).items()}
     out_path.mkdir(parents=True, exist_ok=False)
     write_new(out_path / 'run_plan.json', run_plan)
-    worker = ResidentWorker('PackedStorage10', resident_patch_embed=run_plan.get('resident_patch_embed', True))
+    worker = ResidentWorker('PackedStorage10', resident_patch_embed=run_plan.get('resident_patch_embed', True),
+                            device_profile=run_plan.get('device_profile', 'rtx3080'),
+                            checkpoint=run_plan.get('checkpoint'))
+    limits = run_plan.get('capacity_gate')
+    if limits and 'allocator_mib' in limits and limits['allocator_mib'] * MIB != worker.cap_bytes:
+        raise ValueError('Plan admission limit differs from the installed runtime allocator limit')
     results = []
     baselines = {}
     resource_failures = {}
@@ -133,7 +136,7 @@ def run(plan_path, out_path):
                 admission = dict(status='resource_gated', reason='Earlier same-raster, same-budget resource failure',
                                  prior_failure_id=resource_failures[resource_key])
             else:
-                admission = capacity_gate(window, baselines, plans, run_plan.get('capacity_gate'))
+                admission = capacity_gate(window, baselines, plans, limits, worker.cap_bytes)
             if admission is None or admission['status'] == 'admitted':
                 receipt = run_window(worker, window, directory, mode, plans, run_plan.get('scope', 'checkpoint'),
                                      admission)
