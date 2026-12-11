@@ -14,6 +14,8 @@ Use one block in each of Office/07, Pumpkin/01, RedKitchen/03 and Stairs/01, in 
 
 Use the same registered RGB-D preprocessing, real camera poses and intrinsics, 392 × 518 raster and frame order for all arms. Record original IDs and input hashes before inference. Ground-truth depth, valid masks and surfaces belong to the evaluator. Describe realized motion using camera-center distances and relative camera rotations. Any ground-truth-based overlap or depth statistic is an explanatory diagnostic and cannot enter adaptation or data selection. Frame stride measures time separation in the source sequence. Camera motion can reverse.
 
+For this controlled comparison, register the raw depth to nominal RGB calibration (525 px focal length at 640 × 480), resize the RGB image and corresponding intrinsics to the model raster, and project the released near-orthogonal camera rotations onto SO(3). Apply the same poses and calibration in the reference reconstruction. These choices differ from the upstream official-frame loader's approximate 554 px calibration and its crop. Direct comparisons to earlier official-frame scores therefore include a preprocessing difference. The input preparation records the original file and decoded packet hashes.
+
 ## Four comparisons
 
 1. **FrozenVGGT.** Infer depth and cameras from RGB in a single frozen VGGT forward. Unproject depth with those predictions.
