@@ -193,3 +193,5 @@ Time and memory medians use completed physical jobs. Scene time excludes checkpo
 The sealed model predictions were scored on CPU using the existing five-view benchmark evaluator. It applies Umeyama similarity alignment, then rigid point-to-point ICP with a 0.1 m correspondence threshold. Accuracy and completeness are directed mean nearest-neighbor distances over the registered reference mask. The CPU scorer verifies the input, reference and prediction hashes before evaluating. The GPU jobs receive RGB, camera extrinsics and intrinsics as their data packet. Reference surface and mask are available in the CPU scoring pass.
 
 [Paired spacing gains by recording](paired_spacing_gains.png)
+
+[Post-hoc frozen camera diagnostic](../tco_matched_spacing_294_v1/CAMERA_DIAGNOSTIC.md)

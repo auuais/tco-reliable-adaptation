@@ -1,6 +1,7 @@
 """Generate recording-paired estimates and the individual RTX 3080 attempt ledger."""
 import argparse
 from collections import Counter
+import os
 from pathlib import Path
 import re
 from statistics import mean, median
@@ -320,6 +321,10 @@ def main():
     document = markdown(report)
     if (output / "paired_spacing_gains.png").is_file():
         document += "\n[Paired spacing gains by recording](paired_spacing_gains.png)\n"
+    diagnostic = ROOT / "results/tco_matched_spacing_294_v1/CAMERA_DIAGNOSTIC.md"
+    if not pending and diagnostic.is_file() and output.resolve().drive == diagnostic.drive:
+        relative = Path(os.path.relpath(diagnostic, output)).as_posix()
+        document += f"\n[Post-hoc frozen camera diagnostic]({relative})\n"
     (output / "RESULTS.md").write_text(document, encoding="utf-8")
     print(output / "RESULTS.md", flush=True)
 
