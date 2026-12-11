@@ -1,0 +1,89 @@
+{
+  "study": "tco_matched_spacing_294_v1",
+  "dataset": "Microsoft 7-Scenes",
+  "recordings": [
+    "office/seq-07",
+    "pumpkin/seq-01",
+    "redkitchen/seq-03",
+    "stairs/seq-01"
+  ],
+  "center_frame": 250,
+  "spacing_frames": {
+    "short": 4,
+    "medium": 20,
+    "long": 80
+  },
+  "frame_offsets_in_strides": [
+    -2,
+    -1,
+    0,
+    1,
+    2
+  ],
+  "raster_hw": [
+    224,
+    294
+  ],
+  "seed": 7,
+  "learning_rate": 0.0003,
+  "arms": [
+    "FrozenVGGT",
+    "FrozenSupplied",
+    "TCO10",
+    "TCO40"
+  ],
+  "gpu": "NVIDIA GeForce RTX 3080",
+  "allocated_cap_mib": 8960,
+  "occupied_limit_seconds": 210,
+  "teardown_reserve_seconds": 30,
+  "rental_budget_usd": 0,
+  "input_manifest": "results/tco_matched_spacing_294_v1/inputs.json",
+  "upstream_tco_commit": "65387333877723cf99086f7f29089379dd50c59a",
+  "local_image_sha256": "541dd1e09a32b8da7851929e73810882415aa30967b0ae2acd5473c9cf5ec3f1",
+  "checkpoint_sha256": "f164acf60724910d8fe1578bb499d800850c7bb0948db7555c413f9fbe60467e",
+  "runtime": {
+    "cap_mib": 8960,
+    "checkpoint_sha256": "f164acf60724910d8fe1578bb499d800850c7bb0948db7555c413f9fbe60467e",
+    "docker_image": "sha256:541dd1e09a32b8da7851929e73810882415aa30967b0ae2acd5473c9cf5ec3f1",
+    "gpu": "NVIDIA GeForce RTX 3080",
+    "nominal_memory_mib": 10240,
+    "upstream_commit": "65387333877723cf99086f7f29089379dd50c59a",
+    "upstream_modified_files": {
+      "utils/interfaces.py": "1189694107cc247b8bf13580df294a44019d3042571c3c24dc4e1b19f71248e6"
+    },
+    "worker_runtime": {
+      "allocator": "garbage_collection_threshold:0.75,expandable_segments:True",
+      "cuda": "12.8",
+      "fraction": 0.8750427266956394,
+      "gpu": "NVIDIA GeForce RTX 3080",
+      "gsplat_sha256": "339c0272e544d6a166814cf49e2d21f500eaf9018e69585f1fcaadb5ed3c940e",
+      "torch": "2.7.1+cu128"
+    }
+  },
+  "pins": {
+    "scripts/run_tco_spacing_3080.py": "0473c46fb05a3e43259b435dcfee776379fc5cb76dc868499c8a93cc4c9426d1",
+    "scripts/run_tco_spacing_frozen.py": "e73ef241bb16b803e307eee1d892fc75903d5dd283fd255d949d23cd6b891123",
+    "scripts/prepare_tco_matched_spacing.py": "f73eef95134ba10e42f10555239a71ba5759e47c78b0322efb9531b284aa70ab",
+    "scripts/run_tco_fixed_camera.py": "c9de11aa68b5f3a038f12098964074eaeb950202fca5250617b22e0ebff4f6d6",
+    "scripts/tco_frontier_40step_worker.py": "8cfd0aa85f241641b6d9c9fbba7e0c6e499338433737b696fa2fc8aa2546d0e0",
+    "scripts/run_tco_six120.py": "82c91dc0a7c371d8a1b10f4cb60cbcfd7e21fc81b0afdc0f022f74034b5aa578",
+    "scripts/run_tco_fixed_camera_local.py": "6d1e4a79d3e3691c2bc9a80a599f36c1413f420cf40d5f680ab21ae7bb5ab9f0",
+    "scripts/run_tco_final_ln_local.py": "eebfa8b46b012f0024b4fb08b45e93eaafaf16952fc14f09a434135285a4100d",
+    "scripts/run_tco_final_ln_model.py": "78b19797b8bb39b51e3293712441bf24f4f725b45cb56025e13bf151d584442e",
+    "scripts/tco_frontier_depth_storage.py": "62dc384ac88fcc10c51483b71f786f11d7422564c17561032538c73db23cd38c",
+    "scripts/tco_fixed_camera_policy.py": "8ab21c80805a2db5f62555b189b153281225209722a2a058dfe076b5807c986a",
+    "scripts/tco_frozen_prefix.py": "091a564824b350cbbea748103ab008fff49243f05c702f59ca73718f0bce522d",
+    "scripts/run_tco_frozen_prefix.py": "c23bb5c42a90489c7124554819f01216abb6912b32d3893bfd583e263748e2bd",
+    "scripts/tco_one_percent_geometry.py": "3e1dcb7a0fba979fce73adfc68d3155a63dc5eedebd8a87b2fc22cee9bf601ca",
+    "configs/7scenes_baseline.yaml": "da2393f4f571e3a5e361fe2cc84bb1a948371192801edd4891ee6c265dc68c39",
+    "results/tco_matched_spacing_v1/inputs.json": "b8aef9f5f7fb9b05564346790916d130bd5e37fe206333ffe30813a386cfc8f6",
+    "results/tco_matched_spacing_294_v1/inputs.json": "e6d4a3ff02c45abdf272561b4b42604cdfca36bb2a45b895ad8ebf3c7034d213",
+    "scripts/run_tco_spacing_294.py": "896c9f5b12132af1e5c7f6881604c713c795c36cba30935921adae17ffa7855d",
+    "scripts/run_tco_spacing_294_worker.py": "8b3e777eab371e7cdd38720696049af5a1bb004a3527fef82326ee1b0fe3e478",
+    "scripts/prepare_tco_matched_spacing_294.py": "f08fcb8d4fb46dd8bf9e3374eeb41b696e1d7799e7d469e7cae5b228bcd20066"
+  },
+  "normalized_text_pins": {
+    "scripts/tco_two_track_hybrid.py": "5d74189a26c52b5b1ee449c0bd61c89a4a4c570f93258f0b4ef1a02c80806f5e"
+  },
+  "trigger": "After all primary jobs, fewer than 4 TCO40 short-long room pairs completed at 392x518"
+}

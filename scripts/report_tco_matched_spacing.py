@@ -10,7 +10,6 @@ from tco_final_ln_protocol import ROOT, read, seal, sha
 
 
 SCRATCH = Path("E:/ResearchData/TCO/runs/five_view_spacing_3080_v1")
-PUBLIC = ROOT / "results/tco_matched_spacing_v1"
 REGISTER = ROOT / "manifests/tco_matched_spacing_v1.json"
 METRICS = ("accuracy_mm", "completeness_mm", "median_absolute_log_shape_error")
 CONTRASTS = (
@@ -87,7 +86,9 @@ def logical_rows(jobs, ledger, scratch):
                            peak_allocated_gib=receipt[prefix + "peak_allocated"] / 1024**3,
                            peak_reserved_gib=receipt[prefix + "peak_reserved"] / 1024**3,
                            allocation_retries=receipt["allocation_retries"], oom_count=receipt["oom_count"],
-                           view_permutations=receipt["view_permutations"])
+                           view_permutations=receipt["view_permutations"],
+                           completed_adam_updates=receipt["completed_adam_updates"],
+                           final_predicted_scale=receipt["final_predicted_scale"])
             if score:
                 row.update(score["scores"]["supplied" if method == "FrozenSupplied" else "native"])
                 row["score_sha256"] = sha(score_path)
@@ -128,6 +129,8 @@ def summarize(windows, rows):
                 available = [v for v in gain_by_recording.values() if v is not None]
                 contrast_rows.append(dict(reference=reference, candidate=candidate, stride_frames=stride, metric=metric,
                                           estimate_pct=mean(available) if available else None, n=len(available),
+                                          harmed_over_5pct=sum(v < -5 for v in available),
+                                          range_pct=[min(available), max(available)] if available else None,
                                           recordings=gain_by_recording))
             short = strides[0]
             for stride in strides[1:]:
@@ -163,7 +166,8 @@ def markdown(report):
              "median_absolute_log_shape_error": "Center depth shape"}
     status = Counter(r["status"] for r in report["attempts"])
     totals = ", ".join(f"{n} {key}" for key, n in sorted(status.items())) or "none yet"
-    lines = ["# Five-view spacing control on the RTX 3080", "",
+    height, width = report["raster_hw"]
+    lines = [f"# Five-view spacing control on the RTX 3080 ({height} × {width})", "",
              f"Physical GPU ledger — {totals}. One frozen forward per window provides both readouts.", "",
              "## Paired spacing effects", "",
              "Positive values indicate a larger relative error reduction with wider spacing. Each recording contributes "
@@ -175,21 +179,30 @@ def markdown(report):
              "| Candidate vs reference | Stride contrast | Endpoint | " + " | ".join(recordings) + " | Mean pp | Pairs |",
              "|---|---|---|" + "---:|" * (len(recordings) + 2)]
     for item in analysis["gain_by_spacing"]:
-        if item["reference"] == "FrozenSupplied" and item["candidate"].startswith("TCO"):
+        if item["reference"] in ("FrozenSupplied", "FrozenVGGT") and item["candidate"].startswith("TCO"):
             vals = " | ".join(fmt(item["recordings"][r]) for r in recordings)
             lines.append(f"| {item['candidate']} vs {item['reference']} | {item['larger_stride']} − {item['short_stride']} | "
                          f"{label[item['metric']]} | {vals} | {fmt(item['mean_delta_pp'])} | {item['n']}/{len(recordings)} |")
     lines += ["", "## Frozen camera placement and adaptation gains", "",
-              "Values are mean paired relative error reductions across available recordings. Each value includes its number of pairs. "
+              "Values are mean paired relative error reductions across available recordings. Parentheses give the pair count "
+              "and the count with more than 5% worsening, in that order. The JSON also records the range and each recording's gain. "
               "The TCO40 vs TCO10 rows measure the additional benefit of 30 optimizer updates.", "",
               "| Candidate vs reference | Stride | Accuracy % | Completeness % | Center depth shape % |",
               "|---|---:|---:|---:|---:|"]
     groups = {}
     for item in analysis["gains"]:
         key = (item["candidate"], item["reference"], item["stride_frames"])
-        groups.setdefault(key, {})[item["metric"]] = f"{fmt(item['estimate_pct'])} ({item['n']})"
+        groups.setdefault(key, {})[item["metric"]] = (f"{fmt(item['estimate_pct'])} "
+                                                    f"({item['n']}, {item['harmed_over_5pct']})")
     for (candidate, reference, stride), values in groups.items():
         lines.append(f"| {candidate} vs {reference} | {stride} | " + " | ".join(values[k] for k in METRICS) + " |")
+    lines += ["", "## Absolute errors", "",
+              "| Recording | Stride | Method | Status | Accuracy mm | Completeness mm | Center depth shape |",
+              "|---|---:|---|---|---:|---:|---:|"]
+    for row in rows:
+        w = windows[row["window_id"]]
+        values = " | ".join(fmt(row.get(k), 4 if k == METRICS[-1] else 2) for k in METRICS)
+        lines.append(f"| {w['recording']} | {w['stride_frames']} | {row['method']} | {row['status']} | {values} |")
     lines += ["", "## Capture geometry and prediction diagnostics", "",
               "Depth-consistent overlap is a reference-only diagnostic. Frozen rotation disagreement is the mean angular "
               "error of the four predicted cameras relative to the center camera, compared with the supplied relative rotations. "
@@ -239,17 +252,25 @@ def markdown(report):
 
 
 def main():
-    from run_tco_spacing_3080 import build_jobs
-
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--scratch", type=Path, default=SCRATCH)
+    parser.add_argument("--registration", type=Path, default=REGISTER)
+    parser.add_argument("--public", type=Path, help="Publish a completed report here; defaults to the registered input-manifest directory")
     parser.add_argument("--score", action="store_true", help="Score sealed predictions on CPU before writing the report")
     args = parser.parse_args()
     scratch, source = args.scratch.resolve(), args.scratch.resolve() / "inputs"
     input_manifest = source / "manifest.json"
     windows = read(input_manifest)["windows"]
-    record = read(REGISTER)
-    require(sha(ROOT / record["input_manifest"]) == sha(input_manifest), "Local and registered input manifests differ")
+    record = read(args.registration)
+    if record["study"] == "tco_matched_spacing_v1":
+        from run_tco_spacing_3080 import build_jobs
+    elif record["study"] == "tco_matched_spacing_294_v1":
+        from run_tco_spacing_294 import build_jobs
+    else:
+        raise ValueError(f"Unrecognized spacing registration: {record['study']}")
+    registered_input = ROOT / record["input_manifest"]
+    require(sha(registered_input) == sha(input_manifest), "Local and registered input manifests differ")
+    public = args.public or registered_input.parent
     jobs = build_jobs(record, windows)
     by_id = {w["id"]: w for w in windows}
     ledger = {job["id"]: history(job, by_id[job["slug"]], scratch) for job in jobs}
@@ -260,10 +281,11 @@ def main():
     rows = logical_rows(jobs, ledger, scratch)
     attempts = [dict(item, window_id=job["slug"], method=job["method"])
                 for job in jobs for item in (ledger[job["id"]][0] or [dict(status="pending")])]
-    report = dict(registration_sha256=sha(REGISTER), input_manifest_sha256=sha(input_manifest), windows=windows,
+    report = dict(study=record["study"], raster_hw=record["raster_hw"], registration_sha256=sha(args.registration),
+                  input_manifest_sha256=sha(input_manifest), windows=windows,
                   rows=rows, attempts=attempts, analysis=summarize(windows, rows), rental_compute_usd=0)
     pending = any(r["status"] in ("pending", "running_or_unsealed", "completed_unscored") for r in rows)
-    output = scratch / "report" if pending else PUBLIC
+    output = scratch / "report" if pending else public
     output.mkdir(parents=True, exist_ok=True)
     if pending:
         draft = output / ("results-" + uuid4().hex + ".tmp")
