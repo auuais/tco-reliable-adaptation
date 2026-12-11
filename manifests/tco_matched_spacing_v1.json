@@ -1,0 +1,21 @@
+{
+  "study": "tco_matched_spacing_v1",
+  "dataset": "Microsoft 7-Scenes",
+  "recordings": ["office/seq-07", "pumpkin/seq-01", "redkitchen/seq-03", "stairs/seq-01"],
+  "center_frame": 250,
+  "spacing_frames": {"short": 4, "medium": 20, "long": 80},
+  "frame_offsets_in_strides": [-2, -1, 0, 1, 2],
+  "raster_hw": [392, 518],
+  "seed": 7,
+  "learning_rate": 0.0003,
+  "arms": ["FrozenVGGT", "FrozenSupplied", "TCO10", "TCO40"],
+  "gpu": "NVIDIA GeForce RTX 3080",
+  "allocated_cap_mib": 8960,
+  "occupied_limit_seconds": 210,
+  "teardown_reserve_seconds": 30,
+  "rental_budget_usd": 0,
+  "input_manifest": "results/tco_matched_spacing_v1/inputs.json",
+  "upstream_tco_commit": "65387333877723cf99086f7f29089379dd50c59a",
+  "local_image_sha256": "541dd1e09a32b8da7851929e73810882415aa30967b0ae2acd5473c9cf5ec3f1",
+  "checkpoint_sha256": "f164acf60724910d8fe1578bb499d800850c7bb0948db7555c413f9fbe60467e"
+}
