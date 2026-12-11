@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter
 from pathlib import Path
+import re
 from statistics import mean, median
 from uuid import uuid4
 
@@ -40,7 +41,13 @@ def history(job, window, scratch):
         row = read(terminal)
         require(row["id"] == job["id"] and row["rental_compute_usd"] == 0 and row["stopped"],
                 f"Invalid terminal receipt: {terminal}")
-        attempts.append(dict(row, attempt=directory.name, terminal_sha256=sha(terminal)))
+        entry = dict(row, attempt=directory.name, terminal_sha256=sha(terminal))
+        stdout = directory / "stdout.log"
+        if row["status"] == "timeout" and stdout.is_file():
+            # The upstream loop prints the loss before running backward or Adam.
+            steps = re.findall(r"^\s*(\d+)\s*\|", stdout.read_text(errors="replace"), re.MULTILINE)
+            entry.update(last_logged_step=int(steps[-1]) if steps else None, stdout_sha256=sha(stdout))
+        attempts.append(entry)
         if row["status"] == "completed":
             require(task is None, f"Duplicate completed attempt: {job['id']}")
             complete = directory / "model/complete.json"
@@ -167,9 +174,19 @@ def markdown(report):
     status = Counter(r["status"] for r in report["attempts"])
     totals = ", ".join(f"{n} {key}" for key, n in sorted(status.items())) or "none yet"
     height, width = report["raster_hw"]
+    long = max(w["stride_frames"] for w in windows.values())
+    primary = {r["metric"]: r for r in analysis["gain_by_spacing"]
+               if r["candidate"] == "TCO40" and r["reference"] == "FrozenSupplied" and r["larger_stride"] == long}
+    endpoints = ("accuracy_mm", "completeness_mm")
+    if all(primary[metric]["n"] for metric in endpoints):
+        headline = ("The primary TCO40 long-minus-short effect was "
+                    + " and ".join(f"{fmt(primary[k]['mean_delta_pp'])} pp for {label[k].lower()} "
+                                   f"({primary[k]['n']}/{len(recordings)} pairs)" for k in endpoints) + ".")
+    else:
+        headline = "The primary TCO40 long-minus-short effect is unavailable because there are no complete recording pairs."
     lines = [f"# Five-view spacing control on the RTX 3080 ({height} × {width})", "",
              f"Physical GPU ledger — {totals}. One frozen forward per window provides both readouts.", "",
-             "## Paired spacing effects", "",
+             "## Paired spacing effects", "", headline, "",
              "Positive values indicate a larger relative error reduction with wider spacing. Each recording contributes "
              "one long-minus-short difference in `100 × (1 − candidate error / reference error)`. Estimates average "
              "available recording pairs equally. An unavailable arm removes that recording from the relevant comparison. "
@@ -230,19 +247,20 @@ def markdown(report):
               "Time and memory medians use completed physical jobs. Scene time excludes checkpoint loading and cold time "
               "includes it. Torch allocator peaks are in GiB. Frozen supplied resource values include the shared forward "
               "and its own readout. The physical attempt ledger counts the frozen job once. Watchdog timeouts are "
-              "right-censored deployment observations with no geometry score. CPU scoring time is separate.", "",
+              "right-censored deployment observations with no geometry score. The last logged step is zero-based "
+              "and records a loss printed before backward and Adam. CPU scoring time is separate.", "",
               "| Method | Stride | Completed | Scene s | Cold s | Peak allocated GiB | Peak reserved GiB |",
               "|---|---:|---:|---:|---:|---:|---:|"]
     for item in analysis["resources_by_method_and_spacing"]:
         values = " | ".join(fmt(v) for v in item["medians"].values())
         lines.append(f"| {item['method']} | {item['stride_frames']} | {item['completed']}/{item['expected']} | {values} |")
-    lines += ["", "| Recording | Stride | Physical method | Attempt | Outcome | Occupied budget s | Worker attached s | Occupied s |",
-              "|---|---:|---|---|---|---:|---:|---:|"]
+    lines += ["", "| Recording | Stride | Physical method | Attempt | Outcome | Occupied budget s | Worker attached s | Occupied s | Last logged step on timeout |",
+              "|---|---:|---|---|---|---:|---:|---:|---:|"]
     for item in report["attempts"]:
         w = windows[item["window_id"]]
         lines.append(f"| {w['recording']} | {w['stride_frames']} | {item['method']} | {item.get('attempt', '—')} | "
                      f"{item['status']} | {fmt(item.get('budget_seconds'), 0)} | {fmt(item.get('attach_seconds'))} | "
-                     f"{fmt(item.get('occupied_seconds'))} |")
+                     f"{fmt(item.get('occupied_seconds'))} | {fmt(item.get('last_logged_step'), 0)} |")
     lines += ["", "The sealed model predictions were scored on CPU using the existing five-view benchmark evaluator. It applies "
               "Umeyama similarity alignment, then rigid point-to-point ICP with a 0.1 m correspondence threshold. Accuracy "
               "and completeness are directed mean nearest-neighbor distances over the registered reference mask. The CPU "
@@ -293,7 +311,10 @@ def main():
         draft.replace(output / "results.json")
     else:
         seal(output / "results.json", report)
-    (output / "RESULTS.md").write_text(markdown(report), encoding="utf-8")
+    document = markdown(report)
+    if (output / "paired_spacing_gains.png").is_file():
+        document += "\n[Paired spacing gains by recording](paired_spacing_gains.png)\n"
+    (output / "RESULTS.md").write_text(document, encoding="utf-8")
     print(output / "RESULTS.md", flush=True)
 
 
