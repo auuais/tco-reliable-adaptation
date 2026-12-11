@@ -44,14 +44,16 @@ def final_gains(report):
     return gains
 
 
-def plot(gains, output, report_sha256):
+def plot(gains, output, report_sha256, raster=None):
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "text.color": "#1E2B34",
                          "axes.labelcolor": "#1E2B34", "xtick.color": "#293641", "ytick.color": "#293641"})
     fig, axes = plt.subplots(1, 3, figsize=(10.7, 4.1), dpi=190)
     fig.subplots_adjust(left=.103, right=.977, top=.75, bottom=.27, wspace=.39)
     fig.text(.094, .94, "TCO gains across five-view frame spacing", fontsize=17, weight="bold")
-    fig.text(.094, .878, "Paired against frozen VGGT depth placed with supplied cameras",
-             fontsize=10, color="#455762")
+    subtitle = "Paired against frozen VGGT depth placed with supplied cameras"
+    if raster == [224, 294]:
+        subtitle += " · 224 × 294 sensitivity panel"
+    fig.text(.094, .878, subtitle, fontsize=10, color="#455762")
     for axis, (endpoint, title) in zip(axes, ENDPOINTS.items()):
         axis.set_title(title, loc="left", weight="bold", pad=9, fontsize=11)
         axis.set_axisbelow(True)
@@ -102,7 +104,8 @@ def main():
     parser.add_argument("--output", type=Path, default=PUBLIC / "paired_spacing_gains.png")
     args = parser.parse_args()
     data = args.report.read_bytes()
-    plot(final_gains(json.loads(data)), args.output, hashlib.sha256(data).hexdigest())
+    report = json.loads(data)
+    plot(final_gains(report), args.output, hashlib.sha256(data).hexdigest(), report.get("raster_hw"))
 
 
 if __name__ == "__main__":

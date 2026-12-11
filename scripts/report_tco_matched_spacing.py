@@ -182,6 +182,12 @@ def markdown(report):
         headline = ("The primary TCO40 long-minus-short effect was "
                     + " and ".join(f"{fmt(primary[k]['mean_delta_pp'])} pp for {label[k].lower()} "
                                    f"({primary[k]['n']}/{len(recordings)} pairs)" for k in endpoints) + ".")
+        short = min(w["stride_frames"] for w in windows.values())
+        absolute_gains = [r["estimate_pct"] for r in analysis["gains"]
+                          if r["candidate"] == "TCO40" and r["reference"] == "FrozenSupplied"
+                          and r["metric"] in endpoints and r["stride_frames"] in (short, long)]
+        if len(absolute_gains) == 4 and all(value is not None and value < 0 for value in absolute_gains):
+            headline += " TCO40 had higher accuracy and completeness errors on average at both spacings."
     else:
         headline = "The primary TCO40 long-minus-short effect is unavailable because there are no complete recording pairs."
     lines = [f"# Five-view spacing control on the RTX 3080 ({height} × {width})", "",
