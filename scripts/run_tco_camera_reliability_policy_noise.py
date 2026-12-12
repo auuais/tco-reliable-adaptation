@@ -1,6 +1,7 @@
 """Generate fixed-image camera perturbations and replay registered TCO workers."""
 import argparse
 import hashlib
+import re
 import subprocess
 from pathlib import Path
 from time import monotonic
@@ -158,6 +159,36 @@ def make_job(panel, row, method):
     return task, worker
 
 
+def monitor_extended_attempt(command, docker, name, log_path, attempt, timeout):
+    milestones = []
+    start = monotonic()
+    expression = re.compile(r"^ *([0-9]+) \|", re.MULTILINE)
+    with log_path.open("w", encoding="utf-8") as log:
+        with subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT, cwd=ROOT) as process:
+            while True:
+                code = process.poll()
+                elapsed = monotonic()-start
+                logged = expression.findall(log_path.read_text(encoding="utf-8", errors="replace"))
+                if logged and (not milestones or int(logged[-1]) != milestones[-1]["step_loss_logged"]):
+                    milestone = dict(elapsed_seconds=elapsed, step_loss_logged=int(logged[-1]))
+                    milestones.append(milestone)
+                    seal(attempt/f"model_milestone_{len(milestones):02d}.json", milestone)
+                    print(name, "step-loss log at", milestone, flush=True)
+                if code is not None:
+                    return code
+                if elapsed >= timeout:
+                    subprocess.run([*docker, "rm", "-f", name], capture_output=True, timeout=30, check=False)
+                    try:
+                        process.wait(timeout=15)
+                    except subprocess.TimeoutExpired:
+                        process.kill()
+                    return 124
+                try:
+                    process.wait(timeout=min(20, timeout-elapsed))
+                except subprocess.TimeoutExpired:
+                    pass
+
+
 def run_job(panel, row, method, timeout=1500):
     from run_tco_final_ln_local import docker_base, mount
     from run_tco_fixed_camera_local import WEIGHTS
@@ -183,17 +214,22 @@ def run_job(panel, row, method, timeout=1500):
                 "--out", "/case/model"]
     print("Start", task["id"], flush=True)
     start = monotonic()
-    try:
-        with (attempt / "docker.log").open("w", encoding="utf-8") as log:
-            result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, timeout=timeout, cwd=ROOT)
-        code = result.returncode
-    except subprocess.TimeoutExpired:
-        subprocess.run([*docker, "rm", "-f", name], capture_output=True, timeout=30, check=False)
-        code = 124
+    log_path = attempt / "docker.log"
+    if timeout > 1500:
+        code = monitor_extended_attempt(command, docker, name, log_path, attempt, timeout)
+    else:
+        try:
+            with log_path.open("w", encoding="utf-8") as log:
+                result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, timeout=timeout, cwd=ROOT)
+            code = result.returncode
+        except subprocess.TimeoutExpired:
+            subprocess.run([*docker, "rm", "-f", name], capture_output=True, timeout=30, check=False)
+            code = 124
     receipt = attempt / "model" / "complete.json"
     complete = code == 0 and receipt.is_file()
     seal(attempt / "terminal.json", dict(status="completed" if complete else "failed", process_code=code,
                                         occupied_seconds=monotonic()-start, timeout_seconds=timeout,
+                                        worker_log_sha256=sha(log_path),
                                         receipt_sha256=sha(receipt) if complete else None))
     print(task["id"], "complete" if complete else f"failed ({code})", flush=True)
 

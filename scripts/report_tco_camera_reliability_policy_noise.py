@@ -1,8 +1,8 @@
 """Summarize paired camera reliability outcomes and complete denominators."""
 from statistics import mean
 
-from score_tco_camera_reliability_policy_noise import ADAPTED, FROZEN, METRICS
-from run_tco_camera_reliability_policy_noise import PUBLIC, PROTOCOL
+from score_tco_camera_reliability_policy_noise import ADAPTED, FROZEN, METRICS, validate_policy_score
+from run_tco_camera_reliability_policy_noise import PUBLIC, PROTOCOL, policy_windows
 from tco_final_ln_protocol import read, seal, sha
 
 
@@ -31,31 +31,68 @@ def paired_policy(pairs):
                                    relative_vs_adapted=relative_delta(scores[method], scores[ADAPTED])))
         result[method] = {name: mean_metrics(collection, name) for name in collection[0]}
         result[method]["harm_count_vs_frozen"] = sum(harmful(r["scores"][method], r["scores"][FROZEN]) for r in pairs)
+    for method in (FROZEN, ADAPTED, "Policy"):
+        result[method]["raw_mean_relative_vs_frozen"] = relative_delta(result[method]["raw"], result[FROZEN]["raw"])
+        result[method]["raw_mean_relative_vs_adapted"] = relative_delta(result[method]["raw"], result[ADAPTED]["raw"])
+    result["native_readout_diagnostics_mean_mm"] = {
+        arm:{metric:mean(row["scores"][arm][metric] for row in pairs) for metric in METRICS}
+        for arm in ("FrozenNative", "TCO40Native") if all(arm in row["scores"] for row in pairs)
+    }
     clocks = [row["timings"] for row in pairs]
-    result["mean_warm_seconds"] = {
-        FROZEN: mean(clock["frozen_supplied_seconds"] for clock in clocks),
-        ADAPTED: mean(clock["adapted_focal_seconds"] for clock in clocks),
-        "Policy": mean(clock["estimated_policy_warm_seconds"] for clock in clocks),
+    result["mean_post_checkpoint_seconds"] = dict(
+        frozen_supplied_measured_stage_composition=mean(t["frozen_supplied_seconds"] for t in clocks),
+        tco_supplied_focal_estimate=mean(t["adapted_focal_seconds"] for t in clocks),
+        policy_native_screening_estimate=mean(t["estimated_policy_warm_seconds"] for t in clocks),
+        policy_shared_model_only_screening_estimate=mean(t["estimated_policy_shared_screening_seconds"] for t in clocks),
+        observed_frozen_shared_model=mean(t["observed_frozen_shared_model_seconds"] for t in clocks),
+        observed_frozen_native_readout=mean(t["observed_frozen_native_readout_seconds"] for t in clocks),
+        observed_frozen_supplied_readout=mean(t["observed_frozen_supplied_readout_seconds"] for t in clocks),
+        observed_tco_shared_model=mean(t["observed_tco_shared_model_seconds"] for t in clocks),
+        observed_tco_native_readout=mean(t["observed_tco_native_readout_seconds"] for t in clocks),
+        observed_cpu_decision=mean(t["decision_seconds"] for t in clocks),
+        observed_cpu_focal_reprojection_already_exported=mean(t["adapted_focal_prepared_cpu_seconds"] for t in clocks),
+    )
+    result["observed_or_proxy_max_peak_memory_bytes"] = {
+        arm:{key:max(row["peak_memory_bytes"][arm][key] for row in pairs) for key in ("allocated", "reserved")}
+        for arm in ("frozen_native", "frozen_supplied", "tco_native_proxy_for_cpu_focal", "policy_sequential_max_proxy")
     }
     return result
 
 
-def summarize_policy(rows, protocol):
+def summarize_policy(rows, protocol, registered_rows, storage_panel):
     expected = protocol["policy"]["test_sites"]
-    paired = [row for row in rows if all(method in row["scores"] for method in (ADAPTED, FROZEN, "Policy"))]
+    roster = {row["slug"]: row for row in registered_rows}
+    expected_slugs = {dataset:sorted(row["slug"] for row in roster.values() if row["dataset"] == dataset)
+                      for dataset in expected}
+    expected_sites = {dataset:sorted({row["site_group"] for row in roster.values() if row["dataset"] == dataset})
+                      for dataset in expected}
+    if (len(roster) != len(registered_rows)
+            or any(len(expected_slugs[d]) != expected[d] or len(expected_sites[d]) != expected[d] for d in expected)):
+        raise ValueError("Invalid exact six-site, 3+3 held-out roster")
+    if len(set(row["id"] for row in rows)) != len(rows) or {row["id"] for row in rows} - set(roster):
+        raise ValueError("Held-out scored identities differ from the preregistered roster")
+    for row in rows:
+        validate_policy_score(row, roster[row["id"]], storage_panel)
+    paired = list(rows)
     total = paired_policy(paired)
     strata = {dataset: dict(paired_policy([row for row in paired if row["dataset"] == dataset]),
                             expected=count) for dataset, count in expected.items()}
     verdict = None
     if len(paired) == sum(expected.values()):
         deltas = total["Policy"]["relative_vs_adapted"]
+        raw_deltas = total["Policy"]["raw_mean_relative_vs_adapted"]
         always_harm = total[ADAPTED]["harm_count_vs_frozen"]
         policy_harm = total["Policy"]["harm_count_vs_frozen"]
+        direction = lambda x: (x > 0) - (x < 0)
         verdict = dict(at_least_three_percent_lower_error_vs_always_on_both=all(v <= -3 for v in deltas.values()),
+                       lower_raw_mean_error_vs_always_on_both=all(v < 0 for v in raw_deltas.values()),
+                       directional_disagreement={m:direction(deltas[m]) != direction(raw_deltas[m]) for m in METRICS},
                        halved_harm_count_vs_frozen=(2 * policy_harm <= always_harm if always_harm else None),
                        strata_better_than_always_on_both=[name for name, row in strata.items()
-                                                        if all(v < 0 for v in row["Policy"]["relative_vs_adapted"].values())])
+                                                         if all(v < 0 for v in row["Policy"]["relative_vs_adapted"].values())])
     return dict(expected=sum(expected.values()), completed=len(paired), total=total,
+                exact_roster_slugs=expected_slugs, registered_distinct_site_groups=expected_sites,
+                paired_slugs=sorted(row["id"] for row in paired),
                 strata=strata, descriptive_checks=verdict, rows=rows)
 
 
@@ -159,8 +196,13 @@ def main():
         return
     root = PUBLIC / ("policy" if args.panel == "policy_a40" else args.panel)
     paths = sorted((root/("a40_cells" if args.panel == "policy_a40" else "cells")).glob("*.json"))
-    reduce = summarize_policy if args.panel in ("policy", "policy_a40") else summarize_noise
-    result = reduce([read(path) for path in paths], read(PROTOCOL))
+    rows = [read(path) for path in paths]
+    protocol = read(PROTOCOL)
+    if args.panel in ("policy", "policy_a40"):
+        result = summarize_policy(rows, protocol, policy_windows(), args.panel)
+        result["timing_and_aggregation_supplement_sha256"] = sha(root/"timing_and_aggregation_supplement.json")
+    else:
+        result = summarize_noise(rows, protocol)
     stem = f"a40_{args.label}" if args.panel == "policy_a40" else args.label
     seal(root/f"{stem}.json", dict(result, protocol_sha256=sha(PROTOCOL),
                                         cell_sha256={path.name:sha(path) for path in paths}))

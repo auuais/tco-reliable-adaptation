@@ -41,7 +41,7 @@ def decision(features, policy):
                 or features["absolute_log_focal"] >= np.log(policy["focal_threshold_factor"]))
 
 
-def score_prediction(path, expected_file_sha=None):
+def score_prediction(path, expected_file_sha=None, with_resources=False):
     receipt_path = path / "complete.json"
     if expected_file_sha:
         checked_file(receipt_path, expected_file_sha)
@@ -51,11 +51,19 @@ def score_prediction(path, expected_file_sha=None):
     prediction = load_npz(prediction_file)
     if signature(prediction) != receipt["output_sha256"]:
         raise ValueError(f"Invalid decoded prediction: {path}")
-    return prediction, dict(
+    provenance = dict(
         receipt_sha256=sha(receipt_path), prediction_sha256=receipt["predictions_sha256"],
         scene_seconds=receipt["scene_seconds"], shared_model_seconds=receipt["shared_model_seconds"],
         supplied_scene_seconds=receipt["supplied_scene_seconds"], gpu=receipt["runtime"]["gpu"],
     )
+    if with_resources:
+        provenance.update(
+            primary_readout_seconds=receipt["primary_readout_seconds"],
+            supplied_readout_seconds=receipt["supplied_readout_seconds"],
+            primary_peak_bytes=dict(allocated=receipt["peak_allocated"], reserved=receipt["peak_reserved"]),
+            supplied_peak_bytes=dict(allocated=receipt["supplied_peak_allocated"], reserved=receipt["supplied_peak_reserved"]),
+        )
+    return prediction, provenance
 
 
 def render(prediction, packet, readout):
@@ -196,15 +204,26 @@ def clean_repeat(row):
     return out
 
 
-def evaluate_policy(row, policy, storage_panel):
-    packet, truth = model_input(Path(row["packet"]), PREP/"reference"/(row["slug"]+".npz"), row)
-    results = {}
-    for method in ("FrozenVGGT", "TCO40"):
+def policy_methods(panel):
+    return ("FrozenVGGT",) if panel in ("policy_anchor", "policy_anchor_diagnostics") else ("FrozenVGGT", "TCO40")
+
+
+def policy_model_receipts(row, panel):
+    storage = "policy_a40" if panel == "policy_a40" else "policy"
+    folders = {}
+    for method in policy_methods(panel):
         task, _ = make_job("policy", row, method)
-        folder = completed(SCRATCH / storage_panel / task["id"], task)
+        folder = completed(SCRATCH / storage / task["id"], task)
         if folder:
-            results[method] = score_prediction(folder)
-    scores, timing = {}, {}
+            folders[method] = folder
+    return folders
+
+
+def evaluate_policy(row, policy, panel):
+    packet, truth = model_input(Path(row["packet"]), PREP/"reference"/(row["slug"]+".npz"), row)
+    folders = policy_model_receipts(row, panel)
+    results = {method:score_prediction(folder, with_resources=True) for method, folder in folders.items()}
+    scores, timing, peaks = {}, {}, {}
     features, choose = None, None
     if "FrozenVGGT" in results:
         prediction, receipt = results["FrozenVGGT"]
@@ -212,8 +231,13 @@ def evaluate_policy(row, policy, storage_panel):
         features = agreement(prediction, packet)
         choose = decision(features, policy)
         timing.update(decision_seconds=monotonic()-started,
-                      frozen_seconds=receipt["scene_seconds"], frozen_supplied_seconds=receipt["supplied_scene_seconds"])
+                      frozen_seconds=receipt["scene_seconds"], frozen_supplied_seconds=receipt["supplied_scene_seconds"],
+                      observed_frozen_shared_model_seconds=receipt["shared_model_seconds"],
+                      observed_frozen_native_readout_seconds=receipt["primary_readout_seconds"],
+                      observed_frozen_supplied_readout_seconds=receipt["supplied_readout_seconds"])
+        peaks.update(frozen_native=receipt["primary_peak_bytes"], frozen_supplied=receipt["supplied_peak_bytes"])
         scores[FROZEN] = measure(render(prediction, packet, "supplied"), truth)
+        scores["FrozenNative"] = measure(prediction["canonical"], truth)
     if "TCO40" in results:
         prediction, receipt = results["TCO40"]
         started = monotonic()
@@ -221,17 +245,61 @@ def evaluate_policy(row, policy, storage_panel):
         focal_readout_seconds = monotonic()-started
         timing.update(adapted_focal_prepared_cpu_seconds=focal_readout_seconds,
                       adapted_native_seconds=receipt["scene_seconds"],
+                      observed_tco_shared_model_seconds=receipt["shared_model_seconds"],
+                      observed_tco_native_readout_seconds=receipt["primary_readout_seconds"],
                       adapted_focal_seconds=receipt["shared_model_seconds"] + focal_readout_seconds)
+        peaks["tco_native_proxy_for_cpu_focal"] = receipt["primary_peak_bytes"]
         scores[ADAPTED] = measure(adapted_pointmap, truth)
-    selected = ADAPTED if choose else FROZEN
-    if choose is not None and selected in scores:
+        scores["TCO40Native"] = measure(prediction["canonical"], truth)
+    if choose is not None and len(results) == 2:
+        selected = ADAPTED if choose else FROZEN
         scores["Policy"] = scores[selected]
-        timing["estimated_policy_warm_seconds"] = (timing["frozen_seconds"] + timing["decision_seconds"]
-                                                    + timing["adapted_focal_seconds"] if choose else
-                                                    timing["frozen_supplied_seconds"] + timing["decision_seconds"])
-    return dict(id=row["slug"], dataset=row["dataset"], site_group=row["site_group"], raster=row["raster"],
-                features=features, adapt=choose, timings=timing, scores=scores,
-                provenance={name:receipt for name, (_, receipt) in results.items()})
+        if choose:
+            timing["estimated_policy_warm_seconds"] = (timing["frozen_seconds"] + timing["decision_seconds"]
+                                                        + timing["adapted_focal_seconds"])
+            timing["estimated_policy_shared_screening_seconds"] = (
+                timing["observed_frozen_shared_model_seconds"]+timing["decision_seconds"]+timing["adapted_focal_seconds"]
+            )
+            peaks["policy_sequential_max_proxy"] = {
+                key:max(peaks["frozen_native"][key], peaks["tco_native_proxy_for_cpu_focal"][key])
+                for key in ("allocated", "reserved")
+            }
+        else:
+            timing["estimated_policy_warm_seconds"] = timing["frozen_supplied_seconds"]+timing["decision_seconds"]
+            timing["estimated_policy_shared_screening_seconds"] = timing["estimated_policy_warm_seconds"]
+            peaks["policy_sequential_max_proxy"] = peaks["frozen_supplied"]
+    result = dict(id=row["slug"], dataset=row["dataset"], site_group=row["site_group"], raster=row["raster"],
+                  features=features, adapt=choose, timings=timing, timing_unit="post-checkpoint seconds",
+                  peak_memory_bytes=peaks, scores=scores, partial=len(results) != 2,
+                  inputs=dict(model_file_sha256=row["input_file_sha256"],
+                              reference_file_sha256=row["reference_file_sha256"]),
+                  provenance={name:receipt for name, (_, receipt) in results.items()})
+    if panel == "policy_anchor_diagnostics":
+        previous = PUBLIC/"policy"/"local_anchor_cells"/(row["slug"]+".json")
+        validate_policy_score(read(previous), row, "policy_anchor")
+        result["original_partial_anchor_sha256"] = sha(previous)
+    return result
+
+
+def validate_policy_score(value, row, panel):
+    folders = policy_model_receipts(row, panel)
+    expected_methods = set(policy_methods(panel))
+    if (value["id"], value["dataset"], value["site_group"], value["raster"]) != (
+            row["slug"], row["dataset"], row["site_group"], row["raster"]):
+        raise ValueError("Public policy cell metadata differs from the sealed source")
+    if set(folders) != expected_methods or set(value["provenance"]) != expected_methods:
+        raise ValueError("Public policy cell does not cover its admitted methods")
+    for method, folder in folders.items():
+        receipt = folder/"complete.json"
+        digest = sha(receipt)
+        recorded = value["provenance"][method]
+        if recorded["receipt_sha256"] != digest or recorded["prediction_sha256"] != read(receipt)["predictions_sha256"]:
+            raise ValueError(f"Public {method} score refers to a different admitted prediction")
+    if len(expected_methods) == 1:
+        if value.get("partial", True) is not True or ADAPTED in value["scores"] or "Policy" in value["scores"]:
+            raise ValueError("A frozen-only anchor cannot establish a complete policy pair")
+    elif value.get("partial", True) or not all(key in value["scores"] for key in (FROZEN, ADAPTED, "Policy")):
+        raise ValueError("A paired policy row must include both baselines and its selected geometry")
 
 
 def cpu_task(panel, key, output):
@@ -244,9 +312,9 @@ def cpu_task(panel, key, output):
     if panel == "noisecontrol":
         row = next(row for row, _ in jobs(panel) if row["slug"] == key)
         value = clean_repeat(row)
-    elif panel in ("policy", "policy_a40", "policy_anchor"):
+    elif panel in ("policy", "policy_a40", "policy_anchor", "policy_anchor_diagnostics"):
         row = next(row for row in policy_windows() if row["slug"] == key)
-        value = evaluate_policy(row, policy, "policy" if panel == "policy_anchor" else panel)
+        value = evaluate_policy(row, policy, panel)
     else:
         slug, name = key.rsplit(":", 1)
         clean = next(row for row in read(PROTOCOL)["noise"]["windows"] if row["id"] == slug)
@@ -274,14 +342,19 @@ def docker_scoring(panel, keys):
         score_root = PUBLIC / "policy" / "a40_cells"
     elif panel == "policy_anchor":
         score_root = PUBLIC / "policy" / "local_anchor_cells"
+    elif panel == "policy_anchor_diagnostics":
+        score_root = PUBLIC / "policy" / "local_anchor_diagnostics"
     else:
         score_root = PUBLIC / panel / "cells"
     score_root.mkdir(parents=True, exist_ok=True)
+    policy_cases = {row["slug"]:row for row in policy_windows()} if panel.startswith("policy") else {}
     completed_keys = 0
     for key in keys:
         slug = key.replace(":", "__")
         output = score_root / f"{slug}.json"
         if output.exists():
+            if panel.startswith("policy"):
+                validate_policy_score(read(output), policy_cases[key], panel)
             completed_keys += 1
             continue
         name = f"tco-reliability-cpu-{panel}-{slug.replace('_', '-').lower()}"
@@ -299,7 +372,10 @@ def docker_scoring(panel, keys):
         subprocess.run(command, check=True, timeout=1200, cwd=ROOT)
         candidate = shell_output / f"{slug}.json"
         if candidate.is_file():
-            seal(output, read(candidate))
+            record = read(candidate)
+            if panel.startswith("policy"):
+                validate_policy_score(record, policy_cases[key], panel)
+            seal(output, record)
             print("Scored", key, flush=True)
             completed_keys += 1
     return completed_keys
@@ -313,22 +389,18 @@ def ready_keys(panel):
         noisy = [f'{row["slug"]}:{row["name"]}' for row, _ in ready_noise()]
         return clean + noisy
     if panel == "noisecontrol":
-        methods = ("TCO40",)
-        roster = [row for row, _ in jobs(panel)]
-    else:
-        methods = ("FrozenVGGT", "TCO40")
-        roster = policy_windows()
-    ready = []
-    for row in roster:
-        case_jobs = [make_job("policy" if panel == "policy_a40" else panel, row, method)[0] for method in methods]
-        if all(completed(SCRATCH/panel/task["id"], task) is not None for task in case_jobs):
-            ready.append(row["slug"])
-    return ready
+        return [row["slug"] for row, method in jobs(panel)
+                if completed(SCRATCH/panel/make_job(panel, row, method)[0]["id"],
+                             make_job(panel, row, method)[0]) is not None]
+    roster = policy_windows()
+    if panel in ("policy_anchor", "policy_anchor_diagnostics"):
+        roster = [row for row in roster if row["slug"] == "arkit__426147__42898570"]
+    return [row["slug"] for row in roster if set(policy_model_receipts(row, panel)) == set(policy_methods(panel))]
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("panel", choices=("noise", "noisecontrol", "noise_projection", "policy", "policy_a40", "policy_anchor"))
+    parser.add_argument("panel", choices=("noise", "noisecontrol", "noise_projection", "policy", "policy_a40", "policy_anchor", "policy_anchor_diagnostics"))
     parser.add_argument("keys", nargs="*")
     parser.add_argument("--cpu-key")
     parser.add_argument("--cpu-output", type=Path)
@@ -338,10 +410,10 @@ def main():
         cpu_tasks_in_container(args.panel, args.cpu_key, args.cpu_output)
         return
     committed(PROTOCOL)
-    if args.panel in ("policy", "policy_a40", "policy_anchor") and args.keys:
+    if args.panel.startswith("policy") and args.keys:
         policy_windows()
     deadline = monotonic() + args.watch_minutes * 60
-    expected = {"noise": 28, "noise_projection": 24, "noisecontrol": 4, "policy": 6, "policy_a40": 6, "policy_anchor": 1}[args.panel]
+    expected = {"noise": 28, "noise_projection": 24, "noisecontrol": 4, "policy": 6, "policy_a40": 6, "policy_anchor": 1, "policy_anchor_diagnostics": 1}[args.panel]
     while True:
         keys = args.keys or ready_keys(args.panel)
         scored = docker_scoring(args.panel, keys)
