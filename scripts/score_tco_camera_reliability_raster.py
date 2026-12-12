@@ -3,8 +3,10 @@
 import argparse
 from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
+from contextlib import nullcontext
+import csv
 from multiprocessing import get_context
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 from statistics import mean, median
 import subprocess
 from uuid import uuid4
@@ -25,11 +27,12 @@ IN_SCORES = Path("/raster_scores")
 
 
 def task_path(task):
-    return IN_SCORES / (task["job"]["id"] + ".json")
+    return IN_SCORES / (task.get("cache_key", task["job"]["id"]) + ".json")
 
 
 def upstream_check(entries):
     import numpy as np
+    import run_experiment  # Set up the pinned upstream package paths.
     from vggt.utils.load_fn import load_and_preprocess_images
 
     views = 0
@@ -106,9 +109,11 @@ def score_task(task):
     model = IN_RUNS / task["case"] / "model"
     complete_path = model / "complete.json"
     receipt = read(complete_path)
+    device = task.get("device", "NVIDIA GeForce RTX 3080")
+    expected_billing = 0 if device == "NVIDIA GeForce RTX 3080" else None
     require(sha(complete_path) == task["receipt_sha256"] and all(receipt.get(k) == v for k, v in job.items())
-            and receipt["runtime"]["gpu"] == "NVIDIA GeForce RTX 3080"
-            and receipt["rental_compute_usd"] == 0 and receipt["cap_mib"] == 8960
+            and receipt["runtime"]["gpu"] == device
+            and receipt["rental_compute_usd"] == expected_billing and receipt["cap_mib"] == 8960
             and receipt["completed_adam_updates"] == job["steps"], f"Unexpected model receipt for {job['id']}")
 
     def load_arrays(path, file_hash):
@@ -193,7 +198,7 @@ def collect(record, queue):
     return rows
 
 
-def run_cpu(tasks, workers, audit):
+def run_cpu(tasks, workers, audit, co_schedule):
     from run_tco_final_ln_local import DOCKER, docker_base, mount
     from run_tco_frontier_confirmation import host_lock
 
@@ -208,12 +213,13 @@ def run_cpu(tasks, workers, audit):
     for key in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
         command[command.index(key + "=3")] = key + "=2"
     command[command.index("create"):command.index("create") + 1] = ["run", "--rm"]
-    command += mount(plan, PurePosixPath(IN_TABLE).as_posix()) + mount(SCRATCH.parent, IN_RUNS.as_posix())
+    command += mount(plan, IN_TABLE.as_posix()) + mount(SCRATCH.parent, IN_RUNS.as_posix())
     command += mount(OUT, IN_SCORES.as_posix(), True) + mount(SOURCE, "/source")
     command += [IMAGE, "python", "-B", "-u", "scripts/score_tco_camera_reliability_raster.py",
                 "--inside", "--workers", str(workers)]
-    with host_lock(), (work / "stdout.log").open("xb") as log:
-        observe_gpu_quiet()
+    with (nullcontext() if co_schedule else host_lock()), (work / "stdout.log").open("xb") as log:
+        if not co_schedule:
+            observe_gpu_quiet()
         print(f"Scoring log: {work / 'stdout.log'}", flush=True)
         try:
             subprocess.run(command, check=True, stdout=log, stderr=subprocess.STDOUT,
@@ -228,7 +234,7 @@ def report(rows, queue):
         task = row.pop("score_task", None)
         if task is None:
             continue
-        path = OUT / (task["job"]["id"] + ".json")
+        path = OUT / task_path(task).name
         if not path.is_file():
             continue
         result = read(path)
@@ -263,15 +269,318 @@ def report(rows, queue):
                             statuses=dict(Counter(row["status"] for row in group)), scored=len(scored),
                             measurements=summarize_scored(scored) if scored else None))
     gathered = dict(study=STUDY, queue=queue, registry_sha256=sha(REGISTER), rows=rows, summary=summary,
-                    rental_compute_usd=0)
+                    rental_compute_usd=None if any(row["source"].startswith("a40_") for row in rows) else 0)
     if queue == "resolution":
         audit = OUT / "upstream_518_audit.json"
         gathered["upstream_518_audit"] = read(audit) if audit.is_file() else None
+        gathered["paired_raster_camera_differences"] = paired_raster_differences(rows)
+        from run_tco_camera_reliability_cached import PROOF, SUPPLEMENT
+
+        if PROOF.is_file():
+            proof = read(PROOF)
+            supplement = read(SUPPLEMENT)
+            require(proof["supplement_sha256"] == sha(SUPPLEMENT), "Cached checkpoint parity seal changed")
+            gathered["checkpoint_storage"] = dict(parity=proof, cpu_load_benchmark=supplement["benchmark"],
+                                                   per_storage=checkpoint_storage_summary(rows))
+    else:
+        gathered["coverage"] = recovery_coverage(rows)
+        anchor = [row for row in rows if row["source"] == "a40_anchor" and "scores" in row]
+        if anchor:
+            cloud, = anchor
+            local, = (row for row in rows if row["source"] == "standard" and row["job"]["id"] == cloud["original_id"]
+                      and "scores" in row)
+            gathered["a40_anchor_comparison"] = dict(
+                id=cloud["original_id"],
+                relative_error_percent_by_readout={
+                    arm: {key: 100 * (cloud["scores"][arm][key] / local["scores"][arm][key] - 1)
+                          for key in METRICS}
+                    for arm in cloud["scores"]
+                },
+                warm_scene_seconds_a40=cloud["resources"]["scene_seconds"],
+                warm_scene_seconds_rtx3080=local["resources"]["scene_seconds"],
+                peak_allocated_mib_a40=cloud["resources"]["peak_allocated"] / 2**20,
+                peak_allocated_mib_rtx3080=local["resources"]["peak_allocated"] / 2**20,
+            )
     target = PUBLIC / queue / "results.json"
     target.parent.mkdir(parents=True, exist_ok=True)
     temp = target.with_suffix(".tmp")
     seal(temp, gathered)
     temp.replace(target)
+    write_table(rows, target.with_suffix(".csv"))
+    write_markdown(gathered, target.with_name("RESULTS.md"))
+
+
+def checkpoint_storage_summary(rows):
+    groups = defaultdict(list)
+    for row in rows:
+        if row["source"] == "resolution" and "resources" in row:
+            start = row["attempts"][-1].get("start_quiet") or {}
+            groups[start.get("checkpoint_storage", "windows_bind")].append(row)
+    return {
+        storage: dict(scored=len(members),
+                      median_checkpoint_seconds=median(row["resources"]["checkpoint_seconds"] for row in members),
+                      median_cold_seconds=median(row["resources"]["cold_seconds"] for row in members),
+                      median_scene_seconds=median(row["resources"]["scene_seconds"] for row in members),
+                      median_occupied_seconds=median(row["attempts"][-1]["occupied_seconds"] for row in members))
+        for storage, members in groups.items()
+    }
+
+
+def recovery_coverage(rows):
+    groups = defaultdict(list)
+    for row in rows:
+        job = row["job"]
+        if job["steps"] and row["source"] != "a40_anchor":
+            groups[row["cohort"], job["method"]].append(row)
+    output = []
+    for (cohort, method), group in sorted(groups.items()):
+        initial = [row for row in group if row["source"] == "standard"]
+        retries = [row for row in group if row["source"] in ("recovery", "a40_recovery")]
+        completed = [row for row in initial if row["status"] == "completed"]
+        seen = {row["job"]["id"] for row in completed}
+        for row in retries:
+            if row["status"] == "completed":
+                require(row["original_id"] not in seen,
+                        f"Multiple scored attempts for an original timeout: {row['original_id']}")
+                completed.append(row)
+                seen.add(row["original_id"])
+        scored = [row for row in completed if "scores" in row and "gain_percent" in row]
+        recordings = defaultdict(list)
+        for row in scored:
+            recordings[row["job"]["recording"]].append(row)
+        room_means = {}
+        for arm in ("native", "supplied_focal", "supplied"):
+            room_means[arm] = {
+                name: {
+                    "mean_error_mm": {metric: mean(row["scores"][arm][metric] for row in members)
+                                      for metric in METRICS},
+                    "mean_gain_vs_frozen_supplied_percent": {
+                        metric: mean(row["gain_percent"][arm]["vs_frozen_supplied"][metric] for row in members)
+                        for metric in METRICS},
+                }
+                for name, members in recordings.items()
+            }
+        macro_gain = {
+            arm: {metric: mean(values["mean_gain_vs_frozen_supplied_percent"][metric]
+                               for values in rooms.values()) for metric in METRICS}
+            for arm, rooms in room_means.items() if rooms
+        }
+        output.append(dict(
+            cohort=cohort, method=method, planned=len(initial),
+            primary_completed=sum(row["status"] == "completed" for row in initial),
+            completed_after_supplement=len(completed),
+            scored_after_supplement=sum("scores" in row for row in completed),
+            paired_recordings=len(recordings),
+            per_recording=room_means,
+            recording_macro_gain_vs_frozen_supplied_percent=macro_gain,
+            outcomes_by_hardware={
+                source: dict(Counter(row["status"] for row in retries if row["source"] == source))
+                for source in ("recovery", "a40_recovery")
+            },
+        ))
+    return output
+
+
+def write_markdown(result, path):
+    def number(value, digits=2):
+        return f"{value:.{digits}f}"
+
+    queue = result["queue"]
+    if queue == "resolution":
+        lines = [
+            "# Frozen VGGT camera predictions across five rasters", "",
+            "Each bicubic raster uses the same 12 five-view windows from six 7-Scenes recordings. "
+            "Resize dimensions follow the upstream crop-mode rounding rule and require no crop for these images. "
+            "The historical Lanczos endpoints use the same reference support at their respective rasters.", "",
+        ]
+        audit = result.get("upstream_518_audit")
+        if audit:
+            lines += [f"The 392 × 518 RGB tensors matched the pinned upstream loader bit for bit across "
+                      f"all {audit['views']} views.", ""]
+        lines += [
+            "| Resize | Raster (H × W) | Scored / planned | Predicted / supplied focal x, y | "
+            "Median absolute log disagreement x, y | Predicted / supplied pixel aspect | "
+            "Median pose rotation error | Warm scene | Peak allocated |",
+            "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        ]
+        for group in result["summary"]:
+            data = group["measurements"]
+            name = "Bicubic" if group["source"] == "resolution" else "Lanczos"
+            total = sum(group["statuses"].values())
+            pre = f"| {name} | {group['raster'].replace('x', ' × ')} | {group['scored']}/{total}"
+            if data is None:
+                lines.append(pre + " | — | — | — | — | — | — |")
+                continue
+            focal = ", ".join(number(value, 3) for value in data["median_predicted_over_supplied_focal_xy"])
+            log = ", ".join(number(value, 3) for value in data["median_abs_log_focal_disagreement_xy"])
+            aspect = (f"{data['median_predicted_pixel_aspect']:.3f} / "
+                      f"{data['median_supplied_pixel_aspect']:.3f}")
+            lines.append(pre + f" | {focal} | {log} | {aspect} | {data['median_relative_rotation_deg']:.2f}° | "
+                         f"{data['median_scene_seconds']:.2f} s | {data['median_peak_allocated_mib']:.0f} MiB |")
+        lines += ["", "Camera ratios and aspect are medians across scored views. Pose discrepancy is the median "
+                  "geodesic rotation error across the ten unordered camera pairs per window. The JSON includes "
+                  "scale-normalized baseline shape errors and within-window raster and filter contrasts.", ""]
+        if result.get("checkpoint_storage", {}).get("parity", {}).get("identical"):
+            storage = result["checkpoint_storage"]
+            lines += [
+                "The hash-verified Docker-local checkpoint produced byte-identical prediction arrays and "
+                "readouts on the repeated 392 × 518 Chess/05 anchor. Cross-window cold times use the source "
+                "reported for each physical attempt. The source medians below also reflect their respective "
+                "window and host load mix.", "",
+                "| Checkpoint storage | Scored jobs | Median model load | Median scene | Median occupied |",
+                "| --- | ---: | ---: | ---: | ---: |",
+            ]
+            for key, stats in storage["per_storage"].items():
+                lines.append(f"| {key.replace('_', ' ')} | {stats['scored']} "
+                             f"| {stats['median_checkpoint_seconds']:.2f} s | {stats['median_scene_seconds']:.2f} s "
+                             f"| {stats['median_occupied_seconds']:.2f} s |")
+            lines.append("")
+    else:
+        lines = [
+            "# Standard-raster TCO timeout recovery", "",
+            "Each recovery attempt uses its original 392 × 518 RGB, camera packet, adaptation worker, "
+            "seed and evaluator. The original 210-second outcomes remain the primary coverage endpoint.", "",
+            "| Cohort | Method | Original completed | Completed after retries | Scored after retries |",
+            "| --- | --- | ---: | ---: | ---: |",
+        ]
+        for group in result["coverage"]:
+            lines.append(f"| {group['cohort']} | {group['method']} | {group['primary_completed']}/{group['planned']} "
+                         f"| {group['completed_after_supplement']}/{group['planned']} "
+                         f"| {group['scored_after_supplement']}/{group['planned']} |")
+        lines += [
+            "", "Combined original and recovered predictions, giving each scored recording equal weight.", "",
+            "| Cohort | Method | Paired recordings | Native gain accuracy / completeness | "
+            "Supplied focal gain accuracy / completeness |",
+            "| --- | --- | ---: | ---: | ---: |",
+        ]
+        for group in result["coverage"]:
+            gains = group["recording_macro_gain_vs_frozen_supplied_percent"]
+            values = [(" / ".join(f"{gains[arm][key]:+.2f}%" for key in METRICS) if arm in gains else "—")
+                      for arm in ("native", "supplied_focal")]
+            lines.append(f"| {group['cohort']} | {group['method']} | {group['paired_recordings']} "
+                         f"| {values[0]} | {values[1]} |")
+        lines += [
+            "", "Accuracy and completeness gains are mean paired percent error reductions versus frozen VGGT "
+            "with supplied cameras. Each camera readout uses the same depth within a prediction. "
+            "Peak allocation and scene time describe the model attempt; occupied time includes the launcher "
+            "and cleanup where available. Supplied-focal entries inherit native model timing; CPU focal "
+            "reprojection and canonical geometry scoring run outside that time. Co-scheduling and hardware "
+            "provenance appear per attempt in the JSON.", "",
+            "| Attempt | Cohort | Method | Scored | Native gain accuracy / completeness | "
+            "Supplied focal gain accuracy / completeness | Median warm scene | Median peak allocated |",
+            "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |",
+        ]
+        for group in result["summary"]:
+            if group["method"] == "FrozenVGGT":
+                continue
+            data = group["measurements"]
+            pre = f"| {group['source']} | {group['cohort']} | {group['method']} | {group['scored']}"
+            if data is None:
+                lines.append(pre + " | — | — | — | — |")
+                continue
+            effects = []
+            for arm in ("native", "supplied_focal"):
+                gains = data["outcomes"][arm]["mean_gain_percent"]
+                versus = gains["vs_frozen_supplied"] if gains else None
+                effects.append(" / ".join(f"{versus[key]:+.2f}%" for key in METRICS) if versus else "—")
+            lines.append(pre + f" | {effects[0]} | {effects[1]} | {data['median_scene_seconds']:.2f} s | "
+                         f"{data['median_peak_allocated_mib']:.0f} MiB |")
+        lines += ["", "The CSV includes both frozen references, millimetre errors, and metric-specific gains. "
+                  "Incomplete attempts contribute coverage and resource evidence without geometry scores.", ""]
+        anchor = result.get("a40_anchor_comparison")
+        if anchor:
+            changes = anchor["relative_error_percent_by_readout"]["native"]
+            lines += [
+                f"The matched Stairs/04 anchor took {anchor['warm_scene_seconds_a40']:.2f} s on the A40 and "
+                f"{anchor['warm_scene_seconds_rtx3080']:.2f} s on the RTX 3080. A40 native error changed by "
+                f"{changes['accuracy_mm']:+.2f}% for accuracy and {changes['completeness_mm']:+.2f}% for completeness.",
+                "",
+            ]
+    lines += ["[Per-window CSV](results.csv) · [Machine-readable results and attempts](results.json)", ""]
+    temp = path.with_suffix(".md.tmp")
+    temp.write_text("\n".join(lines), encoding="utf-8")
+    temp.replace(path)
+
+
+def camera_summary(row):
+    diagnostics = row["diagnostics"]
+    ratio = diagnostics["focal_predicted_over_supplied_xy"]
+    log = diagnostics["focal_log_disagreement_xy"]
+    return dict(
+        median_focal_ratio_x=median(pair[0] for pair in ratio),
+        median_focal_ratio_y=median(pair[1] for pair in ratio),
+        median_abs_log_focal_x=median(abs(pair[0]) for pair in log),
+        median_abs_log_focal_y=median(abs(pair[1]) for pair in log),
+        median_relative_rotation_deg=median(diagnostics["relative_rotation_error_deg"]),
+        relative_baseline_shape_rmse=diagnostics["relative_baseline_shape_rmse"],
+        median_predicted_pixel_aspect=median(diagnostics["predicted_pixel_aspect_fx_over_fy"]),
+        median_supplied_pixel_aspect=median(diagnostics["supplied_pixel_aspect_fx_over_fy"]),
+    )
+
+
+def paired_raster_differences(rows):
+    measures_by_raster = defaultdict(dict)
+    for row in rows:
+        if "diagnostics" in row:
+            job = row["job"]
+            measures_by_raster[row["source"], raster_key(job["raster"])][job["slug"]] = camera_summary(row)
+    comparisons = [(source, raster, "resolution", "392x518" if source == "resolution" else raster)
+                   for source, raster in sorted(measures_by_raster)
+                   if (source, raster) != ("resolution", "392x518")]
+    results = []
+    for source, raster, ref_source, ref_raster in comparisons:
+        measures = measures_by_raster[source, raster]
+        reference = measures_by_raster[ref_source, ref_raster]
+        windows = sorted(measures.keys() & reference.keys())
+        deltas = {slug: {key: value - reference[slug][key] for key, value in measures[slug].items()
+                         if value is not None and reference[slug][key] is not None} for slug in windows}
+        results.append(dict(source=source, raster=raster, reference_source=ref_source, reference_raster=ref_raster,
+                            paired_windows=len(windows), delta_by_window=deltas))
+    return results
+
+
+def write_table(rows, path):
+    fields = [
+        "source", "cohort", "raster", "recording", "slug", "stride_frames", "method", "status", "readout",
+        "accuracy_mm", "completeness_mm", "accuracy_gain_vs_frozen_native_pct",
+        "completeness_gain_vs_frozen_native_pct", "accuracy_gain_vs_frozen_supplied_pct",
+        "completeness_gain_vs_frozen_supplied_pct", "scene_seconds", "occupied_seconds", "peak_allocated_mib",
+        "peak_reserved_mib", "gpu", "timing_co_scheduled", "median_focal_ratio_x", "median_focal_ratio_y",
+        "median_abs_log_focal_x", "median_abs_log_focal_y", "median_relative_rotation_deg",
+        "relative_baseline_shape_rmse", "median_predicted_pixel_aspect", "median_supplied_pixel_aspect",
+    ]
+    temp = path.with_suffix(".csv.tmp")
+    with temp.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer.writeheader()
+        for row in rows:
+            job = row["job"]
+            base = {key: row[key] for key in ("source", "cohort", "status")}
+            base.update({key: job[key] for key in ("recording", "slug", "stride_frames", "method")})
+            base["raster"] = raster_key(job["raster"])
+            if row["attempts"]:
+                last = row["attempts"][-1]
+                start = last.get("start_quiet") or {}
+                base.update(occupied_seconds=last.get("occupied_seconds"),
+                            gpu=start.get("gpu_snapshot", "").split(",")[0] or row.get("device"),
+                            timing_co_scheduled=start.get("timing_co_scheduled"))
+            if "scores" not in row:
+                writer.writerow(base)
+                continue
+            base.update(camera_summary(row))
+            resources = row["resources"]
+            for name, score in row["scores"].items():
+                entry = dict(base, readout=name, **{key: score[key] for key in METRICS})
+                prefix = "supplied_" if name == "supplied" else ""
+                for key in ("scene_seconds", "peak_allocated", "peak_reserved"):
+                    value = resources.get(prefix + key)
+                    entry[key if key == "scene_seconds" else key + "_mib"] = (
+                        value if key == "scene_seconds" or value is None else value / 2**20)
+                for reference, gains in row.get("gain_percent", {}).get(name, {}).items():
+                    for metric in METRICS:
+                        entry[f"{metric.removesuffix('_mm')}_gain_{reference}_pct"] = gains[metric]
+                writer.writerow(entry)
+    temp.replace(path)
 
 
 def summarize_scored(rows):
@@ -312,7 +621,10 @@ def main():
     parser.add_argument("--inside", action="store_true")
     parser.add_argument("--queue", choices=("recovery", "resolution"))
     parser.add_argument("--workers", type=int, default=3)
+    parser.add_argument("--limit", type=int)
     parser.add_argument("--audit-only", action="store_true")
+    parser.add_argument("--co-schedule", action="store_true",
+                        help="Permit a CPU-only scoring container during a GPU worker")
     args = parser.parse_args()
     if args.inside:
         plan = read(IN_TABLE)
@@ -327,12 +639,14 @@ def main():
     audit = [dict(window=entry["window"], packet_root=packet_root(entry).relative_to(SCRATCH.parent).as_posix())
              for entry in record["resolution"]] if args.queue == "resolution" else []
     tasks = [row["score_task"] for row in rows if "score_task" in row
-             and not (OUT / (row["job"]["id"] + ".json")).is_file()]
+             and not (OUT / task_path(row["score_task"]).name).is_file()]
     if args.audit_only:
-        run_cpu([], args.workers, audit)
+        run_cpu([], args.workers, audit, args.co_schedule)
         return
+    tasks = tasks[:args.limit]
     if tasks or (audit and not (OUT / "upstream_518_audit.json").is_file()):
-        run_cpu(tasks, args.workers, audit if not (OUT / "upstream_518_audit.json").is_file() else [])
+        run_cpu(tasks, args.workers, audit if not (OUT / "upstream_518_audit.json").is_file() else [],
+                args.co_schedule)
     report(rows, args.queue)
 
 
