@@ -86,8 +86,10 @@ def summarize(rows):
     for panel, raster in RASTERS.items():
         subset = [row for row in rows if row["window"]["raster"] == raster]
         audits = [row["audit"]["factorial"] for row in subset if "factorial" in row["audit"]]
-        shifts = sorted({tuple(xy) for audit in audits for xy in audit["principal_point_displacement_xy_px"]})
-        norms = sorted({n for audit in audits for n in audit["principal_point_displacement_norm_px"]})
+        calibration = [row["audit"]["calibration"] for row in subset]
+        shifts = sorted({tuple(xy) for audit in calibration
+                         for xy in audit["principal_point_shift_from_decoder_center_xy_px"]})
+        norms = sorted({n for audit in calibration for n in audit["principal_point_shift_lengths_px"]})
         focal_ratios = [xy for audit in audits for xy in audit["focal_length_change_xy_percent"]]
         recordings = by_window_field(subset, "recording")
         panels[panel] = dict(equal_window=paired_errors(subset), by_recording=recordings,
@@ -95,7 +97,8 @@ def summarize(rows):
                              endpoint_status={source: dict(Counter(row["input_status"][source] for row in subset))
                                               for source in ("FrozenVGGT", "TCO40")},
                              recorded_intrinsics=dict(
-                                 adapted_windows=len(audits), principal_point_shifts_xy_px=[list(xy) for xy in shifts],
+                                 adapted_windows=len(audits), calibration_windows=len(calibration),
+                                 principal_point_shifts_xy_px=[list(xy) for xy in shifts],
                                  principal_point_shift_lengths_px=norms,
                                  supplied_vs_native_focal_change_percent=[
                                      dict(min=min(axis), max=max(axis), mean=mean(axis)) for axis in zip(*focal_ratios)
@@ -127,11 +130,12 @@ def display_panel(lines, raster, data, rows):
         lines.append(f"- {source} had {status}.")
     lines.append("")
     intr = data["recorded_intrinsics"]
-    if intr["adapted_windows"]:
+    if intr["calibration_windows"]:
         shifts = ", ".join(f"({x:+.6f}, {y:+.6f})" for x, y in intr["principal_point_shifts_xy_px"])
         lengths = ", ".join(f"{n:.6f}" for n in intr["principal_point_shift_lengths_px"])
-        lines.extend([f"The supplied principal point moved by {shifts} px in (x, y), or {lengths} px in magnitude, "
-                      f"across {intr['adapted_windows']} adapted windows. ", ""])
+        lines.extend([f"The supplied principal point differs from the decoder's raster center by {shifts} px in (x, y), "
+                      f"or {lengths} px in magnitude, across {intr['calibration_windows']} input windows.", ""])
+    if intr["adapted_windows"]:
         fx, fy = intr["supplied_vs_native_focal_change_percent"]
         lines.extend([f"Across views, supplied focal-length changes ranged from {fx['min']:+.2f}% to {fx['max']:+.2f}% "
                       f"for fx and {fy['min']:+.2f}% to {fy['max']:+.2f}% for fy.", ""])
@@ -209,6 +213,17 @@ def markdown(results):
         "ICP and directed nearest-neighbor distances. Percentage-point contrasts use the same frozen denominator.",
         "",
     ]
+    for raster in RASTERS:
+        panel = summary["by_raster"][raster]["equal_window"]
+        if not panel["paired"]:
+            continue
+        gain = show_pair(panel["methods"][ARMS[1]]["mean_improvement_percent"])
+        increment = panel["contrasts"]["principal_point_given_supplied_focal"]
+        increment_pp = show_pair({key: increment[key]["mean_improvement_points"] for key in METRICS}, "+.4f")
+        lines.append(f"- At {raster.replace('x', ' × ')}, focal only averaged **{gain}%** vs FrozenSupplied "
+                     f"over {panel['paired']}/{panel['registered']} paired windows. Adding the principal point "
+                     f"changed the gains by **{increment_pp} percentage points**.")
+    lines.append("")
     for panel, raster in RASTERS.items():
         display_panel(lines, panel, summary["by_raster"][panel], [r for r in rows if r["window"]["raster"] == raster])
     matched = summary["shared_completed_windows"]

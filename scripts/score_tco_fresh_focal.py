@@ -138,7 +138,12 @@ def score(task):
             and surface.shape == (*mask.shape, 3) and images.shape == (5, 3, *raster)
             and mask.reshape(5, -1).sum(1).tolist() == row["valid_points"]
             and np.isfinite(surface[mask]).all(), f"Invalid registered support: {row['id']}")
-    metrics, audit = {}, {}
+    h, w = raster
+    center = np.array([w / 2, h / 2], dtype=np.float32)
+    shift = intrinsics[..., :2, 2] - center
+    audit = dict(calibration=dict(principal_point_shift_from_decoder_center_xy_px=shift.tolist(),
+                                  principal_point_shift_lengths_px=np.linalg.norm(shift, axis=-1).tolist()))
+    metrics = {}
     for source, prediction in task["predictions"].items():
         if prediction is None:
             continue
@@ -148,6 +153,8 @@ def score(task):
                 and job["input_file_sha256"] == row["input_file_sha256"],
                 f"Prediction input differs from registered window: {job['id']}")
         arrays, readouts, audit[source] = read_prediction(prediction)
+        require(np.all(arrays["intrinsics"][..., :2, 2] == center),
+                f"Observed native decoder principal point differs from raster center: {job['id']}")
         if source == "FrozenVGGT":
             points = readouts["canonical_supplied"]
             expected = audit[source]["final_predicted_scale"]
@@ -256,6 +263,7 @@ def run_cpu(plan, scratch, workers):
     from run_profiled_d0_local import DOCKER
     from run_profiled_d1_local import host_lock
     from run_tco_final_ln_local import docker_base, mount
+    from run_tco_frontier_confirmation import observe_quiet
 
     output = scratch / "factorial_scores"
     output.mkdir(parents=True, exist_ok=True)
@@ -285,6 +293,7 @@ def run_cpu(plan, scratch, workers):
     command += [IMAGE, "python", "-B", "-u", "scripts/score_tco_fresh_focal.py", "--inside", "--workers", str(workers)]
     print(f"Scoring {len(pending)} windows. Log {work / 'stdout.log'}", flush=True)
     with host_lock(), (work / "stdout.log").open("xb") as log:
+        observe_quiet()
         try:
             subprocess.run(command, check=True, stdout=log, stderr=subprocess.STDOUT,
                            timeout=180 + 720 * len(pending))
