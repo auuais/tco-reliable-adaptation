@@ -69,20 +69,29 @@ def cloud_rows(record):
     return rows
 
 
+def merged_rows(record):
+    local = [row for row in collect(record, "recovery")
+             if row["source"] != "recovery" or row["status"] != "pending"]
+    return local + cloud_rows(record)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workers", type=int, default=3)
     parser.add_argument("--co-schedule", action="store_true")
+    parser.add_argument("--only-cloud", action="store_true",
+                        help="Score transferred A40 cases while a separate CPU process scores the local anchors")
     parser.add_argument("--limit", type=int)
     args = parser.parse_args()
     record = read(REGISTER)
-    rows = collect(record, "recovery") + cloud_rows(record)
+    rows = merged_rows(record)
     pending = [row["score_task"] for row in rows if "score_task" in row
+               and (not args.only_cloud or row["source"].startswith("a40_"))
                and not (OUT / task_path(row["score_task"]).name).is_file()]
     pending = pending[:args.limit]
     if pending:
         run_cpu(pending, args.workers, [], args.co_schedule)
-    report(rows, "recovery")
+    report(merged_rows(record), "recovery")
 
 
 if __name__ == "__main__":

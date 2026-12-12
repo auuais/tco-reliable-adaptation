@@ -284,6 +284,11 @@ def report(rows, queue):
                                                    per_storage=checkpoint_storage_summary(rows))
     else:
         gathered["coverage"] = recovery_coverage(rows)
+        rental_path = PUBLIC / "recovery" / "rental.json"
+        if rental_path.is_file() and any(row["source"].startswith("a40_") for row in rows):
+            gathered["rental_receipt"] = read(rental_path)
+            gathered["rental_compute_usd"] = gathered["rental_receipt"][
+                "session_credit_decrease_usd_at_displayed_precision"]
         anchor = [row for row in rows if row["source"] == "a40_anchor" and "scores" in row]
         if anchor:
             cloud, = anchor
@@ -303,7 +308,7 @@ def report(rows, queue):
             )
     target = PUBLIC / queue / "results.json"
     target.parent.mkdir(parents=True, exist_ok=True)
-    temp = target.with_suffix(".tmp")
+    temp = target.with_suffix(f".{uuid4().hex}.tmp")
     seal(temp, gathered)
     temp.replace(target)
     write_table(rows, target.with_suffix(".csv"))
@@ -365,6 +370,25 @@ def recovery_coverage(rows):
                                for values in rooms.values()) for metric in METRICS}
             for arm, rooms in room_means.items() if rooms
         }
+        by_stride = defaultdict(list)
+        for row in scored:
+            by_stride[row["job"]["stride_frames"]].append(row)
+        strides = sorted({row["job"]["stride_frames"] for row in initial})
+        short, long = strides[0], strides[-1]
+        contacts = {stride: {row["job"]["recording"]: row for row in by_stride[stride]}
+                    for stride in (short, long)}
+        paired = sorted(contacts[short].keys() & contacts[long].keys())
+        far_minus_near = {
+            arm: {
+                recording: {
+                    metric: contacts[long][recording]["gain_percent"][arm]["vs_frozen_supplied"][metric]
+                    - contacts[short][recording]["gain_percent"][arm]["vs_frozen_supplied"][metric]
+                    for metric in METRICS
+                }
+                for recording in paired
+            }
+            for arm in ("native", "supplied_focal")
+        }
         output.append(dict(
             cohort=cohort, method=method, planned=len(initial),
             primary_completed=sum(row["status"] == "completed" for row in initial),
@@ -373,6 +397,19 @@ def recovery_coverage(rows):
             paired_recordings=len(recordings),
             per_recording=room_means,
             recording_macro_gain_vs_frozen_supplied_percent=macro_gain,
+            stride_means={
+                stride: dict(paired_windows=len(members), mean_gain_vs_frozen_supplied_percent={
+                    arm: {metric: mean(row["gain_percent"][arm]["vs_frozen_supplied"][metric] for row in members)
+                          for metric in METRICS}
+                    for arm in ("native", "supplied_focal")
+                })
+                for stride, members in sorted(by_stride.items())
+            },
+            wide_minus_short=dict(
+                wide_stride=long, short_stride=short, paired_recordings=len(paired), per_recording_pp=far_minus_near,
+                mean_pp={arm: {metric: mean(values[metric] for values in arms.values()) for metric in METRICS}
+                         for arm, arms in far_minus_near.items() if arms},
+            ),
             outcomes_by_hardware={
                 source: dict(Counter(row["status"] for row in retries if row["source"] == source))
                 for source in ("recovery", "a40_recovery")
@@ -460,6 +497,18 @@ def write_markdown(result, path):
             lines.append(f"| {group['cohort']} | {group['method']} | {group['paired_recordings']} "
                          f"| {values[0]} | {values[1]} |")
         lines += [
+            "", "Change in gain from the narrowest registered spacing to stride 80, paired within recordings.", "",
+            "| Cohort | Method | Paired recordings | Native change accuracy / completeness (pp) | "
+            "Supplied focal change accuracy / completeness (pp) |",
+            "| --- | --- | ---: | ---: | ---: |",
+        ]
+        for group in result["coverage"]:
+            spacing = group["wide_minus_short"]
+            changes = [(" / ".join(f"{spacing['mean_pp'][arm][key]:+.2f}" for key in METRICS)
+                        if arm in spacing["mean_pp"] else "—") for arm in ("native", "supplied_focal")]
+            lines.append(f"| {group['cohort']} | {group['method']} | {spacing['paired_recordings']} "
+                         f"| {changes[0]} | {changes[1]} |")
+        lines += [
             "", "Accuracy and completeness gains are mean paired percent error reductions versus frozen VGGT "
             "with supplied cameras. Each camera readout uses the same depth within a prediction. "
             "Peak allocation and scene time describe the model attempt; occupied time includes the launcher "
@@ -496,8 +545,12 @@ def write_markdown(result, path):
                 f"{changes['accuracy_mm']:+.2f}% for accuracy and {changes['completeness_mm']:+.2f}% for completeness.",
                 "",
             ]
+        if result.get("rental_receipt"):
+            charge = result["rental_compute_usd"]
+            lines += [f"The A40 session used ${charge:.2f} of displayed credit. The balance change is rounded "
+                      "to cents. Reconstruction scoring ran on the local CPU. [Rental receipt](rental.json)", ""]
     lines += ["[Per-window CSV](results.csv) · [Machine-readable results and attempts](results.json)", ""]
-    temp = path.with_suffix(".md.tmp")
+    temp = path.with_suffix(f".{uuid4().hex}.md.tmp")
     temp.write_text("\n".join(lines), encoding="utf-8")
     temp.replace(path)
 
@@ -549,7 +602,7 @@ def write_table(rows, path):
         "median_abs_log_focal_x", "median_abs_log_focal_y", "median_relative_rotation_deg",
         "relative_baseline_shape_rmse", "median_predicted_pixel_aspect", "median_supplied_pixel_aspect",
     ]
-    temp = path.with_suffix(".csv.tmp")
+    temp = path.with_suffix(f".{uuid4().hex}.csv.tmp")
     with temp.open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=fields)
         writer.writeheader()
