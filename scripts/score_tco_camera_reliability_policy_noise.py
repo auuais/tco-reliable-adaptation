@@ -295,11 +295,22 @@ def validate_policy_score(value, row, panel):
         recorded = value["provenance"][method]
         if recorded["receipt_sha256"] != digest or recorded["prediction_sha256"] != read(receipt)["predictions_sha256"]:
             raise ValueError(f"Public {method} score refers to a different admitted prediction")
+    expected_inputs = dict(model_file_sha256=row["input_file_sha256"],
+                           reference_file_sha256=row["reference_file_sha256"])
+    if value.get("inputs", expected_inputs) != expected_inputs:
+        raise ValueError("Public policy score records different input or reference bytes")
+    choose = decision(value["features"], read(PROTOCOL)["policy"])
+    if value["adapt"] is not choose:
+        raise ValueError("Public policy decision disagrees with the registered rule")
     if len(expected_methods) == 1:
         if value.get("partial", True) is not True or ADAPTED in value["scores"] or "Policy" in value["scores"]:
             raise ValueError("A frozen-only anchor cannot establish a complete policy pair")
-    elif value.get("partial", True) or not all(key in value["scores"] for key in (FROZEN, ADAPTED, "Policy")):
-        raise ValueError("A paired policy row must include both baselines and its selected geometry")
+    else:
+        selected = ADAPTED if choose else FROZEN
+        required = (FROZEN, ADAPTED, "Policy", "FrozenNative", "TCO40Native")
+        if (value.get("partial", True) or not all(key in value["scores"] for key in required)
+                or value["scores"]["Policy"] != value["scores"][selected]):
+            raise ValueError("Paired policy cell does not match its baselines, decision or native diagnostics")
 
 
 def cpu_task(panel, key, output):

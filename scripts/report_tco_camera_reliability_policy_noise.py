@@ -2,7 +2,9 @@
 from statistics import mean
 
 from score_tco_camera_reliability_policy_noise import ADAPTED, FROZEN, METRICS, validate_policy_score
-from run_tco_camera_reliability_policy_noise import PUBLIC, PROTOCOL, policy_windows
+from run_tco_camera_reliability_policy_noise import (
+    PROTOCOL, PUBLIC, SCRATCH, completed, make_job, policy_windows,
+)
 from tco_final_ln_protocol import read, seal, sha
 
 
@@ -38,6 +40,20 @@ def paired_policy(pairs):
         arm:{metric:mean(row["scores"][arm][metric] for row in pairs) for metric in METRICS}
         for arm in ("FrozenNative", "TCO40Native") if all(arm in row["scores"] for row in pairs)
     }
+    native_comparisons = {}
+    for arm in ("TCO40Native", ADAPTED, "Policy"):
+        if not all(arm in row["scores"] and "FrozenNative" in row["scores"] for row in pairs):
+            continue
+        per_site = [dict(id=row["id"], relative_error_percent=relative_delta(row["scores"][arm],
+                                                                           row["scores"]["FrozenNative"]))
+                    for row in pairs]
+        mean_raw_arm = mean_metrics([row["scores"] for row in pairs], arm)
+        native_comparisons[arm] = dict(
+            mean_paired_relative_error_percent=mean_metrics(per_site, "relative_error_percent"),
+            raw_mean_relative_error_percent=relative_delta(mean_raw_arm, result["native_readout_diagnostics_mean_mm"]["FrozenNative"]),
+            per_site=per_site,
+        )
+    result["versus_frozen_native_diagnostics"] = native_comparisons
     clocks = [row["timings"] for row in pairs]
     result["mean_post_checkpoint_seconds"] = dict(
         frozen_supplied_measured_stage_composition=mean(t["frozen_supplied_seconds"] for t in clocks),
@@ -57,6 +73,34 @@ def paired_policy(pairs):
         for arm in ("frozen_native", "frozen_supplied", "tco_native_proxy_for_cpu_focal", "policy_sequential_max_proxy")
     }
     return result
+
+
+def policy_attempt_ledger(roster, storage_panel):
+    evidence = []
+    for row in roster:
+        for method in ("FrozenVGGT", "TCO40"):
+            task, _ = make_job("policy", row, method)
+            home = SCRATCH / storage_panel / task["id"]
+            winner = completed(home, task)
+            attempts = []
+            for attempt in sorted(home.glob("attempt_*")):
+                terminal_path = attempt/"terminal.json"
+                record = dict(attempt=attempt.name)
+                if terminal_path.is_file():
+                    terminal = read(terminal_path)
+                    record.update(terminal, terminal_sha256=sha(terminal_path))
+                else:
+                    record["status"] = "active"
+                log = attempt/"docker.log"
+                if log.is_file() and terminal_path.is_file():
+                    identity = sha(log)
+                    if record.get("worker_log_sha256", identity) != identity:
+                        raise ValueError(f"Local worker log changed: {attempt}")
+                    record["worker_log_sha256"] = identity
+                attempts.append(record)
+            evidence.append(dict(slug=row["slug"], model_method=method, attempts=attempts,
+                                 prediction_attempt=winner.parent.name if winner is not None else None))
+    return evidence
 
 
 def summarize_policy(rows, protocol, registered_rows, storage_panel):
@@ -93,6 +137,7 @@ def summarize_policy(rows, protocol, registered_rows, storage_panel):
     return dict(expected=sum(expected.values()), completed=len(paired), total=total,
                 exact_roster_slugs=expected_slugs, registered_distinct_site_groups=expected_sites,
                 paired_slugs=sorted(row["id"] for row in paired),
+                execution_attempts=policy_attempt_ledger(registered_rows, storage_panel),
                 strata=strata, descriptive_checks=verdict, rows=rows)
 
 

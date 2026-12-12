@@ -221,9 +221,13 @@ def policy_tasks():
             controls = {}
             if score.is_file():
                 value = read(score)
-                for label, method, receipt in (("frozen_supplied", "FrozenVGGT", frozen),
-                                               ("supplied_focal", "TCO40", adapted)):
-                    published_name = "FrozenSupplied" if method == "FrozenVGGT" else "TCO40SuppliedFocal"
+                for label, published_name, method, receipt in (
+                    ("frozen_supplied", "FrozenSupplied", "FrozenVGGT", frozen),
+                    ("supplied_focal", "TCO40SuppliedFocal", "TCO40", adapted),
+                    ("native", "TCO40Native", "TCO40", adapted),
+                ):
+                    if published_name not in value["scores"]:
+                        continue
                     require(value["provenance"][method]["receipt_sha256"] == receipt["sha256"],
                             f"Policy comparator provenance differs: {score}")
                     controls[label] = dict(scores=value["scores"][published_name], sha256=sha(score))

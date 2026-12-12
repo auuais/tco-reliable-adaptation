@@ -87,7 +87,15 @@ def report(result):
                   "The earlier 7-Scenes results are exposed replication. The fresh standard-raster panel shares source "
                   "frames with the low-raster development panel. Stairs/04 at stride 20 had previously measured "
                   "standard-raster native and supplied-focal results. Clean policy sites enter when both cached "
-                  "predictions are available.", "", "All four readout scores below are in millimetres.", "",
+                  "predictions are available."])
+    if result["heldout_datasets"]:
+        lines.extend(["", "| Held-out dataset | Scored / registered | Gain vs native (%) | Gain vs supplied focal (%) | Gain vs frozen/supplied (%) |",
+                      "| --- | ---: | ---: | ---: | ---: |"])
+        for dataset, summary in result["heldout_datasets"].items():
+            comparisons = summary["comparisons"]
+            gains = [display(comparisons[name]["gain_percent"]) for name in ("native", "supplied_focal", "frozen_supplied")]
+            lines.append(f"| {dataset} | {summary['count']}/3 | " + " | ".join(gains) + " |")
+    lines.extend(["", "All four readout scores below are in millimetres.", "",
                   "## Per-window errors", "",
                   "| Panel | Window | Adapted GPU | Frozen/supplied | Native | Supplied focal | Aspect repair |",
                   "| --- | --- | --- | ---: | ---: | ---: | ---: |"])
@@ -146,9 +154,13 @@ def publish(status, tasks):
             devices = sorted({row["adapted"]["gpu"] for row in scored})
             hardware[panel] = {device: summarize([row for row in scored if row["adapted"]["gpu"] == device], group_key)
                                for device in devices}
+    datasets = {}
+    for dataset in sorted({row["dataset"] for row in rows if row["panel"] == "heldout"}):
+        matched = [row for row in rows if row["panel"] == "heldout" and row["dataset"] == dataset]
+        datasets[dataset] = summarize(matched, lambda row: row["window"]["site_group"])
     result = dict(registration_sha256=sha(REGISTRATION),
                   report_sha256=sha(Path(__file__)), rows=rows, statuses=status, coverage=coverage, panels=panels,
-                  hardware=hardware, new_model_forwards=0, incremental_rental_compute_usd=0)
+                  hardware=hardware, heldout_datasets=datasets, new_model_forwards=0, incremental_rental_compute_usd=0)
     stamp = str(len(rows)) + "_" + sha(REGISTRATION)[:8]
     output.mkdir(parents=True, exist_ok=True)
     snapshot = WORK / "batches" / (stamp + ".json")

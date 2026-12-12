@@ -1,0 +1,156 @@
+{
+  "adapt": false,
+  "dataset": "hypersim",
+  "features": {
+    "absolute_log_focal": 0.03276665745977196,
+    "per_view_nonanchor_rotation_deg": [
+      0.1452711482235995,
+      0.07518497826923037,
+      0.05434201347239857,
+      0.10446978317210151
+    ],
+    "per_view_xy_focal_ratio": [
+      [
+        1.0377499309172489,
+        1.0289841158350623
+      ],
+      [
+        1.0382338163026041,
+        1.0296263000353354
+      ],
+      [
+        1.0401141188544414,
+        1.0309435698416276
+      ],
+      [
+        1.0357407827419247,
+        1.027739053827037
+      ],
+      [
+        1.0364324265930291,
+        1.0276300342100457
+      ]
+    ],
+    "rotation_deg": 0.09481698078433248
+  },
+  "id": "hypersim__ai_022_001__cam_00",
+  "inputs": {
+    "model_file_sha256": "bf3d2e68b503bda52df0f2ea86f496ed393eeb80a35f721f508c8372c67e4119",
+    "reference_file_sha256": "1c2c10d85bd1c17088e73dcdb0223df67f629401664329b897d42b15814a1797"
+  },
+  "partial": false,
+  "peak_memory_bytes": {
+    "frozen_native": {
+      "allocated": 6989982720,
+      "reserved": 7247757312
+    },
+    "frozen_supplied": {
+      "allocated": 6989982720,
+      "reserved": 7247757312
+    },
+    "policy_sequential_max_proxy": {
+      "allocated": 6989982720,
+      "reserved": 7247757312
+    },
+    "tco_native_proxy_for_cpu_focal": {
+      "allocated": 8398766592,
+      "reserved": 9370075136
+    }
+  },
+  "provenance": {
+    "FrozenVGGT": {
+      "gpu": "NVIDIA GeForce RTX 3080",
+      "prediction_sha256": "242197be28b73dd3db12362c6e975ecacebf65b4cace59fd743c0e2e7799d9f2",
+      "primary_peak_bytes": {
+        "allocated": 6989982720,
+        "reserved": 7247757312
+      },
+      "primary_readout_seconds": 0.011285562068223953,
+      "receipt_sha256": "e9d45882d6b929e898dc211733674e131dd11f0c9385a28acc808a5a1651b37b",
+      "scene_seconds": 2.7847459490876645,
+      "shared_model_seconds": 2.7734603870194405,
+      "supplied_peak_bytes": {
+        "allocated": 6989982720,
+        "reserved": 7247757312
+      },
+      "supplied_readout_seconds": 0.09181104798335582,
+      "supplied_scene_seconds": 2.8652714350027964
+    },
+    "TCO40": {
+      "gpu": "NVIDIA GeForce RTX 3080",
+      "prediction_sha256": "ff4f57312fb738db0f0ac00adce6f9744a96092685d9db6c276a535fd29ec5ce",
+      "primary_peak_bytes": {
+        "allocated": 8398766592,
+        "reserved": 9370075136
+      },
+      "primary_readout_seconds": 0.00946380803361535,
+      "receipt_sha256": "664bbb73addba8bd551acb67f5fb1c45872d32654f65c130d8472ab395bf8340",
+      "scene_seconds": 326.295095139998,
+      "shared_model_seconds": 326.2856313319644,
+      "supplied_peak_bytes": {
+        "allocated": 8398766592,
+        "reserved": 9370075136
+      },
+      "supplied_readout_seconds": 0.03722436691168696,
+      "supplied_scene_seconds": 326.3228556988761
+    }
+  },
+  "raster": [
+    392,
+    518
+  ],
+  "scores": {
+    "FrozenNative": {
+      "accuracy_mm": 99.23924654717331,
+      "align_scale": 9.473441401850854,
+      "completeness_mm": 70.7050581877861,
+      "seconds": 22.42547455301974,
+      "valid_points": 655114
+    },
+    "FrozenSupplied": {
+      "accuracy_mm": 80.1734294048438,
+      "align_scale": 0.9728500092574099,
+      "completeness_mm": 51.83201149179249,
+      "seconds": 20.346716464031488,
+      "valid_points": 655114
+    },
+    "Policy": {
+      "accuracy_mm": 80.1734294048438,
+      "align_scale": 0.9728500092574099,
+      "completeness_mm": 51.83201149179249,
+      "seconds": 20.346716464031488,
+      "valid_points": 655114
+    },
+    "TCO40Native": {
+      "accuracy_mm": 62.8101841826597,
+      "align_scale": 9.336178041633344,
+      "completeness_mm": 33.82167114005169,
+      "seconds": 17.713782478007488,
+      "valid_points": 655114
+    },
+    "TCO40SuppliedFocal": {
+      "accuracy_mm": 62.87331581717461,
+      "align_scale": 9.33693028625949,
+      "completeness_mm": 33.98535683401571,
+      "seconds": 17.57944198208861,
+      "valid_points": 655114
+    }
+  },
+  "site_group": "ai_022",
+  "timing_unit": "post-checkpoint seconds",
+  "timings": {
+    "adapted_focal_prepared_cpu_seconds": 0.019665614003315568,
+    "adapted_focal_seconds": 326.3052969459677,
+    "adapted_native_seconds": 326.295095139998,
+    "decision_seconds": 0.0004421600606292486,
+    "estimated_policy_shared_screening_seconds": 2.8657135950634256,
+    "estimated_policy_warm_seconds": 2.8657135950634256,
+    "frozen_seconds": 2.7847459490876645,
+    "frozen_supplied_seconds": 2.8652714350027964,
+    "observed_frozen_native_readout_seconds": 0.011285562068223953,
+    "observed_frozen_shared_model_seconds": 2.7734603870194405,
+    "observed_frozen_supplied_readout_seconds": 0.09181104798335582,
+    "observed_tco_native_readout_seconds": 0.00946380803361535,
+    "observed_tco_shared_model_seconds": 326.2856313319644
+  }
+}
