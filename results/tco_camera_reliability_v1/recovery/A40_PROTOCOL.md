@@ -1,0 +1,7 @@
+# Supplemental A40 recovery
+
+Use the pinned 25 first-pass timeout IDs from the [local recovery registration](../../../manifests/tco_camera_reliability_v1_recovery_resolution.json), preceded by the fresh Stairs/04 stride-20 TCO40 anchor that completed on the RTX 3080. The A40 uses exactly the same five RGB images, supplied cameras, native TCO model worker, 8960 MiB allocation cap, optimizer, learning rate, view-order seed and number of updates. The device admission and checkpoint location change to match the rental environment. The published registration determines the complete roster, including failures.
+
+Validate the pinned renderer binary, checkpoint, input packet bytes, per-job worker file and device. Save each prediction, readouts and scientific receipt, together with its worker status, execution time, device and allocation. Stop the session after transfer and hash verification. Record rental costs once at session level. CPU scoring uses clean reference packets that stay on the project host.
+
+Compare the anchor's native and supplied-focal surface scores on both devices. Score every recovered case against its own original frozen supplied-camera result, and report coverage separately for the fresh and earlier panels and for each GPU. Label a pooled estimate across hardware as mixed. Preserve the originally published measurements and 210-second failures. Treat execution-to-execution variation as a possible contributor to anchor differences.
