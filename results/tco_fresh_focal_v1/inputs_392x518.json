@@ -1,0 +1,1924 @@
+{
+  "schema_version": 1,
+  "dataset": "Microsoft 7-Scenes",
+  "recording_frame_counts": {
+    "chess/seq-05": 1000,
+    "fire/seq-04": 1000,
+    "heads/seq-01": 1000,
+    "office/seq-09": 1000,
+    "redkitchen/seq-14": 1000,
+    "stairs/seq-04": 500
+  },
+  "dataset_url": "https://www.microsoft.com/en-us/research/project/rgb-d-dataset-7-scenes/",
+  "selection": "Six recordings omitted in the prior matched-spacing camera swaps. The two fixed centers flank the midpoint of the shortest recording, with the long window at either center five frames from an endpoint. Stride order alternates by alphabetical recording. Offsets are [-2, -1, 0, 1, 2] times the exact native stride.",
+  "calibration": {
+    "native_image_raster": [
+      480,
+      640
+    ],
+    "native_rgb_k": [
+      [
+        525.0,
+        0.0,
+        320.0
+      ],
+      [
+        0.0,
+        525.0,
+        240.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "poses": "Released camera-to-world tracking poses. Rotation blocks within 1e-3 of SO(3) are orthogonalized by SVD, with translation preserved. The resulting poses are inverted for the model packet.",
+    "rgb_resize": "Lanczos 518x392; separate x/y half-pixel intrinsics resize",
+    "depth": "Raw 1-mm units, 65535 and zero invalid. Existing nominal depth-to-RGB registration and z-buffer, then nearest center resize and 10 m cap. Reference packet contains metric world XYZ and valid mask.",
+    "nominal_geometry": "Uses the nominal RGB focal 525 shared with depth registration. The release loader uses a different pinhole approximation."
+  },
+  "overlap_definition": "Every fourth native RGB pixel in x and y with valid center depth, projected into each source in chronological order (excluding center). Shares use all sampled valid center pixels. Depth consistency requires an in-raster forward source pixel with valid depth within max(0.05 m, 3% of projected depth).",
+  "prior_exposure": [
+    "All recordings appeared in the official kf200 benchmark at other native frame IDs.",
+    "Heads is a different window on a recording used in earlier development.",
+    "Chess, Fire and Heads are physical rooms outside the camera-swap development panel. Office, Red Kitchen and Stairs are new recordings from physical rooms in that panel."
+  ],
+  "source_files": {
+    "chess/seq-05/frame-000125": {
+      "color.png": {
+        "path": "chess/seq-05/frame-000125.color.png",
+        "sha256": "8b579b14d73c82d6593af31d82f879170ef5e4a3825f9bc76607d6118f1cc6e9"
+      },
+      "depth.png": {
+        "path": "chess/seq-05/frame-000125.depth.png",
+        "sha256": "d17c209dc0459dede6430e6960615b56844d35b970955197483d8fc4763b5561"
+      },
+      "pose.txt": {
+        "path": "chess/seq-05/frame-000125.pose.txt",
+        "sha256": "6562e096ceda2e506dae924af12305d98d57d12689074eab43b13a706ff734bb"
+      }
+    },
+    "chess/seq-05/frame-000145": {
+      "color.png": {
+        "path": "chess/seq-05/frame-000145.color.png",
+        "sha256": "1ff9d7e66835267312a1411bae1cb4fce2b6be73ede1c7dc1f76bdb280b4fe81"
+      },
+      "depth.png": {
+        "path": "chess/seq-05/frame-000145.depth.png",
+        "sha256": "9af89a5cecdf86cb5409a2e5af3919d484fe1141cb9893b32fcf310055bdb8de"
+      },
+      "pose.txt": {
+        "path": "chess/seq-05/frame-000145.pose.txt",
+        "sha256": "fd6c731b38dca807663f471bed99e3b893889184623d5314fc14dfa2ab90755c"
+      }
+    },
+    "chess/seq-05/frame-000165": {
+      "color.png": {
+        "path": "chess/seq-05/frame-000165.color.png",
+        "sha256": "27bf48090f6755f11c241bf516f6bdc150c61beb18056f6b63d065f7d576f825"
+      },
+      "depth.png": {
+        "path": "chess/seq-05/frame-000165.depth.png",
+        "sha256": "42a7d52c15a843e1954ce85837e75391e68ce6ab6439e14d66d175a41e7a859b"
+      },
+      "pose.txt": {
+        "path": "chess/seq-05/frame-000165.pose.txt",
+        "sha256": "9a99d775ff3ba882c85316409159547bd26c0afc29895f8093ee236929424851"
+      }
+    },
+    "chess/seq-05/frame-000185": {
+      "color.png": {
+        "path": "chess/seq-05/frame-000185.color.png",
+        "sha256": "e2cdd83e9436413213e392a9f49b47209135a714d867c175c016f786c96381e1"
+      },
+      "depth.png": {
+        "path": "chess/seq-05/frame-000185.depth.png",
+        "sha256": "0f9f50a852b66ffb738fee0664be6e19969d0651568a0545f3de651c2a64c93d"
+      },
+      "pose.txt": {
+        "path": "chess/seq-05/frame-000185.pose.txt",
+        "sha256": "acbb71cb463af1da023a4112d836c613d62789eca36f01249201335b193de1da"
+      }
+    },
+    "chess/seq-05/frame-000205": {
+      "color.png": {
+        "path": "chess/seq-05/frame-000205.color.png",
+        "sha256": "a24421ff0af012474c881edd97a296411623997d2b83e3f874d7f233a72043ae"
+      },
+      "depth.png": {
+        "path": "chess/seq-05/frame-000205.depth.png",
+        "sha256": "9773eb73e114e6b125a0b5bc19b2b300a3ad5c9345ff27eb1e1f9843c4057e11"
+      },
+      "pose.txt": {
+        "path": "chess/seq-05/frame-000205.pose.txt",
+        "sha256": "85c6781a2baa577a3a4bb1a1cf8832e3c2b17a9afcd005bf068897369f80b90b"
+      }
+    },
+    "chess/seq-05/frame-000175": {
+      "color.png": {
+        "path": "chess/seq-05/frame-000175.color.png",
+        "sha256": "2250c320806b5a1f7e7ff0b032de9d456a1c85d53bf5dc2b7e4da3da692427e5"
+      },
+      "depth.png": {
+        "path": "chess/seq-05/frame-000175.depth.png",
+        "sha256": "8f806f130ae31498130009c99ff94402bcdbd80ab4368cd85e5701e3b41de582"
+      },
+      "pose.txt": {
+        "path": "chess/seq-05/frame-000175.pose.txt",
+        "sha256": "3bcec80499fef7e4d8c81e8d3d0f8365c757a6d4dd413dcf76345dd13cd4208a"
+      }
+    },
+    "chess/seq-05/frame-000255": {
+      "color.png": {
+        "path": "chess/seq-05/frame-000255.color.png",
+        "sha256": "276509ae22aba2a0a6ef0378fedcd1b26742e2fc6204b10000b53f6afcaeecf8"
+      },
+      "depth.png": {
+        "path": "chess/seq-05/frame-000255.depth.png",
+        "sha256": "f8eeb068025e63c58371f69617c12243d5e1631ffeb0fefe36c608960389cf4c"
+      },
+      "pose.txt": {
+        "path": "chess/seq-05/frame-000255.pose.txt",
+        "sha256": "77c6b6ebbb1653d2b4e3bbfb69ef69db96b400459f3ea4399e225395292ce49b"
+      }
+    },
+    "chess/seq-05/frame-000335": {
+      "color.png": {
+        "path": "chess/seq-05/frame-000335.color.png",
+        "sha256": "5cace8e1cf5837e0c333200f2526e608bb3a4d3413f585efd4643031bcc4c196"
+      },
+      "depth.png": {
+        "path": "chess/seq-05/frame-000335.depth.png",
+        "sha256": "67de09eedc859ea3b9637d0c747ef481a04b89d3d8901299c5ff129e6d8e79be"
+      },
+      "pose.txt": {
+        "path": "chess/seq-05/frame-000335.pose.txt",
+        "sha256": "d7ccdb1a2cc1605f44abccac97e8306c7466319ec47513a448c20b52449455a6"
+      }
+    },
+    "chess/seq-05/frame-000415": {
+      "color.png": {
+        "path": "chess/seq-05/frame-000415.color.png",
+        "sha256": "3894967dac535df38bfed3962efec769eb8099a2efa86ce3deb2cdbd4ce6d2f3"
+      },
+      "depth.png": {
+        "path": "chess/seq-05/frame-000415.depth.png",
+        "sha256": "327908706593c654d595b140a3e9b4fc4760d8815eea40d12523fad467665b7c"
+      },
+      "pose.txt": {
+        "path": "chess/seq-05/frame-000415.pose.txt",
+        "sha256": "f88b2e3fcd776ff93765488aef5ef4f22e91f68008a81f181b3ee44b47f081dd"
+      }
+    },
+    "chess/seq-05/frame-000495": {
+      "color.png": {
+        "path": "chess/seq-05/frame-000495.color.png",
+        "sha256": "8ee0c911c5f28d11b6e258364e84aa60778c88334a932836ed84d5cae26ca46f"
+      },
+      "depth.png": {
+        "path": "chess/seq-05/frame-000495.depth.png",
+        "sha256": "0195ea00f8eb75c37007a565970e3092c98bb76703a5b04837862ae51d5e0b17"
+      },
+      "pose.txt": {
+        "path": "chess/seq-05/frame-000495.pose.txt",
+        "sha256": "084715a5f0b839b87a3f0ce14440ee3be78e1ede07890129e50affffcc729531"
+      }
+    },
+    "fire/seq-04/frame-000295": {
+      "color.png": {
+        "path": "fire/seq-04/frame-000295.color.png",
+        "sha256": "f4f2bd8bcd2f083747b2ce889ba678da13ff54efe7310e83291b81c24229112e"
+      },
+      "depth.png": {
+        "path": "fire/seq-04/frame-000295.depth.png",
+        "sha256": "8e3bb720e6670fcb5a7b2c7346ee5bffd460a747783630e6171987212ce746aa"
+      },
+      "pose.txt": {
+        "path": "fire/seq-04/frame-000295.pose.txt",
+        "sha256": "3a053b4ff942a6b309af813aafa1baa2d1fd77810ccf0e87ed85a07704c5e8f7"
+      }
+    },
+    "fire/seq-04/frame-000315": {
+      "color.png": {
+        "path": "fire/seq-04/frame-000315.color.png",
+        "sha256": "83f5233264cc66ebd68defd7574ed69955cff131162ef4402e427deb3d91d500"
+      },
+      "depth.png": {
+        "path": "fire/seq-04/frame-000315.depth.png",
+        "sha256": "844730802da6b480681863799d5c0d10e1b968e7a9af10e41b46be415fffa7ae"
+      },
+      "pose.txt": {
+        "path": "fire/seq-04/frame-000315.pose.txt",
+        "sha256": "5e327c3807571ab76b317bde12ea1f4af9f0f2267c76be5ae9f20d141b3b4dd2"
+      }
+    },
+    "fire/seq-04/frame-000335": {
+      "color.png": {
+        "path": "fire/seq-04/frame-000335.color.png",
+        "sha256": "804587d00c8c8daab2048c6e7aefbc83fc2bc914c89b8180ed9667c19d328777"
+      },
+      "depth.png": {
+        "path": "fire/seq-04/frame-000335.depth.png",
+        "sha256": "91a21dd32457740eecf9a5dae80e0d62dd82826a29d03ec3736c838f8b59fe87"
+      },
+      "pose.txt": {
+        "path": "fire/seq-04/frame-000335.pose.txt",
+        "sha256": "85866dc5ce66bb4498142792cec670b676222df937c5547cd7374b3d83ab174d"
+      }
+    },
+    "fire/seq-04/frame-000355": {
+      "color.png": {
+        "path": "fire/seq-04/frame-000355.color.png",
+        "sha256": "95accbc696e87685a63dbd9bda15732c6ba3883dc360aadf2b897c217e951331"
+      },
+      "depth.png": {
+        "path": "fire/seq-04/frame-000355.depth.png",
+        "sha256": "5edeb2a9b7c630760f8c493ce49c9ef02404b72fff5c44641f5244d5348f61b1"
+      },
+      "pose.txt": {
+        "path": "fire/seq-04/frame-000355.pose.txt",
+        "sha256": "f0a37ae0b1f72ca5dcccadce2b60552b7f49ed74b2244b185ba88ad2e72bf580"
+      }
+    },
+    "fire/seq-04/frame-000375": {
+      "color.png": {
+        "path": "fire/seq-04/frame-000375.color.png",
+        "sha256": "74e98618e9b63c894301a3e2fd9adb768158983510e1d894dcba972d2ec9088b"
+      },
+      "depth.png": {
+        "path": "fire/seq-04/frame-000375.depth.png",
+        "sha256": "c8bf493c21a62921b8dc9968c1c3e798dcfdfc95144924f26b46edb55f240489"
+      },
+      "pose.txt": {
+        "path": "fire/seq-04/frame-000375.pose.txt",
+        "sha256": "d841c1b1cfb66e60c0c8d9da79abb4ffd746497e77e2a4e4a76b2dd1f8eb856d"
+      }
+    },
+    "fire/seq-04/frame-000005": {
+      "color.png": {
+        "path": "fire/seq-04/frame-000005.color.png",
+        "sha256": "19c409fe1ca517c4e17fe369e735359019ad8efc101ec80775bacd820ee19b66"
+      },
+      "depth.png": {
+        "path": "fire/seq-04/frame-000005.depth.png",
+        "sha256": "3226e87f16234a13e5417a971688e0dd98b36c421f0f9a1970535672a2da9deb"
+      },
+      "pose.txt": {
+        "path": "fire/seq-04/frame-000005.pose.txt",
+        "sha256": "ee19f9e9ca670075ecb82b839b3708edcae6e178579bb6cac9c60ab2ff7acc84"
+      }
+    },
+    "fire/seq-04/frame-000085": {
+      "color.png": {
+        "path": "fire/seq-04/frame-000085.color.png",
+        "sha256": "7b46f4ff236ac6ac5f2e20774b832699f6364ebe56d683a0a3a0a03e78d42d2e"
+      },
+      "depth.png": {
+        "path": "fire/seq-04/frame-000085.depth.png",
+        "sha256": "352bafe033a43b27fcce296f0c1079392b7b443dead05df952142dc9a540200b"
+      },
+      "pose.txt": {
+        "path": "fire/seq-04/frame-000085.pose.txt",
+        "sha256": "9d86ed2a6cba2b9264b62067640a4567212ad9515a37ed5fdf2fd5f0369b7eb5"
+      }
+    },
+    "fire/seq-04/frame-000165": {
+      "color.png": {
+        "path": "fire/seq-04/frame-000165.color.png",
+        "sha256": "412b7821754bb0de7941dcd82ca6575bd4b72df6188bb6a20be30f0b0ad496a4"
+      },
+      "depth.png": {
+        "path": "fire/seq-04/frame-000165.depth.png",
+        "sha256": "21dafbd305f732254a26ddd96f81f9d442f9fa7e1bc54b823438a17fea69e7a2"
+      },
+      "pose.txt": {
+        "path": "fire/seq-04/frame-000165.pose.txt",
+        "sha256": "5534f9015fe7a3334ff13e054d608ba0aa19609fe0efaf5e72f6632be5a0ca1d"
+      }
+    },
+    "fire/seq-04/frame-000245": {
+      "color.png": {
+        "path": "fire/seq-04/frame-000245.color.png",
+        "sha256": "875ebe2302d9b615a77bf7c338e0c105e293e9ed858dffa3c447566a03acd02e"
+      },
+      "depth.png": {
+        "path": "fire/seq-04/frame-000245.depth.png",
+        "sha256": "968728a7d84410b6e2ed797f6897123eb23148d3ce4d6babdd20a2f256e2cd3e"
+      },
+      "pose.txt": {
+        "path": "fire/seq-04/frame-000245.pose.txt",
+        "sha256": "c6b9ab5077598cab868696c22cdf11f5d415b0e22958b98e283e015ce1fa4edc"
+      }
+    },
+    "fire/seq-04/frame-000325": {
+      "color.png": {
+        "path": "fire/seq-04/frame-000325.color.png",
+        "sha256": "068881980d9927bd21ccd14603445e908fc385ba3284068fc276b6053f3d0532"
+      },
+      "depth.png": {
+        "path": "fire/seq-04/frame-000325.depth.png",
+        "sha256": "b824081264699a7b45a73750f733d295a948cffb4cb3a55de0d486b077f4e3e5"
+      },
+      "pose.txt": {
+        "path": "fire/seq-04/frame-000325.pose.txt",
+        "sha256": "05510d4d5a59577a41743f73497dc7a6f16ec8d7ba5a444ca35b3e44c11ca807"
+      }
+    },
+    "heads/seq-01/frame-000125": {
+      "color.png": {
+        "path": "heads/seq-01/frame-000125.color.png",
+        "sha256": "65980bed0a74be3f4134683ce2e488166f4269841a5dd04230292df109338376"
+      },
+      "depth.png": {
+        "path": "heads/seq-01/frame-000125.depth.png",
+        "sha256": "cee4ce20f89b2017d3a3d347c44e6e5edd5c7fa1d4304ee3db1e26a0c8b56fcc"
+      },
+      "pose.txt": {
+        "path": "heads/seq-01/frame-000125.pose.txt",
+        "sha256": "7febaaae17895a59444c4ccc1b0cce269c346e05c79c17361546059230ff431f"
+      }
+    },
+    "heads/seq-01/frame-000145": {
+      "color.png": {
+        "path": "heads/seq-01/frame-000145.color.png",
+        "sha256": "7b6a864bff5a2cd16ca94486b97cbc4ed8c3c7dda76d0ef69bc661ec58c50371"
+      },
+      "depth.png": {
+        "path": "heads/seq-01/frame-000145.depth.png",
+        "sha256": "b675f36afe31193488b7631f6a86145ae4c743d70038bd9088a0f89b45bf48aa"
+      },
+      "pose.txt": {
+        "path": "heads/seq-01/frame-000145.pose.txt",
+        "sha256": "5ca57f728fbec04fc50fcf034bc69fb570bfbf9ea6c4ad05fc737b9d46b38ae7"
+      }
+    },
+    "heads/seq-01/frame-000165": {
+      "color.png": {
+        "path": "heads/seq-01/frame-000165.color.png",
+        "sha256": "ed491ceb3962da1615fc862e7261c6af7594ad4124ea9c66c3eda3237c6410d7"
+      },
+      "depth.png": {
+        "path": "heads/seq-01/frame-000165.depth.png",
+        "sha256": "4aa34bce097f15aac36e60b9c902db46872256565f0e3688d1ef6e6c6c07574a"
+      },
+      "pose.txt": {
+        "path": "heads/seq-01/frame-000165.pose.txt",
+        "sha256": "e0e5ece5ed469da3c6e374be9c8342718076b9a547f97ba0d3e38c5cbfd8b5dc"
+      }
+    },
+    "heads/seq-01/frame-000185": {
+      "color.png": {
+        "path": "heads/seq-01/frame-000185.color.png",
+        "sha256": "3e9a17f43dc3e295343b3e5749d4342ce3113323fe9de2242228c52004a0b839"
+      },
+      "depth.png": {
+        "path": "heads/seq-01/frame-000185.depth.png",
+        "sha256": "b4a11077eaeff58893cd1b2ee040dc1840837cddedbdc16829aebb2049e1981b"
+      },
+      "pose.txt": {
+        "path": "heads/seq-01/frame-000185.pose.txt",
+        "sha256": "15c599739527de0061a7e4d3c9a3b63168eb289ed912c55a9f83519e4b629869"
+      }
+    },
+    "heads/seq-01/frame-000205": {
+      "color.png": {
+        "path": "heads/seq-01/frame-000205.color.png",
+        "sha256": "997856242a8474231ba1ae4290714c7e9ae136d76271f85d8605f1dc2895b289"
+      },
+      "depth.png": {
+        "path": "heads/seq-01/frame-000205.depth.png",
+        "sha256": "7d2a0b006bc152d487c8851def5e3b522f37ccb98775118f3c67e69f61bc9a89"
+      },
+      "pose.txt": {
+        "path": "heads/seq-01/frame-000205.pose.txt",
+        "sha256": "797338633fccb94dc658ca355877b2cd053e963cc00bf3ac3d658cec55beec8f"
+      }
+    },
+    "heads/seq-01/frame-000175": {
+      "color.png": {
+        "path": "heads/seq-01/frame-000175.color.png",
+        "sha256": "311ee83ece86ab4de4d71876dfbe9f091b2ecc6df07e99b2fe8380aeb3775576"
+      },
+      "depth.png": {
+        "path": "heads/seq-01/frame-000175.depth.png",
+        "sha256": "8069a5bcd365dda48a45dd87054097b623f14abaf6d0bde0e7cd529570f1ca14"
+      },
+      "pose.txt": {
+        "path": "heads/seq-01/frame-000175.pose.txt",
+        "sha256": "8dbdc7b7381e131b9877a09d880da96a824660e23cb196e849bd7789bbd77175"
+      }
+    },
+    "heads/seq-01/frame-000255": {
+      "color.png": {
+        "path": "heads/seq-01/frame-000255.color.png",
+        "sha256": "5f6f0860776f13a28437ce294ff5a2f4c1189487bcd0f338bf2c6b16364dd2de"
+      },
+      "depth.png": {
+        "path": "heads/seq-01/frame-000255.depth.png",
+        "sha256": "a2002ad663bac5a698c7f563c6e584aeaf29f376fbbec45485cbbb217eef6fb2"
+      },
+      "pose.txt": {
+        "path": "heads/seq-01/frame-000255.pose.txt",
+        "sha256": "7be5886b1b0a7c69d8b3302417cac502fff62685be9aafea43a8f15fbca4acaa"
+      }
+    },
+    "heads/seq-01/frame-000335": {
+      "color.png": {
+        "path": "heads/seq-01/frame-000335.color.png",
+        "sha256": "aa057a294183aaad652c8a035cf3cff03c5918e38dd7369c6d9cdf1b0d0a9f2c"
+      },
+      "depth.png": {
+        "path": "heads/seq-01/frame-000335.depth.png",
+        "sha256": "48c70c6be5672d6af27ae0e8c201f3c82a8fb64ef5efbebaef1879e2149108b0"
+      },
+      "pose.txt": {
+        "path": "heads/seq-01/frame-000335.pose.txt",
+        "sha256": "abd333c34ef00eda585ce6f4ea6aaebc0212817e7ae5d30f7c521ac0b0ca2934"
+      }
+    },
+    "heads/seq-01/frame-000415": {
+      "color.png": {
+        "path": "heads/seq-01/frame-000415.color.png",
+        "sha256": "b50f23f8d0e6a4b332ee5c095064250d0ee32452716b3f28d57160b8d49b30e0"
+      },
+      "depth.png": {
+        "path": "heads/seq-01/frame-000415.depth.png",
+        "sha256": "afe7ff3e4b4d2e45f457be0515ea74a9cb14d8614b0e366ce09c4379b5793795"
+      },
+      "pose.txt": {
+        "path": "heads/seq-01/frame-000415.pose.txt",
+        "sha256": "e9b4d677485ad1b676ccffbf7d74b4b12a118697796cc9e5e66ac9660989a6b7"
+      }
+    },
+    "heads/seq-01/frame-000495": {
+      "color.png": {
+        "path": "heads/seq-01/frame-000495.color.png",
+        "sha256": "c5e51b517ead1704c29622a1ca11051c7e5da3c2240e050259a6f7d6da321b0d"
+      },
+      "depth.png": {
+        "path": "heads/seq-01/frame-000495.depth.png",
+        "sha256": "b3447d637672f2f82e68128779a18a2196bdf21d191558da3f0cb972b34d78e3"
+      },
+      "pose.txt": {
+        "path": "heads/seq-01/frame-000495.pose.txt",
+        "sha256": "1f022281fbc9f94d2d2a0cb097a139f3cf55648c2ca4e54c64714b5cb680e1ed"
+      }
+    },
+    "office/seq-09/frame-000295": {
+      "color.png": {
+        "path": "office/seq-09/frame-000295.color.png",
+        "sha256": "3a02194c47286c617e614e64a91ca99f60efb80005370b082b091e71571c5c5c"
+      },
+      "depth.png": {
+        "path": "office/seq-09/frame-000295.depth.png",
+        "sha256": "9901d061bd382c79d6da38167fbe893c516e33016dc6a2cd635f69ab1820d774"
+      },
+      "pose.txt": {
+        "path": "office/seq-09/frame-000295.pose.txt",
+        "sha256": "f01189bbdda234ac31441c1dfdab9b843cf8d421833365d1e8a73898f64f2eea"
+      }
+    },
+    "office/seq-09/frame-000315": {
+      "color.png": {
+        "path": "office/seq-09/frame-000315.color.png",
+        "sha256": "7dcb3b0d256e28ae7c581733a189903d3488b12b505d0fb82d5fe4fe19a97792"
+      },
+      "depth.png": {
+        "path": "office/seq-09/frame-000315.depth.png",
+        "sha256": "09a49d53e3cca1e7286c47ba97aaf4471c53428353cced9f8349defccc6c8a2a"
+      },
+      "pose.txt": {
+        "path": "office/seq-09/frame-000315.pose.txt",
+        "sha256": "ac65e57d8cfea6177d4d1166382427c4edd8775d912d4b5b804fe521ec0faabe"
+      }
+    },
+    "office/seq-09/frame-000335": {
+      "color.png": {
+        "path": "office/seq-09/frame-000335.color.png",
+        "sha256": "ca8404a8ca37d1e3420b09b0dbc75ccea405f076c8267f406b00d89bb91cf97a"
+      },
+      "depth.png": {
+        "path": "office/seq-09/frame-000335.depth.png",
+        "sha256": "58b71c8c54f801ade20b1b0a2825af2c7f0011205fc821ca4481891a1e0feef2"
+      },
+      "pose.txt": {
+        "path": "office/seq-09/frame-000335.pose.txt",
+        "sha256": "f676b7f09b4eb495c77b6ac03e2b15ca10c594e9e69e52192088444badf1e364"
+      }
+    },
+    "office/seq-09/frame-000355": {
+      "color.png": {
+        "path": "office/seq-09/frame-000355.color.png",
+        "sha256": "67be346f10f7e2962e9bca4d85b8669bf8cb8e329391251d7d76cc15cc8909a2"
+      },
+      "depth.png": {
+        "path": "office/seq-09/frame-000355.depth.png",
+        "sha256": "3c9b74ad7438273bafaee82f95569ae94fb79230fe4ba3e0239e738afb3ccfb7"
+      },
+      "pose.txt": {
+        "path": "office/seq-09/frame-000355.pose.txt",
+        "sha256": "03f7e559750bc18cb2c9e437239ad0e5f18d4c9926def5a5ea5a889f8d0f36ca"
+      }
+    },
+    "office/seq-09/frame-000375": {
+      "color.png": {
+        "path": "office/seq-09/frame-000375.color.png",
+        "sha256": "3bf620157ca0ae2b0f67ba3be61492efe79cd1625df195694f306d9223ef8eb1"
+      },
+      "depth.png": {
+        "path": "office/seq-09/frame-000375.depth.png",
+        "sha256": "0aafa3a237856e3bacc606db970f9afa7e0ed0a85aeed1ba4da0376ba695b088"
+      },
+      "pose.txt": {
+        "path": "office/seq-09/frame-000375.pose.txt",
+        "sha256": "0c8891573c6fbee8d403ecf29dda66d2e8ba7290d196ce7decf36b4989ad1025"
+      }
+    },
+    "office/seq-09/frame-000005": {
+      "color.png": {
+        "path": "office/seq-09/frame-000005.color.png",
+        "sha256": "c02b31d8cba6c9924910798a4aaf380d84d9c0b146582a43ceacab4481842c79"
+      },
+      "depth.png": {
+        "path": "office/seq-09/frame-000005.depth.png",
+        "sha256": "7e8c17e6cf56162833263e34103201316ac352a34e51d3ee57adf97653dd7578"
+      },
+      "pose.txt": {
+        "path": "office/seq-09/frame-000005.pose.txt",
+        "sha256": "03da8b1ba9931e72839e162ee0f8c86219951ba0baf628712628c73d880cf6dc"
+      }
+    },
+    "office/seq-09/frame-000085": {
+      "color.png": {
+        "path": "office/seq-09/frame-000085.color.png",
+        "sha256": "ca98b003bfbd652b7b5525102fdf1605544d2d9caf299e89e8191289098f35c1"
+      },
+      "depth.png": {
+        "path": "office/seq-09/frame-000085.depth.png",
+        "sha256": "75e81246424f2428431cc6262f8c63e2cec8440680a733c7918f183ce7a1a1a5"
+      },
+      "pose.txt": {
+        "path": "office/seq-09/frame-000085.pose.txt",
+        "sha256": "6f371dd181e4bcbcc04a0896f3cdadf0beec384947613bfca4838938e926a1c2"
+      }
+    },
+    "office/seq-09/frame-000165": {
+      "color.png": {
+        "path": "office/seq-09/frame-000165.color.png",
+        "sha256": "3654304311b7b5bdb8310866937d0e859868121d25ceaa0e62f0067b4950de14"
+      },
+      "depth.png": {
+        "path": "office/seq-09/frame-000165.depth.png",
+        "sha256": "3ed462aa0330400fd4153347cde30ff65c3c64aefffacf8752b375d1ae25e05d"
+      },
+      "pose.txt": {
+        "path": "office/seq-09/frame-000165.pose.txt",
+        "sha256": "75d14cddf6d5df133ddf1204540585155ab474424d4130e41054096f5d9be774"
+      }
+    },
+    "office/seq-09/frame-000245": {
+      "color.png": {
+        "path": "office/seq-09/frame-000245.color.png",
+        "sha256": "b4ab65406ebc494e248a71ac49d3a72d764a4647a4e30b9df7faa68ee2a76263"
+      },
+      "depth.png": {
+        "path": "office/seq-09/frame-000245.depth.png",
+        "sha256": "341e4d7044c321ba4d7865ce7e861c9509aa9b175accfdbaf7cdb57081dc4134"
+      },
+      "pose.txt": {
+        "path": "office/seq-09/frame-000245.pose.txt",
+        "sha256": "10427b30c0df523d50a005fe39effa03137addc08d4d8ed1405657399da22d1a"
+      }
+    },
+    "office/seq-09/frame-000325": {
+      "color.png": {
+        "path": "office/seq-09/frame-000325.color.png",
+        "sha256": "ccc046357d32032818e8912c6f32d38cb97c22f6ac62b0a8244acb6ec53d10a3"
+      },
+      "depth.png": {
+        "path": "office/seq-09/frame-000325.depth.png",
+        "sha256": "a8f51587b9477fc1b3c30422b2ce45e3249034f9c3791345cac7df10999cb561"
+      },
+      "pose.txt": {
+        "path": "office/seq-09/frame-000325.pose.txt",
+        "sha256": "0cd90638575ab80c3f15513eb3b28d5b3afffaeb121bea6d088a8e61c4eebc92"
+      }
+    },
+    "redkitchen/seq-14/frame-000125": {
+      "color.png": {
+        "path": "redkitchen/seq-14/frame-000125.color.png",
+        "sha256": "2947d836ab5bb8b1c736fc9771221143f2b7fa3676e5137f99bc49435a393e1c"
+      },
+      "depth.png": {
+        "path": "redkitchen/seq-14/frame-000125.depth.png",
+        "sha256": "482405abe041e1380c1b7be2b5dec9b38325ab0c7404de0b00a8e61eb929ee3e"
+      },
+      "pose.txt": {
+        "path": "redkitchen/seq-14/frame-000125.pose.txt",
+        "sha256": "1b8b20b6b04a5de5d0a539669c669629f5d738d44cd8a1f9a1391ec54ec29c80"
+      }
+    },
+    "redkitchen/seq-14/frame-000145": {
+      "color.png": {
+        "path": "redkitchen/seq-14/frame-000145.color.png",
+        "sha256": "751fc3ff671f02bda8cd91f25b761b1d490eab16642a89e2cd5c3ce10886aad9"
+      },
+      "depth.png": {
+        "path": "redkitchen/seq-14/frame-000145.depth.png",
+        "sha256": "257d962e1208df9a4bc0c7cfe7cc10aa4d07e739c272f7bac6f822f59012a506"
+      },
+      "pose.txt": {
+        "path": "redkitchen/seq-14/frame-000145.pose.txt",
+        "sha256": "530d4bdcf637f0f73df8018d581b14c9a99bd162da460db5c2d3d89b86632938"
+      }
+    },
+    "redkitchen/seq-14/frame-000165": {
+      "color.png": {
+        "path": "redkitchen/seq-14/frame-000165.color.png",
+        "sha256": "17eced66a078ef9219f92c2c46d690d0e2033354ddad72b191fb7bdc6d5d8f12"
+      },
+      "depth.png": {
+        "path": "redkitchen/seq-14/frame-000165.depth.png",
+        "sha256": "fe1457cb8f6fbc1a699a11c9a862304657c715ffb0fe8eb59929a3f7b0efa301"
+      },
+      "pose.txt": {
+        "path": "redkitchen/seq-14/frame-000165.pose.txt",
+        "sha256": "218fc199f3b693b136e739a35b044f291ee7f7970996e88bb62adb3c86c7d3fe"
+      }
+    },
+    "redkitchen/seq-14/frame-000185": {
+      "color.png": {
+        "path": "redkitchen/seq-14/frame-000185.color.png",
+        "sha256": "8c5d4df90de9e57fc593431af8e7f1f99d3bcee366dbc66799063ca290bcf092"
+      },
+      "depth.png": {
+        "path": "redkitchen/seq-14/frame-000185.depth.png",
+        "sha256": "cd5a10e5224344864ad7f91dde77ddad4b84c273c0fb7433062294112f2ab9e8"
+      },
+      "pose.txt": {
+        "path": "redkitchen/seq-14/frame-000185.pose.txt",
+        "sha256": "52e8c3d080ceeb3161c2edbfb59d71a3ea9854f0d535799f98729f440a2caec6"
+      }
+    },
+    "redkitchen/seq-14/frame-000205": {
+      "color.png": {
+        "path": "redkitchen/seq-14/frame-000205.color.png",
+        "sha256": "9c741f33666b72bacec0dacd94cf43ed55a88ef662b94f3412fe945e5f63c3ce"
+      },
+      "depth.png": {
+        "path": "redkitchen/seq-14/frame-000205.depth.png",
+        "sha256": "4373f96f8f75465fcc5fa3ed7f7205558ccde35ffc4de4003da91e903fe304df"
+      },
+      "pose.txt": {
+        "path": "redkitchen/seq-14/frame-000205.pose.txt",
+        "sha256": "0682c5a75d27459ea2287beb6ec78da1818554746951b8475ca7ba2ee791c5ab"
+      }
+    },
+    "redkitchen/seq-14/frame-000175": {
+      "color.png": {
+        "path": "redkitchen/seq-14/frame-000175.color.png",
+        "sha256": "3f70e896a72d481e9f73f0b18e74c60c87e1523a9734449b844006e0452e2763"
+      },
+      "depth.png": {
+        "path": "redkitchen/seq-14/frame-000175.depth.png",
+        "sha256": "d9c762776dfd669363438201650bb4fd416f869d136681a4d3336e62c539c294"
+      },
+      "pose.txt": {
+        "path": "redkitchen/seq-14/frame-000175.pose.txt",
+        "sha256": "862582bd0cf945369c210eb77f3feaad9fd37091ef46eec20f1aa1be55d0754b"
+      }
+    },
+    "redkitchen/seq-14/frame-000255": {
+      "color.png": {
+        "path": "redkitchen/seq-14/frame-000255.color.png",
+        "sha256": "17523ff2c48768de3ff1a299bbb84578dc5ccba7375a98b7542e55122d117f6e"
+      },
+      "depth.png": {
+        "path": "redkitchen/seq-14/frame-000255.depth.png",
+        "sha256": "f5e026aea412ef3adb6e28282c1f6390a1926dbab8e8e6adbce51a72b22c2ad0"
+      },
+      "pose.txt": {
+        "path": "redkitchen/seq-14/frame-000255.pose.txt",
+        "sha256": "58218cb1fe909f835e8d9a47662c668098707575e4dfb18ed354968e749f29ad"
+      }
+    },
+    "redkitchen/seq-14/frame-000335": {
+      "color.png": {
+        "path": "redkitchen/seq-14/frame-000335.color.png",
+        "sha256": "17dc71e347f70fbf4d16d82853f53410c10dd56aa0348f7ec068a47b6e01ffb8"
+      },
+      "depth.png": {
+        "path": "redkitchen/seq-14/frame-000335.depth.png",
+        "sha256": "f0bd74bd247c12394687590d6f9331301d81b48cfd8b9e89a76f2c732d098835"
+      },
+      "pose.txt": {
+        "path": "redkitchen/seq-14/frame-000335.pose.txt",
+        "sha256": "10dec87b298c8a0d00e11c70e90f62438086a08dcc2e5a303bac52a89061879f"
+      }
+    },
+    "redkitchen/seq-14/frame-000415": {
+      "color.png": {
+        "path": "redkitchen/seq-14/frame-000415.color.png",
+        "sha256": "991170e6a0f63a129bdf5735cab995287341ef5c8c11bba2fab47e2172d00f79"
+      },
+      "depth.png": {
+        "path": "redkitchen/seq-14/frame-000415.depth.png",
+        "sha256": "10306f1847f375a0ff8cc9afa285d4cea394120b284b391793b272cc6bc362b5"
+      },
+      "pose.txt": {
+        "path": "redkitchen/seq-14/frame-000415.pose.txt",
+        "sha256": "7d66e699b213f04a5e47cb5ce33dd218f95243da63825443281e01c0a0725f5a"
+      }
+    },
+    "redkitchen/seq-14/frame-000495": {
+      "color.png": {
+        "path": "redkitchen/seq-14/frame-000495.color.png",
+        "sha256": "cf4e83cab28c18103168140892e112abfc4b58a341b42fbdbb35a6d4260ec702"
+      },
+      "depth.png": {
+        "path": "redkitchen/seq-14/frame-000495.depth.png",
+        "sha256": "6a259327243af4cddfa8f1c08457a9945975161e64f6aefeb56e32929b663454"
+      },
+      "pose.txt": {
+        "path": "redkitchen/seq-14/frame-000495.pose.txt",
+        "sha256": "5e81778e20d9fcd3631d60d5bae03e09940cc2c27eafccab934c6d6fda6490ff"
+      }
+    },
+    "stairs/seq-04/frame-000295": {
+      "color.png": {
+        "path": "stairs/seq-04/frame-000295.color.png",
+        "sha256": "cbaffe397d74bf3d34998be7457b67d7d946d4b893190fe1d47b8f9abfc44cdb"
+      },
+      "depth.png": {
+        "path": "stairs/seq-04/frame-000295.depth.png",
+        "sha256": "30d39f4c958dfb478fd7871c67ae609fc860292451be84e23922234417322905"
+      },
+      "pose.txt": {
+        "path": "stairs/seq-04/frame-000295.pose.txt",
+        "sha256": "1f87125e9a6dbdd1e7bfcc132841a3931fcfa7bf156dc58d9a72de27bbaf59b3"
+      }
+    },
+    "stairs/seq-04/frame-000315": {
+      "color.png": {
+        "path": "stairs/seq-04/frame-000315.color.png",
+        "sha256": "efd95d9163adc86a7bb2b2fb7e86de47786774afac43b4d5716bdf3174343d56"
+      },
+      "depth.png": {
+        "path": "stairs/seq-04/frame-000315.depth.png",
+        "sha256": "c06e17260549388a8d33e92d705e0901003b69cbd69675bc5101ae3c1b6dad03"
+      },
+      "pose.txt": {
+        "path": "stairs/seq-04/frame-000315.pose.txt",
+        "sha256": "386e308ac21ae2e3170fba0d6c9fd15017b6212c4538c707a993b6224f458906"
+      }
+    },
+    "stairs/seq-04/frame-000335": {
+      "color.png": {
+        "path": "stairs/seq-04/frame-000335.color.png",
+        "sha256": "8ae8afb2ff59600c51c3326ca1eeca46f2bc10c40af8959f6c3024900636f671"
+      },
+      "depth.png": {
+        "path": "stairs/seq-04/frame-000335.depth.png",
+        "sha256": "53d68e6efa45dd0391588e550cdf7fbb1543e6b63fb881449f9c3e1ccc96b68e"
+      },
+      "pose.txt": {
+        "path": "stairs/seq-04/frame-000335.pose.txt",
+        "sha256": "ff2122b51e640d6346d166f5b128bdc360b267b02d3b3ff70fb477074d609b18"
+      }
+    },
+    "stairs/seq-04/frame-000355": {
+      "color.png": {
+        "path": "stairs/seq-04/frame-000355.color.png",
+        "sha256": "a94fd171d1b172c100c0312dc591f51fe132c8e0c76ca663607fb07b8e91895e"
+      },
+      "depth.png": {
+        "path": "stairs/seq-04/frame-000355.depth.png",
+        "sha256": "a194048d4d0f67ddf27ad20509190a67f393609a1659fdd9cd5517815c38baea"
+      },
+      "pose.txt": {
+        "path": "stairs/seq-04/frame-000355.pose.txt",
+        "sha256": "670749252cc432ba6fbcb488696af74ed0193d5c9b7a64a5ca735e1bdcd467e0"
+      }
+    },
+    "stairs/seq-04/frame-000375": {
+      "color.png": {
+        "path": "stairs/seq-04/frame-000375.color.png",
+        "sha256": "fbcdd981ffb79e99f920a7762259ff8ca5e8bdf22dd446eefe7ceb9c136709df"
+      },
+      "depth.png": {
+        "path": "stairs/seq-04/frame-000375.depth.png",
+        "sha256": "a0cbde4d2b21563647485f1b97c9f5b3562c6ba02bcbee93ae7266c1a66e24ba"
+      },
+      "pose.txt": {
+        "path": "stairs/seq-04/frame-000375.pose.txt",
+        "sha256": "24392b2ccb2574d881695c4faad8b31efa7df8f0e4e4211f6678ccbbd3be3ff9"
+      }
+    },
+    "stairs/seq-04/frame-000005": {
+      "color.png": {
+        "path": "stairs/seq-04/frame-000005.color.png",
+        "sha256": "bfcd15e8a0b48e2437b9bda88669654f348110d2cf554f6844acee9f3b4f8dbe"
+      },
+      "depth.png": {
+        "path": "stairs/seq-04/frame-000005.depth.png",
+        "sha256": "39a0b8e4f2dd07720c8976f325e4e3b07543335837b82befeeae720aafe7ddef"
+      },
+      "pose.txt": {
+        "path": "stairs/seq-04/frame-000005.pose.txt",
+        "sha256": "b8b49cf19d6ffa6e30a32b8655e3ed562f0f16c5c7f74858a66013adfb09b7d9"
+      }
+    },
+    "stairs/seq-04/frame-000085": {
+      "color.png": {
+        "path": "stairs/seq-04/frame-000085.color.png",
+        "sha256": "32ddf2aa447baa55f572b79b00db2d373b728e78f2e838d37689c175a63c0a3b"
+      },
+      "depth.png": {
+        "path": "stairs/seq-04/frame-000085.depth.png",
+        "sha256": "04f42567ace2bf23afc1dd2674637ca945dabece91a518d0be6fb2d77da1be1c"
+      },
+      "pose.txt": {
+        "path": "stairs/seq-04/frame-000085.pose.txt",
+        "sha256": "e536d532e4d5570a9d4ba236ef2a65e76ef9974640bd60ca3498bcf1311befea"
+      }
+    },
+    "stairs/seq-04/frame-000165": {
+      "color.png": {
+        "path": "stairs/seq-04/frame-000165.color.png",
+        "sha256": "0b49f9981d9060acf35e8aca1608feac5213a7ece74128b0a4513e5f6a3f3057"
+      },
+      "depth.png": {
+        "path": "stairs/seq-04/frame-000165.depth.png",
+        "sha256": "19efcbe4044b5d79d3d145468fdcef3e748c3f0483aa7a5a20eb8945ced0a095"
+      },
+      "pose.txt": {
+        "path": "stairs/seq-04/frame-000165.pose.txt",
+        "sha256": "dbbad1152a68853d105739424e96ab4b0c1e79fcfa8163edac4efab58a463263"
+      }
+    },
+    "stairs/seq-04/frame-000245": {
+      "color.png": {
+        "path": "stairs/seq-04/frame-000245.color.png",
+        "sha256": "320f28f9ac4a3310b6c7c352f18ed9309306aa94998218c70eacd629c0247555"
+      },
+      "depth.png": {
+        "path": "stairs/seq-04/frame-000245.depth.png",
+        "sha256": "76588e9f1923d2c8627981a1bf29a2bf4dda716c1bd43e68700b3fc7bac9c9e4"
+      },
+      "pose.txt": {
+        "path": "stairs/seq-04/frame-000245.pose.txt",
+        "sha256": "4aee4867139a82855ca7a44a8c7f19d8be8d39630bae528c5f1deeec89280828"
+      }
+    },
+    "stairs/seq-04/frame-000325": {
+      "color.png": {
+        "path": "stairs/seq-04/frame-000325.color.png",
+        "sha256": "e8755de806dd610b053b7cf9e495e6b2982263e366704d038128fc3f0e4c2778"
+      },
+      "depth.png": {
+        "path": "stairs/seq-04/frame-000325.depth.png",
+        "sha256": "40af02508cf10f79f3e4db6858628d1b6ac5af60eb789fc3255753b43011171d"
+      },
+      "pose.txt": {
+        "path": "stairs/seq-04/frame-000325.pose.txt",
+        "sha256": "c927f87c3d670ef2a7fae9282f5ef394048694f8d344032cb6027d773440f4d7"
+      }
+    }
+  },
+  "windows": [
+    {
+      "id": "chess_seq-05_c000165_s020",
+      "slug": "chess_seq-05_c000165_s020",
+      "dataset": "7scenes",
+      "recording": "chess/seq-05",
+      "room": "chess/seq-05",
+      "site_group": "chess",
+      "raster": [
+        392,
+        518
+      ],
+      "center_frame_id": 165,
+      "center_view_index": 2,
+      "stride_frames": 20,
+      "frame_ids": [
+        125,
+        145,
+        165,
+        185,
+        205
+      ],
+      "frames": [
+        125,
+        145,
+        165,
+        185,
+        205
+      ],
+      "temporal_span_frames": 80,
+      "source_frame_ids": [
+        "chess/seq-05/frame-000125",
+        "chess/seq-05/frame-000145",
+        "chess/seq-05/frame-000165",
+        "chess/seq-05/frame-000185",
+        "chess/seq-05/frame-000205"
+      ],
+      "model_path": "model/chess_seq-05_c000165_s020.npz",
+      "reference_path": "reference/chess_seq-05_c000165_s020.npz",
+      "valid_reference_points_per_view": [
+        148640,
+        152402,
+        151103,
+        141922,
+        111125
+      ],
+      "input_sha256": "655947107cda5c670e916d2a4305aabf3daec9604db411ca4dc92403b372beb2",
+      "reference_sha256": "65125a3707fe663b4a069f70d810b1dc30e249dff7df20f8a522364b895d31c5",
+      "input_file_sha256": "e78f8fb0c63bb5c7405813d2f7f08ee9908a4ae7e63fa2c6482488c08737c9b0",
+      "reference_file_sha256": "d6d4fcbd0ef5ad288a37465ae0b7861f7b6460654e29eb734b2755b8f5a2d69b",
+      "geometry": {
+        "center_to_source_baselines_m": [
+          0.384158405711032,
+          0.14258673409482422,
+          0.2793182967232623,
+          0.5199247533538699
+        ],
+        "mean_center_to_source_baseline_m": 0.33149704747074715,
+        "endpoint_baseline_m": 0.576625963155455,
+        "adjacent_baselines_m": [
+          0.2751897508613716,
+          0.14258673409482422,
+          0.2793182967232623,
+          0.24287277204192498
+        ],
+        "center_to_source_rotation_deg": [
+          38.728901316202574,
+          20.530170649746648,
+          10.276635215987895,
+          18.232485268536966
+        ],
+        "mean_center_to_source_rotation_deg": 21.94204811261852,
+        "center_to_source_in_frame_fraction": [
+          0.7809224318658281,
+          0.9058001397624039,
+          0.63319357092942,
+          0.38392732354996506
+        ],
+        "center_to_source_depth_consistent_fraction": [
+          0.5425576519916142,
+          0.7279524807826695,
+          0.4853948287910552,
+          0.2127183787561146
+        ],
+        "center_depth_samples": 14310
+      }
+    },
+    {
+      "id": "chess_seq-05_c000335_s080",
+      "slug": "chess_seq-05_c000335_s080",
+      "dataset": "7scenes",
+      "recording": "chess/seq-05",
+      "room": "chess/seq-05",
+      "site_group": "chess",
+      "raster": [
+        392,
+        518
+      ],
+      "center_frame_id": 335,
+      "center_view_index": 2,
+      "stride_frames": 80,
+      "frame_ids": [
+        175,
+        255,
+        335,
+        415,
+        495
+      ],
+      "frames": [
+        175,
+        255,
+        335,
+        415,
+        495
+      ],
+      "temporal_span_frames": 320,
+      "source_frame_ids": [
+        "chess/seq-05/frame-000175",
+        "chess/seq-05/frame-000255",
+        "chess/seq-05/frame-000335",
+        "chess/seq-05/frame-000415",
+        "chess/seq-05/frame-000495"
+      ],
+      "model_path": "model/chess_seq-05_c000335_s080.npz",
+      "reference_path": "reference/chess_seq-05_c000335_s080.npz",
+      "valid_reference_points_per_view": [
+        150410,
+        138930,
+        154049,
+        140030,
+        138251
+      ],
+      "input_sha256": "1321a8d02f7b0b9ea3f66e42fe11c0f1cbd359c7e96187d8a4b4d588dcbe1a56",
+      "reference_sha256": "ca46134849f841443fd9e5b45819fb4373f68212ddbe51a5616ca7e0e2f6c8da",
+      "input_file_sha256": "035f6143ec25a6a01a64eb30f7466eac960d0e6a45d080a4eb04c445394ed79f",
+      "reference_file_sha256": "9bbd0639a8a63fd195df39969bdf1c749e0c57bbca03cdb7024b41949fc45d5a",
+      "geometry": {
+        "center_to_source_baselines_m": [
+          0.7923715691027104,
+          0.6292536948225048,
+          0.5659545055650591,
+          1.385524412540028
+        ],
+        "mean_center_to_source_baseline_m": 0.8432760455075756,
+        "endpoint_baseline_m": 1.128589246289585,
+        "adjacent_baselines_m": [
+          0.6066913012104976,
+          0.6292536948225048,
+          0.5659545055650591,
+          1.2054268695829802
+        ],
+        "center_to_source_rotation_deg": [
+          36.957583541657186,
+          52.29444130464312,
+          21.37483735198866,
+          39.58657047550526
+        ],
+        "mean_center_to_source_rotation_deg": 37.55335816844856,
+        "center_to_source_in_frame_fraction": [
+          0.8329798152582962,
+          0.37167293876154633,
+          0.9948682860075265,
+          0.9993841943209032
+        ],
+        "center_to_source_depth_consistent_fraction": [
+          0.44317482039001027,
+          0.24160109476565172,
+          0.7648990762914814,
+          0.5498460485802258
+        ],
+        "center_depth_samples": 14615
+      }
+    },
+    {
+      "id": "fire_seq-04_c000335_s020",
+      "slug": "fire_seq-04_c000335_s020",
+      "dataset": "7scenes",
+      "recording": "fire/seq-04",
+      "room": "fire/seq-04",
+      "site_group": "fire",
+      "raster": [
+        392,
+        518
+      ],
+      "center_frame_id": 335,
+      "center_view_index": 2,
+      "stride_frames": 20,
+      "frame_ids": [
+        295,
+        315,
+        335,
+        355,
+        375
+      ],
+      "frames": [
+        295,
+        315,
+        335,
+        355,
+        375
+      ],
+      "temporal_span_frames": 80,
+      "source_frame_ids": [
+        "fire/seq-04/frame-000295",
+        "fire/seq-04/frame-000315",
+        "fire/seq-04/frame-000335",
+        "fire/seq-04/frame-000355",
+        "fire/seq-04/frame-000375"
+      ],
+      "model_path": "model/fire_seq-04_c000335_s020.npz",
+      "reference_path": "reference/fire_seq-04_c000335_s020.npz",
+      "valid_reference_points_per_view": [
+        140620,
+        148173,
+        148445,
+        152908,
+        149461
+      ],
+      "input_sha256": "8042a33e8f35cf3c8f8811e91b607acc17a4c4dc4fe018cdc9d0ff7bfca11379",
+      "reference_sha256": "9d6078cd336bfc31b2031634dce9585fb5615cd95eb8cc80cd0f65b860efa89e",
+      "input_file_sha256": "96f9cd003b9f03d35c7b885f87962090932f02822b58b17c3d6939e2df9b4d62",
+      "reference_file_sha256": "d7638ae4ca40f2f93ac287733b53f2b31f34244dec765ea83e2d7934a5224d0d",
+      "geometry": {
+        "center_to_source_baselines_m": [
+          0.3959403036259362,
+          0.18420685229766293,
+          0.20917906749917073,
+          0.34995546940412875
+        ],
+        "mean_center_to_source_baseline_m": 0.2848204232067246,
+        "endpoint_baseline_m": 0.7190918177181316,
+        "adjacent_baselines_m": [
+          0.2364511289443979,
+          0.18420685229766293,
+          0.20917906749917073,
+          0.14485398938329702
+        ],
+        "center_to_source_rotation_deg": [
+          24.001733363125002,
+          11.548606392977197,
+          2.825853032845311,
+          12.389999614755045
+        ],
+        "mean_center_to_source_rotation_deg": 12.691548100925637,
+        "center_to_source_in_frame_fraction": [
+          0.8869466354011227,
+          0.9960918070063242,
+          0.8356427201023235,
+          0.5675406807361615
+        ],
+        "center_to_source_depth_consistent_fraction": [
+          0.6029275918425353,
+          0.8612946777517232,
+          0.6761173879059191,
+          0.4170397214524266
+        ],
+        "center_depth_samples": 14073
+      }
+    },
+    {
+      "id": "fire_seq-04_c000165_s080",
+      "slug": "fire_seq-04_c000165_s080",
+      "dataset": "7scenes",
+      "recording": "fire/seq-04",
+      "room": "fire/seq-04",
+      "site_group": "fire",
+      "raster": [
+        392,
+        518
+      ],
+      "center_frame_id": 165,
+      "center_view_index": 2,
+      "stride_frames": 80,
+      "frame_ids": [
+        5,
+        85,
+        165,
+        245,
+        325
+      ],
+      "frames": [
+        5,
+        85,
+        165,
+        245,
+        325
+      ],
+      "temporal_span_frames": 320,
+      "source_frame_ids": [
+        "fire/seq-04/frame-000005",
+        "fire/seq-04/frame-000085",
+        "fire/seq-04/frame-000165",
+        "fire/seq-04/frame-000245",
+        "fire/seq-04/frame-000325"
+      ],
+      "model_path": "model/fire_seq-04_c000165_s080.npz",
+      "reference_path": "reference/fire_seq-04_c000165_s080.npz",
+      "valid_reference_points_per_view": [
+        145340,
+        99193,
+        142121,
+        110827,
+        147664
+      ],
+      "input_sha256": "b4acf5e8cb3f644881aefc66067f354b2477d20cd4a7ef6b35e2c16c672dd8dc",
+      "reference_sha256": "182dbf7a05c5cc15ac0902a35ac0664c900eafb6ef1008392fca1ee4981335ea",
+      "input_file_sha256": "9d1cd8b9fffafa7a7d224a5e9d1d4ace6939727884c0fceffe698085b1ec5f31",
+      "reference_file_sha256": "7c848e1e9a090a863cc3685b4ad0f4a50d20eff31e3ed28c8392c53cd5033960",
+      "geometry": {
+        "center_to_source_baselines_m": [
+          0.9241511277591793,
+          0.7057060646977305,
+          0.6312634180050948,
+          0.8923934417225919
+        ],
+        "mean_center_to_source_baseline_m": 0.7883785130461491,
+        "endpoint_baseline_m": 0.36037973526412576,
+        "adjacent_baselines_m": [
+          0.8517648786641228,
+          0.7057060646977305,
+          0.6312634180050948,
+          0.7243754576243041
+        ],
+        "center_to_source_rotation_deg": [
+          69.80677162707788,
+          27.188763151611262,
+          62.145183040062456,
+          95.90831012925048
+        ],
+        "mean_center_to_source_rotation_deg": 63.76225698700052,
+        "center_to_source_in_frame_fraction": [
+          0.7522465651689566,
+          0.9156331229112514,
+          0.4635722242851838,
+          0.66750835499443
+        ],
+        "center_to_source_depth_consistent_fraction": [
+          0.47374675083549944,
+          0.6036390642406239,
+          0.26513182324545115,
+          0.39190493873004084
+        ],
+        "center_depth_samples": 13465
+      }
+    },
+    {
+      "id": "heads_seq-01_c000165_s020",
+      "slug": "heads_seq-01_c000165_s020",
+      "dataset": "7scenes",
+      "recording": "heads/seq-01",
+      "room": "heads/seq-01",
+      "site_group": "heads",
+      "raster": [
+        392,
+        518
+      ],
+      "center_frame_id": 165,
+      "center_view_index": 2,
+      "stride_frames": 20,
+      "frame_ids": [
+        125,
+        145,
+        165,
+        185,
+        205
+      ],
+      "frames": [
+        125,
+        145,
+        165,
+        185,
+        205
+      ],
+      "temporal_span_frames": 80,
+      "source_frame_ids": [
+        "heads/seq-01/frame-000125",
+        "heads/seq-01/frame-000145",
+        "heads/seq-01/frame-000165",
+        "heads/seq-01/frame-000185",
+        "heads/seq-01/frame-000205"
+      ],
+      "model_path": "model/heads_seq-01_c000165_s020.npz",
+      "reference_path": "reference/heads_seq-01_c000165_s020.npz",
+      "valid_reference_points_per_view": [
+        115210,
+        138670,
+        147814,
+        151641,
+        150158
+      ],
+      "input_sha256": "12497c026e3761b12c84d9ea49a9913223b15c9db0336ce2b12cc1b56b8772bd",
+      "reference_sha256": "a42c95145c143231d70781a4465d4c74a34c1dc72e79b84420a585b5bcacb92b",
+      "input_file_sha256": "f3eb2971a3efbc64827653ff6b65a2509fe78ab10988c8b1954a2a324072a968",
+      "reference_file_sha256": "9a59200a6d23fc66d0fb4bc12b0c0c5c4a92a91bfc576f73dd33fd341daffa0b",
+      "geometry": {
+        "center_to_source_baselines_m": [
+          0.270421138741401,
+          0.14442346699851355,
+          0.16912330402187925,
+          0.2884585087443585
+        ],
+        "mean_center_to_source_baseline_m": 0.21810660462653808,
+        "endpoint_baseline_m": 0.539257003147068,
+        "adjacent_baselines_m": [
+          0.14152953433925022,
+          0.14442346699851355,
+          0.16912330402187925,
+          0.1279600557375203
+        ],
+        "center_to_source_rotation_deg": [
+          13.98703129353454,
+          5.161292190676216,
+          15.95916021273037,
+          36.72249182251319
+        ],
+        "mean_center_to_source_rotation_deg": 17.95749387986358,
+        "center_to_source_in_frame_fraction": [
+          0.8360186179735052,
+          0.8547798066595059,
+          0.390046544933763,
+          0.05520945220193341
+        ],
+        "center_to_source_depth_consistent_fraction": [
+          0.49351951306838526,
+          0.6364482635159326,
+          0.33276047261009667,
+          0.03186537773003938
+        ],
+        "center_depth_samples": 13965
+      }
+    },
+    {
+      "id": "heads_seq-01_c000335_s080",
+      "slug": "heads_seq-01_c000335_s080",
+      "dataset": "7scenes",
+      "recording": "heads/seq-01",
+      "room": "heads/seq-01",
+      "site_group": "heads",
+      "raster": [
+        392,
+        518
+      ],
+      "center_frame_id": 335,
+      "center_view_index": 2,
+      "stride_frames": 80,
+      "frame_ids": [
+        175,
+        255,
+        335,
+        415,
+        495
+      ],
+      "frames": [
+        175,
+        255,
+        335,
+        415,
+        495
+      ],
+      "temporal_span_frames": 320,
+      "source_frame_ids": [
+        "heads/seq-01/frame-000175",
+        "heads/seq-01/frame-000255",
+        "heads/seq-01/frame-000335",
+        "heads/seq-01/frame-000415",
+        "heads/seq-01/frame-000495"
+      ],
+      "model_path": "model/heads_seq-01_c000335_s080.npz",
+      "reference_path": "reference/heads_seq-01_c000335_s080.npz",
+      "valid_reference_points_per_view": [
+        152720,
+        150080,
+        125184,
+        132788,
+        154505
+      ],
+      "input_sha256": "d87ac5e69c6c412988af03bf8e27dbf7bc3f94543fe22d30f7122c9884bdfbed",
+      "reference_sha256": "06608bbe66376edd2ea0c6c16795963f7e6e56a11e270040e441c8d6839db95f",
+      "input_file_sha256": "dab19776c6a11ada510abd4b7209f6c4502eab0d73b7e6aeb6803c36b8d688fd",
+      "reference_file_sha256": "6561ed72acc13925980e1850cc1d192dae6ebfccc6c51c3a55e80225ea677422",
+      "geometry": {
+        "center_to_source_baselines_m": [
+          0.9091159998878166,
+          0.5648022049306257,
+          0.5326855033214474,
+          0.8394586164358122
+        ],
+        "mean_center_to_source_baseline_m": 0.7115155811439254,
+        "endpoint_baseline_m": 0.2922536119127471,
+        "adjacent_baselines_m": [
+          0.39041551219108556,
+          0.5648022049306257,
+          0.5326855033214474,
+          0.5289847125294146
+        ],
+        "center_to_source_rotation_deg": [
+          57.47083173880878,
+          68.04639163110362,
+          39.699295208987415,
+          45.663184944469165
+        ],
+        "mean_center_to_source_rotation_deg": 52.71992588084224,
+        "center_to_source_in_frame_fraction": [
+          0.28438346883468835,
+          0.6244071815718157,
+          0.7314532520325203,
+          0.5929878048780488
+        ],
+        "center_to_source_depth_consistent_fraction": [
+          0.14337737127371275,
+          0.2870088075880759,
+          0.38025067750677505,
+          0.35721544715447157
+        ],
+        "center_depth_samples": 11808
+      }
+    },
+    {
+      "id": "office_seq-09_c000335_s020",
+      "slug": "office_seq-09_c000335_s020",
+      "dataset": "7scenes",
+      "recording": "office/seq-09",
+      "room": "office/seq-09",
+      "site_group": "office",
+      "raster": [
+        392,
+        518
+      ],
+      "center_frame_id": 335,
+      "center_view_index": 2,
+      "stride_frames": 20,
+      "frame_ids": [
+        295,
+        315,
+        335,
+        355,
+        375
+      ],
+      "frames": [
+        295,
+        315,
+        335,
+        355,
+        375
+      ],
+      "temporal_span_frames": 80,
+      "source_frame_ids": [
+        "office/seq-09/frame-000295",
+        "office/seq-09/frame-000315",
+        "office/seq-09/frame-000335",
+        "office/seq-09/frame-000355",
+        "office/seq-09/frame-000375"
+      ],
+      "model_path": "model/office_seq-09_c000335_s020.npz",
+      "reference_path": "reference/office_seq-09_c000335_s020.npz",
+      "valid_reference_points_per_view": [
+        145985,
+        149765,
+        149944,
+        155508,
+        154378
+      ],
+      "input_sha256": "d23ee1a31f7ebf62a3a9b2565d475c07a765849ed0ce9770ac76980a5c13bb61",
+      "reference_sha256": "11f012da299a8e3ce38a2adbec4688c96bc44415ccf525850f4efda0bcd819df",
+      "input_file_sha256": "d90c4803855dd9e8ec6b6fb1a0820fbd4b91c3f654b8384509ce3c83bb8b2698",
+      "reference_file_sha256": "a6f055e5088d4121af76524327dfa1db34f9483e488d4405da05a4aeb6769da7",
+      "geometry": {
+        "center_to_source_baselines_m": [
+          0.6398462775019611,
+          0.3690289704578405,
+          0.40056282852417513,
+          0.7368238949005824
+        ],
+        "mean_center_to_source_baseline_m": 0.5365654928461397,
+        "endpoint_baseline_m": 1.3586578927086352,
+        "adjacent_baselines_m": [
+          0.2800039123706997,
+          0.3690289704578405,
+          0.40056282852417513,
+          0.33732750672312906
+        ],
+        "center_to_source_rotation_deg": [
+          20.376398127678737,
+          7.21938075736881,
+          23.199886875010264,
+          45.51090748938402
+        ],
+        "mean_center_to_source_rotation_deg": 24.07664331236046,
+        "center_to_source_in_frame_fraction": [
+          0.9754839621308464,
+          1.0,
+          0.4898968489472941,
+          0.1685036032217041
+        ],
+        "center_to_source_depth_consistent_fraction": [
+          0.7418397626112759,
+          0.8630775752437474,
+          0.35784937120248694,
+          0.08449908153172248
+        ],
+        "center_depth_samples": 14154
+      }
+    },
+    {
+      "id": "office_seq-09_c000165_s080",
+      "slug": "office_seq-09_c000165_s080",
+      "dataset": "7scenes",
+      "recording": "office/seq-09",
+      "room": "office/seq-09",
+      "site_group": "office",
+      "raster": [
+        392,
+        518
+      ],
+      "center_frame_id": 165,
+      "center_view_index": 2,
+      "stride_frames": 80,
+      "frame_ids": [
+        5,
+        85,
+        165,
+        245,
+        325
+      ],
+      "frames": [
+        5,
+        85,
+        165,
+        245,
+        325
+      ],
+      "temporal_span_frames": 320,
+      "source_frame_ids": [
+        "office/seq-09/frame-000005",
+        "office/seq-09/frame-000085",
+        "office/seq-09/frame-000165",
+        "office/seq-09/frame-000245",
+        "office/seq-09/frame-000325"
+      ],
+      "model_path": "model/office_seq-09_c000165_s080.npz",
+      "reference_path": "reference/office_seq-09_c000165_s080.npz",
+      "valid_reference_points_per_view": [
+        145114,
+        140884,
+        143268,
+        155205,
+        143427
+      ],
+      "input_sha256": "53198c1d6d3fbea45f4c3948676282deb09fa4888afb9b41f505c875cb7ec596",
+      "reference_sha256": "ba9512ef328af692c0fdf98e29b285f9c8f77b3ab0bc66fa8e89ededceaa6895",
+      "input_file_sha256": "fc6bd57859f32cb3df9c5445aa8026f6d22fa1bdbee083e1029af5d002cda5c6",
+      "reference_file_sha256": "9184474649475b7c121b05c7c00629b848ac8bde62fe89beb9635618f3012a1b",
+      "geometry": {
+        "center_to_source_baselines_m": [
+          1.6504801070141808,
+          0.9947806844020811,
+          0.9395112638272013,
+          0.886254764216448
+        ],
+        "mean_center_to_source_baseline_m": 1.117756704864978,
+        "endpoint_baseline_m": 1.6040289508529924,
+        "adjacent_baselines_m": [
+          1.183246888305613,
+          0.9947806844020811,
+          0.9395112638272013,
+          0.23216260759228952
+        ],
+        "center_to_source_rotation_deg": [
+          9.141177243706691,
+          9.89945218380796,
+          52.701437163115365,
+          90.34392140800931
+        ],
+        "mean_center_to_source_rotation_deg": 40.52149699965983,
+        "center_to_source_in_frame_fraction": [
+          1.0,
+          0.6216236108044454,
+          0.69824096562891,
+          0.0
+        ],
+        "center_to_source_depth_consistent_fraction": [
+          0.7914182674615441,
+          0.2748951203356149,
+          0.40060351806874217,
+          0.0
+        ],
+        "center_depth_samples": 13587
+      }
+    },
+    {
+      "id": "redkitchen_seq-14_c000165_s020",
+      "slug": "redkitchen_seq-14_c000165_s020",
+      "dataset": "7scenes",
+      "recording": "redkitchen/seq-14",
+      "room": "redkitchen/seq-14",
+      "site_group": "redkitchen",
+      "raster": [
+        392,
+        518
+      ],
+      "center_frame_id": 165,
+      "center_view_index": 2,
+      "stride_frames": 20,
+      "frame_ids": [
+        125,
+        145,
+        165,
+        185,
+        205
+      ],
+      "frames": [
+        125,
+        145,
+        165,
+        185,
+        205
+      ],
+      "temporal_span_frames": 80,
+      "source_frame_ids": [
+        "redkitchen/seq-14/frame-000125",
+        "redkitchen/seq-14/frame-000145",
+        "redkitchen/seq-14/frame-000165",
+        "redkitchen/seq-14/frame-000185",
+        "redkitchen/seq-14/frame-000205"
+      ],
+      "model_path": "model/redkitchen_seq-14_c000165_s020.npz",
+      "reference_path": "reference/redkitchen_seq-14_c000165_s020.npz",
+      "valid_reference_points_per_view": [
+        147601,
+        150682,
+        146880,
+        135558,
+        131197
+      ],
+      "input_sha256": "7daab060f377b2218378b4fdb83b188092f33b4d67d0cae54571363ccd6cbb83",
+      "reference_sha256": "85b270edf95f42740edc3229d5282fa75c9c8b50a1cf49ea0dd8f10729ad37ee",
+      "input_file_sha256": "d805855c0decc109e4d26bce885548b0bf86932ebeca67577fb09f6fdfba26cc",
+      "reference_file_sha256": "5fef5bc04d0515023aa5b25c177390456b07d792002099395d20f7f1e3c75108",
+      "geometry": {
+        "center_to_source_baselines_m": [
+          0.5345624801907757,
+          0.34722436837390946,
+          0.32263864979249995,
+          0.5692026060685184
+        ],
+        "mean_center_to_source_baseline_m": 0.4434070261064259,
+        "endpoint_baseline_m": 1.1020431865576112,
+        "adjacent_baselines_m": [
+          0.1973471854665242,
+          0.34722436837390946,
+          0.32263864979249995,
+          0.25087864958680867
+        ],
+        "center_to_source_rotation_deg": [
+          20.273559696645385,
+          14.480593569562002,
+          24.847990187801297,
+          37.14573648883221
+        ],
+        "mean_center_to_source_rotation_deg": 24.186969985710224,
+        "center_to_source_in_frame_fraction": [
+          0.6079349078341014,
+          0.7057171658986175,
+          0.7088853686635944,
+          0.5212413594470046
+        ],
+        "center_to_source_depth_consistent_fraction": [
+          0.41265841013824883,
+          0.5334821428571429,
+          0.47609447004608296,
+          0.29298675115207373
+        ],
+        "center_depth_samples": 13888
+      }
+    },
+    {
+      "id": "redkitchen_seq-14_c000335_s080",
+      "slug": "redkitchen_seq-14_c000335_s080",
+      "dataset": "7scenes",
+      "recording": "redkitchen/seq-14",
+      "room": "redkitchen/seq-14",
+      "site_group": "redkitchen",
+      "raster": [
+        392,
+        518
+      ],
+      "center_frame_id": 335,
+      "center_view_index": 2,
+      "stride_frames": 80,
+      "frame_ids": [
+        175,
+        255,
+        335,
+        415,
+        495
+      ],
+      "frames": [
+        175,
+        255,
+        335,
+        415,
+        495
+      ],
+      "temporal_span_frames": 320,
+      "source_frame_ids": [
+        "redkitchen/seq-14/frame-000175",
+        "redkitchen/seq-14/frame-000255",
+        "redkitchen/seq-14/frame-000335",
+        "redkitchen/seq-14/frame-000415",
+        "redkitchen/seq-14/frame-000495"
+      ],
+      "model_path": "model/redkitchen_seq-14_c000335_s080.npz",
+      "reference_path": "reference/redkitchen_seq-14_c000335_s080.npz",
+      "valid_reference_points_per_view": [
+        141464,
+        151765,
+        153447,
+        146326,
+        155362
+      ],
+      "input_sha256": "8ed6278915b94666c7ee3fbf9ddb32d317984359d0921e374ba3fca84412ec5b",
+      "reference_sha256": "b1cf239da8d84c528c1e21d9fbc21af198332a14e386e7e112a802d3e7803ac8",
+      "input_file_sha256": "c5f363a48db8a83f926b29f2ed62462d0cdf4fa29824892d0b101d099f125b96",
+      "reference_file_sha256": "88f5f2d814af02251bba3aff4c6e1198938e503e27c6412984ce718d85bc068c",
+      "geometry": {
+        "center_to_source_baselines_m": [
+          1.1528011497961752,
+          0.41888647268802476,
+          0.7917814852998377,
+          0.6168373516492686
+        ],
+        "mean_center_to_source_baseline_m": 0.7450766148583267,
+        "endpoint_baseline_m": 1.07738312002296,
+        "adjacent_baselines_m": [
+          0.785110374768661,
+          0.41888647268802476,
+          0.7917814852998377,
+          0.7219387522824876
+        ],
+        "center_to_source_rotation_deg": [
+          58.2798357139746,
+          22.829435421646373,
+          22.435577271424446,
+          11.773921611783512
+        ],
+        "mean_center_to_source_rotation_deg": 28.829692504707232,
+        "center_to_source_in_frame_fraction": [
+          0.6236773395630067,
+          0.801223031469012,
+          0.3724062113508314,
+          0.5289267555311254
+        ],
+        "center_to_source_depth_consistent_fraction": [
+          0.42297650130548303,
+          0.5726260821767212,
+          0.28267143053456095,
+          0.43678713755668547
+        ],
+        "center_depth_samples": 14554
+      }
+    },
+    {
+      "id": "stairs_seq-04_c000335_s020",
+      "slug": "stairs_seq-04_c000335_s020",
+      "dataset": "7scenes",
+      "recording": "stairs/seq-04",
+      "room": "stairs/seq-04",
+      "site_group": "stairs",
+      "raster": [
+        392,
+        518
+      ],
+      "center_frame_id": 335,
+      "center_view_index": 2,
+      "stride_frames": 20,
+      "frame_ids": [
+        295,
+        315,
+        335,
+        355,
+        375
+      ],
+      "frames": [
+        295,
+        315,
+        335,
+        355,
+        375
+      ],
+      "temporal_span_frames": 80,
+      "source_frame_ids": [
+        "stairs/seq-04/frame-000295",
+        "stairs/seq-04/frame-000315",
+        "stairs/seq-04/frame-000335",
+        "stairs/seq-04/frame-000355",
+        "stairs/seq-04/frame-000375"
+      ],
+      "model_path": "model/stairs_seq-04_c000335_s020.npz",
+      "reference_path": "reference/stairs_seq-04_c000335_s020.npz",
+      "valid_reference_points_per_view": [
+        134959,
+        141955,
+        138296,
+        144928,
+        146548
+      ],
+      "input_sha256": "0c28d0608df722061feaae0b2ef71494a973ebbb5a3b268d19cb2bd99302cb6d",
+      "reference_sha256": "49578fdaaeb3dd100c3598b3a51d4a12ad80930936ffb5052693430dd69be945",
+      "input_file_sha256": "e1e32619aeb236d5b583449819d8db9413fb617c6b734c944b9a403583c2ceb9",
+      "reference_file_sha256": "8d26ccab0c1a205b83018b9cc3c564daf3c4015425b984eb00bf64f08ec9da3f",
+      "geometry": {
+        "center_to_source_baselines_m": [
+          0.2469786776005089,
+          0.17411936646928802,
+          0.07980276850345794,
+          0.119980369734955
+        ],
+        "mean_center_to_source_baseline_m": 0.15522029557705244,
+        "endpoint_baseline_m": 0.3162660827992341,
+        "adjacent_baselines_m": [
+          0.07586674474201052,
+          0.17411936646928802,
+          0.07980276850345794,
+          0.04531125359164108
+        ],
+        "center_to_source_rotation_deg": [
+          6.995728351157424,
+          3.6349769159594723,
+          2.394595337860823,
+          3.5377984900334964
+        ],
+        "mean_center_to_source_rotation_deg": 4.140774773752804,
+        "center_to_source_in_frame_fraction": [
+          0.9381710195690246,
+          0.955227290032742,
+          0.9980963983857458,
+          0.9227899185258509
+        ],
+        "center_to_source_depth_consistent_fraction": [
+          0.7944110256605498,
+          0.7806289499733495,
+          0.8467981420848245,
+          0.789004797076068
+        ],
+        "center_depth_samples": 13133
+      }
+    },
+    {
+      "id": "stairs_seq-04_c000165_s080",
+      "slug": "stairs_seq-04_c000165_s080",
+      "dataset": "7scenes",
+      "recording": "stairs/seq-04",
+      "room": "stairs/seq-04",
+      "site_group": "stairs",
+      "raster": [
+        392,
+        518
+      ],
+      "center_frame_id": 165,
+      "center_view_index": 2,
+      "stride_frames": 80,
+      "frame_ids": [
+        5,
+        85,
+        165,
+        245,
+        325
+      ],
+      "frames": [
+        5,
+        85,
+        165,
+        245,
+        325
+      ],
+      "temporal_span_frames": 320,
+      "source_frame_ids": [
+        "stairs/seq-04/frame-000005",
+        "stairs/seq-04/frame-000085",
+        "stairs/seq-04/frame-000165",
+        "stairs/seq-04/frame-000245",
+        "stairs/seq-04/frame-000325"
+      ],
+      "model_path": "model/stairs_seq-04_c000165_s080.npz",
+      "reference_path": "reference/stairs_seq-04_c000165_s080.npz",
+      "valid_reference_points_per_view": [
+        137613,
+        131462,
+        151486,
+        150048,
+        142530
+      ],
+      "input_sha256": "56de995fa6b46ecd0cc96016f44ddb0221b06f9cde8a9c3a346a19e6826887e5",
+      "reference_sha256": "0d09faad89e9c219f56412a8c1c4e3fda610cd38be3d66607542c81039d9005b",
+      "input_file_sha256": "7bd61a1f87b231ae1842a11b7057857fbd66c40a5e7dd39eb6d3dce7dd00843b",
+      "reference_file_sha256": "7105cc2797b0ad6dfe3292fa5fc06cacac06fb9066b84eff18e49859075df891",
+      "geometry": {
+        "center_to_source_baselines_m": [
+          0.6227503535396576,
+          0.36264602582232414,
+          0.12467853823165802,
+          0.47092480765768924
+        ],
+        "mean_center_to_source_baseline_m": 0.39524993131283226,
+        "endpoint_baseline_m": 0.9407665290134849,
+        "adjacent_baselines_m": [
+          0.6376575034960427,
+          0.36264602582232414,
+          0.12467853823165802,
+          0.35201228608772117
+        ],
+        "center_to_source_rotation_deg": [
+          46.6302966236787,
+          51.32906832480057,
+          28.12638865414663,
+          34.004267624657864
+        ],
+        "mean_center_to_source_rotation_deg": 40.022505306820946,
+        "center_to_source_in_frame_fraction": [
+          0.38677800974251914,
+          0.22616562282533054,
+          0.4405706332637439,
+          0.3433542101600557
+        ],
+        "center_to_source_depth_consistent_fraction": [
+          0.18128044537230342,
+          0.1373695198329854,
+          0.35935977731384827,
+          0.23465553235908143
+        ],
+        "center_depth_samples": 14370
+      }
+    }
+  ],
+  "study": "tco_fresh_focal_v1"
+}
