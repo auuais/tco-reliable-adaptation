@@ -457,6 +457,24 @@ def write_markdown(result, path):
         lines += ["", "Camera ratios and aspect are medians across scored views. Pose discrepancy is the median "
                   "geodesic rotation error across the ten unordered camera pairs per window. The JSON includes "
                   "scale-normalized baseline shape errors and within-window raster and filter contrasts.", ""]
+        lines += [
+            "| Bicubic raster (H × W) | Native accuracy / completeness (mm) | "
+            "Supplied accuracy / completeness (mm) | Mean paired reduction accuracy / completeness |",
+            "| --- | ---: | ---: | ---: |",
+        ]
+        for group in result["summary"]:
+            if group["source"] != "resolution" or group["measurements"] is None:
+                continue
+            outcomes = group["measurements"]["outcomes"]
+            errors = [" / ".join(f"{outcomes[arm]['mean_error_mm'][key]:.2f}" for key in METRICS)
+                      for arm in ("native", "supplied")]
+            gains = " / ".join(f"{outcomes['supplied']['mean_gain_percent']['vs_frozen_native'][key]:+.2f}%"
+                               for key in METRICS)
+            lines.append(f"| {group['raster'].replace('x', ' × ')} | {errors[0]} | {errors[1]} | {gains} |")
+        lines += ["", "The two readouts share frozen depth. Their paired reduction uses the native "
+                  "readout as reference and identical valid pixel support within each raster.", ""]
+        if path.with_name("camera_sweep.png").is_file():
+            lines += ["![Focal ratios and rotation error for each matched window](camera_sweep.png)", ""]
         if result.get("checkpoint_storage", {}).get("parity", {}).get("identical"):
             storage = result["checkpoint_storage"]
             lines += [
