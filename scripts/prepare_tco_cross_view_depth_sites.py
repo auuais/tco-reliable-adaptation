@@ -275,7 +275,8 @@ def synthetic_packet(row, cameras):
                     raise ValueError("Unexpected publisher RGB raster")
                 rgb = np.array(picture)
             pose = np.array(row["poses"][str(uid)])
-            image, pc, mask, _ = convert_frame(rgb, hdf(members["range"][0]), camera, pose, None, row["asset_to_m"])
+            image, pc, mask, _ = convert_frame(
+                rgb, hdf(members["range"][0]), camera, pose, None, row["asset_to_m"], allow_empty=True)
             images.append(image)
             points.append(pc)
             masks.append(mask)
@@ -294,7 +295,7 @@ def synthetic_packet(row, cameras):
                   reference_file_sha256=packet(PREP / "reference" / (slug + ".npz"), truth))
     with patch("prepare_tco_frontier_hypersim.PREP", PREP):
         check_packet(record)
-    return record, sources
+    return record, dict(members=sources, reference_pixels_per_frame=[int(mask.sum()) for mask in masks])
 
 
 def real_packet(row):
@@ -357,6 +358,16 @@ def prepare():
         raise ValueError("Incomplete registry or incorrect registered raster")
     if any(len({r[key] for r in rooms}) != len(rooms) for key in ("site_group", "input_sha256", "reference_sha256")):
         raise ValueError("Duplicate site, model packet or reference packet")
+    reference_counts = {}
+    for row in rooms:
+        with np.load(PREP / "reference" / (row["slug"] + ".npz"), allow_pickle=False) as reference:
+            mask = reference["valid_mask"]
+            if mask.shape != (5, 392, 518) or mask.dtype != np.bool_:
+                raise ValueError("Invalid binary reference mask for " + row["room"])
+            reference_counts[row["slug"]] = mask.sum(axis=(1, 2)).tolist()
+    seal(PUB / "fixed_reference_support.json",
+         dict(source_lock_sha256=sha(LOCK), valid_pixels_per_frame=reference_counts,
+              geometry_interval_m=[0.2, 10.0], empty_frames_retained=True))
     seal(PUB / "fresh_packets.json", dict(study=STUDY, rooms=rooms, source_lock_sha256=sha(LOCK),
                                           scores_opened=False, rental_compute_usd=0))
 

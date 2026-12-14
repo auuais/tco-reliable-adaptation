@@ -72,7 +72,7 @@ def world_to_camera(gl_orientation, centre_asset, scale):
     return np.column_stack((w2c,-w2c@centre))
 
 
-def convert_frame(rgb, radial, cam, extr, position_asset=None, asset_scale=None):
+def convert_frame(rgb, radial, cam, extr, position_asset=None, asset_scale=None, *, allow_empty=False):
     w,h=cam["size"]
     if rgb.shape!=(h,w,3) or rgb.dtype!=np.uint8 or radial.shape!=(h,w):
         raise ValueError("Source modality raster mismatch")
@@ -95,7 +95,8 @@ def convert_frame(rgb, radial, cam, extr, position_asset=None, asset_scale=None)
     if int(mask.sum())==0:
         if position_asset is not None:
             raise BridgeSupportError("No evaluable geometry in fixed training frame")
-        raise ValueError("No evaluable geometry in fixed frame")
+        if not allow_empty:
+            raise ValueError("No evaluable geometry in fixed frame")
     view=direction[mask]*dist[mask,None]
     surface=np.zeros(z.shape+(3,),np.float32)
     surface[mask]=(view-extr[:,3])@extr[:,:3]
