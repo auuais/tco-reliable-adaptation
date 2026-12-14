@@ -1,0 +1,23 @@
+{
+  "study": "tco_cross_view_depth_policy_v1",
+  "plan": "docs/TCO_CROSS_VIEW_DEPTH_POLICY.md",
+  "prior_commit": "257b20b0445c8d3391f9d21bed8004647329c199",
+  "source_manifest": "manifests/tco_cross_view_depth_policy_v1_sites.json",
+  "packets": "results/tco_cross_view_depth_policy_v1/fresh_packets.json",
+  "threshold": "results/tco_cross_view_depth_policy_v1/development_threshold.json",
+  "sites": {"hypersim": 12, "arkitscenes": 4},
+  "views": 5,
+  "raster_hw": [392, 518],
+  "updates": 40,
+  "learning_rate": 0.0003,
+  "seed": 7,
+  "camera_rotation_deg": 1.0,
+  "camera_focal_factor": 1.1,
+  "depth_threshold_recipe": "median_supported_camera_agree_previous_six",
+  "depth_fallback_threshold": 0.01,
+  "depth_policy": "Preserve camera adapt. On camera skip, adapt iff finite supported D > threshold.",
+  "repeat_rule": "first_two_camera_agree_sites_in_source_manifest_order",
+  "max_allocated_mib": 8960,
+  "initial_tco_timeout_seconds": 2700,
+  "rental_spend_usd": 0
+}
