@@ -7,7 +7,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
-from matplotlib.ticker import FuncFormatter
+from matplotlib.ticker import FixedLocator, FuncFormatter, NullFormatter
 
 from report_tco_cross_view_depth_policy import ALWAYS, FROZEN, PUBLIC, gain, read, verified_rows
 
@@ -21,6 +21,8 @@ def main():
     if not support:
         return
     cutoff = 100 * read(PUBLIC / "development_threshold.json")["depth_threshold"]
+    horizontal = [100 * r["signal"]["depth"]["score"] for r in support] + [cutoff]
+    use_log = min(horizontal) > 0 and max(horizontal) > 20 * min(horizontal)
     fig, axes = plt.subplots(1, 2, figsize=(10.6, 4.3), sharex=True, constrained_layout=True)
     markers = {"arkitscenes": "^", "hypersim": "o"}
     colors = {True: "#146858", False: "#7b558d"}
@@ -38,6 +40,12 @@ def main():
         ax.grid(axis="y", alpha=.18)
         ax.set_title(("Accuracy", "Completeness")[index], fontweight="bold", loc="left")
         ax.set_xlabel("Frozen cross-view depth disagreement")
+        if use_log:
+            ax.set_xscale("log")
+            ticks = [n * 10**p for p in range(-5, 3) for n in (1, 2, 5)]
+            low, high = ax.get_xlim()
+            ax.xaxis.set_major_locator(FixedLocator([t for t in ticks if low <= t <= high]))
+            ax.xaxis.set_minor_formatter(NullFormatter())
         ax.xaxis.set_major_formatter(FuncFormatter(lambda v, pos: f"{v:g}%"))
         ax.yaxis.set_major_formatter(FuncFormatter(lambda v, pos: f"{v:g}%"))
         for edge in ("right", "top"):
@@ -46,6 +54,9 @@ def main():
     handles = [Line2D([], [], color=color, lw=0, marker="o", label=label)
                for color, label in ((colors[True], "Extra adaptation"), (colors[False], "Retained skip"))]
     handles.append(Line2D([], [], color="#333333", linestyle="--", label="Development cutoff"))
+    if len({r["dataset"] for r in support}) > 1:
+        for dataset, label in (("arkitscenes", "ARKitScenes"), ("hypersim", "Hypersim")):
+            handles.append(Line2D([], [], color="#444444", lw=0, marker=markers[dataset], label=label))
     axes[1].legend(handles=handles, fontsize=8, frameon=True)
     fig.suptitle(f"Depth-based choices on {len(support)} supported camera-agreeing sites",
                  fontweight="bold", fontsize=14)

@@ -1,0 +1,26 @@
+# Locked site results
+
+The table follows the source lock across 12 Hypersim scene prefixes and four ARKitScenes visits. Frame identifiers are publisher indices for Hypersim and trajectory timestamps in milliseconds for ARKitScenes.
+
+Each endpoint lists FrozenSupplied → TCO40SuppliedFocal error in mm, followed by the paired reduction in parentheses. Positive reductions indicate lower error with TCO40SuppliedFocal. The reduction compares both fixed outputs on every site regardless of the policy choice.
+
+Evidence from the [registered plan](../../docs/TCO_CROSS_VIEW_DEPTH_POLICY.md), [locked source windows](../../manifests/tco_cross_view_depth_policy_v1_sites.json), [packet hashes](fresh_packets.json) and [development cutoff](development_threshold.json).
+
+| Site | Dataset | Five frame IDs | Camera rule | Depth score | Final choice | Accuracy mm (Δ%) | Completeness mm (Δ%) | Evidence |
+| --- | --- | --- | --- | --- | --- | ---: | ---: | --- |
+| `hypersim/ai_024_002/cam_00` | Hypersim | 3, 4, 5, 6, 7 | Skip | 1.5414% | TCO40SuppliedFocal | 49.607 → 89.520 (-80.46%) | 26.287 → 72.820 (-177.02%) | [decision](decisions/hypersim__ai_024_002__cam_00.json) · [score](cells/hypersim__ai_024_002__cam_00.json) |
+| `hypersim/ai_026_002/cam_00` | Hypersim | 6, 7, 8, 9, 10 | Skip | 0.3877% | FrozenSupplied | 11.744 → 16.911 (-43.99%) | 11.735 → 16.152 (-37.64%) | [decision](decisions/hypersim__ai_026_002__cam_00.json) · [score](cells/hypersim__ai_026_002__cam_00.json) |
+| `hypersim/ai_028_005/cam_00` | Hypersim | 3, 7, 11, 15, 19 | Skip | 1.9832% | TCO40SuppliedFocal | 42.539 → 72.005 (-69.27%) | 68.225 → 90.302 (-32.36%) | [decision](decisions/hypersim__ai_028_005__cam_00.json) · [score](cells/hypersim__ai_028_005__cam_00.json) |
+| `hypersim/ai_030_001/cam_00` | Hypersim | 3, 11, 19, 27, 35 | Skip | Insufficient connected overlap | FrozenSupplied | 14.025 → 14.629 (-4.30%) | 13.683 → 14.019 (-2.45%) | [decision](decisions/hypersim__ai_030_001__cam_00.json) · [score](cells/hypersim__ai_030_001__cam_00.json) |
+| `hypersim/ai_031_008/cam_00` | Hypersim | 1, 2, 3, 4, 5 | Skip | 42.9270% | TCO40SuppliedFocal | 31.895 → 32.247 (-1.10%) | 21.570 → 22.347 (-3.61%) | [decision](decisions/hypersim__ai_031_008__cam_00.json) · [score](cells/hypersim__ai_031_008__cam_00.json) |
+| `hypersim/ai_033_002/cam_00` | Hypersim | 5, 7, 9, 11, 13 | Skip | 0.4183% | TCO40SuppliedFocal | 14.757 → 14.133 (+4.22%) | 9.974 → 9.786 (+1.88%) | [decision](decisions/hypersim__ai_033_002__cam_00.json) · [score](cells/hypersim__ai_033_002__cam_00.json) |
+| `hypersim/ai_034_002/cam_00` | Hypersim | 0, 1, 2, 3, 4 | Skip | 0.5741% | TCO40SuppliedFocal | 44.362 → 48.171 (-8.59%) | 25.937 → 29.977 (-15.58%) | [decision](decisions/hypersim__ai_034_002__cam_00.json) · [score](cells/hypersim__ai_034_002__cam_00.json) |
+| `hypersim/ai_035_001/cam_00` | Hypersim | 8, 9, 10, 11, 12 | Skip | 0.2461% | FrozenSupplied | 7.561 → 11.044 (-46.07%) | 5.835 → 7.618 (-30.56%) | [decision](decisions/hypersim__ai_035_001__cam_00.json) · [score](cells/hypersim__ai_035_001__cam_00.json) |
+| `hypersim/ai_037_009/cam_00` | Hypersim | 0, 4, 8, 12, 16 | Skip | 0.9961% | TCO40SuppliedFocal | 14.872 → 16.515 (-11.04%) | 9.895 → 12.117 (-22.45%) | [decision](decisions/hypersim__ai_037_009__cam_00.json) · [score](cells/hypersim__ai_037_009__cam_00.json) |
+| `hypersim/ai_039_002/cam_00` | Hypersim | 0, 2, 4, 6, 8 | Skip | 0.4722% | TCO40SuppliedFocal | 111.763 → 143.581 (-28.47%) | 105.485 → 138.612 (-31.40%) | [decision](decisions/hypersim__ai_039_002__cam_00.json) · [score](cells/hypersim__ai_039_002__cam_00.json) |
+| `hypersim/ai_041_002/cam_00` | Hypersim | 15, 19, 23, 27, 31 | Skip | 0.4452% | TCO40SuppliedFocal | 18.998 → 18.109 (+4.68%) | 13.447 → 12.567 (+6.54%) | [decision](decisions/hypersim__ai_041_002__cam_00.json) · [score](cells/hypersim__ai_041_002__cam_00.json) |
+| `hypersim/ai_044_004/cam_00` | Hypersim | 6, 7, 8, 9, 10 | Skip | 0.6290% | TCO40SuppliedFocal | 87.727 → 73.925 (+15.73%) | 58.081 → 51.106 (+12.01%) | [decision](decisions/hypersim__ai_044_004__cam_00.json) · [score](cells/hypersim__ai_044_004__cam_00.json) |
+| `arkit/434641/42898818` | ARKitScenes | 168152197, 168152580, 168152980, 168153380, 168153780 | Skip | Insufficient connected overlap | FrozenSupplied | 11.320 → 11.728 (-3.61%) | 13.527 → 15.140 (-11.92%) | [decision](decisions/arkit__434641__42898818.json) · [score](cells/arkit__434641__42898818.json) |
+| `arkit/434646/42898867` | ARKitScenes | 197710428, 197711227, 197712027, 197712827, 197713626 | Skip | 2.3572% | TCO40SuppliedFocal | 70.570 → 79.623 (-12.83%) | 89.771 → 123.414 (-37.48%) | [decision](decisions/arkit__434646__42898867.json) · [score](cells/arkit__434646__42898867.json) |
+| `arkit/434650/42898811` | ARKitScenes | 167471420, 167471487, 167471587, 167471687, 167471786 | Skip | 0.9178% | TCO40SuppliedFocal | 18.228 → 63.480 (-248.25%) | 28.039 → 81.716 (-191.44%) | [decision](decisions/arkit__434650__42898811.json) · [score](cells/arkit__434650__42898811.json) |
+| `arkit/434659/42898849` | ARKitScenes | 196445935, 196446018, 196446118, 196446218, 196446318 | Skip | 0.8367% | TCO40SuppliedFocal | 65.137 → 59.589 (+8.52%) | 118.891 → 114.333 (+3.83%) | [decision](decisions/arkit__434659__42898849.json) · [score](cells/arkit__434659__42898849.json) |

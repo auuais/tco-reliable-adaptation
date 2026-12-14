@@ -17,6 +17,8 @@ jobs:
         run: python -B scripts/publish_tco_six120.py --verify-public
       - name: Verify camera-reliability panels and held-out reconstruction choices
         run: python -B scripts/check_tco_camera_reliability_release.py
+      - name: Verify prospective cross-view depth choices and paired outcomes
+        run: python -B scripts/check_tco_cross_view_depth_release.py
       - uses: actions/checkout@v4
         with:
           repository: cvlab-stonybrook/TCO
