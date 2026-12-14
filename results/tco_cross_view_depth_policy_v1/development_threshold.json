@@ -1,0 +1,867 @@
+{
+  "camera_policy": {
+    "focal_threshold_factor": 1.1,
+    "rotation_threshold_deg": 1.0
+  },
+  "decision": "Preserve the camera-only choice if the depth feature is unsupported. For a camera-skip site with support, adapt when the score exceeds the frozen threshold.",
+  "depth_threshold": 0.003948997770707669,
+  "eligible_sites": [
+    "hypersim__ai_021_001__cam_00",
+    "hypersim__ai_022_001__cam_00",
+    "hypersim__ai_023_005__cam_00"
+  ],
+  "exposure": "Six previously exposed standard-resolution camera-policy sites. Calibration uses only frozen predictions and the matching model packets.",
+  "fallback_threshold": 0.01,
+  "fallback_used": false,
+  "schema": "frozen_cross_view_depth_calibration_v1",
+  "selection": "Median of finite supported camera-skip site scores, averaging the two middle values when even. Use the fixed fallback when fewer than two eligible scores are available.",
+  "sites": [
+    {
+      "camera_adapt": true,
+      "camera_features": {
+        "absolute_log_focal": 0.5611962958810188,
+        "per_view_nonanchor_rotation_deg": [
+          0.4032634152520307,
+          0.6365421436335528,
+          0.6195386725963254,
+          2.2750435077188333
+        ],
+        "per_view_xy_focal_ratio": [
+          [
+            1.7308014680710357,
+            1.701053265610179
+          ],
+          [
+            1.7481167289654265,
+            1.7183813642053634
+          ],
+          [
+            1.7558395780880087,
+            1.7279001593110221
+          ],
+          [
+            1.7503037192454933,
+            1.7215326142772274
+          ],
+          [
+            1.8496671773407765,
+            1.8300529493381437
+          ]
+        ],
+        "rotation_deg": 0.9835969348001856
+      },
+      "dataset": "arkitscenes",
+      "depth": null,
+      "frames": [
+        752819179,
+        752819979,
+        752820779,
+        752821578,
+        752822378
+      ],
+      "frozen_prediction_sha256": "e450519f6d35bce5a1c64b1272bf117de0b9cc7d60263d5434ddca8b926713cd",
+      "frozen_receipt_sha256": "bec9864c37d508c66d9cfb6a619e19491c6628b4d232b3ae0f60be0bbe81191a",
+      "input_file_sha256": "fb46363f0c17d22241f9ceaa195bf91c571aea1f4a64554ec2c5f9302ce1c1d7",
+      "input_sha256": "b99fc93886fc251d6369b91dc3aeafd1312e043cfdea693307956defe90285ef",
+      "site": "arkit__426147__42898570",
+      "site_group": 426147
+    },
+    {
+      "camera_adapt": true,
+      "camera_features": {
+        "absolute_log_focal": 0.4699287549926566,
+        "per_view_nonanchor_rotation_deg": [
+          0.281632089647373,
+          0.1838565953670954,
+          0.3018916613571488,
+          1.4782537880211548
+        ],
+        "per_view_xy_focal_ratio": [
+          [
+            1.5432454921642023,
+            1.5171040783985361
+          ],
+          [
+            1.540064441055319,
+            1.5121915805614534
+          ],
+          [
+            1.5515107487502433,
+            1.5243395880406367
+          ],
+          [
+            1.5536301321671833,
+            1.5272277210410707
+          ],
+          [
+            1.9057883542450018,
+            1.884151973399018
+          ]
+        ],
+        "rotation_deg": 0.561408533598193
+      },
+      "dataset": "arkitscenes",
+      "depth": null,
+      "frames": [
+        751951742,
+        751952542,
+        751953341,
+        751954158,
+        751954957
+      ],
+      "frozen_prediction_sha256": "4d379219744749f7f9b6b1516ff5f1b56d1354fd68e9d7ccf245d71a4a504cb1",
+      "frozen_receipt_sha256": "333abb473d4258c93fbb90978427a6da88651db16f7b31bbbcae47e769b33863",
+      "input_file_sha256": "67ea016154fd44292042827099824c8e55853b7a8fc9904e6cc4d496ea95c053",
+      "input_sha256": "7290e2508c16c6cba2633e89ace9e84d395aba67794df589d539101154f25781",
+      "site": "arkit__426152__42898538",
+      "site_group": 426152
+    },
+    {
+      "camera_adapt": true,
+      "camera_features": {
+        "absolute_log_focal": 0.47706253795526116,
+        "per_view_nonanchor_rotation_deg": [
+          0.8402787464867281,
+          0.9340259098232663,
+          0.9778051874574608,
+          1.2981489520516125
+        ],
+        "per_view_xy_focal_ratio": [
+          [
+            1.6164291993987094,
+            1.5943598825330425
+          ],
+          [
+            1.6055938081311847,
+            1.5834237452575057
+          ],
+          [
+            1.6089933227931714,
+            1.5877509918172426
+          ],
+          [
+            1.6257019656125784,
+            1.604691248457765
+          ],
+          [
+            1.6532554481633903,
+            1.6344490327206158
+          ]
+        ],
+        "rotation_deg": 1.0125646989547668
+      },
+      "dataset": "arkitscenes",
+      "depth": null,
+      "frames": [
+        750473163,
+        750473962,
+        750474762,
+        750475578,
+        750476378
+      ],
+      "frozen_prediction_sha256": "bcc78ff4fbcdf1b3d065262e62bc99f0e7070ec01941b3060bbb0a2ea38291ad",
+      "frozen_receipt_sha256": "f031695fda67e04ab67af535550466ee196bb1fc8004e01515ffa06a4aa33920",
+      "input_file_sha256": "a929d9584ce2d010b0c44178ba880846c1bc7add884da88bcc86759e63e4a333",
+      "input_sha256": "13723bd4f1311e249803d05a40b8e4d48576cc177269768996f434e6b55085f8",
+      "site": "arkit__426161__42898519",
+      "site_group": 426161
+    },
+    {
+      "camera_adapt": false,
+      "camera_features": {
+        "absolute_log_focal": 0.02541762522096997,
+        "per_view_nonanchor_rotation_deg": [
+          0.19440854044196418,
+          0.17741470470979182,
+          0.1439804273345304,
+          0.10737243149686046
+        ],
+        "per_view_xy_focal_ratio": [
+          [
+            1.0321841237637617,
+            1.0213037125880535
+          ],
+          [
+            1.0298075965403375,
+            1.0179294686989941
+          ],
+          [
+            1.0284751205866094,
+            1.017232659488908
+          ],
+          [
+            1.0325628651875118,
+            1.0213936602858142
+          ],
+          [
+            1.0338559755884926,
+            1.0228635249208724
+          ]
+        ],
+        "rotation_deg": 0.15579402599578673
+      },
+      "dataset": "hypersim",
+      "depth": {
+        "pairs": [
+          {
+            "baseline_to_depth": 0.21295264595009164,
+            "median_relative_z": [
+              0.004736792326061879,
+              0.00541777734766302
+            ],
+            "overlap": [
+              0.507399577167019,
+              0.9245947850599013
+            ],
+            "score": 0.00541777734766302,
+            "views": [
+              0,
+              1
+            ]
+          },
+          {
+            "baseline_to_depth": 0.016963510486078377,
+            "median_relative_z": [
+              0.0030623776563348756,
+              0.003183714621051362
+            ],
+            "overlap": [
+              0.8252290345313601,
+              0.7977448907681466
+            ],
+            "score": 0.003183714621051362,
+            "views": [
+              0,
+              2
+            ]
+          },
+          {
+            "baseline_to_depth": 0.17000635760000926,
+            "median_relative_z": [
+              0.004643892572219294,
+              0.004600668439970744
+            ],
+            "overlap": [
+              0.6363636363636364,
+              0.8745595489781536
+            ],
+            "score": 0.004643892572219294,
+            "views": [
+              0,
+              3
+            ]
+          },
+          {
+            "baseline_to_depth": 0.0607022389171175,
+            "median_relative_z": [
+              0.0033734089382718773,
+              0.003314319171287018
+            ],
+            "overlap": [
+              0.7477096546863988,
+              0.8879492600422833
+            ],
+            "score": 0.0033734089382718773,
+            "views": [
+              0,
+              4
+            ]
+          },
+          {
+            "baseline_to_depth": 0.2261662199011493,
+            "median_relative_z": [
+              0.007825977264233945,
+              0.006288705223163803
+            ],
+            "overlap": [
+              0.9182522903453136,
+              0.49682875264270615
+            ],
+            "score": 0.007825977264233945,
+            "views": [
+              1,
+              2
+            ]
+          },
+          {
+            "baseline_to_depth": 0.10109183824092342,
+            "median_relative_z": [
+              0.0038744844899701782,
+              0.0036289668779162162
+            ],
+            "overlap": [
+              0.8964059196617337,
+              0.6448202959830867
+            ],
+            "score": 0.0038744844899701782,
+            "views": [
+              1,
+              3
+            ]
+          },
+          {
+            "baseline_to_depth": 0.17216393871583777,
+            "median_relative_z": [
+              0.007396828126199441,
+              0.006117163930897167
+            ],
+            "overlap": [
+              0.9175475687103594,
+              0.5588442565186751
+            ],
+            "score": 0.007396828126199441,
+            "views": [
+              1,
+              4
+            ]
+          },
+          {
+            "baseline_to_depth": 0.18720697535363148,
+            "median_relative_z": [
+              0.006151648471899322,
+              0.005685438937189746
+            ],
+            "overlap": [
+              0.591261451726568,
+              0.835799859055673
+            ],
+            "score": 0.006151648471899322,
+            "views": [
+              2,
+              3
+            ]
+          },
+          {
+            "baseline_to_depth": 0.07581091497711903,
+            "median_relative_z": [
+              0.003500981967565868,
+              0.003570502723859581
+            ],
+            "overlap": [
+              0.6906272022551092,
+              0.8477801268498943
+            ],
+            "score": 0.003570502723859581,
+            "views": [
+              2,
+              4
+            ]
+          },
+          {
+            "baseline_to_depth": 0.12285572684601104,
+            "median_relative_z": [
+              0.0052321971869734064,
+              0.004896791935033331
+            ],
+            "overlap": [
+              0.8322762508809021,
+              0.6913319238900634
+            ],
+            "score": 0.0052321971869734064,
+            "views": [
+              3,
+              4
+            ]
+          }
+        ],
+        "reason": "supported",
+        "scale": 8.086140919664814,
+        "scale_pairs": 10,
+        "scale_range": [
+          7.362720096519796,
+          8.441498929144784
+        ],
+        "score": 0.006407302736931231,
+        "supported_pairs": 10,
+        "view_scores": [
+          0.004008650755245586,
+          0.006407302736931231,
+          0.004861075597879451,
+          0.00493804487959635,
+          0.004401349955416494
+        ]
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "frozen_prediction_sha256": "61e6fcefbb4c3580e10832df698ed4a72076c423007c6d4aa37c53ecfb524385",
+      "frozen_receipt_sha256": "53c69c835bd64859b6a4c14d23f180b69cb6f4c868037bc7a12018bd8cd58c2f",
+      "input_file_sha256": "fca3a0d4247e064da1c968235cda7abbd060eb50193782d2a734e70134da0e37",
+      "input_sha256": "b7c701270dc534422459b5a3d7412f07ee885c8bd18a9725f94a4531ef7a164a",
+      "site": "hypersim__ai_021_001__cam_00",
+      "site_group": "ai_021"
+    },
+    {
+      "camera_adapt": false,
+      "camera_features": {
+        "absolute_log_focal": 0.03276665745977196,
+        "per_view_nonanchor_rotation_deg": [
+          0.1452711482235995,
+          0.07518497826923037,
+          0.05434201347239857,
+          0.10446978317210151
+        ],
+        "per_view_xy_focal_ratio": [
+          [
+            1.0377499309172489,
+            1.0289841158350623
+          ],
+          [
+            1.0382338163026041,
+            1.0296263000353354
+          ],
+          [
+            1.0401141188544414,
+            1.0309435698416276
+          ],
+          [
+            1.0357407827419247,
+            1.027739053827037
+          ],
+          [
+            1.0364324265930291,
+            1.0276300342100457
+          ]
+        ],
+        "rotation_deg": 0.09481698078433248
+      },
+      "dataset": "hypersim",
+      "depth": {
+        "pairs": [
+          {
+            "baseline_to_depth": 0.130341200458735,
+            "median_relative_z": [
+              0.002807219470072511,
+              0.0023575234600364692
+            ],
+            "overlap": [
+              0.9577167019027484,
+              0.6420014094432699
+            ],
+            "score": 0.002807219470072511,
+            "views": [
+              0,
+              1
+            ]
+          },
+          {
+            "baseline_to_depth": 0.06333145390669706,
+            "median_relative_z": [
+              0.003505574599671002,
+              0.0033545474182877393
+            ],
+            "overlap": [
+              0.8928823114869626,
+              0.7815362931642001
+            ],
+            "score": 0.003505574599671002,
+            "views": [
+              0,
+              2
+            ]
+          },
+          {
+            "baseline_to_depth": 0.17361748181312675,
+            "median_relative_z": [
+              0.0037493510189733296,
+              0.0036264406144341007
+            ],
+            "overlap": [
+              0.7413671599718111,
+              0.8639887244538408
+            ],
+            "score": 0.0037493510189733296,
+            "views": [
+              0,
+              3
+            ]
+          },
+          {
+            "baseline_to_depth": 0.04693675896379705,
+            "median_relative_z": [
+              0.0020352675867442277,
+              0.002019450770688696
+            ],
+            "overlap": [
+              0.7533474277660324,
+              0.8653981677237491
+            ],
+            "score": 0.0020352675867442277,
+            "views": [
+              0,
+              4
+            ]
+          },
+          {
+            "baseline_to_depth": 0.08584719911359631,
+            "median_relative_z": [
+              0.0029845482849009783,
+              0.004147826697971672
+            ],
+            "overlap": [
+              0.7033121916842847,
+              0.945031712473573
+            ],
+            "score": 0.004147826697971672,
+            "views": [
+              1,
+              2
+            ]
+          },
+          {
+            "baseline_to_depth": 0.2263869300933363,
+            "median_relative_z": [
+              0.0038639149416796296,
+              0.004148644522442008
+            ],
+            "overlap": [
+              0.5454545454545454,
+              0.9612403100775194
+            ],
+            "score": 0.004148644522442008,
+            "views": [
+              1,
+              3
+            ]
+          },
+          {
+            "baseline_to_depth": 0.16317640779050696,
+            "median_relative_z": [
+              0.0022868601672872573,
+              0.002828569599795108
+            ],
+            "overlap": [
+              0.5933756166314306,
+              0.9570119802677942
+            ],
+            "score": 0.002828569599795108,
+            "views": [
+              1,
+              4
+            ]
+          },
+          {
+            "baseline_to_depth": 0.1784875212633075,
+            "median_relative_z": [
+              0.0048428088587438725,
+              0.004813897912796101
+            ],
+            "overlap": [
+              0.6694855532064834,
+              0.835799859055673
+            ],
+            "score": 0.0048428088587438725,
+            "views": [
+              2,
+              3
+            ]
+          },
+          {
+            "baseline_to_depth": 0.08555374099306132,
+            "median_relative_z": [
+              0.002917912697350374,
+              0.003272683895078078
+            ],
+            "overlap": [
+              0.6962649753347427,
+              0.9027484143763214
+            ],
+            "score": 0.003272683895078078,
+            "views": [
+              2,
+              4
+            ]
+          },
+          {
+            "baseline_to_depth": 0.1487922981861643,
+            "median_relative_z": [
+              0.0024473936634208204,
+              0.0030042193923731785
+            ],
+            "overlap": [
+              0.7787174066243834,
+              0.7843551797040169
+            ],
+            "score": 0.0030042193923731785,
+            "views": [
+              3,
+              4
+            ]
+          }
+        ],
+        "reason": "supported",
+        "scale": 9.552125989342372,
+        "scale_pairs": 10,
+        "scale_range": [
+          9.34589010881998,
+          9.732875444595898
+        ],
+        "score": 0.003948997770707669,
+        "supported_pairs": 10,
+        "view_scores": [
+          0.0031563970348717565,
+          0.00348819814888339,
+          0.003826700648821337,
+          0.003948997770707669,
+          0.0029163944960841435
+        ]
+      },
+      "frames": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "frozen_prediction_sha256": "242197be28b73dd3db12362c6e975ecacebf65b4cace59fd743c0e2e7799d9f2",
+      "frozen_receipt_sha256": "e9d45882d6b929e898dc211733674e131dd11f0c9385a28acc808a5a1651b37b",
+      "input_file_sha256": "bf3d2e68b503bda52df0f2ea86f496ed393eeb80a35f721f508c8372c67e4119",
+      "input_sha256": "1d34edc949db17eae54061a021c7ced0b10ccf6b3d9e9b11325dbf6da25cc7ef",
+      "site": "hypersim__ai_022_001__cam_00",
+      "site_group": "ai_022"
+    },
+    {
+      "camera_adapt": false,
+      "camera_features": {
+        "absolute_log_focal": 0.01017075225806883,
+        "per_view_nonanchor_rotation_deg": [
+          0.07185204419672489,
+          0.07808979515526546,
+          0.10106124696408382,
+          0.13809076022199196
+        ],
+        "per_view_xy_focal_ratio": [
+          [
+            1.0126838107991136,
+            1.0041320255204338
+          ],
+          [
+            1.0143471030347293,
+            1.0066471626953615
+          ],
+          [
+            1.0174617112848494,
+            1.0089553850870199
+          ],
+          [
+            1.0128841541788227,
+            1.0044008327022174
+          ],
+          [
+            1.0146569039689215,
+            1.0061584284940197
+          ]
+        ],
+        "rotation_deg": 0.09727346163451653
+      },
+      "dataset": "hypersim",
+      "depth": {
+        "pairs": [
+          {
+            "baseline_to_depth": 0.1898255654378747,
+            "median_relative_z": [
+              0.002707598316521778,
+              0.0034321391986808485
+            ],
+            "overlap": [
+              0.5236081747709654,
+              0.9133192389006343
+            ],
+            "score": 0.0034321391986808485,
+            "views": [
+              0,
+              1
+            ]
+          },
+          {
+            "baseline_to_depth": 0.24516395709587807,
+            "median_relative_z": [
+              0.0021109115062323677,
+              0.002748590344482193
+            ],
+            "overlap": [
+              0.41296687808315713,
+              0.8343904157857647
+            ],
+            "score": 0.002748590344482193,
+            "views": [
+              0,
+              2
+            ]
+          },
+          {
+            "baseline_to_depth": 0.20317761881676785,
+            "median_relative_z": [
+              0.0022033359347637775,
+              0.0030685728259850073
+            ],
+            "overlap": [
+              0.5116279069767442,
+              0.8301620859760395
+            ],
+            "score": 0.0030685728259850073,
+            "views": [
+              0,
+              3
+            ]
+          },
+          {
+            "baseline_to_depth": 0.1109822883203348,
+            "median_relative_z": [
+              0.002792468022950979,
+              0.0027570240058197018
+            ],
+            "overlap": [
+              0.6553911205073996,
+              0.9105003523608175
+            ],
+            "score": 0.002792468022950979,
+            "views": [
+              0,
+              4
+            ]
+          },
+          {
+            "baseline_to_depth": 0.07629704745345389,
+            "median_relative_z": [
+              0.0014762543000466715,
+              0.0015381630727429323
+            ],
+            "overlap": [
+              0.7223396758280479,
+              0.8731501057082452
+            ],
+            "score": 0.0015381630727429323,
+            "views": [
+              1,
+              2
+            ]
+          },
+          {
+            "baseline_to_depth": 0.182437431464713,
+            "median_relative_z": [
+              0.00328008299665921,
+              0.0037060538269012974
+            ],
+            "overlap": [
+              0.8456659619450317,
+              0.7949260042283298
+            ],
+            "score": 0.0037060538269012974,
+            "views": [
+              1,
+              3
+            ]
+          },
+          {
+            "baseline_to_depth": 0.08907626158977744,
+            "median_relative_z": [
+              0.0029999013070598256,
+              0.0026842489226781992
+            ],
+            "overlap": [
+              0.9062720225510923,
+              0.6772374911909795
+            ],
+            "score": 0.0029999013070598256,
+            "views": [
+              1,
+              4
+            ]
+          },
+          {
+            "baseline_to_depth": 0.19684316972087967,
+            "median_relative_z": [
+              0.0023480121706311733,
+              0.0024890304378799733
+            ],
+            "overlap": [
+              0.9682875264270613,
+              0.7131782945736435
+            ],
+            "score": 0.0024890304378799733,
+            "views": [
+              2,
+              3
+            ]
+          },
+          {
+            "baseline_to_depth": 0.14770846226129156,
+            "median_relative_z": [
+              0.0026280186702848053,
+              0.002643237017945002
+            ],
+            "overlap": [
+              0.8823114869626497,
+              0.5595489781536294
+            ],
+            "score": 0.002643237017945002,
+            "views": [
+              2,
+              4
+            ]
+          },
+          {
+            "baseline_to_depth": 0.17123794711200746,
+            "median_relative_z": [
+              0.003675601622924065,
+              0.0030674652623502202
+            ],
+            "overlap": [
+              0.8527131782945736,
+              0.6885130373502466
+            ],
+            "score": 0.003675601622924065,
+            "views": [
+              3,
+              4
+            ]
+          }
+        ],
+        "reason": "supported",
+        "scale": 6.005770328133327,
+        "scale_pairs": 10,
+        "scale_range": [
+          5.814059162761056,
+          6.076655794912986
+        ],
+        "score": 0.003372087224454536,
+        "supported_pairs": 10,
+        "view_scores": [
+          0.002930520424467993,
+          0.003216020252870337,
+          0.0025661337279124876,
+          0.003372087224454536,
+          0.0028961846650054023
+        ]
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "frozen_prediction_sha256": "8e69e92b3d24b2be628690d05c457770460835c66654bab9effc11ed622cfc3c",
+      "frozen_receipt_sha256": "61f55f57feb36eae18d5a7b0767c1e8ecc5a6cb5f39ab9501db320841dd20d30",
+      "input_file_sha256": "dbc9a2fff5983cec6f2ef3532e35428f19ef0b8d5035ac5fddad9b2f7d68b7bd",
+      "input_sha256": "9a3ed2ce66fdd58fb53d14f2526149d4678981651b99225b58de1f40f2bf93c5",
+      "site": "hypersim__ai_023_005__cam_00",
+      "site_group": "ai_023"
+    }
+  ],
+  "sources_sha256": {
+    "manifests/tco_cross_view_depth_policy_v1.json": "aedbe37b6e58f72442870bac21155bddc98e8bbdc72a7ddf05d3a14082a00969",
+    "results/tco_camera_reliability_v1/policy/arkit_packets.json": "57c3c03cc0aa2b972c9a93d1305861e9ab13f548503cce08c82fbb1864cfd717",
+    "results/tco_camera_reliability_v1/policy/hypersim_packets.json": "e4bb27a9355440c7f9ecbb347aebe4b5828bc376b8f5ec0523218897c797a5b2",
+    "results/tco_camera_reliability_v1/policy_noise_protocol.json": "56040ccb3b190a60b52808cf981e4978ebc8614e98206a7d52bd9327f33e5298",
+    "scripts/calibrate_tco_cross_view_depth_signal.py": "1d12fa661849ac073cf4f35b8e163f11b35702282a5cc6fb3717fb0a1cf7f7a8",
+    "scripts/tco_cross_view_depth_signal.py": "859ea11ddd1518fbf25b6ffcf14bf869e005342973550b752047e5e4fa6e5786",
+    "scripts/tco_step8_depth_agreement.py": "0dd4a58cbdd76270af1c534d4f463ffcd98a48aeee9cefcd32692e5a347088e4"
+  },
+  "study": "tco_cross_view_depth_policy_v1"
+}
