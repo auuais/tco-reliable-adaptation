@@ -5,6 +5,7 @@ from itertools import product
 import json
 from pathlib import Path
 import random
+import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 STUDY = "tco_two_track_v1"
@@ -36,6 +37,11 @@ def digest(path):
 
 
 def pinned_source(name):
+    if name == "scripts/prepare_tco_final_ln_arkit.py":
+        # The fresh precision study extended this parser. Replay the version the
+        # original two-track registration actually used, including its strict masks.
+        revision = "ace1707625e470490cf4c096e8632eeaaa584419"
+        return sha256(subprocess.check_output(["git", "show", f"{revision}:{name}"], cwd=ROOT)).hexdigest()
     value = digest(ROOT / name)
     # Git normalizes a single CRLF in the historical Windows copy of this file.
     # Both digests were checked against the registered working copy and its Git blob.
