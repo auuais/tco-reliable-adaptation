@@ -1,6 +1,7 @@
 """Independently verify fresh-study effect estimates, Student bounds and repeat witnesses."""
 
 import argparse
+import csv
 from itertools import product
 import math
 from pathlib import Path
@@ -251,17 +252,102 @@ def verify_decision(result, plan, interval):
     match(verdict, result["decision"], "native verdict")
 
 
+def export_seed_scores(path, evidence, plan, roster):
+    """Export the verified distance errors in long form for downstream use."""
+    scores, _ = admit(evidence, plan, roster)
+    metrics = plan["endpoints"]
+    sources = ("stock", "stable", "frozen")
+    heading = ["site", "domain", "seed", "readout"]
+    heading.extend(f"{source}_{metric}" for source, metric in product(sources, metrics))
+    heading.extend(f"stable_vs_stock_{metric.removesuffix('_mm')}_change_pct" for metric in metrics)
+    path.parent.mkdir(exist_ok=True, parents=True)
+    with path.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(heading)
+        for site, seed, readout in product(roster, plan["seeds"], plan["readouts"]):
+            stock = scores.get((site, seed, "primary", "stock"), {}).get(readout)
+            stable = scores.get((site, seed, "primary", "stable"), {}).get(readout)
+            frozen = scores.get((site, plan["repeat"]["seed"], "frozen", "frozen"), {}).get(readout)
+            errors = [record[metric] if record else None
+                      for record, metric in product((stock, stable, frozen), metrics)]
+            change = [100 * (stable[key] / stock[key] - 1) if stable and stock else None for key in metrics]
+            writer.writerow([site, roster[site]["dataset"], seed, readout,
+                             *("" if value is None else format(value, ".12g") for value in errors + change)])
+
+
+def verify_cloud_crosscheck(receipt, evidence, plan, roster):
+    """Bind the independent on-array remeasurements to the published fit and score evidence."""
+    distance_tolerance, scale_tolerance = 1e-4, 2e-6
+    require(receipt["study"] == plan["study"] and receipt["seed"] == 7 and receipt["role"] == "primary"
+            and receipt["roster_sha256"] == evidence["source_packets_sha256"]
+            and receipt["registration_sha256"] == evidence["registration_sha256"]
+            and receipt["endpoint_tolerance_mm"] == distance_tolerance
+            and receipt["relative_scale_tolerance"] == scale_tolerance, "Cloud cross-check scope or tolerance differs")
+    first_rank = {(row["dataset"], row["room"]): (site, row) for site, row in roster.items() if row["site_rank"] == 1}
+    cases = {(row["dataset"], row["room"]): row for row in receipt["sites"]}
+    require(len(cases) == len(receipt["sites"]) == len(first_rank) == 2 and cases.keys() == first_rank.keys(),
+            "Cloud cross-check does not contain both first-rank sites")
+    offsets = []
+    for key, cross in cases.items():
+        site, row = first_rank[key]
+        frozen = evidence["runs"][f"{site}_frozen"]
+        scale = frozen["normalization"]["frozen_depth_to_rig_scale"]
+        require(cross["site_rank"] == 1 and cross["reference_pixels_per_frame"] == row["reference_pixels_per_frame"]
+                and cross["frozen_fit_receipt_sha256"] == frozen["model_receipt_sha256"]
+                and cross["frozen_prediction_sha256"] == frozen["model"]["predictions_sha256"]
+                and cross["frozen_score_sha256"] == frozen["score_sha256"]
+                and cross["official_frozen_depth_to_rig_scale"] == scale
+                and abs(cross["recomputed_frozen_depth_to_rig_scale"] / scale - 1) <= scale_tolerance,
+                f"Cloud cross-check frozen evidence differs: {site}")
+        require(set(cross["arms"]) == set(plan["arms"]), f"Cloud cross-check arms differ: {site}")
+        for arm, comparison in cross["arms"].items():
+            identifier = f"{site}_7_original_{arm}"
+            fit = evidence["runs"][identifier]
+            norm = fit["normalization"]
+            require(comparison["id"] == identifier and comparison["fit_receipt_sha256"] == fit["model_receipt_sha256"]
+                    and comparison["prediction_sha256"] == fit["model"]["predictions_sha256"]
+                    and comparison["official_score_sha256"] == fit["score_sha256"]
+                    and comparison["positive_finite_paired_pixels"] == norm["positive_finite_paired_pixels"]
+                    and comparison["paired_depth_packet_pixels"] == norm["packet_pixels"]
+                    and math.isclose(comparison["recomputed_median_adapted_to_frozen_ratio"],
+                                     norm["median_adapted_to_frozen_ratio"], rel_tol=1e-12),
+                    f"Cloud cross-check fit evidence differs: {identifier}")
+            require(set(comparison["readouts"]) == {plan["primary_readout"], plan["key_secondary"]},
+                    f"Cloud cross-check readouts differ: {identifier}")
+            for readout, result in comparison["readouts"].items():
+                published = fit["scores"][readout]
+                require(result["official"] == published and result["agrees"] is True,
+                        f"Cloud cross-check official values or parity differ: {identifier}/{readout}")
+                measured = result["measured"]
+                require(measured["valid_points"] == published["valid_points"] == sum(row["reference_pixels_per_frame"]),
+                        f"Cloud cross-check reference support differs: {identifier}/{readout}")
+                deltas = {key: measured[key] - value for key, value in published.items()}
+                require(deltas == result["delta"] and abs(deltas["align_scale"]) <= scale_tolerance * published["align_scale"]
+                        and all(abs(deltas[key]) <= distance_tolerance for key in plan["endpoints"]),
+                        f"Cloud cross-check deltas exceed tolerances: {identifier}/{readout}")
+                offsets.append(max(abs(deltas[key]) for key in plan["endpoints"]))
+    require(len(offsets) == receipt["compared_readouts"] == receipt["matched_readouts"] == 8
+            and receipt["matches_all"] is True and max(offsets) == receipt["max_absolute_endpoint_delta_mm"],
+            "Cloud cross-check summary does not reproduce")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--registration", type=Path, default=MANIFEST)
     parser.add_argument("--fits", type=Path, default=PUBLIC / "fits.json")
     parser.add_argument("--summary", type=Path, default=PUBLIC / "geometry_summary.json")
+    parser.add_argument("--csv", type=Path, help="Export verified per-seed, per-readout scores")
+    parser.add_argument("--crosscheck", type=Path, help="Verify independent on-array measurements against the released fits")
     args = parser.parse_args()
     plan, roster, pins = registration(args.registration)
     evidence = read(args.fits)
     for key, value in pins.items():
         require(evidence[key] == value, f"Evidence differs from pinned {key}")
     verify(evidence, read(args.summary), plan, roster)
+    if args.crosscheck is not None:
+        verify_cloud_crosscheck(read(args.crosscheck), evidence, plan, roster)
+    if args.csv is not None:
+        export_seed_scores(args.csv, evidence, plan, roster)
     print("Verified paired site geometry, uncertainty, coverage and attaining repeat assignments")
 
 

@@ -24,6 +24,12 @@ jobs:
           python -B -S scripts/report_tco_coordinate_invariance.py check
           python -B -S scripts/check_tco_coordinate_geometry.py
           python -B -S scripts/verify_tco_coordinate_gradients.py
+      - name: Verify fresh five-view sites and independently replay the precision comparison
+        run: |
+          python -B -S scripts/check_tco_precision_fresh_sources.py
+          python -B -S scripts/report_tco_precision_fresh_sites.py check
+          python -B -S scripts/check_tco_precision_fresh_sites.py --crosscheck results/tco_precision_fresh_sites_v1/cloud_crosscheck.json --csv "$RUNNER_TEMP/fresh_paired_scores.csv"
+          cmp "$RUNNER_TEMP/fresh_paired_scores.csv" results/tco_precision_fresh_sites_v1/paired_scores.csv
       - name: Replay the CPU analysis of depth-triggered sites
         run: |
           python -B scripts/analyze_tco_depth_trigger_outcomes.py --output "$RUNNER_TEMP/trigger_outcomes.json"
