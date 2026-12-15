@@ -1,0 +1,13 @@
+--- a/scripts/run_tco_coordinate_model.py
++++ b/scripts/run_tco_coordinate_model.py
+@@ -70,10 +70,6 @@
+         vector = torch.cat([self.factors[row["name"]].grad.detach().reshape(-1) for row in self.order])
+         self.gradients[f"step_{step}"] = vector.cpu().numpy()
+         self.capture_seconds += time.perf_counter() - started
+-
+-    def after(self, opt, args, kwargs):
+-        super().after(opt, args, kwargs)
+-        print("TCO_ADAM_UPDATE", self.updates, *peaks(), flush=True)
+ 
+ 
+ def native_pose_observer(native, observe, **kwargs):
