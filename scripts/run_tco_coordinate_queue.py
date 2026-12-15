@@ -1,6 +1,7 @@
 """Resume the registered coordinate-invariance fits and independent CPU scoring."""
 
 import argparse
+from itertools import groupby
 from pathlib import Path
 import re
 import subprocess
@@ -32,6 +33,7 @@ MODEL_DEPENDENCIES = (WORKER, "scripts/tco_coordinate_pose.py", "scripts/run_tco
 SHUTDOWN_RESERVE = 15
 CAP_MIB = 8960
 ATTEMPT_SECONDS = 210
+DEADLINE_MILESTONES = (ATTEMPT_SECONDS, 1200, 1800)
 
 
 def registration():
@@ -47,8 +49,8 @@ def registration():
         blocks = [(frame, delta, False) for frame, delta in zip(plan["model_frames"], (0, 1), strict=True)]
         if seed == plan["repeat"]["seed"]:
             blocks.append((plan["repeat"]["frame"], 0, True))
-        for frame, delta, duplicate in blocks:
-            for slug, row in rows.items():
+        for slug, row in rows.items():
+            for frame, delta, duplicate in blocks:
                 for arm in plan["arms"]:
                     origin = "plus1" if delta else "original"
                     identifier = f"{slug}_{seed}_{origin}_{arm}" + ("_repeat" if duplicate else "")
@@ -177,8 +179,9 @@ def recover_attempt(attempt):
          log_sha256=sha(log) if log.is_file() else None, receipt_sha256=None))
 
 
-def monitor(command, log, attempt, begin, deadline):
+def monitor(command, log, attempt, begin, deadline, milestones=()):
     last, update = None, None
+    crossed = set()
     with log.open("xb") as stream, subprocess.Popen(command, stdout=stream, stderr=subprocess.STDOUT,
                                                    cwd=ROOT) as process:
         try:
@@ -201,6 +204,12 @@ def monitor(command, log, attempt, begin, deadline):
                         update = dict(adam_update=number, peak_allocated=allocated, peak_reserved=reserved,
                                       elapsed_seconds=monotonic() - begin, utc=utc())
                         seal(attempt / f"progress_adam_{number:02d}.json", update)
+                elapsed = monotonic() - begin
+                for limit in milestones:
+                    if elapsed >= limit and limit not in crossed:
+                        seal(attempt / f"elapsed_{limit:04d}s.json", dict(elapsed_seconds=elapsed, utc=utc(),
+                             prior_ceiling_seconds=limit, last_logged_loss_step=last, adam_progress=update))
+                        crossed.add(limit)
                 if code is not None:
                     return code, last, update
                 if monotonic() >= deadline:
@@ -241,6 +250,7 @@ def fit(scratch, job, timeout, reason):
          source_files={relative: sha(ROOT / relative) for relative in MODEL_DEPENDENCIES},
          command=command, gpu_telemetry=telemetry, started_at_utc=utc(), timeout_seconds=timeout,
          shutdown_reserve_seconds=SHUTDOWN_RESERVE, retry_reason=reason if previous else None,
+         tracked_elapsed_milestones_seconds=[limit for limit in DEADLINE_MILESTONES if limit < timeout],
          previous_terminal_sha256=sha(previous[-1] / "terminal.json") if previous else None,
          rental_compute_usd=0))
     print(utc(), "START", job["id"], attempt.name, f"{timeout}s", telemetry, flush=True)
@@ -250,7 +260,8 @@ def fit(scratch, job, timeout, reason):
     work_deadline = deadline - SHUTDOWN_RESERVE
     status, code, error, last, update = "provisioning", None, None, None, None
     try:
-        code, last, update = monitor(command, log, attempt, begin, work_deadline)
+        code, last, update = monitor(command, log, attempt, begin, work_deadline,
+                                     [limit for limit in DEADLINE_MILESTONES if limit < timeout])
         if code is None:
             status = "timeout"
         elif code == 0:
@@ -333,20 +344,42 @@ def score(scratch, row, job=None):
     return True
 
 
+def run_paired_retries(scratch, jobs, seconds, reason):
+    """Finish each pair's first attempts before admitting a common higher timeout."""
+    for _, block in groupby(jobs, lambda job: (job["seed"], job["slug"], job["origin"], job["duplicate"])):
+        pair = list(block)
+        for job in pair:
+            if not attempts(scratch, job):
+                fit(scratch, job, ATTEMPT_SECONDS, None)
+        for job in pair:
+            recorded = attempts(scratch, job)
+            last = read(recorded[-1] / "terminal.json")
+            if last["status"] == "timeout" and last["timeout_seconds"] < seconds:
+                fit(scratch, job, seconds, reason)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("preflight", "run", "score", "status"))
     parser.add_argument("--scratch", type=Path, default=SCRATCH)
     parser.add_argument("--only", nargs="+", help="Registered fit identifiers")
     parser.add_argument("--seed", type=int, choices=(7, 17, 42))
+    parser.add_argument("--primary-only", action="store_true")
     parser.add_argument("--limit", type=int)
     parser.add_argument("--retry-seconds", type=int, default=ATTEMPT_SECONDS)
     parser.add_argument("--retry-reason")
+    parser.add_argument("--retry-timeouts", action="store_true",
+                        help="Use a documented higher deadline for either arm after a verified timeout")
+    parser.add_argument("--recovery-seconds", type=int,
+                        help="A further timeout retry offered after the other selected trials")
+    parser.add_argument("--recovery-reason")
     parser.add_argument("--watch-minutes", type=float, default=0)
     args = parser.parse_args()
     plan, rows, jobs = registration()
     if args.seed is not None:
         jobs = [job for job in jobs if job["seed"] == args.seed]
+    if args.primary_only:
+        jobs = [job for job in jobs if not job["duplicate"]]
     if args.only:
         jobs = [job for job in jobs if job["id"] in args.only]
         if {job["id"] for job in jobs} != set(args.only):
@@ -377,10 +410,21 @@ def main():
     if args.action == "run":
         if args.retry_seconds < ATTEMPT_SECONDS or (args.retry_seconds > ATTEMPT_SECONDS and not args.retry_reason):
             parser.error("Supply a registered same-condition retry reason for an extended deadline")
+        if args.retry_timeouts and (not args.retry_reason or args.retry_seconds <= ATTEMPT_SECONDS or args.limit):
+            parser.error("Paired timeout retries require a reason and a common extended deadline")
+        if args.recovery_seconds is not None and (not args.retry_timeouts or not args.recovery_reason
+                                                  or args.recovery_seconds <= args.retry_seconds):
+            parser.error("Deferred recovery requires a reason and a ceiling above the first retry")
         with host_lock():
             for job in jobs:
                 for attempt in attempts(scratch, job):
                     recover_attempt(attempt)
+            if args.retry_timeouts:
+                run_paired_retries(scratch, jobs, args.retry_seconds, args.retry_reason)
+                if args.recovery_seconds is not None:
+                    print(utc(), "START DEFERRED TIMEOUT RECOVERY", args.recovery_seconds, flush=True)
+                    run_paired_retries(scratch, jobs, args.recovery_seconds, args.recovery_reason)
+                return
             queued = [job for job in jobs if not admitted(scratch, job)
                       and (args.retry_reason or not attempts(scratch, job))]
             for job in queued[:args.limit]:

@@ -34,3 +34,7 @@ Hypersim ai_024, seed 7, was the first registered site and seed. At the original
 | Stable TCO10 | −5.64% | +0.47% | 0.999948 |
 
 The comparison uses identical initial LoRA values, sampled views, image bytes and reference mask. The first applied LoRA gradient includes 3,145,728 signed coefficients across 384 trainable tensors. This interim result is one site and seed. The registered decision uses the whole four-site cohort and the eight independent repeats.
+
+### Local recovery policy
+
+Every condition receives the registered 210-second first attempt, including a 15-second allowance for stopping the container. On 16 December a native ARKitScenes fit reached its tenth loss evaluation but timed out before its tenth verified optimizer update at the extended 1,200-second limit. Subsequent native retries may use 1,800 seconds, with a deferred 2,400-second recovery available symmetrically to both arms. The run ledger retains earlier cutoffs. The longer allowance changes scheduling only. [Local supervisor](../../scripts/run_tco_coordinate_queue.py)
