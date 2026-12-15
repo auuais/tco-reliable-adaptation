@@ -7,23 +7,7 @@ import math
 from pathlib import Path
 from statistics import geometric_mean, stdev
 
-from report_tco_precision_fresh_sites import MANIFEST, PUBLIC, admit, read, registration, require
-
-
-def match(expected, actual, where):
-    if isinstance(expected, dict):
-        require(isinstance(actual, dict) and expected.keys() == actual.keys(), f"Different keys: {where}")
-        for key, value in expected.items():
-            match(value, actual[key], f"{where}/{key}")
-    elif isinstance(expected, (list, tuple)):
-        require(isinstance(actual, list) and len(actual) == len(expected), f"Different length: {where}")
-        for index, (left, right) in enumerate(zip(expected, actual, strict=True)):
-            match(left, right, f"{where}/{index}")
-    elif isinstance(expected, float):
-        require(type(actual) in (float, int) and math.isclose(expected, actual, rel_tol=2e-10, abs_tol=2e-10),
-                f"{where}: recomputed {expected}, published {actual}")
-    else:
-        require(expected == actual, f"{where}: recomputed {expected}, published {actual}")
+from report_tco_precision_fresh_sites import MANIFEST, PUBLIC, admit, match, read, registration, require
 
 
 def pct(factors):

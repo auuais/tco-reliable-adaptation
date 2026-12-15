@@ -39,6 +39,25 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def match(expected, actual, where):
+    """Compare a published JSON tree with tolerance limited to floating-point values."""
+    if isinstance(expected, dict):
+        require(isinstance(actual, dict) and expected.keys() == actual.keys(), f"Different keys at {where}")
+        for key, value in expected.items():
+            match(value, actual[key], f"{where}/{key}")
+    elif isinstance(expected, (list, tuple)):
+        require(isinstance(actual, list) and len(actual) == len(expected), f"Different array at {where}")
+        for index, (left, right) in enumerate(zip(expected, actual, strict=True)):
+            match(left, right, f"{where}/{index}")
+    elif type(expected) is float:
+        # Different Python builds can round the last places of the same calculation differently.
+        require(type(actual) is float and math.isclose(expected, actual, rel_tol=2e-10, abs_tol=2e-10),
+                f"{where}: recomputed {expected}, published {actual}")
+    else:
+        require(type(actual) is type(expected) and expected == actual,
+                f"{where}: recomputed {expected!r}, published {actual!r}")
+
+
 def read(path):
     return json.loads(path.read_bytes())
 
@@ -619,7 +638,7 @@ def main():
         write(fits, evidence)
         write(report, result)
     else:
-        require(result == read(report), "Released geometry summary does not reproduce")
+        match(result, read(report), "geometry_summary")
     native = result["readouts"]["native"]
     print(f'{native["matched_pairs"]} / {native["expected_pairs"]} native primary pairs')
     print(f'Robust confirmation: {native["decision"]["robust_confirmation"]}')
