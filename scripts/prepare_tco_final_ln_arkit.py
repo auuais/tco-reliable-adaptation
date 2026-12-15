@@ -160,7 +160,7 @@ def adjacency(raw_surfaces, masks, cameras, ks):
     return fractions
 
 
-def build(root, split, visit, video, out):
+def build(root, split, visit, video, out, *, allow_sparse_reference=False):
     fetch_membership(split, visit, video)
     directory, archives = acquire(root, split, video)
     trajectory, rotation_error = parse_trajectory((directory/"lowres_wide.traj").read_text())
@@ -204,12 +204,16 @@ def build(root, split, visit, video, out):
             sensor_xyz = np.column_stack((p, np.ones(len(p)))) * (mm[observed].astype(float)[:,None]/1000.)
             native_surface = np.zeros(mm.shape+(3,), np.float32)
             native_surface[observed] = apply_pose(sensor_xyz, c2w)
-            surface, mask, err = dense_reference(mm, native, kc, raster, c2w)
+            surface, mask, err = dense_reference(mm, native, kc, raster, c2w, allow_empty=allow_sparse_reference)
             y, x = np.nonzero(mask)
-            uvz = apply_pose(surface[y[::19],x[::19]].astype(np.float64), w2c) @ kc.T
-            reprojection = float(np.max(np.abs(uvz[:, :2]/uvz[:, 2:] - np.column_stack((x[::19], y[::19])))))
-            if len(x) < 1000 or reprojection > .5005 or err > .50001:
+            if len(x) < 1000 and not allow_sparse_reference:
                 raise ValueError("Incorrect pixel association or incomplete reference")
+            reprojection = None
+            if len(x):
+                uvz = apply_pose(surface[y[::19],x[::19]].astype(np.float64), w2c) @ kc.T
+                reprojection = float(np.max(np.abs(uvz[:, :2]/uvz[:, 2:] - np.column_stack((x[::19], y[::19])))))
+                if reprojection > .5005 or err > .50001:
+                    raise ValueError("Incorrect pixel association or incomplete reference")
             native_k.append(native)
             native_masks.append(observed)
             native_pts.append(native_surface)

@@ -99,7 +99,7 @@ def apply_pose(points, transform):
     return points @ transform[:3, :3].T + transform[:3, 3]
 
 
-def dense_reference(depth_mm, kd, kc, raster, c2w, depth_to_color=None):
+def dense_reference(depth_mm, kd, kc, raster, c2w, depth_to_color=None, *, allow_empty=False):
     """Scatter original surface samples to nearest model pixels, retaining the frontmost."""
     if depth_mm.ndim != 2 or depth_mm.dtype.kind not in "ui" or np.max(depth_mm) > 65535:
         raise ValueError("Expected the original 16-bit axial depth raster")
@@ -115,16 +115,18 @@ def dense_reference(depth_mm, kd, kc, raster, c2w, depth_to_color=None):
     pix = np.rint(xy).astype(np.int64)
     inside = ((pix >= 0) & (pix < raster)).all(axis=1)
     pix, p, xy = pix[inside], p[inside], xy[inside]
+    w,h = raster
+    mask = np.zeros((h,w), dtype=bool)
+    surface = np.zeros((h,w,3), dtype=np.float32)
     if not len(p):
+        if allow_empty:
+            return surface, mask, None
         raise ValueError("No projected reference points")
     ids = pix[:, 1] * raster[0] + pix[:, 0]
     # Within a pixel, sort by axial distance and then by original sensor scan order.
     order = np.lexsort((np.arange(len(ids)), p[:, 2], ids))
     ids_sorted = ids[order]
     selected = order[np.r_[True, ids_sorted[1:] != ids_sorted[:-1]]]
-    w,h = raster
-    mask = np.zeros((h,w), dtype=bool)
-    surface = np.zeros((h,w,3), dtype=np.float32)
     u,v = pix[selected].T
     mask[v,u] = True
     surface[v,u] = apply_pose(p[selected], c2w).astype(np.float32)
