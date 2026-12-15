@@ -1,0 +1,84 @@
+{
+  "study": "tco_precision_fresh_sites_v1",
+  "protocol": "docs/TCO_PRECISION_FRESH_SITES.md",
+  "baseline_commit": "3355b5408b2b0b4c27791984533e33ccb85873e0",
+  "historical_manifest": "manifests/tco_coordinate_invariance_v1.json",
+  "site_lock": "manifests/tco_precision_fresh_sites_v1_sites.json",
+  "source_packets": "results/tco_precision_fresh_sites_v1/fresh_packets.json",
+  "upstream": "65387333877723cf99086f7f29089379dd50c59a",
+  "image": "sha256:541dd1e09a32b8da7851929e73810882415aa30967b0ae2acd5473c9cf5ec3f1",
+  "checkpoint_sha256": "f164acf60724910d8fe1578bb499d800850c7bb0948db7555c413f9fbe60467e",
+  "gpu": "NVIDIA GeForce RTX 3080",
+  "model_allocator_cap_mib": 8960,
+  "first_attempt_seconds": 210,
+  "recovery_seconds": [
+    1800,
+    3600
+  ],
+  "views": 5,
+  "raster_hw": [
+    392,
+    518
+  ],
+  "updates": 10,
+  "rate": 0.0003,
+  "lora_rank": 4,
+  "lora_alpha": 16,
+  "seeds": [
+    7,
+    17,
+    42
+  ],
+  "arms": [
+    "stock",
+    "stable"
+  ],
+  "origin_m": [
+    0,
+    0,
+    0
+  ],
+  "domains": [
+    "hypersim",
+    "arkitscenes"
+  ],
+  "sites_per_domain": 6,
+  "source_splits": {
+    "hypersim": "val",
+    "arkitscenes": "Validation"
+  },
+  "site_hash_prefix": "tco_precision_fresh_sites_v1",
+  "primary_fits": 72,
+  "repeat": {
+    "seed": 7,
+    "arms": [
+      "stock",
+      "stable"
+    ],
+    "sites": "all",
+    "fits": 24
+  },
+  "frozen_fits": 12,
+  "primary_readout": "native",
+  "key_secondary": "full_supplied_normalized",
+  "readouts": [
+    "native",
+    "full_supplied_normalized",
+    "full_supplied_frozen_scale",
+    "full_supplied_raw"
+  ],
+  "endpoints": [
+    "accuracy_mm",
+    "completeness_mm"
+  ],
+  "thresholds": {
+    "accuracy_error_percent": -5,
+    "completeness_error_percent": 5
+  },
+  "domain_weights": {
+    "hypersim": 0.5,
+    "arkitscenes": 0.5
+  },
+  "confidence_level": 0.95,
+  "runpod_usd": 0
+}
