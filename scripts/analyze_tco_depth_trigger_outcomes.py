@@ -2,9 +2,9 @@
 
 import argparse
 from collections import Counter
+from decimal import Decimal, localcontext
 from itertools import combinations, product
 import json
-from math import log
 from pathlib import Path
 from statistics import median
 
@@ -33,6 +33,11 @@ def summarize_case(row):
     if len(pairs) != depth["supported_pairs"] or depth["score"] is None or not pairs:
         raise ValueError(f'{row["slug"]}: inconsistent escalation support')
     scale_min, scale_max = depth["scale_range"]
+    # The platform math libraries differ by one ULP for a recorded baseline ratio.
+    # Keep the original binary64 ratio and use the same rounded logarithm on every host.
+    with localcontext() as context:
+        context.prec = 60
+        log_scale_span = float(Decimal.from_float(scale_max / scale_min).ln())
     gains = gain(row, DEPTH, CAMERA)
     outcome = BENEFIT if min(gains) > 0 else HARM if max(gains) < 0 else "mixed_or_tied"
     return {
@@ -48,7 +53,7 @@ def summarize_case(row):
             "median_baseline_to_depth": median(pair["baseline_to_depth"] for pair in pairs),
             "rotation_deg": signal["camera_features"]["rotation_deg"],
             "absolute_log_focal": signal["camera_features"]["absolute_log_focal"],
-            "log_baseline_scale_span": log(scale_max / scale_min),
+            "log_baseline_scale_span": log_scale_span,
         },
     }
 
