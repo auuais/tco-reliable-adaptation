@@ -23,3 +23,14 @@ Absolute position matters for the numerical mechanism. At the original origin, t
 Four previously studied sites contribute equally. The primary comparison pairs stable and stock at the original origin for seeds 7, 17 and 42. Each reconstructed cloud is compared to the same ground truth after the registered alignment. Accuracy is mean distance from predicted points to reference points. Completeness reverses the direction. A negative percentage means a lower distance error for the first method named. Reconstructing again with translated cameras tests sensitivity to the origin. Eight fresh executions at seed 7 estimate how much the same method can change when repeated.
 
 The secondary readout places each depth prediction into the original supplied cameras using the historical frozen scale and a label-free median depth normalization. The frozen control reproduces the earlier published scores to within 0.0001 mm on all four sites. The GPU worker only receives RGB and its camera priors. Reference surfaces go to a separate CPU scorer.
+
+### First completed four-way comparison
+
+Hypersim ai_024, seed 7, was the first registered site and seed. At the original camera origin, switching from stock to stable increased native accuracy error **4.05%** and reduced completeness error **6.81%**. Changing only the origin gave a much larger difference between methods.
+
+| Effect of adding 1 m on each world axis | Change in native accuracy error | Change in native completeness error | First applied LoRA gradient cosine to original |
+|---|---:|---:|---:|
+| Stock TCO10 | +155.53% | +84.18% | 0.754230 |
+| Stable TCO10 | −5.64% | +0.47% | 0.999948 |
+
+The comparison uses identical initial LoRA values, sampled views, image bytes and reference mask. The first applied LoRA gradient includes 3,145,728 signed coefficients across 384 trainable tensors. This interim result is one site and seed. The registered decision uses the whole four-site cohort and the eight independent repeats.
