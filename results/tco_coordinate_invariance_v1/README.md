@@ -1,0 +1,25 @@
+# Does a numerically stable camera prior improve TCO?
+
+Moving the origin of a map should have no effect on the distances and angles between its cameras. We tested this on the historical TCO software stack, using an RTX 3080 and five images per window. The [prospective protocol](../../docs/TCO_COORDINATE_INVARIANCE.md) and [machine-readable registration](../../manifests/tco_coordinate_invariance_v1.json) were published before the first experiment.
+
+## What changes in the loss
+
+Let $W_i=[R_i,t_i]$ map world coordinates into camera $i$. TCO uses camera 0 as its reference. Translating the world origin by $a$ gives $W'_i=W_iT(a)$. The common change of coordinates cancels in the relative transform.
+
+```text
+W'₀ (W'ᵢ)⁻¹ = W₀ T(a) T(a)⁻¹ Wᵢ⁻¹ = W₀ Wᵢ⁻¹
+```
+
+Stock TCO can round the large world-coordinate quantities before their difference gives the small camera displacement. Its BF16 rotation products can also push a small residual into the flat part of the clamped angle loss. Our change constructs the relative transforms once in FP64 from each original camera packet. It then computes the predicted camera pose and the angle and translation losses in FP32 with autocast disabled for that branch. The same model uses the original intrinsics and RGB losses, LoRA initialization, optimizer settings and view schedule. Both arms make ten Adam updates.
+
+## What the camera gradients show
+
+On 16 rigs, adding one metre to each axis of the world origin moved the stock translation target by up to **379.575 mm**. Computing the camera operations in FP32 alone reduced that maximum to **0.00443 mm**. Computing the relative targets first in FP64 yielded **zero measurable shift at the FP32 output**. At the original origin, the median signed cosine to the FP64 gradient rose from **0.577 to 0.99999** for rotation and **0.591 to 1.00000** for translation. A cosine of one means the two gradients point in the same direction. [All four arithmetic configurations and controls](POSE_GRADIENT.md)
+
+Absolute position matters for the numerical mechanism. At the original origin, the largest stock target errors relative to FP64 on the two selected Hypersim rigs were **174.90 and 53.29 mm**. On the two selected ARKitScenes rigs they were **0.34 and 0.56 mm**. Surface distances are a separate measurement taken after the model has adapted. [Per-rig readings](pose_gradient.json)
+
+## Reconstruction endpoint
+
+Four previously studied sites contribute equally. The primary comparison pairs stable and stock at the original origin for seeds 7, 17 and 42. Each reconstructed cloud is compared to the same ground truth after the registered alignment. Accuracy is mean distance from predicted points to reference points. Completeness reverses the direction. A negative percentage means a lower distance error for the first method named. Reconstructing again with translated cameras tests sensitivity to the origin. Eight fresh executions at seed 7 estimate how much the same method can change when repeated.
+
+The secondary readout places each depth prediction into the original supplied cameras using the historical frozen scale and a label-free median depth normalization. The frozen control reproduces the earlier published scores to within 0.0001 mm on all four sites. The GPU worker only receives RGB and its camera priors. Reference surfaces go to a separate CPU scorer.

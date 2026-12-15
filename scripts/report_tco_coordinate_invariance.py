@@ -110,7 +110,7 @@ def collect(scratch, manifest, interim=False):
             require(model["input_sha256"] == roster[site]["input_sha256"] and
                     spec["row"]["reference_file_sha256"] == roster[site]["reference_file_sha256"], name)
             model_fields = ("predictions_sha256", "lora_initial_sha256", "lora_final_sha256", "view_schedule_sha256",
-                            "completed_adam_updates", "lora_gradients_sha256", "pose_boundaries_sha256",
+                            "completed_adam_updates", "lora_gradients_sha256", "lora_gradient_steps", "pose_boundaries_sha256",
                             "model_input_array_sha256", "fp64_relative_pose_max_translation_difference_m",
                             "scene_seconds", "peak_allocated", "peak_reserved", "cap_mib", "allocation_retries",
                             "oom_count", "runtime", "rental_compute_usd", "rank", "alpha", "lora_lr")
