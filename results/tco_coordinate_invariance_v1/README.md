@@ -33,7 +33,21 @@ Hypersim ai_024, seed 7, was the first registered site and seed. At the original
 | Stock TCO10 | +155.53% | +84.18% | 0.754230 |
 | Stable TCO10 | −5.64% | +0.47% | 0.999948 |
 
-The comparison uses identical initial LoRA values, sampled views, image bytes and reference mask. The first applied LoRA gradient includes 3,145,728 signed coefficients across 384 trainable tensors. This interim result is one site and seed. The registered decision uses the whole four-site cohort and the eight independent repeats.
+The comparison uses identical initial LoRA values, sampled views, image bytes and reference mask. The first applied LoRA gradient includes 3,145,728 signed coefficients across 384 trainable tensors.
+
+### First complete seed across four sites
+
+Each entry gives the percent change in native accuracy error, then completeness error, for stable versus stock TCO10 on the same site and seed 7.
+
+| Site | Original origin | Translated origin |
+|---|---:|---:|
+| Hypersim ai_024 | +4.05%, −6.81% | −61.58%, −49.17% |
+| Hypersim ai_044 | −0.23%, +7.48% | +3.01%, +1.01% |
+| ARKitScenes 434650 | +27.89%, +31.77% | +63.56%, +42.24% |
+| ARKitScenes 434659 | +0.38%, +0.38% | +0.22%, +0.22% |
+| **Equal-site geometric mean** | **+7.44%, +7.29%** | **−10.25%, −7.50%** |
+
+The camera-head replay reproduced every captured first-step pose and both pose-loss terms exactly across these 16 fits. The stabilized gradient of their weighted sum had cosine at least 0.99897 to the FP64 reference. The site with the largest nominal reconstruction regression had a stock camera-head gradient cosine of 0.99988 even before the correction. This seed establishes a difference between numerical fidelity and surface quality. The registered reconstruction decision pools three seeds and checks eight independent execution repeats. [Captured camera-head gradients](LIVE_POSE.md)
 
 ### Local recovery policy
 
