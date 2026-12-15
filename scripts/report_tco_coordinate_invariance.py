@@ -93,6 +93,8 @@ def collect(scratch, manifest, interim=False):
             row["attempts"].append(dict(attempt=attempt.name, status=term["status"],
                 occupied_seconds=term.get("occupied_seconds"), timeout_seconds=start.get("timeout_seconds"),
                 last_printed_step=max(map(int, step_rows), default=None), started_at_utc=start.get("started_at_utc"),
+                last_confirmed_adam=term.get("adam_progress"),
+                earlier_deadline_crossings=[read(p) for p in sorted(attempt.glob("elapsed_*s.json"))],
                 finished_at_utc=term["finished_at_utc"], model_source_sha256=start.get("source_sha256"),
                 source_files=start.get("source_files"), retry_reason=start.get("retry_reason"),
                 log_sha256=term.get("log_sha256"), terminal_sha256=digest(attempt / "terminal.json")))
@@ -258,6 +260,14 @@ def analyze(release, manifest):
         checks["stable_vs_stock_independent_repeats_seed7"] = assemble(
             ("original", "stable", True), ("original", "stock", True), [7])
         checks["seed7_repeat_substitution_range"] = repeat_sensitivity(lookup, sites, seeds, readout)
+        nominal = checks["stable_vs_stock_original"]
+        if nominal and nominal["matched"] == len(sites) * len(seeds):
+            logs = {site: [log_change(lookup[site, seed, "original", "stable", False]["scores"][readout],
+                                      lookup[site, seed, "original", "stock", False]["scores"][readout])
+                           for seed in seeds] for site in sites}
+            nominal["leave_one_site_out_geomean_pct"] = {
+                site: percent([v for other, group in logs.items() if other != site for v in group])
+                for site in sites}
         summary["results"][readout] = checks
     return summary
 

@@ -19,6 +19,11 @@ jobs:
         run: python -B scripts/check_tco_camera_reliability_release.py
       - name: Verify prospective cross-view depth choices and paired outcomes
         run: python -B scripts/check_tco_cross_view_depth_release.py
+      - name: Replay coordinate-origin reconstruction and signed-gradient comparisons
+        run: |
+          python -B -S scripts/report_tco_coordinate_invariance.py check
+          python -B -S scripts/check_tco_coordinate_geometry.py
+          python -B -S scripts/verify_tco_coordinate_gradients.py
       - name: Replay the CPU analysis of depth-triggered sites
         run: |
           python -B scripts/analyze_tco_depth_trigger_outcomes.py --output "$RUNNER_TEMP/trigger_outcomes.json"

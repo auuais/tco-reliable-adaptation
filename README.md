@@ -1,5 +1,7 @@
 # Reliable test-time adaptation for 3D reconstruction
 
+**Coordinate-invariance experiment, 16 December 2026.** On four selected sites and three seeds, stabilizing TCO10's camera arithmetic reduced native accuracy and completeness errors by **6.12% and 6.65%**. Scoring depth with common supplied cameras and normalized scale gave **+0.70% and +0.43%**. All 56 local fits and scores are included. [Results, gradient controls and independent replay](results/tco_coordinate_invariance_v1/README.md)
+
 **Research audit, 16 December 2026.** [What does adaptation add once both methods have cameras?](results/research_audit_2026_12_16/README.md) Reconciles the 18 official recordings, the six-dataset A40 benchmark, the 3080 efficiency studies and the latest camera and depth decisions. Includes a correction to the interpretation of three ARKitScenes pilot windows.
 
 **Six-dataset paired benchmark.** Full10, PackedStorage10 and AdaptiveStep8 each have a geometry score in 120 complete same-pass triplets. The first pass delivered 77 triplets, registered recovery added 41, and completion-only added two. [Outcome tables](results/tco_six120_v1/README.md) · [First-pass report](results/tco_six120_v1/public/report.md) · [Independent chart](results/tco_six120_v1/independent_cross_dataset.png) · [Final coverage and sensitivity](results/tco_six120_v1/independent_completion_sensitivity.json)
