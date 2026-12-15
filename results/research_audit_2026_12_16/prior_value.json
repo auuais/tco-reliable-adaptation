@@ -1,0 +1,830 @@
+{
+  "interpretation": "Post-hoc. Pairs are accuracy and completeness. Negative error change (%) is better.",
+  "supplied": "Frozen depth, supplied pose and intrinsics, pairwise camera-distance scale in 7-Scenes and SIX120.",
+  "hindsight": "Using labels, minimize the product of both error ratios subject to neither exceeding frozen/supplied. No deployable selector or measured cost.",
+  "six120_aggregation": "Equal dataset mean of percent changes of site means. Average windows then recordings within site.",
+  "six120_intervals": "10000 paired percentile bootstrap draws within datasets, site groups, seed 20261216. Fixed runs.",
+  "official": {
+    "all": {
+      "recordings": 18,
+      "tco_vs_direct": [
+        -52.35007,
+        -49.82958
+      ],
+      "tco_vs_depth": [
+        -53.02263,
+        -44.45419
+      ],
+      "tco_vs_supplied": [
+        -25.04049,
+        -0.74874
+      ],
+      "supplied_share_of_depth_to_tco_reduction_pct": [
+        70.40329,
+        99.05739
+      ],
+      "tco_both_better_than_supplied": 13
+    },
+    "omit_three_diagnostic_office_cases": {
+      "recordings": 15,
+      "tco_vs_direct": [
+        -30.35334,
+        -26.69244
+      ],
+      "tco_vs_depth": [
+        -30.00142,
+        -13.71043
+      ],
+      "tco_vs_supplied": [
+        -23.63452,
+        0.27454
+      ],
+      "supplied_share_of_depth_to_tco_reduction_pct": [
+        27.79003,
+        101.72314
+      ],
+      "tco_both_better_than_supplied": 11
+    },
+    "omit_entire_office_room": {
+      "recordings": 14,
+      "tco_vs_direct": [
+        -29.52905,
+        -24.99413
+      ],
+      "tco_vs_depth": [
+        -29.93269,
+        -12.96186
+      ],
+      "tco_vs_supplied": [
+        -24.33236,
+        0.40165
+      ],
+      "supplied_share_of_depth_to_tco_reduction_pct": [
+        24.72622,
+        102.68626
+      ],
+      "tco_both_better_than_supplied": 10
+    },
+    "three_office_share_of_direct_to_tco_reduction_pct": [
+      67.87003,
+      69.09222
+    ],
+    "three_office_share_of_depth_to_tco_reduction_pct": [
+      69.24334,
+      83.26218
+    ]
+  },
+  "six120": {
+    "TCO10_lr0.0003_vs_supplied": {
+      "equal_dataset": [
+        -11.73916,
+        -3.12268
+      ],
+      "marginal_95_interval_low_high": [
+        [
+          -16.43181,
+          -8.69539
+        ],
+        [
+          -6.27681,
+          4.23842
+        ]
+      ],
+      "dataset": {
+        "argoverse2": [
+          1.47374,
+          3.81489
+        ],
+        "arkitscenes": [
+          0.16726,
+          10.00913
+        ],
+        "kitti": [
+          -12.6573,
+          -8.70722
+        ],
+        "scenenn": [
+          -24.56868,
+          0.76184
+        ],
+        "sun3d": [
+          -18.53931,
+          -3.59621
+        ],
+        "tum_rgbd": [
+          -16.31063,
+          -21.01847
+        ]
+      },
+      "windows_both_better": 46,
+      "windows_both_worse": 32,
+      "windows_either_over_5pct_worse": 52
+    },
+    "TCO10_lr0.001_vs_supplied": {
+      "equal_dataset": [
+        -13.54075,
+        -3.34463
+      ],
+      "marginal_95_interval_low_high": [
+        [
+          -20.18741,
+          -11.34593
+        ],
+        [
+          -5.74181,
+          7.76627
+        ]
+      ],
+      "dataset": {
+        "argoverse2": [
+          8.78034,
+          27.86586
+        ],
+        "arkitscenes": [
+          -1.27958,
+          6.59985
+        ],
+        "kitti": [
+          -7.78961,
+          -6.62148
+        ],
+        "scenenn": [
+          -31.64833,
+          -6.31804
+        ],
+        "sun3d": [
+          -17.35126,
+          -9.36634
+        ],
+        "tum_rgbd": [
+          -31.95606,
+          -32.22762
+        ]
+      },
+      "windows_both_better": 56,
+      "windows_both_worse": 40,
+      "windows_either_over_5pct_worse": 53
+    },
+    "TCO40_lr0.0003_vs_supplied": {
+      "equal_dataset": [
+        -14.66956,
+        -3.6245
+      ],
+      "marginal_95_interval_low_high": [
+        [
+          -20.59231,
+          -12.21665
+        ],
+        [
+          -7.93045,
+          8.8616
+        ]
+      ],
+      "dataset": {
+        "argoverse2": [
+          0.83916,
+          -0.4031
+        ],
+        "arkitscenes": [
+          -1.42672,
+          8.48287
+        ],
+        "kitti": [
+          -12.69792,
+          17.10473
+        ],
+        "scenenn": [
+          -30.52539,
+          -6.99098
+        ],
+        "sun3d": [
+          -21.36519,
+          -10.17058
+        ],
+        "tum_rgbd": [
+          -22.84129,
+          -29.76992
+        ]
+      },
+      "windows_both_better": 62,
+      "windows_both_worse": 30,
+      "windows_either_over_5pct_worse": 48
+    },
+    "TCO40_lr0.001_vs_supplied": {
+      "equal_dataset": [
+        -7.44688,
+        12.17522
+      ],
+      "marginal_95_interval_low_high": [
+        [
+          -16.18512,
+          -4.80376
+        ],
+        [
+          3.2022,
+          34.48441
+        ]
+      ],
+      "dataset": {
+        "argoverse2": [
+          27.85669,
+          94.74256
+        ],
+        "arkitscenes": [
+          -0.36283,
+          6.92505
+        ],
+        "kitti": [
+          3.8892,
+          24.59655
+        ],
+        "scenenn": [
+          -30.44205,
+          -6.78789
+        ],
+        "sun3d": [
+          -23.39643,
+          -15.36425
+        ],
+        "tum_rgbd": [
+          -22.22585,
+          -31.06072
+        ]
+      },
+      "windows_both_better": 55,
+      "windows_both_worse": 42,
+      "windows_either_over_5pct_worse": 58
+    },
+    "PackedStorage10_lr0.0003_vs_supplied": {
+      "equal_dataset": [
+        -11.6726,
+        -3.95753
+      ],
+      "marginal_95_interval_low_high": [
+        [
+          -16.69999,
+          -9.65848
+        ],
+        [
+          -6.01153,
+          3.60351
+        ]
+      ],
+      "dataset": {
+        "argoverse2": [
+          1.89545,
+          3.14302
+        ],
+        "arkitscenes": [
+          -1.85798,
+          8.25061
+        ],
+        "kitti": [
+          -10.22495,
+          -8.04964
+        ],
+        "scenenn": [
+          -24.59356,
+          0.30417
+        ],
+        "sun3d": [
+          -19.24807,
+          -5.51108
+        ],
+        "tum_rgbd": [
+          -16.00652,
+          -21.88225
+        ]
+      },
+      "windows_both_better": 48,
+      "windows_both_worse": 29,
+      "windows_either_over_5pct_worse": 54
+    },
+    "PackedStorage10_lr0.001_vs_supplied": {
+      "equal_dataset": [
+        -11.23585,
+        0.96017
+      ],
+      "marginal_95_interval_low_high": [
+        [
+          -19.95299,
+          -8.83037
+        ],
+        [
+          0.06325,
+          16.74828
+        ]
+      ],
+      "dataset": {
+        "argoverse2": [
+          14.82311,
+          40.97154
+        ],
+        "arkitscenes": [
+          -1.68173,
+          3.31572
+        ],
+        "kitti": [
+          -5.54423,
+          -1.45705
+        ],
+        "scenenn": [
+          -29.22145,
+          -2.55127
+        ],
+        "sun3d": [
+          -28.07967,
+          -12.60451
+        ],
+        "tum_rgbd": [
+          -17.71114,
+          -21.91339
+        ]
+      },
+      "windows_both_better": 55,
+      "windows_both_worse": 37,
+      "windows_either_over_5pct_worse": 57
+    },
+    "PackedStorage40_lr0.0003_vs_supplied": {
+      "equal_dataset": [
+        -14.22968,
+        -6.78229
+      ],
+      "marginal_95_interval_low_high": [
+        [
+          -20.36929,
+          -13.16405
+        ],
+        [
+          -7.03517,
+          2.01504
+        ]
+      ],
+      "dataset": {
+        "argoverse2": [
+          1.71222,
+          2.09535
+        ],
+        "arkitscenes": [
+          -0.73757,
+          8.96265
+        ],
+        "kitti": [
+          -10.71956,
+          -0.70099
+        ],
+        "scenenn": [
+          -31.61259,
+          -9.25588
+        ],
+        "sun3d": [
+          -22.72056,
+          -12.42769
+        ],
+        "tum_rgbd": [
+          -21.30005,
+          -29.36716
+        ]
+      },
+      "windows_both_better": 59,
+      "windows_both_worse": 33,
+      "windows_either_over_5pct_worse": 44
+    },
+    "PackedStorage40_lr0.001_vs_supplied": {
+      "equal_dataset": [
+        -5.99883,
+        4.21374
+      ],
+      "marginal_95_interval_low_high": [
+        [
+          -17.94648,
+          -7.445
+        ],
+        [
+          10.57493,
+          22.44245
+        ]
+      ],
+      "dataset": {
+        "argoverse2": [
+          7.8868,
+          36.90272
+        ],
+        "arkitscenes": [
+          9.87148,
+          9.77444
+        ],
+        "kitti": [
+          1.92476,
+          18.9903
+        ],
+        "scenenn": [
+          -28.61121,
+          -5.10623
+        ],
+        "sun3d": [
+          -24.56695,
+          -19.05532
+        ],
+        "tum_rgbd": [
+          -2.49787,
+          -16.22344
+        ]
+      },
+      "windows_both_better": 50,
+      "windows_both_worse": 44,
+      "windows_either_over_5pct_worse": 57
+    },
+    "TCO40_lr0.0003_vs_centre_fit": {
+      "equal_dataset": [
+        -14.75637,
+        -3.49538
+      ],
+      "marginal_95_interval_low_high": [
+        [
+          -20.68859,
+          -12.0866
+        ],
+        [
+          -8.00043,
+          8.99658
+        ]
+      ],
+      "dataset": {
+        "argoverse2": [
+          0.81315,
+          -0.41325
+        ],
+        "arkitscenes": [
+          -1.55467,
+          8.47502
+        ],
+        "kitti": [
+          -12.69424,
+          17.09399
+        ],
+        "scenenn": [
+          -30.33325,
+          -6.55908
+        ],
+        "sun3d": [
+          -21.93468,
+          -9.79214
+        ],
+        "tum_rgbd": [
+          -22.83453,
+          -29.77682
+        ]
+      },
+      "windows_both_better": 62,
+      "windows_both_worse": 31,
+      "windows_either_over_5pct_worse": 50
+    },
+    "TCO40_lr0.0003_vs_TCO10_lr0.0003": {
+      "equal_dataset": [
+        -3.57208,
+        -0.46179
+      ],
+      "marginal_95_interval_low_high": [
+        [
+          -7.07843,
+          -6.94841
+        ],
+        [
+          -0.03991,
+          11.08993
+        ]
+      ],
+      "dataset": {
+        "argoverse2": [
+          -0.62536,
+          -4.06299
+        ],
+        "arkitscenes": [
+          -1.59131,
+          -1.3874
+        ],
+        "kitti": [
+          -0.04651,
+          28.27382
+        ],
+        "scenenn": [
+          -7.89686,
+          -7.6942
+        ],
+        "sun3d": [
+          -3.469,
+          -6.81962
+        ],
+        "tum_rgbd": [
+          -7.80344,
+          -11.08037
+        ]
+      },
+      "windows_both_better": 66,
+      "windows_both_worse": 29,
+      "windows_either_over_5pct_worse": 31
+    },
+    "TCO40_lr0.0003_vs_direct": {
+      "equal_dataset": [
+        -11.10023,
+        -16.68381
+      ],
+      "marginal_95_interval_low_high": [
+        [
+          -16.66088,
+          -24.43758
+        ],
+        [
+          -4.81697,
+          -5.54781
+        ]
+      ],
+      "dataset": {
+        "argoverse2": [
+          -0.61691,
+          -9.318
+        ],
+        "arkitscenes": [
+          -1.04183,
+          -8.25485
+        ],
+        "kitti": [
+          -10.59458,
+          15.50202
+        ],
+        "scenenn": [
+          -17.59536,
+          -29.86308
+        ],
+        "sun3d": [
+          -22.03104,
+          -32.28554
+        ],
+        "tum_rgbd": [
+          -14.72167,
+          -35.88341
+        ]
+      },
+      "windows_both_better": 76,
+      "windows_both_worse": 23,
+      "windows_either_over_5pct_worse": 37
+    },
+    "TCO40_lr0.0003_vs_depth": {
+      "equal_dataset": [
+        -13.01746,
+        -9.03723
+      ],
+      "marginal_95_interval_low_high": [
+        [
+          -18.23235,
+          -17.12855
+        ],
+        [
+          -6.99168,
+          2.64933
+        ]
+      ],
+      "dataset": {
+        "argoverse2": [
+          -1.02617,
+          -2.46997
+        ],
+        "arkitscenes": [
+          1.75843,
+          2.17756
+        ],
+        "kitti": [
+          -9.07511,
+          20.41953
+        ],
+        "scenenn": [
+          -22.02365,
+          -19.45334
+        ],
+        "sun3d": [
+          -24.94379,
+          -22.67126
+        ],
+        "tum_rgbd": [
+          -22.79449,
+          -32.22591
+        ]
+      },
+      "windows_both_better": 77,
+      "windows_both_worse": 30,
+      "windows_either_over_5pct_worse": 31
+    },
+    "supplied_vs_depth": {
+      "equal_dataset": [
+        2.21302,
+        -5.97817
+      ],
+      "marginal_95_interval_low_high": [
+        [
+          -0.21059,
+          -7.98202
+        ],
+        [
+          5.09464,
+          -4.08066
+        ]
+      ],
+      "dataset": {
+        "argoverse2": [
+          -1.8498,
+          -2.07523
+        ],
+        "arkitscenes": [
+          3.23124,
+          -5.81226
+        ],
+        "kitti": [
+          4.14974,
+          2.83063
+        ],
+        "scenenn": [
+          12.23718,
+          -13.39908
+        ],
+        "sun3d": [
+          -4.55092,
+          -13.91602
+        ],
+        "tum_rgbd": [
+          0.06065,
+          -3.49705
+        ]
+      },
+      "windows_both_better": 54,
+      "windows_both_worse": 28,
+      "windows_either_over_5pct_worse": 35
+    },
+    "hindsight_vs_supplied": {
+      "equal_dataset": [
+        -20.74112,
+        -17.45681
+      ],
+      "marginal_95_interval_low_high": [
+        [
+          -25.19053,
+          -22.22028
+        ],
+        [
+          -15.37797,
+          -10.98889
+        ]
+      ],
+      "dataset": {
+        "argoverse2": [
+          -8.03223,
+          -10.07367
+        ],
+        "arkitscenes": [
+          -5.56842,
+          -3.8071
+        ],
+        "kitti": [
+          -20.50748,
+          -18.62839
+        ],
+        "scenenn": [
+          -24.80361,
+          -14.05667
+        ],
+        "sun3d": [
+          -28.82353,
+          -17.37289
+        ],
+        "tum_rgbd": [
+          -36.71148,
+          -40.80217
+        ]
+      },
+      "windows_both_better": 70,
+      "windows_both_worse": 0,
+      "windows_either_over_5pct_worse": 0,
+      "window_choices": {
+        "supplied": 50,
+        "TCO10_lr0.0003": 17,
+        "TCO40_lr0.0003": 53
+      }
+    },
+    "hindsight_vs_TCO40_lr0.0003": {
+      "equal_dataset": [
+        -6.86164,
+        -13.81262
+      ],
+      "marginal_95_interval_low_high": [
+        [
+          -9.97831,
+          -18.65556
+        ],
+        [
+          -2.85504,
+          -7.91312
+        ]
+      ],
+      "dataset": {
+        "argoverse2": [
+          -8.79756,
+          -9.70971
+        ],
+        "arkitscenes": [
+          -4.20165,
+          -11.32895
+        ],
+        "kitti": [
+          -8.94544,
+          -30.51381
+        ],
+        "scenenn": [
+          8.23578,
+          -7.59677
+        ],
+        "sun3d": [
+          -9.48478,
+          -8.01776
+        ],
+        "tum_rgbd": [
+          -17.97618,
+          -15.70872
+        ]
+      },
+      "windows_both_better": 36,
+      "windows_both_worse": 0,
+      "windows_either_over_5pct_worse": 21
+    }
+  },
+  "policy16": {
+    "sites": 16,
+    "wins": [
+      "arkit__434659__42898849",
+      "hypersim__ai_033_002__cam_00",
+      "hypersim__ai_041_002__cam_00",
+      "hypersim__ai_044_004__cam_00"
+    ],
+    "always_mean_site_change": [
+      32.80157,
+      35.60283
+    ],
+    "hindsight_mean_site_change": [
+      -2.07216,
+      -1.5165
+    ],
+    "hindsight_change_of_raw_means": [
+      -3.39152,
+      -2.03103
+    ],
+    "harm_from_one_false_positive_pp_to_equal_site_mean": {
+      "arkit__434641__42898818": [
+        0.22549,
+        0.74531
+      ],
+      "arkit__434646__42898867": [
+        0.80172,
+        2.34224
+      ],
+      "arkit__434650__42898811": [
+        15.51582,
+        11.96481
+      ],
+      "hypersim__ai_024_002__cam_00": [
+        5.02872,
+        11.06374
+      ],
+      "hypersim__ai_026_002__cam_00": [
+        2.74952,
+        2.35273
+      ],
+      "hypersim__ai_028_005__cam_00": [
+        4.32925,
+        2.02238
+      ],
+      "hypersim__ai_030_001__cam_00": [
+        0.26903,
+        0.15335
+      ],
+      "hypersim__ai_031_008__cam_00": [
+        0.06898,
+        0.22537
+      ],
+      "hypersim__ai_034_002__cam_00": [
+        0.5366,
+        0.97354
+      ],
+      "hypersim__ai_035_001__cam_00": [
+        2.8791,
+        1.91009
+      ],
+      "hypersim__ai_037_009__cam_00": [
+        0.6902,
+        1.40297
+      ],
+      "hypersim__ai_039_002__cam_00": [
+        1.7793,
+        1.9628
+      ]
+    }
+  }
+}

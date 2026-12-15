@@ -1,5 +1,7 @@
 # Reliable test-time adaptation for 3D reconstruction
 
+**Research audit, 16 December 2026.** [What does adaptation add once both methods have cameras?](results/research_audit_2026_12_16/README.md) Reconciles the 18 official recordings, the six-dataset A40 benchmark, the 3080 efficiency studies and the latest camera and depth decisions. Includes a correction to the interpretation of three ARKitScenes pilot windows.
+
 **Six-dataset paired benchmark.** Full10, PackedStorage10 and AdaptiveStep8 each have a geometry score in 120 complete same-pass triplets. The first pass delivered 77 triplets, registered recovery added 41, and completion-only added two. [Outcome tables](results/tco_six120_v1/README.md) · [First-pass report](results/tco_six120_v1/public/report.md) · [Independent chart](results/tco_six120_v1/independent_cross_dataset.png) · [Final coverage and sensitivity](results/tco_six120_v1/independent_completion_sensitivity.json)
 
 An independent research workspace for reproducing [TCO](https://github.com/cvlab-stonybrook/TCO) and studying when camera priors help or harm test-time adaptation. This is an exploratory study, not an official implementation or a claim of a new state of the art.

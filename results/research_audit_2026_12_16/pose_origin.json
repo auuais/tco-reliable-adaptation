@@ -1,0 +1,535 @@
+{
+  "scope": "Isolated upstream pose loss on supplied W2C with a fixed FP64 first-camera-relative C2W candidate.",
+  "limits": "Different torch build from the archived 2.7.1+cu128 runs. No learned predictions, gradients or outcomes.",
+  "errors": "Maximum translation distance over five views to the unshifted FP64 target. First view norm uses zero.",
+  "origin_drift": "Maximum distance between same-mode targets after moving the world origin +1 metre on each axis.",
+  "losses": "Unweighted direct_pose_energy terms. The upstream acos clamp leaves a positive floor.",
+  "torch": "2.6.0+cu124",
+  "gpu": "NVIDIA GeForce RTX 3080",
+  "dtypes": {
+    "fp64": {
+      "gt_extrinsics": "float64",
+      "gt_poses": "float64",
+      "RtR": "float64",
+      "trace": "float64",
+      "t_gt": "float64"
+    },
+    "fp32": {
+      "gt_extrinsics": "float32",
+      "gt_poses": "float32",
+      "RtR": "float32",
+      "trace": "float32",
+      "t_gt": "float32"
+    },
+    "bf16_autocast": {
+      "gt_extrinsics": "float32",
+      "gt_poses": "bfloat16",
+      "RtR": "bfloat16",
+      "trace": "float32",
+      "t_gt": "bfloat16"
+    }
+  },
+  "roster_sha256": "5db4379c441aeec60e1adb6fc8495f26ad7915d065158d5574a30b7a18a086ab",
+  "upstream_sha256": {
+    "constraints.py": "b80bb6b368ff8f2c35f4215a6ce73865dad3b38ab2aa8e8c13845160340b0506",
+    "utils/geometry.py": "66101567220e29ac31b3d20811b02c60b22178f42f41c6117611b37fc1d34471"
+  },
+  "rows": [
+    {
+      "slug": "hypersim__ai_024_002__cam_00",
+      "input_file_sha256": "1e7921fcb9a705ce81dc5cab987c661eeaad66de2c89e3d949c0ec7da173716f",
+      "fp64": {
+        "first_view_norm_mm": 0.0,
+        "max_error_mm": 0.0,
+        "shifted_max_error_mm": 0.00013,
+        "origin_drift_mm": 0.00013,
+        "rotation_loss_rad": 0.000447214,
+        "translation_loss": 8.18e-07,
+        "shifted_translation_loss": 8.44e-07
+      },
+      "fp32": {
+        "first_view_norm_mm": 0.000983,
+        "max_error_mm": 0.003536,
+        "shifted_max_error_mm": 0.002921,
+        "origin_drift_mm": 0.004428,
+        "rotation_loss_rad": 0.000488281,
+        "translation_loss": 1.795e-06,
+        "shifted_translation_loss": 9.55e-07
+      },
+      "bf16_autocast": {
+        "first_view_norm_mm": 82.129397,
+        "max_error_mm": 174.905262,
+        "shifted_max_error_mm": 259.125787,
+        "origin_drift_mm": 379.575159,
+        "rotation_loss_rad": 0.060468584,
+        "translation_loss": 0.038810208,
+        "shifted_translation_loss": 0.080432981
+      }
+    },
+    {
+      "slug": "hypersim__ai_026_002__cam_00",
+      "input_file_sha256": "c17edfffb644aa23759cc074a427e925ec00016d82a3f071ea43a7c9a09111a9",
+      "fp64": {
+        "first_view_norm_mm": 0.0,
+        "max_error_mm": 0.0,
+        "shifted_max_error_mm": 8.9e-05,
+        "origin_drift_mm": 8.9e-05,
+        "rotation_loss_rad": 0.000447214,
+        "translation_loss": 1.95e-07,
+        "shifted_translation_loss": 2.08e-07
+      },
+      "fp32": {
+        "first_view_norm_mm": 0.000477,
+        "max_error_mm": 0.001506,
+        "shifted_max_error_mm": 0.002354,
+        "origin_drift_mm": 0.003844,
+        "rotation_loss_rad": 0.000488281,
+        "translation_loss": 3.55e-07,
+        "shifted_translation_loss": 7.42e-07
+      },
+      "bf16_autocast": {
+        "first_view_norm_mm": 21.962672,
+        "max_error_mm": 71.016621,
+        "shifted_max_error_mm": 93.8718,
+        "origin_drift_mm": 83.623293,
+        "rotation_loss_rad": 0.03770142,
+        "translation_loss": 0.018673846,
+        "shifted_translation_loss": 0.024554353
+      }
+    },
+    {
+      "slug": "hypersim__ai_028_005__cam_00",
+      "input_file_sha256": "43844cbe135590c81ad8ff7e7681ccb9f8724007965017b8907838c8fdee19c3",
+      "fp64": {
+        "first_view_norm_mm": 0.0,
+        "max_error_mm": 0.0,
+        "shifted_max_error_mm": 0.000118,
+        "origin_drift_mm": 0.000118,
+        "rotation_loss_rad": 0.000447214,
+        "translation_loss": 1.6e-08,
+        "shifted_translation_loss": 1.6e-08
+      },
+      "fp32": {
+        "first_view_norm_mm": 0.0,
+        "max_error_mm": 0.000158,
+        "shifted_max_error_mm": 0.000348,
+        "origin_drift_mm": 0.000478,
+        "rotation_loss_rad": 0.000488281,
+        "translation_loss": 6e-08,
+        "shifted_translation_loss": 4.2e-08
+      },
+      "bf16_autocast": {
+        "first_view_norm_mm": 1.023065,
+        "max_error_mm": 15.129047,
+        "shifted_max_error_mm": 14.983782,
+        "origin_drift_mm": 22.183236,
+        "rotation_loss_rad": 0.03770142,
+        "translation_loss": 0.001313608,
+        "shifted_translation_loss": 0.001963133
+      }
+    },
+    {
+      "slug": "hypersim__ai_030_001__cam_00",
+      "input_file_sha256": "4454b6f61d97f573362e1ac466c62885a08ea48f432271334e42b39933b9f8a3",
+      "fp64": {
+        "first_view_norm_mm": 0.0,
+        "max_error_mm": 0.0,
+        "shifted_max_error_mm": 6.8e-05,
+        "origin_drift_mm": 6.8e-05,
+        "rotation_loss_rad": 0.000447214,
+        "translation_loss": 1.6e-08,
+        "shifted_translation_loss": 1.4e-08
+      },
+      "fp32": {
+        "first_view_norm_mm": 0.0,
+        "max_error_mm": 0.000207,
+        "shifted_max_error_mm": 0.000144,
+        "origin_drift_mm": 0.000267,
+        "rotation_loss_rad": 0.000488281,
+        "translation_loss": 3.5e-08,
+        "shifted_translation_loss": 2.5e-08
+      },
+      "bf16_autocast": {
+        "first_view_norm_mm": 2.457698,
+        "max_error_mm": 15.155988,
+        "shifted_max_error_mm": 14.283724,
+        "origin_drift_mm": 17.469281,
+        "rotation_loss_rad": 0.067691572,
+        "translation_loss": 0.001313073,
+        "shifted_translation_loss": 0.001772335
+      }
+    },
+    {
+      "slug": "hypersim__ai_031_008__cam_00",
+      "input_file_sha256": "6d1150999c94069ca214cab4b4e86a856c64e4eed0b8681cf0384b9df23fc1fc",
+      "fp64": {
+        "first_view_norm_mm": 0.0,
+        "max_error_mm": 0.0,
+        "shifted_max_error_mm": 7.9e-05,
+        "origin_drift_mm": 7.9e-05,
+        "rotation_loss_rad": 0.000447214,
+        "translation_loss": 5e-08,
+        "shifted_translation_loss": 6e-08
+      },
+      "fp32": {
+        "first_view_norm_mm": 0.000477,
+        "max_error_mm": 0.000477,
+        "shifted_max_error_mm": 0.001158,
+        "origin_drift_mm": 0.00144,
+        "rotation_loss_rad": 0.000488281,
+        "translation_loss": 8.3e-08,
+        "shifted_translation_loss": 2.31e-07
+      },
+      "bf16_autocast": {
+        "first_view_norm_mm": 3.088199,
+        "max_error_mm": 22.07653,
+        "shifted_max_error_mm": 46.926899,
+        "origin_drift_mm": 40.794138,
+        "rotation_loss_rad": 0.012892661,
+        "translation_loss": 0.005380668,
+        "shifted_translation_loss": 0.006161191
+      }
+    },
+    {
+      "slug": "hypersim__ai_033_002__cam_00",
+      "input_file_sha256": "bcda7a4742c260cd1e2e56be7f63eb4ec6682ac5d8a059a1a57ca039f82ade7e",
+      "fp64": {
+        "first_view_norm_mm": 0.0,
+        "max_error_mm": 0.0,
+        "shifted_max_error_mm": 0.000142,
+        "origin_drift_mm": 0.000142,
+        "rotation_loss_rad": 0.000447214,
+        "translation_loss": 9.9e-08,
+        "shifted_translation_loss": 1.05e-07
+      },
+      "fp32": {
+        "first_view_norm_mm": 0.0,
+        "max_error_mm": 0.000258,
+        "shifted_max_error_mm": 0.000248,
+        "origin_drift_mm": 0.000267,
+        "rotation_loss_rad": 0.000488281,
+        "translation_loss": 1.55e-07,
+        "shifted_translation_loss": 1.23e-07
+      },
+      "bf16_autocast": {
+        "first_view_norm_mm": 4.587519,
+        "max_error_mm": 15.698684,
+        "shifted_max_error_mm": 26.808428,
+        "origin_drift_mm": 19.941971,
+        "rotation_loss_rad": 0.034456223,
+        "translation_loss": 0.005311352,
+        "shifted_translation_loss": 0.005350847
+      }
+    },
+    {
+      "slug": "hypersim__ai_034_002__cam_00",
+      "input_file_sha256": "a1553f5a0895273a39ac5149b478d76e6dd28cc9f1363a7800eaaaa44deade7d",
+      "fp64": {
+        "first_view_norm_mm": 0.0,
+        "max_error_mm": 0.0,
+        "shifted_max_error_mm": 0.000142,
+        "origin_drift_mm": 0.000142,
+        "rotation_loss_rad": 0.000447214,
+        "translation_loss": 2.41e-07,
+        "shifted_translation_loss": 2.5e-07
+      },
+      "fp32": {
+        "first_view_norm_mm": 0.0,
+        "max_error_mm": 0.001129,
+        "shifted_max_error_mm": 0.001075,
+        "origin_drift_mm": 0.001923,
+        "rotation_loss_rad": 0.000488281,
+        "translation_loss": 4.87e-07,
+        "shifted_translation_loss": 6.2e-07
+      },
+      "bf16_autocast": {
+        "first_view_norm_mm": 9.884142,
+        "max_error_mm": 48.594682,
+        "shifted_max_error_mm": 60.29991,
+        "origin_drift_mm": 80.771814,
+        "rotation_loss_rad": 0.000488281,
+        "translation_loss": 0.012515063,
+        "shifted_translation_loss": 0.014940319
+      }
+    },
+    {
+      "slug": "hypersim__ai_035_001__cam_00",
+      "input_file_sha256": "b40c48ce2ffdc795dd8e7af3de0a6982074fb15a943048e5713ff9582bf09ba6",
+      "fp64": {
+        "first_view_norm_mm": 0.0,
+        "max_error_mm": 0.0,
+        "shifted_max_error_mm": 0.000104,
+        "origin_drift_mm": 0.000104,
+        "rotation_loss_rad": 0.000447214,
+        "translation_loss": 3.16e-07,
+        "shifted_translation_loss": 2.71e-07
+      },
+      "fp32": {
+        "first_view_norm_mm": 0.0,
+        "max_error_mm": 0.001442,
+        "shifted_max_error_mm": 0.000734,
+        "origin_drift_mm": 0.001453,
+        "rotation_loss_rad": 0.000488281,
+        "translation_loss": 8.83e-07,
+        "shifted_translation_loss": 5.68e-07
+      },
+      "bf16_autocast": {
+        "first_view_norm_mm": 9.41853,
+        "max_error_mm": 59.047812,
+        "shifted_max_error_mm": 20.870736,
+        "origin_drift_mm": 56.827631,
+        "rotation_loss_rad": 0.02529704,
+        "translation_loss": 0.030534811,
+        "shifted_translation_loss": 0.008257128
+      }
+    },
+    {
+      "slug": "hypersim__ai_037_009__cam_00",
+      "input_file_sha256": "00f9fdd4a15ccc98af3f32b8a78e9a14289ab3f574f5352db031bca46928730f",
+      "fp64": {
+        "first_view_norm_mm": 0.0,
+        "max_error_mm": 0.0,
+        "shifted_max_error_mm": 8.2e-05,
+        "origin_drift_mm": 8.2e-05,
+        "rotation_loss_rad": 0.000447214,
+        "translation_loss": 4.6e-08,
+        "shifted_translation_loss": 5.2e-08
+      },
+      "fp32": {
+        "first_view_norm_mm": 0.000481,
+        "max_error_mm": 0.000939,
+        "shifted_max_error_mm": 0.000504,
+        "origin_drift_mm": 0.001435,
+        "rotation_loss_rad": 0.000488281,
+        "translation_loss": 1.96e-07,
+        "shifted_translation_loss": 1.52e-07
+      },
+      "bf16_autocast": {
+        "first_view_norm_mm": 2.017701,
+        "max_error_mm": 50.760798,
+        "shifted_max_error_mm": 64.151357,
+        "origin_drift_mm": 17.484628,
+        "rotation_loss_rad": 0.000488281,
+        "translation_loss": 0.007939122,
+        "shifted_translation_loss": 0.011108354
+      }
+    },
+    {
+      "slug": "hypersim__ai_039_002__cam_00",
+      "input_file_sha256": "0b0d864ba2c68fc0574287d801c0bea9635d531b691b63207bf77652bb2d7203",
+      "fp64": {
+        "first_view_norm_mm": 0.0,
+        "max_error_mm": 0.0,
+        "shifted_max_error_mm": 0.000134,
+        "origin_drift_mm": 0.000134,
+        "rotation_loss_rad": 0.000447214,
+        "translation_loss": 4.6e-08,
+        "shifted_translation_loss": 5.9e-08
+      },
+      "fp32": {
+        "first_view_norm_mm": 1.5e-05,
+        "max_error_mm": 9e-05,
+        "shifted_max_error_mm": 0.000293,
+        "origin_drift_mm": 0.000325,
+        "rotation_loss_rad": 0.000488281,
+        "translation_loss": 4.5e-08,
+        "shifted_translation_loss": 1.63e-07
+      },
+      "bf16_autocast": {
+        "first_view_norm_mm": 1.718007,
+        "max_error_mm": 7.162223,
+        "shifted_max_error_mm": 9.848127,
+        "origin_drift_mm": 12.167906,
+        "rotation_loss_rad": 0.000488281,
+        "translation_loss": 0.002281885,
+        "shifted_translation_loss": 0.003016134
+      }
+    },
+    {
+      "slug": "hypersim__ai_041_002__cam_00",
+      "input_file_sha256": "513d018afd89bc0908b46762d350a86c56dc1ed047487638fa60389bc69e3530",
+      "fp64": {
+        "first_view_norm_mm": 0.0,
+        "max_error_mm": 0.0,
+        "shifted_max_error_mm": 9e-05,
+        "origin_drift_mm": 9e-05,
+        "rotation_loss_rad": 0.000447214,
+        "translation_loss": 4e-08,
+        "shifted_translation_loss": 1.8e-08
+      },
+      "fp32": {
+        "first_view_norm_mm": 0.0,
+        "max_error_mm": 0.000189,
+        "shifted_max_error_mm": 0.000666,
+        "origin_drift_mm": 0.000718,
+        "rotation_loss_rad": 0.000488281,
+        "translation_loss": 5.7e-08,
+        "shifted_translation_loss": 9.6e-08
+      },
+      "bf16_autocast": {
+        "first_view_norm_mm": 2.671443,
+        "max_error_mm": 21.842406,
+        "shifted_max_error_mm": 34.068716,
+        "origin_drift_mm": 19.683246,
+        "rotation_loss_rad": 0.012892661,
+        "translation_loss": 0.005531041,
+        "shifted_translation_loss": 0.003940625
+      }
+    },
+    {
+      "slug": "hypersim__ai_044_004__cam_00",
+      "input_file_sha256": "49c903a30c68e7454dc9c5b5a679ece32fb7d4dcf9a17c2aaa3c4652f88b1c8e",
+      "fp64": {
+        "first_view_norm_mm": 0.0,
+        "max_error_mm": 0.0,
+        "shifted_max_error_mm": 0.000105,
+        "origin_drift_mm": 0.000105,
+        "rotation_loss_rad": 0.000447214,
+        "translation_loss": 2.14e-07,
+        "shifted_translation_loss": 2.24e-07
+      },
+      "fp32": {
+        "first_view_norm_mm": 0.0,
+        "max_error_mm": 0.001476,
+        "shifted_max_error_mm": 0.001922,
+        "origin_drift_mm": 0.001922,
+        "rotation_loss_rad": 0.000488281,
+        "translation_loss": 2.26e-07,
+        "shifted_translation_loss": 5.75e-07
+      },
+      "bf16_autocast": {
+        "first_view_norm_mm": 14.682738,
+        "max_error_mm": 53.291008,
+        "shifted_max_error_mm": 85.532233,
+        "origin_drift_mm": 117.869111,
+        "rotation_loss_rad": 0.042882811,
+        "translation_loss": 0.015609159,
+        "shifted_translation_loss": 0.020168977
+      }
+    },
+    {
+      "slug": "arkit__434641__42898818",
+      "input_file_sha256": "08847423d32031d54558adac76759c7f1f6c5ca5f62b1cea9709285ffbed02db",
+      "fp64": {
+        "first_view_norm_mm": 0.0,
+        "max_error_mm": 0.0,
+        "shifted_max_error_mm": 0.000151,
+        "origin_drift_mm": 0.000151,
+        "rotation_loss_rad": 0.000447214,
+        "translation_loss": 4.9e-08,
+        "shifted_translation_loss": 1.046e-06
+      },
+      "fp32": {
+        "first_view_norm_mm": 0.0,
+        "max_error_mm": 4e-06,
+        "shifted_max_error_mm": 0.000251,
+        "origin_drift_mm": 0.000249,
+        "rotation_loss_rad": 0.000488281,
+        "translation_loss": 9.5e-08,
+        "shifted_translation_loss": 1.179e-06
+      },
+      "bf16_autocast": {
+        "first_view_norm_mm": 0.156595,
+        "max_error_mm": 0.461267,
+        "shifted_max_error_mm": 11.859908,
+        "origin_drift_mm": 12.081878,
+        "rotation_loss_rad": 0.083235756,
+        "translation_loss": 0.003823427,
+        "shifted_translation_loss": 0.080526501
+      }
+    },
+    {
+      "slug": "arkit__434646__42898867",
+      "input_file_sha256": "2562ccbe6991a7ed2bb4caef40dca085cd48e2c1241d05cd3a9c021c64a652b6",
+      "fp64": {
+        "first_view_norm_mm": 0.0,
+        "max_error_mm": 0.0,
+        "shifted_max_error_mm": 0.000133,
+        "origin_drift_mm": 0.000133,
+        "rotation_loss_rad": 0.000447214,
+        "translation_loss": 7.4e-08,
+        "shifted_translation_loss": 1.366e-06
+      },
+      "fp32": {
+        "first_view_norm_mm": 0.0,
+        "max_error_mm": 1.1e-05,
+        "shifted_max_error_mm": 0.000193,
+        "origin_drift_mm": 0.0002,
+        "rotation_loss_rad": 0.000488281,
+        "translation_loss": 1.41e-07,
+        "shifted_translation_loss": 2.053e-06
+      },
+      "bf16_autocast": {
+        "first_view_norm_mm": 0.100264,
+        "max_error_mm": 0.438846,
+        "shifted_max_error_mm": 10.187408,
+        "origin_drift_mm": 10.178424,
+        "rotation_loss_rad": 0.065649979,
+        "translation_loss": 0.004326096,
+        "shifted_translation_loss": 0.076222114
+      }
+    },
+    {
+      "slug": "arkit__434650__42898811",
+      "input_file_sha256": "8eebc6f051e22bebb110a5ccbf8259282d7ce86eed81771256f7b4431e704d8c",
+      "fp64": {
+        "first_view_norm_mm": 0.0,
+        "max_error_mm": 0.0,
+        "shifted_max_error_mm": 0.000106,
+        "origin_drift_mm": 0.000106,
+        "rotation_loss_rad": 0.000447214,
+        "translation_loss": 3.8e-08,
+        "shifted_translation_loss": 1.42e-06
+      },
+      "fp32": {
+        "first_view_norm_mm": 0.0,
+        "max_error_mm": 4e-06,
+        "shifted_max_error_mm": 0.000241,
+        "origin_drift_mm": 0.00024,
+        "rotation_loss_rad": 0.000488281,
+        "translation_loss": 3.3e-08,
+        "shifted_translation_loss": 2.255e-06
+      },
+      "bf16_autocast": {
+        "first_view_norm_mm": 0.089498,
+        "max_error_mm": 0.343776,
+        "shifted_max_error_mm": 8.691956,
+        "origin_drift_mm": 8.836618,
+        "rotation_loss_rad": 0.030478433,
+        "translation_loss": 0.004134788,
+        "shifted_translation_loss": 0.102635995
+      }
+    },
+    {
+      "slug": "arkit__434659__42898849",
+      "input_file_sha256": "5249dba4ce4e8ec941060aed697bd66cbdd1f1d859f4502403e9284aaedeba71",
+      "fp64": {
+        "first_view_norm_mm": 0.0,
+        "max_error_mm": 0.0,
+        "shifted_max_error_mm": 8.3e-05,
+        "origin_drift_mm": 8.3e-05,
+        "rotation_loss_rad": 0.000447214,
+        "translation_loss": 3.3e-08,
+        "shifted_translation_loss": 5.15e-07
+      },
+      "fp32": {
+        "first_view_norm_mm": 0.0,
+        "max_error_mm": 1.5e-05,
+        "shifted_max_error_mm": 0.000324,
+        "origin_drift_mm": 0.000326,
+        "rotation_loss_rad": 0.000488281,
+        "translation_loss": 7.8e-08,
+        "shifted_translation_loss": 1.98e-06
+      },
+      "bf16_autocast": {
+        "first_view_norm_mm": 0.110305,
+        "max_error_mm": 0.557062,
+        "shifted_max_error_mm": 6.601499,
+        "origin_drift_mm": 6.583603,
+        "rotation_loss_rad": 0.02529704,
+        "translation_loss": 0.00328726,
+        "shifted_translation_loss": 0.040069893
+      }
+    }
+  ]
+}
