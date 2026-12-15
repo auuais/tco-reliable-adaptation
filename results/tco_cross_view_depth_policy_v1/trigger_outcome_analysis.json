@@ -1,0 +1,1355 @@
+{
+  "scored_sites": 16,
+  "escalated_sites": 12,
+  "cohort": "Camera policy chose FrozenSupplied and camera-depth policy chose TCO40SuppliedFocal.",
+  "depth_threshold": 0.003948997770707669,
+  "outcome_definition": "Gain is 100 * (1 - adapted error / frozen error). Benefit and harm require both metrics to move strictly in the same direction.",
+  "rank_auc_definition": "Fraction of benefit-harm site pairs where benefit has the higher feature, with half credit for ties. AUC in the observed direction is max(AUC, 1 - AUC) within each panel. Mixed or tied outcomes are excluded from rank AUC and feature medians.",
+  "scope": "Retrospective descriptions conditional on escalation. Leave-one-site-out measures influence on these descriptive ranks. The interval and label permutation are exploratory and use the same sites that motivated them.",
+  "policy_routes": {
+    "camera_adapt": {
+      "n": 0,
+      "slugs": []
+    },
+    "depth_escalate": {
+      "n": 12,
+      "slugs": [
+        "hypersim__ai_024_002__cam_00",
+        "hypersim__ai_028_005__cam_00",
+        "hypersim__ai_031_008__cam_00",
+        "hypersim__ai_033_002__cam_00",
+        "hypersim__ai_034_002__cam_00",
+        "hypersim__ai_037_009__cam_00",
+        "hypersim__ai_039_002__cam_00",
+        "hypersim__ai_041_002__cam_00",
+        "hypersim__ai_044_004__cam_00",
+        "arkit__434646__42898867",
+        "arkit__434650__42898811",
+        "arkit__434659__42898849"
+      ]
+    },
+    "supported_skip": {
+      "n": 2,
+      "slugs": [
+        "hypersim__ai_026_002__cam_00",
+        "hypersim__ai_035_001__cam_00"
+      ]
+    },
+    "unsupported_skip": {
+      "n": 2,
+      "slugs": [
+        "hypersim__ai_030_001__cam_00",
+        "arkit__434641__42898818"
+      ]
+    }
+  },
+  "median_endpoint_gain_pct_by_outcome": {
+    "both_better": {
+      "accuracy_mm": 6.598777428193497,
+      "completeness_mm": 5.189218124597206
+    },
+    "both_worse": {
+      "accuracy_mm": -20.648162876523422,
+      "completeness_mm": -31.881489879210612
+    }
+  },
+  "feature_definitions": {
+    "depth_score": "Maximum of the five per-view median relative depth residuals.",
+    "supported_pairs": "Number of pairs passing bilateral overlap and baseline support.",
+    "median_bilateral_overlap": "Median of the smaller directional overlap per supported pair.",
+    "median_baseline_to_depth": "Median supplied baseline divided by the larger scaled frozen depth median per supported pair.",
+    "rotation_deg": "Frozen native versus supplied camera rotation feature used by the gate.",
+    "absolute_log_focal": "Frozen native versus supplied focal feature used by the gate.",
+    "log_baseline_scale_span": "Log of max/min supplied-to-native baseline ratio across eligible pairs. Invariant to inverting the ratios."
+  },
+  "pooled": {
+    "outcomes": {
+      "both_worse": 8,
+      "both_better": 4
+    },
+    "features": {
+      "depth_score": {
+        "benefit_median": 0.005371375166854864,
+        "harm_median": 0.012687825166866836,
+        "benefit_harm_pairs": 32,
+        "auc_higher_predicts_benefit": 0.125,
+        "auc_in_observed_direction": 0.875,
+        "auc_direction": "lower"
+      },
+      "supported_pairs": {
+        "benefit_median": 10.0,
+        "harm_median": 10.0,
+        "benefit_harm_pairs": 32,
+        "auc_higher_predicts_benefit": 0.5625,
+        "auc_in_observed_direction": 0.5625,
+        "auc_direction": "higher"
+      },
+      "median_bilateral_overlap": {
+        "benefit_median": 0.6393587033121917,
+        "harm_median": 0.6002466525722339,
+        "benefit_harm_pairs": 32,
+        "auc_higher_predicts_benefit": 0.5625,
+        "auc_in_observed_direction": 0.5625,
+        "auc_direction": "higher"
+      },
+      "median_baseline_to_depth": {
+        "benefit_median": 0.18033442964695184,
+        "harm_median": 0.23470040495566497,
+        "benefit_harm_pairs": 32,
+        "auc_higher_predicts_benefit": 0.34375,
+        "auc_in_observed_direction": 0.65625,
+        "auc_direction": "lower"
+      },
+      "rotation_deg": {
+        "benefit_median": 0.1771146204480532,
+        "harm_median": 0.2283338874758084,
+        "benefit_harm_pairs": 32,
+        "auc_higher_predicts_benefit": 0.375,
+        "auc_in_observed_direction": 0.625,
+        "auc_direction": "lower"
+      },
+      "absolute_log_focal": {
+        "benefit_median": 0.016401929787462168,
+        "harm_median": 0.020239686809193372,
+        "benefit_harm_pairs": 32,
+        "auc_higher_predicts_benefit": 0.4375,
+        "auc_in_observed_direction": 0.5625,
+        "auc_direction": "lower"
+      },
+      "log_baseline_scale_span": {
+        "benefit_median": 0.0899340363940829,
+        "harm_median": 0.05564438994558951,
+        "benefit_harm_pairs": 32,
+        "auc_higher_predicts_benefit": 0.375,
+        "auc_in_observed_direction": 0.625,
+        "auc_direction": "lower"
+      }
+    }
+  },
+  "by_dataset": {
+    "arkitscenes": {
+      "outcomes": {
+        "both_worse": 2,
+        "both_better": 1
+      },
+      "features": {
+        "depth_score": {
+          "benefit_median": 0.008366941496358145,
+          "harm_median": 0.016375170178373637,
+          "benefit_harm_pairs": 2,
+          "auc_higher_predicts_benefit": 0.0,
+          "auc_in_observed_direction": 1.0,
+          "auc_direction": "lower"
+        },
+        "supported_pairs": {
+          "benefit_median": 10,
+          "harm_median": 8.0,
+          "benefit_harm_pairs": 2,
+          "auc_higher_predicts_benefit": 0.75,
+          "auc_in_observed_direction": 0.75,
+          "auc_direction": "higher"
+        },
+        "median_bilateral_overlap": {
+          "benefit_median": 0.8710359408033828,
+          "harm_median": 0.7880549682875264,
+          "benefit_harm_pairs": 2,
+          "auc_higher_predicts_benefit": 0.5,
+          "auc_in_observed_direction": 0.5,
+          "auc_direction": "neutral"
+        },
+        "median_baseline_to_depth": {
+          "benefit_median": 0.016666453738865526,
+          "harm_median": 0.019991805906565317,
+          "benefit_harm_pairs": 2,
+          "auc_higher_predicts_benefit": 0.0,
+          "auc_in_observed_direction": 1.0,
+          "auc_direction": "lower"
+        },
+        "rotation_deg": {
+          "benefit_median": 0.47336640507035854,
+          "harm_median": 0.49056810927735517,
+          "benefit_harm_pairs": 2,
+          "auc_higher_predicts_benefit": 0.5,
+          "auc_in_observed_direction": 0.5,
+          "auc_direction": "neutral"
+        },
+        "absolute_log_focal": {
+          "benefit_median": 0.013718496201125452,
+          "harm_median": 0.017877758392817612,
+          "benefit_harm_pairs": 2,
+          "auc_higher_predicts_benefit": 0.5,
+          "auc_in_observed_direction": 0.5,
+          "auc_direction": "neutral"
+        },
+        "log_baseline_scale_span": {
+          "benefit_median": 0.3493587734612601,
+          "harm_median": 1.7003174018773424,
+          "benefit_harm_pairs": 2,
+          "auc_higher_predicts_benefit": 0.0,
+          "auc_in_observed_direction": 1.0,
+          "auc_direction": "lower"
+        }
+      }
+    },
+    "hypersim": {
+      "outcomes": {
+        "both_worse": 6,
+        "both_better": 3
+      },
+      "features": {
+        "depth_score": {
+          "benefit_median": 0.00445226525935954,
+          "harm_median": 0.012687825166866836,
+          "benefit_harm_pairs": 18,
+          "auc_higher_predicts_benefit": 0.1111111111111111,
+          "auc_in_observed_direction": 0.8888888888888888,
+          "auc_direction": "lower"
+        },
+        "supported_pairs": {
+          "benefit_median": 10,
+          "harm_median": 10.0,
+          "benefit_harm_pairs": 18,
+          "auc_higher_predicts_benefit": 0.5,
+          "auc_in_observed_direction": 0.5,
+          "auc_direction": "neutral"
+        },
+        "median_bilateral_overlap": {
+          "benefit_median": 0.485553206483439,
+          "harm_median": 0.48062015503875966,
+          "benefit_harm_pairs": 18,
+          "auc_higher_predicts_benefit": 0.5555555555555556,
+          "auc_in_observed_direction": 0.5555555555555556,
+          "auc_direction": "higher"
+        },
+        "median_baseline_to_depth": {
+          "benefit_median": 0.25730716563474865,
+          "harm_median": 0.31516754354484067,
+          "benefit_harm_pairs": 18,
+          "auc_higher_predicts_benefit": 0.2777777777777778,
+          "auc_in_observed_direction": 0.7222222222222222,
+          "auc_direction": "lower"
+        },
+        "rotation_deg": {
+          "benefit_median": 0.12439977032514324,
+          "harm_median": 0.21951024862777047,
+          "benefit_harm_pairs": 18,
+          "auc_higher_predicts_benefit": 0.3333333333333333,
+          "auc_in_observed_direction": 0.6666666666666667,
+          "auc_direction": "lower"
+        },
+        "absolute_log_focal": {
+          "benefit_median": 0.019085363373798882,
+          "harm_median": 0.020239686809193372,
+          "benefit_harm_pairs": 18,
+          "auc_higher_predicts_benefit": 0.5,
+          "auc_in_observed_direction": 0.5,
+          "auc_direction": "neutral"
+        },
+        "log_baseline_scale_span": {
+          "benefit_median": 0.02886573888215403,
+          "harm_median": 0.04828801047090815,
+          "benefit_harm_pairs": 18,
+          "auc_higher_predicts_benefit": 0.3888888888888889,
+          "auc_in_observed_direction": 0.6111111111111112,
+          "auc_direction": "lower"
+        }
+      }
+    }
+  },
+  "leave_one_site_out": {
+    "hypersim__ai_024_002__cam_00": {
+      "outcomes": {
+        "both_worse": 7,
+        "both_better": 4
+      },
+      "features": {
+        "depth_score": {
+          "benefit_median": 0.005371375166854864,
+          "harm_median": 0.009961493942827712,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.14285714285714285,
+          "auc_in_observed_direction": 0.8571428571428572,
+          "auc_direction": "lower"
+        },
+        "supported_pairs": {
+          "benefit_median": 10.0,
+          "harm_median": 10,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.5714285714285714,
+          "auc_in_observed_direction": 0.5714285714285714,
+          "auc_direction": "higher"
+        },
+        "median_bilateral_overlap": {
+          "benefit_median": 0.6393587033121917,
+          "harm_median": 0.5126849894291754,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.6071428571428571,
+          "auc_in_observed_direction": 0.6071428571428571,
+          "auc_direction": "higher"
+        },
+        "median_baseline_to_depth": {
+          "benefit_median": 0.18033442964695184,
+          "harm_median": 0.31017612567316394,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.2857142857142857,
+          "auc_in_observed_direction": 0.7142857142857143,
+          "auc_direction": "lower"
+        },
+        "rotation_deg": {
+          "benefit_median": 0.1771146204480532,
+          "harm_median": 0.2218971237090107,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.42857142857142855,
+          "auc_in_observed_direction": 0.5714285714285714,
+          "auc_direction": "lower"
+        },
+        "absolute_log_focal": {
+          "benefit_median": 0.016401929787462168,
+          "harm_median": 0.01534226210945315,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.4642857142857143,
+          "auc_in_observed_direction": 0.5357142857142857,
+          "auc_direction": "lower"
+        },
+        "log_baseline_scale_span": {
+          "benefit_median": 0.0899340363940829,
+          "harm_median": 0.05277666188931349,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.42857142857142855,
+          "auc_in_observed_direction": 0.5714285714285714,
+          "auc_direction": "lower"
+        }
+      }
+    },
+    "hypersim__ai_028_005__cam_00": {
+      "outcomes": {
+        "both_worse": 7,
+        "both_better": 4
+      },
+      "features": {
+        "depth_score": {
+          "benefit_median": 0.005371375166854864,
+          "harm_median": 0.009961493942827712,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.14285714285714285,
+          "auc_in_observed_direction": 0.8571428571428572,
+          "auc_direction": "lower"
+        },
+        "supported_pairs": {
+          "benefit_median": 10.0,
+          "harm_median": 10,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.5714285714285714,
+          "auc_in_observed_direction": 0.5714285714285714,
+          "auc_direction": "higher"
+        },
+        "median_bilateral_overlap": {
+          "benefit_median": 0.6393587033121917,
+          "harm_median": 0.6878083157152924,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.5,
+          "auc_in_observed_direction": 0.5,
+          "auc_direction": "neutral"
+        },
+        "median_baseline_to_depth": {
+          "benefit_median": 0.18033442964695184,
+          "harm_median": 0.159224684238166,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.39285714285714285,
+          "auc_in_observed_direction": 0.6071428571428572,
+          "auc_direction": "lower"
+        },
+        "rotation_deg": {
+          "benefit_median": 0.1771146204480532,
+          "harm_median": 0.2347706512426061,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.35714285714285715,
+          "auc_in_observed_direction": 0.6428571428571428,
+          "auc_direction": "lower"
+        },
+        "absolute_log_focal": {
+          "benefit_median": 0.016401929787462168,
+          "harm_median": 0.02513711150893359,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.35714285714285715,
+          "auc_in_observed_direction": 0.6428571428571428,
+          "auc_direction": "lower"
+        },
+        "log_baseline_scale_span": {
+          "benefit_median": 0.0899340363940829,
+          "harm_median": 0.058512118001865523,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.35714285714285715,
+          "auc_in_observed_direction": 0.6428571428571428,
+          "auc_direction": "lower"
+        }
+      }
+    },
+    "hypersim__ai_031_008__cam_00": {
+      "outcomes": {
+        "both_worse": 7,
+        "both_better": 4
+      },
+      "features": {
+        "depth_score": {
+          "benefit_median": 0.005371375166854864,
+          "harm_median": 0.009961493942827712,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.14285714285714285,
+          "auc_in_observed_direction": 0.8571428571428572,
+          "auc_direction": "lower"
+        },
+        "supported_pairs": {
+          "benefit_median": 10.0,
+          "harm_median": 10,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.5714285714285714,
+          "auc_in_observed_direction": 0.5714285714285714,
+          "auc_direction": "higher"
+        },
+        "median_bilateral_overlap": {
+          "benefit_median": 0.6393587033121917,
+          "harm_median": 0.6878083157152924,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.5714285714285714,
+          "auc_in_observed_direction": 0.5714285714285714,
+          "auc_direction": "higher"
+        },
+        "median_baseline_to_depth": {
+          "benefit_median": 0.18033442964695184,
+          "harm_median": 0.159224684238166,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.39285714285714285,
+          "auc_in_observed_direction": 0.6071428571428572,
+          "auc_direction": "lower"
+        },
+        "rotation_deg": {
+          "benefit_median": 0.1771146204480532,
+          "harm_median": 0.2347706512426061,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.35714285714285715,
+          "auc_in_observed_direction": 0.6428571428571428,
+          "auc_direction": "lower"
+        },
+        "absolute_log_focal": {
+          "benefit_median": 0.016401929787462168,
+          "harm_median": 0.01534226210945315,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.4642857142857143,
+          "auc_in_observed_direction": 0.5357142857142857,
+          "auc_direction": "lower"
+        },
+        "log_baseline_scale_span": {
+          "benefit_median": 0.0899340363940829,
+          "harm_median": 0.05277666188931349,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.35714285714285715,
+          "auc_in_observed_direction": 0.6428571428571428,
+          "auc_direction": "lower"
+        }
+      }
+    },
+    "hypersim__ai_033_002__cam_00": {
+      "outcomes": {
+        "both_worse": 8,
+        "both_better": 3
+      },
+      "features": {
+        "depth_score": {
+          "benefit_median": 0.006290485074350189,
+          "harm_median": 0.012687825166866836,
+          "benefit_harm_pairs": 24,
+          "auc_higher_predicts_benefit": 0.16666666666666666,
+          "auc_in_observed_direction": 0.8333333333333334,
+          "auc_direction": "lower"
+        },
+        "supported_pairs": {
+          "benefit_median": 10,
+          "harm_median": 10.0,
+          "benefit_harm_pairs": 24,
+          "auc_higher_predicts_benefit": 0.5625,
+          "auc_in_observed_direction": 0.5625,
+          "auc_direction": "higher"
+        },
+        "median_bilateral_overlap": {
+          "benefit_median": 0.7931642001409444,
+          "harm_median": 0.6002466525722339,
+          "benefit_harm_pairs": 24,
+          "auc_higher_predicts_benefit": 0.6666666666666666,
+          "auc_in_observed_direction": 0.6666666666666666,
+          "auc_direction": "higher"
+        },
+        "median_baseline_to_depth": {
+          "benefit_median": 0.10336169365915501,
+          "harm_median": 0.23470040495566497,
+          "benefit_harm_pairs": 24,
+          "auc_higher_predicts_benefit": 0.2916666666666667,
+          "auc_in_observed_direction": 0.7083333333333333,
+          "auc_direction": "lower"
+        },
+        "rotation_deg": {
+          "benefit_median": 0.12439977032514324,
+          "harm_median": 0.2283338874758084,
+          "benefit_harm_pairs": 24,
+          "auc_higher_predicts_benefit": 0.3333333333333333,
+          "auc_in_observed_direction": 0.6666666666666667,
+          "auc_direction": "lower"
+        },
+        "absolute_log_focal": {
+          "benefit_median": 0.019085363373798882,
+          "harm_median": 0.020239686809193372,
+          "benefit_harm_pairs": 24,
+          "auc_higher_predicts_benefit": 0.5,
+          "auc_in_observed_direction": 0.5,
+          "auc_direction": "neutral"
+        },
+        "log_baseline_scale_span": {
+          "benefit_median": 0.15100233390601178,
+          "harm_median": 0.05564438994558951,
+          "benefit_harm_pairs": 24,
+          "auc_higher_predicts_benefit": 0.4583333333333333,
+          "auc_in_observed_direction": 0.5416666666666667,
+          "auc_direction": "lower"
+        }
+      }
+    },
+    "hypersim__ai_034_002__cam_00": {
+      "outcomes": {
+        "both_worse": 7,
+        "both_better": 4
+      },
+      "features": {
+        "depth_score": {
+          "benefit_median": 0.005371375166854864,
+          "harm_median": 0.015414156390905962,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.07142857142857142,
+          "auc_in_observed_direction": 0.9285714285714286,
+          "auc_direction": "lower"
+        },
+        "supported_pairs": {
+          "benefit_median": 10.0,
+          "harm_median": 10,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.5714285714285714,
+          "auc_in_observed_direction": 0.5714285714285714,
+          "auc_direction": "higher"
+        },
+        "median_bilateral_overlap": {
+          "benefit_median": 0.6393587033121917,
+          "harm_median": 0.5126849894291754,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.5714285714285714,
+          "auc_in_observed_direction": 0.5714285714285714,
+          "auc_direction": "higher"
+        },
+        "median_baseline_to_depth": {
+          "benefit_median": 0.18033442964695184,
+          "harm_median": 0.31017612567316394,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.32142857142857145,
+          "auc_in_observed_direction": 0.6785714285714286,
+          "auc_direction": "lower"
+        },
+        "rotation_deg": {
+          "benefit_median": 0.1771146204480532,
+          "harm_median": 0.2347706512426061,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.2857142857142857,
+          "auc_in_observed_direction": 0.7142857142857143,
+          "auc_direction": "lower"
+        },
+        "absolute_log_focal": {
+          "benefit_median": 0.016401929787462168,
+          "harm_median": 0.01534226210945315,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.5,
+          "auc_in_observed_direction": 0.5,
+          "auc_direction": "neutral"
+        },
+        "log_baseline_scale_span": {
+          "benefit_median": 0.0899340363940829,
+          "harm_median": 0.058512118001865523,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.35714285714285715,
+          "auc_in_observed_direction": 0.6428571428571428,
+          "auc_direction": "lower"
+        }
+      }
+    },
+    "hypersim__ai_037_009__cam_00": {
+      "outcomes": {
+        "both_worse": 7,
+        "both_better": 4
+      },
+      "features": {
+        "depth_score": {
+          "benefit_median": 0.005371375166854864,
+          "harm_median": 0.015414156390905962,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.14285714285714285,
+          "auc_in_observed_direction": 0.8571428571428572,
+          "auc_direction": "lower"
+        },
+        "supported_pairs": {
+          "benefit_median": 10.0,
+          "harm_median": 10,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.5714285714285714,
+          "auc_in_observed_direction": 0.5714285714285714,
+          "auc_direction": "higher"
+        },
+        "median_bilateral_overlap": {
+          "benefit_median": 0.6393587033121917,
+          "harm_median": 0.6878083157152924,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.5,
+          "auc_in_observed_direction": 0.5,
+          "auc_direction": "neutral"
+        },
+        "median_baseline_to_depth": {
+          "benefit_median": 0.18033442964695184,
+          "harm_median": 0.159224684238166,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.39285714285714285,
+          "auc_in_observed_direction": 0.6071428571428572,
+          "auc_direction": "lower"
+        },
+        "rotation_deg": {
+          "benefit_median": 0.1771146204480532,
+          "harm_median": 0.2347706512426061,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.35714285714285715,
+          "auc_in_observed_direction": 0.6428571428571428,
+          "auc_direction": "lower"
+        },
+        "absolute_log_focal": {
+          "benefit_median": 0.016401929787462168,
+          "harm_median": 0.02513711150893359,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.42857142857142855,
+          "auc_in_observed_direction": 0.5714285714285714,
+          "auc_direction": "lower"
+        },
+        "log_baseline_scale_span": {
+          "benefit_median": 0.0899340363940829,
+          "harm_median": 0.058512118001865523,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.35714285714285715,
+          "auc_in_observed_direction": 0.6428571428571428,
+          "auc_direction": "lower"
+        }
+      }
+    },
+    "hypersim__ai_039_002__cam_00": {
+      "outcomes": {
+        "both_worse": 7,
+        "both_better": 4
+      },
+      "features": {
+        "depth_score": {
+          "benefit_median": 0.005371375166854864,
+          "harm_median": 0.015414156390905962,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.07142857142857142,
+          "auc_in_observed_direction": 0.9285714285714286,
+          "auc_direction": "lower"
+        },
+        "supported_pairs": {
+          "benefit_median": 10.0,
+          "harm_median": 10,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.5714285714285714,
+          "auc_in_observed_direction": 0.5714285714285714,
+          "auc_direction": "higher"
+        },
+        "median_bilateral_overlap": {
+          "benefit_median": 0.6393587033121917,
+          "harm_median": 0.6878083157152924,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.5357142857142857,
+          "auc_in_observed_direction": 0.5357142857142857,
+          "auc_direction": "higher"
+        },
+        "median_baseline_to_depth": {
+          "benefit_median": 0.18033442964695184,
+          "harm_median": 0.159224684238166,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.39285714285714285,
+          "auc_in_observed_direction": 0.6071428571428572,
+          "auc_direction": "lower"
+        },
+        "rotation_deg": {
+          "benefit_median": 0.1771146204480532,
+          "harm_median": 0.2218971237090107,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.39285714285714285,
+          "auc_in_observed_direction": 0.6071428571428572,
+          "auc_direction": "lower"
+        },
+        "absolute_log_focal": {
+          "benefit_median": 0.016401929787462168,
+          "harm_median": 0.02513711150893359,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.42857142857142855,
+          "auc_in_observed_direction": 0.5714285714285714,
+          "auc_direction": "lower"
+        },
+        "log_baseline_scale_span": {
+          "benefit_median": 0.0899340363940829,
+          "harm_median": 0.058512118001865523,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.2857142857142857,
+          "auc_in_observed_direction": 0.7142857142857143,
+          "auc_direction": "lower"
+        }
+      }
+    },
+    "hypersim__ai_041_002__cam_00": {
+      "outcomes": {
+        "both_worse": 8,
+        "both_better": 3
+      },
+      "features": {
+        "depth_score": {
+          "benefit_median": 0.006290485074350189,
+          "harm_median": 0.012687825166866836,
+          "benefit_harm_pairs": 24,
+          "auc_higher_predicts_benefit": 0.16666666666666666,
+          "auc_in_observed_direction": 0.8333333333333334,
+          "auc_direction": "lower"
+        },
+        "supported_pairs": {
+          "benefit_median": 10,
+          "harm_median": 10.0,
+          "benefit_harm_pairs": 24,
+          "auc_higher_predicts_benefit": 0.5625,
+          "auc_in_observed_direction": 0.5625,
+          "auc_direction": "higher"
+        },
+        "median_bilateral_overlap": {
+          "benefit_median": 0.7931642001409444,
+          "harm_median": 0.6002466525722339,
+          "benefit_harm_pairs": 24,
+          "auc_higher_predicts_benefit": 0.625,
+          "auc_in_observed_direction": 0.625,
+          "auc_direction": "higher"
+        },
+        "median_baseline_to_depth": {
+          "benefit_median": 0.10336169365915501,
+          "harm_median": 0.23470040495566497,
+          "benefit_harm_pairs": 24,
+          "auc_higher_predicts_benefit": 0.2916666666666667,
+          "auc_in_observed_direction": 0.7083333333333333,
+          "auc_direction": "lower"
+        },
+        "rotation_deg": {
+          "benefit_median": 0.22982947057096317,
+          "harm_median": 0.2283338874758084,
+          "benefit_harm_pairs": 24,
+          "auc_higher_predicts_benefit": 0.4583333333333333,
+          "auc_in_observed_direction": 0.5416666666666667,
+          "auc_direction": "lower"
+        },
+        "absolute_log_focal": {
+          "benefit_median": 0.013718496201125452,
+          "harm_median": 0.020239686809193372,
+          "benefit_harm_pairs": 24,
+          "auc_higher_predicts_benefit": 0.3333333333333333,
+          "auc_in_observed_direction": 0.6666666666666667,
+          "auc_direction": "lower"
+        },
+        "log_baseline_scale_span": {
+          "benefit_median": 0.15100233390601178,
+          "harm_median": 0.05564438994558951,
+          "benefit_harm_pairs": 24,
+          "auc_higher_predicts_benefit": 0.4583333333333333,
+          "auc_in_observed_direction": 0.5416666666666667,
+          "auc_direction": "lower"
+        }
+      }
+    },
+    "hypersim__ai_044_004__cam_00": {
+      "outcomes": {
+        "both_worse": 8,
+        "both_better": 3
+      },
+      "features": {
+        "depth_score": {
+          "benefit_median": 0.00445226525935954,
+          "harm_median": 0.012687825166866836,
+          "benefit_harm_pairs": 24,
+          "auc_higher_predicts_benefit": 0.08333333333333333,
+          "auc_in_observed_direction": 0.9166666666666666,
+          "auc_direction": "lower"
+        },
+        "supported_pairs": {
+          "benefit_median": 10,
+          "harm_median": 10.0,
+          "benefit_harm_pairs": 24,
+          "auc_higher_predicts_benefit": 0.5625,
+          "auc_in_observed_direction": 0.5625,
+          "auc_direction": "higher"
+        },
+        "median_bilateral_overlap": {
+          "benefit_median": 0.485553206483439,
+          "harm_median": 0.6002466525722339,
+          "benefit_harm_pairs": 24,
+          "auc_higher_predicts_benefit": 0.5,
+          "auc_in_observed_direction": 0.5,
+          "auc_direction": "neutral"
+        },
+        "median_baseline_to_depth": {
+          "benefit_median": 0.25730716563474865,
+          "harm_median": 0.23470040495566497,
+          "benefit_harm_pairs": 24,
+          "auc_higher_predicts_benefit": 0.3333333333333333,
+          "auc_in_observed_direction": 0.6666666666666667,
+          "auc_direction": "lower"
+        },
+        "rotation_deg": {
+          "benefit_median": 0.22982947057096317,
+          "harm_median": 0.2283338874758084,
+          "benefit_harm_pairs": 24,
+          "auc_higher_predicts_benefit": 0.4583333333333333,
+          "auc_in_observed_direction": 0.5416666666666667,
+          "auc_direction": "lower"
+        },
+        "absolute_log_focal": {
+          "benefit_median": 0.013718496201125452,
+          "harm_median": 0.020239686809193372,
+          "benefit_harm_pairs": 24,
+          "auc_higher_predicts_benefit": 0.4166666666666667,
+          "auc_in_observed_direction": 0.5833333333333333,
+          "auc_direction": "lower"
+        },
+        "log_baseline_scale_span": {
+          "benefit_median": 0.02886573888215403,
+          "harm_median": 0.05564438994558951,
+          "benefit_harm_pairs": 24,
+          "auc_higher_predicts_benefit": 0.2916666666666667,
+          "auc_in_observed_direction": 0.7083333333333333,
+          "auc_direction": "lower"
+        }
+      }
+    },
+    "arkit__434646__42898867": {
+      "outcomes": {
+        "both_worse": 7,
+        "both_better": 4
+      },
+      "features": {
+        "depth_score": {
+          "benefit_median": 0.005371375166854864,
+          "harm_median": 0.009961493942827712,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.14285714285714285,
+          "auc_in_observed_direction": 0.8571428571428572,
+          "auc_direction": "lower"
+        },
+        "supported_pairs": {
+          "benefit_median": 10.0,
+          "harm_median": 10,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.5714285714285714,
+          "auc_in_observed_direction": 0.5714285714285714,
+          "auc_direction": "higher"
+        },
+        "median_bilateral_overlap": {
+          "benefit_median": 0.6393587033121917,
+          "harm_median": 0.5126849894291754,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.5714285714285714,
+          "auc_in_observed_direction": 0.5714285714285714,
+          "auc_direction": "higher"
+        },
+        "median_baseline_to_depth": {
+          "benefit_median": 0.18033442964695184,
+          "harm_median": 0.31017612567316394,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.2857142857142857,
+          "auc_in_observed_direction": 0.7142857142857143,
+          "auc_direction": "lower"
+        },
+        "rotation_deg": {
+          "benefit_median": 0.1771146204480532,
+          "harm_median": 0.2218971237090107,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.42857142857142855,
+          "auc_in_observed_direction": 0.5714285714285714,
+          "auc_direction": "lower"
+        },
+        "absolute_log_focal": {
+          "benefit_median": 0.016401929787462168,
+          "harm_median": 0.01534226210945315,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.5,
+          "auc_in_observed_direction": 0.5,
+          "auc_direction": "neutral"
+        },
+        "log_baseline_scale_span": {
+          "benefit_median": 0.0899340363940829,
+          "harm_median": 0.05277666188931349,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.42857142857142855,
+          "auc_in_observed_direction": 0.5714285714285714,
+          "auc_direction": "lower"
+        }
+      }
+    },
+    "arkit__434650__42898811": {
+      "outcomes": {
+        "both_worse": 7,
+        "both_better": 4
+      },
+      "features": {
+        "depth_score": {
+          "benefit_median": 0.005371375166854864,
+          "harm_median": 0.015414156390905962,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.14285714285714285,
+          "auc_in_observed_direction": 0.8571428571428572,
+          "auc_direction": "lower"
+        },
+        "supported_pairs": {
+          "benefit_median": 10.0,
+          "harm_median": 10,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.5,
+          "auc_in_observed_direction": 0.5,
+          "auc_direction": "neutral"
+        },
+        "median_bilateral_overlap": {
+          "benefit_median": 0.6393587033121917,
+          "harm_median": 0.5126849894291754,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.6428571428571429,
+          "auc_in_observed_direction": 0.6428571428571429,
+          "auc_direction": "higher"
+        },
+        "median_baseline_to_depth": {
+          "benefit_median": 0.18033442964695184,
+          "harm_median": 0.31017612567316394,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.2857142857142857,
+          "auc_in_observed_direction": 0.7142857142857143,
+          "auc_direction": "lower"
+        },
+        "rotation_deg": {
+          "benefit_median": 0.1771146204480532,
+          "harm_median": 0.2218971237090107,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.39285714285714285,
+          "auc_in_observed_direction": 0.6071428571428572,
+          "auc_direction": "lower"
+        },
+        "absolute_log_focal": {
+          "benefit_median": 0.016401929787462168,
+          "harm_median": 0.02513711150893359,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.35714285714285715,
+          "auc_in_observed_direction": 0.6428571428571428,
+          "auc_direction": "lower"
+        },
+        "log_baseline_scale_span": {
+          "benefit_median": 0.0899340363940829,
+          "harm_median": 0.05277666188931349,
+          "benefit_harm_pairs": 28,
+          "auc_higher_predicts_benefit": 0.42857142857142855,
+          "auc_in_observed_direction": 0.5714285714285714,
+          "auc_direction": "lower"
+        }
+      }
+    },
+    "arkit__434659__42898849": {
+      "outcomes": {
+        "both_worse": 8,
+        "both_better": 3
+      },
+      "features": {
+        "depth_score": {
+          "benefit_median": 0.00445226525935954,
+          "harm_median": 0.012687825166866836,
+          "benefit_harm_pairs": 24,
+          "auc_higher_predicts_benefit": 0.08333333333333333,
+          "auc_in_observed_direction": 0.9166666666666666,
+          "auc_direction": "lower"
+        },
+        "supported_pairs": {
+          "benefit_median": 10,
+          "harm_median": 10.0,
+          "benefit_harm_pairs": 24,
+          "auc_higher_predicts_benefit": 0.5625,
+          "auc_in_observed_direction": 0.5625,
+          "auc_direction": "higher"
+        },
+        "median_bilateral_overlap": {
+          "benefit_median": 0.485553206483439,
+          "harm_median": 0.6002466525722339,
+          "benefit_harm_pairs": 24,
+          "auc_higher_predicts_benefit": 0.4583333333333333,
+          "auc_in_observed_direction": 0.5416666666666667,
+          "auc_direction": "lower"
+        },
+        "median_baseline_to_depth": {
+          "benefit_median": 0.25730716563474865,
+          "harm_median": 0.23470040495566497,
+          "benefit_harm_pairs": 24,
+          "auc_higher_predicts_benefit": 0.4583333333333333,
+          "auc_in_observed_direction": 0.5416666666666667,
+          "auc_direction": "lower"
+        },
+        "rotation_deg": {
+          "benefit_median": 0.12439977032514324,
+          "harm_median": 0.2283338874758084,
+          "benefit_harm_pairs": 24,
+          "auc_higher_predicts_benefit": 0.25,
+          "auc_in_observed_direction": 0.75,
+          "auc_direction": "lower"
+        },
+        "absolute_log_focal": {
+          "benefit_median": 0.019085363373798882,
+          "harm_median": 0.020239686809193372,
+          "benefit_harm_pairs": 24,
+          "auc_higher_predicts_benefit": 0.5,
+          "auc_in_observed_direction": 0.5,
+          "auc_direction": "neutral"
+        },
+        "log_baseline_scale_span": {
+          "benefit_median": 0.02886573888215403,
+          "harm_median": 0.05564438994558951,
+          "benefit_harm_pairs": 24,
+          "auc_higher_predicts_benefit": 0.2916666666666667,
+          "auc_in_observed_direction": 0.7083333333333333,
+          "auc_direction": "lower"
+        }
+      }
+    }
+  },
+  "post_hoc_success_score_interval": {
+    "definition": "Post hoc inclusive interval from the minimum to maximum observed benefit score, applied only to the original depth escalations. Its bounds use the same endpoint outcomes used to describe performance.",
+    "inclusive_bounds": [
+      0.004183425322268245,
+      0.008366941496358145
+    ],
+    "retained_outcomes": {
+      "both_better": 4,
+      "both_worse": 2
+    },
+    "retained_slugs": [
+      "hypersim__ai_033_002__cam_00",
+      "hypersim__ai_034_002__cam_00",
+      "hypersim__ai_039_002__cam_00",
+      "hypersim__ai_041_002__cam_00",
+      "hypersim__ai_044_004__cam_00",
+      "arkit__434659__42898849"
+    ],
+    "retained_harm_slugs": [
+      "hypersim__ai_034_002__cam_00",
+      "hypersim__ai_039_002__cam_00"
+    ],
+    "metric_order": [
+      "accuracy_mm",
+      "completeness_mm"
+    ],
+    "original_vs_camera": {
+      "n": 16,
+      "paired_gain_pct": [
+        -26.678423224184243,
+        -30.441348650192964
+      ],
+      "raw_mean_gain_pct": [
+        -22.83232418659036,
+        -29.577812101065916
+      ],
+      "both_better": 4,
+      "any_over_5_worse": 7
+    },
+    "interval_vs_camera": {
+      "n": 16,
+      "paired_gain_pct": [
+        -0.2437472883999438,
+        -1.4198469849723567
+      ],
+      "raw_mean_gain_pct": [
+        -2.400417111883657,
+        -3.9600293602372716
+      ],
+      "both_better": 4,
+      "any_over_5_worse": 2
+    }
+  },
+  "post_hoc_depth_score_permutation": {
+    "definition": "Exploratory fixed-score enumeration. Preserve each dataset's observed number of benefit labels, pool the benefit-harm comparisons, and count labelings with at least as many lower-score wins as observed, with half credit for ties.",
+    "observed_lower_score_wins": 28.0,
+    "assignments": 252,
+    "assignments_at_least_as_many_wins": 6,
+    "fraction_at_least_as_many_wins": 0.023809523809523808
+  },
+  "source_sha256_relative_to_results_directory": {
+    "fresh_packets.json": "5db4379c441aeec60e1adb6fc8495f26ad7915d065158d5574a30b7a18a086ab",
+    "development_threshold.json": "827940b6290d3958aa42de073156610ff3bd4086596ea945ef9f83bcde9b2455",
+    "cells/hypersim__ai_024_002__cam_00.json": "4824139b61bae74704a691f5b9a56ef49b6e97a5c1508cadaf16485da70cb8fc",
+    "decisions/hypersim__ai_024_002__cam_00.json": "615e7953cbe55270335690ed95ee8bc90f0a961900c294bb4d639252dc1e0928",
+    "cells/hypersim__ai_026_002__cam_00.json": "f72b2bbd3997f2bbb0c9a4b0dece1a64359abd67c072b04aa0ea9fb3e1d9b3ab",
+    "decisions/hypersim__ai_026_002__cam_00.json": "0d53a5a445b83ecb63e09f7edee17a56e1bf8fa0637f42f60a9af79e9d89a53e",
+    "cells/hypersim__ai_028_005__cam_00.json": "470409004da5420a4a62120965e42130baa6861e52c2f962573efe5a103b9066",
+    "decisions/hypersim__ai_028_005__cam_00.json": "31cd319093926ea8f76aac7671ecde60d3cd282f88ef51ce099131426781d722",
+    "cells/hypersim__ai_030_001__cam_00.json": "8394625f7c5f10e4d33abaef975641b5a0340f692d988dd5a99f950cefd31f80",
+    "decisions/hypersim__ai_030_001__cam_00.json": "f3e84adb5cfb87d3911241674d2c57e3234801c32204deb9b326e15d1bfb5c08",
+    "cells/hypersim__ai_031_008__cam_00.json": "86d002a82f92ac8f472ae8bb024e22ff9a79204306691eb4a726c4f3cc33e493",
+    "decisions/hypersim__ai_031_008__cam_00.json": "80895ed5eacdcf94f4596136c63c533f9c4f43f979b737af42712d10fd26a18c",
+    "cells/hypersim__ai_033_002__cam_00.json": "3a5857e09731057983310018e4402c5b242eb4b268f4446d8bf96d0ffd59861e",
+    "decisions/hypersim__ai_033_002__cam_00.json": "d00f419414e2b95daa48351beaaf1132d051cba97a16e23cfaab981ac76b166f",
+    "cells/hypersim__ai_034_002__cam_00.json": "7d5da04e795e99fcb7124467bd802d4016c11a1fd3f47fe43f8c66d546980a7a",
+    "decisions/hypersim__ai_034_002__cam_00.json": "7fe48eceaffdae12c0f12c47ce4f1e87de2ee94704390ed83355c8bd8eeda7fb",
+    "cells/hypersim__ai_035_001__cam_00.json": "2f76804218d91e7156a8f3f1efe10598bc7b139653e140639abe9329b9ab00d0",
+    "decisions/hypersim__ai_035_001__cam_00.json": "4e21f8c46dfd1f0419f4671c1227883f1620ec15546bce4986b6d0c328cb6d48",
+    "cells/hypersim__ai_037_009__cam_00.json": "974bc7c89ff6b1a2c2992a4fb7a377e15ec0b58ccb401e43ef646404965c33fd",
+    "decisions/hypersim__ai_037_009__cam_00.json": "6158bd826f18515ca53cdfb4b294e4405ad5d4f7e9e752adfa710bcb604806d2",
+    "cells/hypersim__ai_039_002__cam_00.json": "ac0bae1f990bcff49adeb260a2f13e3dba1dfdb2a54a85dded0c8a31362a89bb",
+    "decisions/hypersim__ai_039_002__cam_00.json": "dc5808dd87bb7099dbb3c6f5ee37aa92e2f18302a1535ef8860a0421297a73bb",
+    "cells/hypersim__ai_041_002__cam_00.json": "cc7e49d050e35dd69313f9cb8c7b87b7a345f2694d873b42a3e37fd470fa2e04",
+    "decisions/hypersim__ai_041_002__cam_00.json": "21a245b2e1858444535ed41116516d6ced4f7e325925390c6f0fce929d89a242",
+    "cells/hypersim__ai_044_004__cam_00.json": "5d0ec08acf9b62babbcb6b300db881c1d7c52c500cfa1e371c862d9687b35ba1",
+    "decisions/hypersim__ai_044_004__cam_00.json": "fab97737035c1e59e9cfcc802f6a18ab7e620d67185964c5655a47f82b9d72f6",
+    "cells/arkit__434641__42898818.json": "62afaa2fb88aa68e3e1e33178a0b427f2280b56272dd8d020b7d1afdc64d803e",
+    "decisions/arkit__434641__42898818.json": "54d9b1bab8e569579875698494c75523a652aeb4bbbce5b1bff830ceb401d02e",
+    "cells/arkit__434646__42898867.json": "6584fcded5edaa8a6cc1c0ab458f4e50ecc85d3fda72a7da1d61bc0a9f41a999",
+    "decisions/arkit__434646__42898867.json": "7f3a32ba687886413caf29a62714c8f8704125759374287a7e5dbd47622de019",
+    "cells/arkit__434650__42898811.json": "ef69b218d34df8a01a71a0fb8a858de46751f14e0b520986a1f9001087472b68",
+    "decisions/arkit__434650__42898811.json": "6d4bb9bd38887bd044f7955319f99e9d531ea4f65329961e3a9c1bed4da60db5",
+    "cells/arkit__434659__42898849.json": "497611029412ff2a18afd5a465eeb9edc73b0850068cdf09c4ad8f41b22357f5",
+    "decisions/arkit__434659__42898849.json": "a404a6a17ba35b3e4b7a5e4bd34a8119effaaddb10829a53c6dda611c4ec7980"
+  },
+  "cases": [
+    {
+      "slug": "hypersim__ai_024_002__cam_00",
+      "dataset": "hypersim",
+      "site_group": "ai_024",
+      "outcome": "both_worse",
+      "gain_pct": {
+        "accuracy_mm": -80.45945278731945,
+        "completeness_mm": -177.01977133810124
+      },
+      "features": {
+        "depth_score": 0.015414156390905962,
+        "supported_pairs": 10,
+        "median_bilateral_overlap": 0.8019732205778718,
+        "median_baseline_to_depth": 0.048222348267644745,
+        "rotation_deg": 0.5404789610975624,
+        "absolute_log_focal": 0.026850904125386245,
+        "log_baseline_scale_span": 0.6089520392125983
+      }
+    },
+    {
+      "slug": "hypersim__ai_028_005__cam_00",
+      "dataset": "hypersim",
+      "site_group": "ai_028",
+      "outcome": "both_worse",
+      "gain_pct": {
+        "accuracy_mm": -69.26800819115748,
+        "completeness_mm": -32.358121644557734
+      },
+      "features": {
+        "depth_score": 0.01983199392752013,
+        "supported_pairs": 10,
+        "median_bilateral_overlap": 0.42107117688513035,
+        "median_baseline_to_depth": 0.5408520592223378,
+        "rotation_deg": 0.15391772639142276,
+        "absolute_log_focal": 0.011053787355819732,
+        "log_baseline_scale_span": 0.04264635403904681
+      }
+    },
+    {
+      "slug": "hypersim__ai_031_008__cam_00",
+      "dataset": "hypersim",
+      "site_group": "ai_031",
+      "outcome": "both_worse",
+      "gain_pct": {
+        "accuracy_mm": -1.1036609457734103,
+        "completeness_mm": -3.6058580408883323
+      },
+      "features": {
+        "depth_score": 0.42926957683103034,
+        "supported_pairs": 10,
+        "median_bilateral_overlap": 0.5126849894291754,
+        "median_baseline_to_depth": 0.3201589614165174,
+        "rotation_deg": 0.21712337354653025,
+        "absolute_log_focal": 0.02513711150893359,
+        "log_baseline_scale_span": 0.058512118001865523
+      }
+    },
+    {
+      "slug": "hypersim__ai_033_002__cam_00",
+      "dataset": "hypersim",
+      "site_group": "ai_033",
+      "outcome": "both_better",
+      "gain_pct": {
+        "accuracy_mm": 4.22458997966525,
+        "completeness_mm": 1.8763356680843724
+      },
+      "features": {
+        "depth_score": 0.004183425322268245,
+        "supported_pairs": 10,
+        "median_bilateral_overlap": 0.4284707540521494,
+        "median_baseline_to_depth": 0.27273211597956626,
+        "rotation_deg": 0.22982947057096317,
+        "absolute_log_focal": 0.012965850323568093,
+        "log_baseline_scale_span": 0.02514347262067875
+      }
+    },
+    {
+      "slug": "hypersim__ai_034_002__cam_00",
+      "dataset": "hypersim",
+      "site_group": "ai_034",
+      "outcome": "both_worse",
+      "gain_pct": {
+        "accuracy_mm": -8.585587577513687,
+        "completeness_mm": -15.57669929980805
+      },
+      "features": {
+        "depth_score": 0.00574083150759219,
+        "supported_pairs": 10,
+        "median_bilateral_overlap": 0.6878083157152924,
+        "median_baseline_to_depth": 0.159224684238166,
+        "rotation_deg": 0.06680822652937847,
+        "absolute_log_focal": 0.04187021412956815,
+        "log_baseline_scale_span": 0.04379935905250282
+      }
+    },
+    {
+      "slug": "hypersim__ai_037_009__cam_00",
+      "dataset": "hypersim",
+      "site_group": "ai_037",
+      "outcome": "both_worse",
+      "gain_pct": {
+        "accuracy_mm": -11.04313267425081,
+        "completeness_mm": -22.44751512593797
+      },
+      "features": {
+        "depth_score": 0.009961493942827712,
+        "supported_pairs": 10,
+        "median_bilateral_overlap": 0.3854827343199436,
+        "median_baseline_to_depth": 0.5822082963354797,
+        "rotation_deg": 0.2218971237090107,
+        "absolute_log_focal": 0.01534226210945315,
+        "log_baseline_scale_span": 0.05277666188931349
+      }
+    },
+    {
+      "slug": "hypersim__ai_039_002__cam_00",
+      "dataset": "hypersim",
+      "site_group": "ai_039",
+      "outcome": "both_worse",
+      "gain_pct": {
+        "accuracy_mm": -28.46884934531908,
+        "completeness_mm": -31.404858113863487
+      },
+      "features": {
+        "depth_score": 0.004721809330576738,
+        "supported_pairs": 10,
+        "median_bilateral_overlap": 0.4485553206483439,
+        "median_baseline_to_depth": 0.31017612567316394,
+        "rotation_deg": 0.2347706512426061,
+        "absolute_log_focal": 0.013951192184576054,
+        "log_baseline_scale_span": 0.023264717717570146
+      }
+    },
+    {
+      "slug": "hypersim__ai_041_002__cam_00",
+      "dataset": "hypersim",
+      "site_group": "ai_041",
+      "outcome": "both_better",
+      "gain_pct": {
+        "accuracy_mm": 4.681362369088871,
+        "completeness_mm": 6.544855255604876
+      },
+      "features": {
+        "depth_score": 0.00445226525935954,
+        "supported_pairs": 10,
+        "median_bilateral_overlap": 0.485553206483439,
+        "median_baseline_to_depth": 0.25730716563474865,
+        "rotation_deg": 0.12439977032514324,
+        "absolute_log_focal": 0.02817064282199344,
+        "log_baseline_scale_span": 0.02886573888215403
+      }
+    },
+    {
+      "slug": "hypersim__ai_044_004__cam_00",
+      "dataset": "hypersim",
+      "site_group": "ai_044",
+      "outcome": "both_better",
+      "gain_pct": {
+        "accuracy_mm": 15.73233547238142,
+        "completeness_mm": 12.009233736835046
+      },
+      "features": {
+        "depth_score": 0.006290485074350189,
+        "supported_pairs": 10,
+        "median_bilateral_overlap": 0.7931642001409444,
+        "median_baseline_to_depth": 0.10336169365915501,
+        "rotation_deg": 0.11344194854888277,
+        "absolute_log_focal": 0.019085363373798882,
+        "log_baseline_scale_span": 0.15100233390601178
+      }
+    },
+    {
+      "slug": "arkit__434646__42898867",
+      "dataset": "arkitscenes",
+      "site_group": 434646,
+      "outcome": "both_worse",
+      "gain_pct": {
+        "accuracy_mm": -12.827476407727767,
+        "completeness_mm": -37.475838902149135
+      },
+      "features": {
+        "depth_score": 0.02357190480446958,
+        "supported_pairs": 10,
+        "median_bilateral_overlap": 0.7022551092318534,
+        "median_baseline_to_depth": 0.019023634866331483,
+        "rotation_deg": 0.5803340084562815,
+        "absolute_log_focal": 0.02818873236730334,
+        "log_baseline_scale_span": 1.316225598673924
+      }
+    },
+    {
+      "slug": "arkit__434650__42898811",
+      "dataset": "arkitscenes",
+      "site_group": 434650,
+      "outcome": "both_worse",
+      "gain_pct": {
+        "accuracy_mm": -248.25308396631988,
+        "completeness_mm": -191.43692159189533
+      },
+      "features": {
+        "depth_score": 0.009178435552277696,
+        "supported_pairs": 6,
+        "median_bilateral_overlap": 0.8738548273431994,
+        "median_baseline_to_depth": 0.02095997694679915,
+        "rotation_deg": 0.40080221009842887,
+        "absolute_log_focal": 0.007566784418331886,
+        "log_baseline_scale_span": 2.0844092050807608
+      }
+    },
+    {
+      "slug": "arkit__434659__42898849",
+      "dataset": "arkitscenes",
+      "site_group": 434659,
+      "outcome": "both_better",
+      "gain_pct": {
+        "accuracy_mm": 8.516192487298124,
+        "completeness_mm": 3.833580993589536
+      },
+      "features": {
+        "depth_score": 0.008366941496358145,
+        "supported_pairs": 10,
+        "median_bilateral_overlap": 0.8710359408033828,
+        "median_baseline_to_depth": 0.016666453738865526,
+        "rotation_deg": 0.47336640507035854,
+        "absolute_log_focal": 0.013718496201125452,
+        "log_baseline_scale_span": 0.3493587734612601
+      }
+    }
+  ]
+}

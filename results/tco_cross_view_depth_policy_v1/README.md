@@ -1,5 +1,7 @@
 # Can cross-view depth disagreement tell us when TCO40 will help?
 
+The [December 15 CPU follow-up](TRIGGER_ANALYSIS.md) examines the four helpful and eight harmful triggers and proposes the next pre-update test on the RTX 3080.
+
 **The registered depth rule failed as a reason to adapt when the cameras already agreed.** Across 16 fresh five-view sites, its extra adaptations increased mean paired accuracy error by **26.68%** and completeness error by **30.44%** relative to the camera-only policy. Four of its 12 extra adaptations improved both errors and eight worsened both. On this cohort the camera-only rule kept the frozen reconstruction on every site.
 
 | Policy | TCO40 runs | Mean accuracy / completeness error (mm) | Paired accuracy / completeness error change vs camera-only | Estimated mean / median time per site (s) | Maximum allocated GPU memory (GiB) |

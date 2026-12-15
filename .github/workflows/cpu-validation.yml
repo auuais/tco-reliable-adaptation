@@ -19,6 +19,10 @@ jobs:
         run: python -B scripts/check_tco_camera_reliability_release.py
       - name: Verify prospective cross-view depth choices and paired outcomes
         run: python -B scripts/check_tco_cross_view_depth_release.py
+      - name: Replay the CPU analysis of depth-triggered sites
+        run: |
+          python -B scripts/analyze_tco_depth_trigger_outcomes.py --output "$RUNNER_TEMP/trigger_outcomes.json"
+          cmp "$RUNNER_TEMP/trigger_outcomes.json" results/tco_cross_view_depth_policy_v1/trigger_outcome_analysis.json
       - uses: actions/checkout@v4
         with:
           repository: cvlab-stonybrook/TCO
