@@ -110,6 +110,18 @@ def registration(plan, windows):
                     f"Projection check differs at {site}/{t}")
         roster[site] = row
     verify_geometry(roster, windows, pins)
+    replay = read(PUBLIC / "packet_rebuild_replay.json")
+    cohort = replay["cohort_replay"]
+    first = next(iter(roster.values()))
+    require(replay["study"] == STUDY and replay["site"] == first["room"] and all(replay["checks"].values())
+            and replay["receipt_sha256"] == digest(PUBLIC / "packet_receipts" / f"arkitscenes_{first['visit']}.json")
+            and replay["model_npz_sha256"] == first["input_file_sha256"] and replay["reference_npz_sha256"] == first["reference_file_sha256"]
+            and cohort["source_lock_sha256"] == pins["site_lock_sha256"] and cohort["published_roster_sha256"] == pins["source_packets_sha256"]
+            and cohort["all_digests_matched"] and cohort["published_roster_and_receipts_preserved"]
+            and cohort["sites"] == cohort["model_packets"] == cohort["reference_packets"] == cohort["matched_sealed_public_receipts"] == len(roster)
+            and cohort["native_files"] == sum(1 + 3 * len(row["frames"]) for row in roster.values())
+            and cohort["private_files_verified"] == cohort["native_files"] + 2 * len(roster),
+            "Clean input rebuild differs from the published packets")
     return roster, pins
 
 

@@ -6,7 +6,9 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 import hashlib
 import io
+import os
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
@@ -238,11 +240,11 @@ def lock(reg):
                     arkitscenes=domain))
 
 
-def private_source(row, slug):
+def private_source(row, slug, prep):
     trajectory, source = get_trajectory(row["video"])
     if source != row["trajectory_source"] or digest(trajectory) != row["trajectory_sha256"]:
         raise ValueError("Publisher trajectory changed after lock")
-    folder = PREP / "native" / slug
+    folder = prep / "native" / slug
     folder.mkdir(parents=True, exist_ok=True)
     (folder / TRAJECTORY).write_bytes(trajectory)
     hashes, payloads = {}, {}
@@ -286,10 +288,10 @@ def native_reference(depth, high_k, model_k, c2w, raster):
     return xyz, valid, check
 
 
-def build_packet(row, reg):
+def build_packet(row, reg, prep, lock_hash):
     room = f"arkit/{row['visit']}/{row['video']}"
     slug = room.replace("/", "__")
-    payloads, source_hashes, trajectory = private_source(row, slug)
+    payloads, source_hashes, trajectory = private_source(row, slug, prep)
     poses, _ = arkit.parse_trajectory(trajectory.decode("ascii"))
     height, width = reg["raster_hw"]
     raster = width, height
@@ -330,46 +332,90 @@ def build_packet(row, reg):
                   reference_source=reg["reference_source"], raster=[height, width],
                   input_sha256=array_signature(dict(rgb=model["images"], poses=model["extrs"], intrinsics=model["intrs"])),
                   reference_sha256=array_signature(dict(mask=reference["valid_mask"], surface=reference["pointclouds"])),
-                  input_file_sha256=save_npz(PREP / model_file, model),
-                  reference_file_sha256=save_npz(PREP / ref_file, reference),
+                  input_file_sha256=save_npz(prep / model_file, model),
+                  reference_file_sha256=save_npz(prep / ref_file, reference),
                   reference_pixels_per_frame=[c["valid_pixels"] for c in checks])
     fields = ("frames", "site_group", "visit", "video", "site_rank", "site_rank_sha256")
     record.update({field: row[field] for field in fields})
-    verify_fixture_and_packet(PREP, dict(record, raster=list(raster), model_file=model_file,
+    verify_fixture_and_packet(prep, dict(record, raster=list(raster), model_file=model_file,
                                          reference_file=ref_file, model_npz_sha256=record["input_file_sha256"],
                                          reference_npz_sha256=record["reference_file_sha256"],
                                          reference_pixel_checks=checks))
-    receipt = dict(room=record, source_members_sha256=source_hashes, trajectory_sha256=row["trajectory_sha256"],
-                   reference_pixel_checks=checks, source_lock_sha256=sha(LOCK))
-    seal(PUB / "packet_receipts" / f"arkitscenes_{row['visit']}.json", receipt)
-    print("Verified", room, record["reference_pixels_per_frame"], flush=True)
-    return record
+    return dict(room=record, source_members_sha256=source_hashes, trajectory_sha256=row["trajectory_sha256"],
+                reference_pixel_checks=checks, source_lock_sha256=lock_hash)
 
 
-def prepare(reg):
+def private_files(row, receipt):
+    room = receipt["room"]
+    slug = f"arkit__{row['visit']}__{row['video']}"
+    if room["slug"] != slug or receipt["trajectory_sha256"] != row["trajectory_sha256"]:
+        raise ValueError("Packet receipt does not identify the locked source")
+    native = Path("native") / slug
+    expected = {Path("model") / (slug + ".npz"): room["input_file_sha256"],
+                Path("reference") / (slug + ".npz"): room["reference_file_sha256"],
+                native / TRAJECTORY: row["trajectory_sha256"]}
+    for asset in ASSETS:
+        if asset != "lowres_wide":
+            for name in row["members"][asset]:
+                expected[native / asset / Path(name).name] = receipt["source_members_sha256"][asset][name]
+    return expected
+
+
+def missing_private_files(prep, expected):
+    missing = []
+    for relative, checksum in expected.items():
+        path = prep / relative
+        if not path.exists():
+            missing.append(relative)
+        elif not path.is_file() or sha(path) != checksum:
+            raise ValueError(f"Existing private file differs from its receipt: {relative}")
+    return missing
+
+
+def staged_room(row, reg, prep, lock_hash):
+    receipt_path = PUB / "packet_receipts" / f"arkitscenes_{row['visit']}.json"
+    sealed = read(receipt_path) if receipt_path.is_file() else None
+    if sealed is not None:
+        if sealed["source_lock_sha256"] != lock_hash:
+            raise ValueError("Existing packet receipt predates the current lock")
+        if not missing_private_files(prep, private_files(row, sealed)):
+            return sealed["room"]
+
+    prep.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix="faro-rebuild-", dir=prep) as directory:
+        stage = Path(directory)
+        rebuilt = build_packet(row, reg, stage, lock_hash)
+        if sealed is not None and rebuilt != sealed:
+            raise ValueError("Rebuilt packet differs from its sealed public receipt")
+        expected = private_files(row, rebuilt)
+        if missing_private_files(stage, expected):
+            raise ValueError("Rebuild omitted a required private file")
+        for relative in missing_private_files(prep, expected):
+            path = prep / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            try:
+                os.link(stage / relative, path)
+            except FileExistsError:
+                if not path.is_file() or sha(path) != expected[relative]:
+                    raise ValueError(f"Concurrent private file differs from its receipt: {relative}")
+
+    if sealed is None:
+        seal(receipt_path, rebuilt)
+    room = rebuilt["room"]
+    print("Verified", room["room"], room["reference_pixels_per_frame"], flush=True)
+    return room
+
+
+def prepare(reg, prep):
     earlier.prior.require_pushed(LOCK)
     locked = read(LOCK)
     lock_hash = sha(LOCK)
     if (locked["plan_sha256"] != sha(PLAN) or locked["registration_sha256"] != sha(REGISTRATION)
             or locked["exposure_sha256"] != sha(AUDIT)):
         raise ValueError("Source lock dependencies changed")
-    def staged_room(row):
-        receipt_path = PUB / "packet_receipts" / f"arkitscenes_{row['visit']}.json"
-        if receipt_path.exists():
-            receipt = read(receipt_path)
-            if receipt["source_lock_sha256"] != lock_hash:
-                raise ValueError("Existing packet receipt predates the current lock")
-            room = receipt["room"]
-            for folder, field in (("model", "input_file_sha256"), ("reference", "reference_file_sha256")):
-                if sha(PREP / folder / (room["slug"] + ".npz")) != room[field]:
-                    raise ValueError("Existing packet differs from its receipt")
-        else:
-            room = build_packet(row, reg)
-        return room
-
     windows = locked["arkitscenes"]["windows"]
     with ThreadPoolExecutor(max_workers=3) as pool:
-        rooms = list(pool.map(staged_room, windows))
+        rooms = list(pool.map(lambda row: staged_room(row, reg, prep, lock_hash), windows))
     if len(rooms) != reg["sites_per_domain"] or len({r["input_sha256"] for r in rooms}) != len(rooms):
         raise ValueError("Incomplete or duplicate references in prepared roster")
     seal(PACKETS, dict(study=STUDY, rooms=rooms, plan_sha256=sha(PLAN), source_lock_sha256=lock_hash,
@@ -379,13 +425,17 @@ def prepare(reg):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("phase", choices=("lock", "prepare"))
+    parser.add_argument("--prep", type=Path, default=PREP, help="private packet and native source destination")
     args = parser.parse_args()
     for gate in (PLAN, REGISTRATION):
         earlier.prior.require_pushed(gate)
     reg = read(REGISTRATION)
     if reg["source_revision"] != arkit.REVISION:
         raise ValueError("Source revision does not match the registration")
-    (lock if args.phase == "lock" else prepare)(reg)
+    if args.phase == "lock":
+        lock(reg)
+    else:
+        prepare(reg, args.prep)
 
 
 if __name__ == "__main__":
