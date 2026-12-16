@@ -90,7 +90,7 @@ def intervals(sites, roster, plan, primary):
     pooled = aggregate(domains)
     result = {}
     for i, metric in enumerate(plan["endpoints"]):
-        components = {domain: (stdev(math.log(row[i]) for row in rows) / (2 * math.sqrt(len(rows)))) ** 2
+        components = {domain: (stdev(math.log(row[i]) for row in rows) / (len(domains) * math.sqrt(len(rows)))) ** 2
                       for domain, rows in domains.items()}
         se = math.sqrt(math.fsum(components.values()))
         df = se**4 / math.fsum(components[domain] ** 2 / (len(rows) - 1)
@@ -233,7 +233,7 @@ def verify_decision(result, plan, interval):
     verdict["robust_confirmation"] = all(verdict.values())
     verdict["any_site_above_5_pct"] = bool(result["site_events"]["either_error_above_5_pct"])
     verdict["any_seed_pair_above_5_pct"] = bool(result["pair_events"]["either_error_above_5_pct"])
-    match(verdict, result["decision"], "native verdict")
+    match(verdict, result["decision"], "primary verdict")
 
 
 def export_seed_scores(path, evidence, plan, roster):
@@ -269,8 +269,8 @@ def verify_cloud_crosscheck(receipt, evidence, plan, roster):
             and receipt["relative_scale_tolerance"] == scale_tolerance, "Cloud cross-check scope or tolerance differs")
     first_rank = {(row["dataset"], row["room"]): (site, row) for site, row in roster.items() if row["site_rank"] == 1}
     cases = {(row["dataset"], row["room"]): row for row in receipt["sites"]}
-    require(len(cases) == len(receipt["sites"]) == len(first_rank) == 2 and cases.keys() == first_rank.keys(),
-            "Cloud cross-check does not contain both first-rank sites")
+    require(len(cases) == len(receipt["sites"]) == len(first_rank) == len(plan["domains"]) and cases.keys() == first_rank.keys(),
+            "Cloud cross-check does not contain the first-ranked site from every domain")
     offsets = []
     for key, cross in cases.items():
         site, row = first_rank[key]
@@ -310,7 +310,7 @@ def verify_cloud_crosscheck(receipt, evidence, plan, roster):
                         and all(abs(deltas[key]) <= distance_tolerance for key in plan["endpoints"]),
                         f"Cloud cross-check deltas exceed tolerances: {identifier}/{readout}")
                 offsets.append(max(abs(deltas[key]) for key in plan["endpoints"]))
-    require(len(offsets) == receipt["compared_readouts"] == receipt["matched_readouts"] == 8
+    require(len(offsets) == receipt["compared_readouts"] == receipt["matched_readouts"] == 4 * len(first_rank)
             and receipt["matches_all"] is True and max(offsets) == receipt["max_absolute_endpoint_delta_mm"],
             "Cloud cross-check summary does not reproduce")
 

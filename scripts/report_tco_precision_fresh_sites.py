@@ -86,9 +86,9 @@ def average(rows):
     return tuple(map(fmean, columns(rows)))
 
 
-def grouped(rows, roster):
+def grouped(rows, roster, domains):
     return {domain: [values for site, values in rows.items() if roster[site]["dataset"] == domain]
-            for domain in DOMAINS}
+            for domain in domains}
 
 
 def balanced(groups):
@@ -138,7 +138,7 @@ def t_critical(probability, degrees):
 def confidence(groups, center, one_sided):
     result = {}
     for index, metric in enumerate(METRICS):
-        pieces = [variance(site[index] for site in group) / (4 * len(group)) for group in groups.values()]
+        pieces = [variance(site[index] for site in group) / (len(groups)**2 * len(group)) for group in groups.values()]
         total = fmean(pieces) * len(pieces)
         se = math.sqrt(total)
         # Identical observed site effects give a degenerate interval.
@@ -215,7 +215,7 @@ def summarize_pairs(pairs, plan, roster):
             site_logs[site] = average(matched)
         by_site[site] = dict(domain=row["dataset"], matched_seeds=len(matched),
                              change_pct=pct(site_logs[site]) if site in site_logs else None)
-    groups = grouped(site_logs, roster)
+    groups = grouped(site_logs, roster, plan["domains"])
     center = balanced(groups)
     complete = len(site_logs) == len(roster)
 
@@ -231,7 +231,7 @@ def summarize_pairs(pairs, plan, roster):
                        if (site, seed) not in pairs],
         complete_sites=len(site_logs), complete=complete,
         equal_domain_change_pct=pct(center) if center is not None else None,
-        domains={name: dict(complete_sites=len(group), expected_sites=6,
+        domains={name: dict(complete_sites=len(group), expected_sites=plan["sites_per_domain"],
                             change_pct=pct(average(group)) if group else None) for name, group in groups.items()},
         by_site=by_site,
         by_pair=[dict(site=site, seed=seed, change_pct=pct(logs)) for (site, seed), logs in pairs.items()],
@@ -279,7 +279,7 @@ def repeats(get_score, pairs, plan, roster):
                       for site, choices in candidates.items()}
             logs = {site: candidates[site][key] for site, key in chosen.items()}
             endpoint[bound] = dict(
-                change_pct=pct(balanced(grouped(logs, roster)))[index],
+                change_pct=pct(balanced(grouped(logs, roster, plan["domains"])))[index],
                 witness={site: dict(stable="repeat" if stable else "primary", stock="repeat" if stock else "primary")
                          for site, (stable, stock) in chosen.items()},
             )
@@ -289,7 +289,7 @@ def repeats(get_score, pairs, plan, roster):
 
 def analyze(evidence, plan, roster):
     admitted, coverage = admit(evidence, plan, roster)
-    output = dict(study=STUDY, registration_sha256=evidence["registration_sha256"],
+    output = dict(study=plan["study"], registration_sha256=evidence["registration_sha256"],
                   metric_order=list(METRICS), threshold_pct=list(TARGETS), coverage=coverage, readouts={})
     for readout in READOUTS:
         def get(site, seed, role, arm):
@@ -309,16 +309,17 @@ def analyze(evidence, plan, roster):
         summary["vs_frozen"] = {arm: summarize_pairs(rows, plan, roster)[0] for arm, rows in frozen_pairs.items()}
         summary["repeat_sensitivity"] = repeats(get, pairs, plan, roster)
         summary["leave_one_site_out_change_pct"] = {
-            omitted: pct(balanced(grouped({site: row for site, row in site_logs.items() if site != omitted}, roster)))
+            omitted: pct(balanced(grouped({site: row for site, row in site_logs.items() if site != omitted},
+                                          roster, plan["domains"])))
             for omitted in roster
         } if summary["complete"] else None
-        if readout in ("native", "full_supplied_normalized"):
+        if readout in (plan["primary_readout"], plan["key_secondary"]):
             intervals = None
             if summary["complete"]:
-                groups = grouped(site_logs, roster)
-                intervals = confidence(groups, balanced(groups), one_sided=readout == "native")
+                groups = grouped(site_logs, roster, plan["domains"])
+                intervals = confidence(groups, balanced(groups), one_sided=readout == plan["primary_readout"])
             summary["confidence"] = intervals
-        if readout == "native":
+        if readout == plan["primary_readout"]:
             summary["decision"] = decision(summary)
         output["readouts"][readout] = summary
     return output
@@ -358,7 +359,7 @@ def valid_score(score):
 
 def validate_job(identifier, identity, job, row, plan):
     registered = dict(
-        id=identifier, study=STUDY, origin="original", origin_m=[0, 0, 0], model_frame="original",
+        id=identifier, study=plan["study"], origin="original", origin_m=[0, 0, 0], model_frame="original",
         translation_offset_m=0.0, duplicate=identity["role"] == "repeat",
         rank=plan["lora_rank"], steps=0 if identity["role"] == "frozen" else plan["updates"],
         **{key: identity[key] for key in ("role", "arm", "seed")},
@@ -396,7 +397,7 @@ def validate_fit(model, identity, row, plan):
 
 
 def admit(evidence, plan, roster):
-    require(evidence["study"] == STUDY, "Portable evidence has a different study")
+    require(evidence["study"] == plan["study"], "Portable evidence has a different study")
     runs = evidence["runs"]
     require(set(runs) == {identifier for identifier, _ in design(plan, roster)}, "Run identifiers differ")
     admitted, coverage = {}, {}
@@ -541,7 +542,7 @@ def collect(scratch, plan, roster, pins):
         require(all(source["sites"][slug][key] == row[key] for key in (
             "input_sha256", "input_file_sha256", "reference_sha256", "reference_file_sha256",
         )), f"Prepared input or reference changed: {slug}")
-    evidence = dict(study=STUDY, **pins, input_provenance_sha256=digest(provenance_path),
+    evidence = dict(study=plan["study"], **pins, input_provenance_sha256=digest(provenance_path),
                     launch_commit=source["launch_commit"], model_image=source["image"],
                     checkpoint_sha256=source["checkpoint_sha256"], upstream=source["upstream"],
                     upstream_export_patch_sha256=source["upstream_export_patch_sha256"],

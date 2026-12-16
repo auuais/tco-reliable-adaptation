@@ -28,14 +28,18 @@ def site_label(site, domain):
 
 
 def plot(summary, output):
-    native = summary["readouts"]["native"]
-    sites = native["by_site"]
-    positions = {site: index + (0.6 if row["domain"] == "arkitscenes" else 0)
+    primary = next(name for name, row in summary["readouts"].items() if "decision" in row)
+    sites = summary["readouts"][primary]["by_site"]
+    separate_domains = len({row["domain"] for row in sites.values()}) > 1
+    positions = {site: index + (0.6 if separate_domains and row["domain"] == "arkitscenes" else 0)
                  for index, (site, row) in enumerate(sites.items())}
+    readouts = READOUTS if primary == "native" else (
+        ("full_supplied_normalized", "Supplied cameras and normalized depth · primary"),
+        ("native", "Native reconstruction · secondary"))
     pooled = max(positions.values()) + 1.1
     repeat = pooled + 0.85
     fig, axes = plt.subplots(2, 2, figsize=(13.1, 12.4), sharex="col", sharey=True, facecolor="white")
-    for row_id, (readout, title) in enumerate(READOUTS):
+    for row_id, (readout, title) in enumerate(readouts):
         panel = summary["readouts"][readout]
         for metric_id, (metric, label) in enumerate(zip(summary["metric_order"], ("Accuracy error", "Completeness error"))):
             ax = axes[row_id, metric_id]
@@ -62,10 +66,12 @@ def plot(summary, output):
                 ax.hlines(repeat, lo, hi, color="#72568a", lw=1.8, zorder=4)
                 ax.vlines((lo, hi), repeat - 0.13, repeat + 0.13, color="#72568a", lw=1.3, zorder=4)
             ax.axvline(0, color="#697881", lw=0.9)
-            if readout == "native":
+            if readout == primary:
                 ax.axvline(summary["threshold_pct"][metric_id], color="#8c8791", lw=1, ls="--")
             ax.axhline(pooled - 0.56, color="#bdc5cb", lw=0.65)
-            ax.axhline((positions[list(sites)[5]] + positions[list(sites)[6]]) / 2, color="#d4dbe0", lw=0.7)
+            for left, right in zip(sites, list(sites)[1:]):
+                if sites[left]["domain"] != sites[right]["domain"]:
+                    ax.axhline((positions[left] + positions[right]) / 2, color="#d4dbe0", lw=0.7)
             ax.grid(axis="x", color="#dee4e8", lw=0.7)
             ax.set_axisbelow(True)
             for side in ("left", "right", "top"):
@@ -76,12 +82,12 @@ def plot(summary, output):
             ax.tick_params(axis="x", labelsize=9)
             if row_id == 0:
                 ax.set_title(label, color=INK, fontsize=12, loc="left", fontweight="bold", pad=8)
-            if row_id == len(READOUTS) - 1:
+            if row_id == len(readouts) - 1:
                 ax.set_xlabel("Change relative to stock TCO10", color=INK, fontsize=9.5)
         fig.text(0.20, 0.900 if row_id == 0 else 0.490, title, color=INK, fontsize=12.5, weight="bold")
     axes[0, 0].set_yticks([*positions.values(), pooled, repeat])
     axes[0, 0].set_yticklabels([*(site_label(site, row["domain"]) for site, row in sites.items()),
-                               "Equal-domain mean", "Seed-7 execution range"])
+                               "Equal-domain mean" if separate_domains else "Twelve-site mean", "Seed-7 execution range"])
     axes[0, 0].set_ylim(repeat + 0.55, -0.55)
     handles = [Line2D([0], [0], color=color, marker=marker, lw=0, markersize=5, label=f"Seed {seed}")
                for seed, (color, marker, _) in SEEDS.items()]
@@ -90,11 +96,12 @@ def plot(summary, output):
         Line2D([0], [0], color=INK, lw=1.6, label="95% site-level interval"),
         Line2D([0], [0], color="#72568a", lw=1.6, label="Observed repeat substitutions"),
     ]
-    fig.text(0.05, 0.971, "Camera precision on 12 fresh sites", fontsize=20, weight="bold", color=INK)
+    headline = "Camera precision on 12 fresh sites" if separate_domains else "TCO10 precision on 12 independently scanned sites"
+    fig.text(0.05, 0.971, headline, fontsize=20, weight="bold", color=INK)
     fig.text(0.05, 0.947, "Paired error changes at the original camera origin · Lower errors are better",
              fontsize=10.5, color="#44545f")
     fig.legend(handles=handles, loc="lower left", bbox_to_anchor=(0.043, 0.043), ncol=6, frameon=False, fontsize=8.5)
-    fig.text(0.05, 0.032, "Dashed lines mark the native targets. The secondary interval is descriptive.",
+    fig.text(0.05, 0.032, "Dashed lines mark the primary targets. The secondary interval is descriptive.",
              fontsize=9, color="#44545f")
     fig.subplots_adjust(left=0.20, right=0.97, top=0.867, bottom=0.109, wspace=0.14, hspace=0.24)
     output.parent.mkdir(exist_ok=True, parents=True)
