@@ -93,7 +93,7 @@ def arm_scores(site, record, fits, plan):
     require(record["frozen_job_id"] == frozen_id and record["frozen_receipt_sha256"] == frozen["model_receipt_sha256"]
             and record["frozen_prediction_sha256"] == frozen["model"]["predictions_sha256"]
             and record["cpu_image"] == plan["image"] and record["torch_scorer_sources"] == fits["score_source_files"]
-            and record["bridge_scorer_sha256"] == hashlib.sha256(
+            and record["bridge_scorer_sha256"] == record["worker_source_sha256"] == hashlib.sha256(
                 SOURCE_SCRIPT.read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
             f"Bridge worker or frozen anchor differs at {site}")
     wrapped = {"cpu_image", "raw_score_sha256", "torch_scorer_sources", "bridge_scorer_sha256"}

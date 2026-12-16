@@ -30,9 +30,10 @@ jobs:
           python -B -S scripts/report_tco_precision_fresh_sites.py check
           python -B -S scripts/check_tco_precision_fresh_sites.py --crosscheck results/tco_precision_fresh_sites_v1/cloud_crosscheck.json --csv "$RUNNER_TEMP/fresh_paired_scores.csv"
           cmp "$RUNNER_TEMP/fresh_paired_scores.csv" results/tco_precision_fresh_sites_v1/paired_scores.csv
-      - name: Verify prospective independent Faro scans, shared support and camera geometry
+      - name: Replay the supplied-camera TCO10 comparison against independent Faro scans
         run: |
-          python -B -S scripts/report_tco_precision_independent_scans.py packets
+          python -B -S scripts/report_tco_precision_independent_scans.py check --crosscheck results/tco_precision_independent_scans_v1/cloud_crosscheck.json --csv "$RUNNER_TEMP/faro_paired_scores.csv"
+          cmp "$RUNNER_TEMP/faro_paired_scores.csv" results/tco_precision_independent_scans_v1/paired_scores.csv
           python -B -S scripts/check_tco_independent_scan_bridge.py sources
       - name: Replay the CPU analysis of depth-triggered sites
         run: |

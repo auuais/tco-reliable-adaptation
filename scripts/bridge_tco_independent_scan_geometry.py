@@ -20,6 +20,10 @@ from verify_tco_independent_scan_geometry import (file_sha, load_depth, pinhole,
                                                   trajectory, world_to_camera)
 
 
+def worker_source_sha():
+    return hashlib.sha256(Path(__file__).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
 def write_json(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     partial = path.with_suffix(".partial")
@@ -190,7 +194,7 @@ def score(args):
         rows.append(dict(arm=arm, seed=seed, job_id=task["id"], prediction_sha256=prediction_sha,
                          model_receipt_sha256=job["receipt_sha256"],
                          normalization=normalization, scores=scores))
-    return dict(bridge=receipt, frozen_job_id=frozen_job["id"],
+    return dict(bridge=receipt, worker_source_sha256=worker_source_sha(), frozen_job_id=frozen_job["id"],
                 frozen_receipt_sha256=spec["frozen"]["receipt_sha256"],
                 frozen_prediction_sha256=anchor["prediction_sha256"],
                 frozen_depth_to_rig_scale=scale, frozen_scale_unavailable=scale_unavailable, scores=rows)
@@ -321,9 +325,11 @@ def study(args):
         subprocess.run(command, check=True, timeout=900)
         private_score = private / score_name
         result = json.loads(private_score.read_text(encoding="utf-8"))
+        if result["worker_source_sha256"] != worker_source_sha():
+            raise ValueError("CPU bridge worker source differs from the launcher")
         result.update(cpu_image=plan["image"], raw_score_sha256=file_sha(private_score),
                       torch_scorer_sources=score_sources,
-                      bridge_scorer_sha256=hashlib.sha256(Path(__file__).read_bytes().replace(b"\r\n", b"\n")).hexdigest())
+                      bridge_scorer_sha256=worker_source_sha())
         if args.replay:
             comparisons = []
             for replay in result["scores"]:

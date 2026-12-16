@@ -78,8 +78,8 @@ def plot(summary, output):
                 ax.spines[side].set_visible(False)
             ax.spines["bottom"].set_color("#bdc5cb")
             ax.tick_params(axis="y", length=0, labelsize=8.5)
-            ax.xaxis.set_major_formatter(PercentFormatter(xmax=100))
-            ax.tick_params(axis="x", labelsize=9)
+            ax.xaxis.set_major_formatter(PercentFormatter(xmax=100, decimals=None if separate_domains else 0))
+            ax.tick_params(axis="x", labelsize=9, labelbottom=not separate_domains or row_id == len(readouts) - 1)
             if row_id == 0:
                 ax.set_title(label, color=INK, fontsize=12, loc="left", fontweight="bold", pad=8)
             if row_id == len(readouts) - 1:
@@ -87,7 +87,8 @@ def plot(summary, output):
         fig.text(0.20, 0.900 if row_id == 0 else 0.490, title, color=INK, fontsize=12.5, weight="bold")
     axes[0, 0].set_yticks([*positions.values(), pooled, repeat])
     axes[0, 0].set_yticklabels([*(site_label(site, row["domain"]) for site, row in sites.items()),
-                               "Equal-domain mean" if separate_domains else "Twelve-site mean", "Seed-7 execution range"])
+                               "Equal-domain mean" if separate_domains else "Twelve-site mean",
+                               "Seed-7 execution range" if separate_domains else "Pooled range across repeats"])
     axes[0, 0].set_ylim(repeat + 0.55, -0.55)
     handles = [Line2D([0], [0], color=color, marker=marker, lw=0, markersize=5, label=f"Seed {seed}")
                for seed, (color, marker, _) in SEEDS.items()]
