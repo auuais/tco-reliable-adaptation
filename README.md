@@ -1,5 +1,7 @@
 # Reliable test-time adaptation for 3D reconstruction
 
+**Independent laser-scan confirmation, 17 December 2026.** With supplied cameras on 12 fresh real sites, the TCO10 camera-precision fix changed Faro accuracy error by **−1.11%** and completeness error by **+2.93%** relative to stock TCO10. It missed the preregistered 5% accuracy improvement. Both methods improved on frozen VGGT. [Independent scan results](results/tco_precision_independent_scans_v1/README.md) · [Earlier fresh-site experiment](results/tco_precision_fresh_sites_v1/README.md)
+
 **Coordinate-invariance experiment, 16 December 2026.** On four selected sites and three seeds, stabilizing TCO10's camera arithmetic reduced native accuracy and completeness errors by **6.12% and 6.65%**. Scoring depth with common supplied cameras and normalized scale gave **+0.70% and +0.43%**. All 56 local fits and scores are included. [Results, gradient controls and independent replay](results/tco_coordinate_invariance_v1/README.md)
 
 **Research audit, 16 December 2026.** [What does adaptation add once both methods have cameras?](results/research_audit_2026_12_16/README.md) Reconciles the 18 official recordings, the six-dataset A40 benchmark, the 3080 efficiency studies and the latest camera and depth decisions. Includes a correction to the interpretation of three ARKitScenes pilot windows.

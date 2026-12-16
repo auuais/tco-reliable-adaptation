@@ -34,7 +34,7 @@ jobs:
         run: |
           python -B -S scripts/report_tco_precision_independent_scans.py check --crosscheck results/tco_precision_independent_scans_v1/cloud_crosscheck.json --csv "$RUNNER_TEMP/faro_paired_scores.csv"
           cmp "$RUNNER_TEMP/faro_paired_scores.csv" results/tco_precision_independent_scans_v1/paired_scores.csv
-          python -B -S scripts/check_tco_independent_scan_bridge.py sources
+          python -B -S scripts/check_tco_independent_scan_bridge.py check
       - name: Replay the CPU analysis of depth-triggered sites
         run: |
           python -B scripts/analyze_tco_depth_trigger_outcomes.py --output "$RUNNER_TEMP/trigger_outcomes.json"
