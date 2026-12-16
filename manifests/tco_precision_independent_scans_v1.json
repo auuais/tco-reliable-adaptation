@@ -1,0 +1,127 @@
+{
+  "study": "tco_precision_independent_scans_v1",
+  "protocol": "docs/TCO_PRECISION_INDEPENDENT_SCANS.md",
+  "baseline_commit": "b46627c40e0fc7713879b678a679c1e5f1405384",
+  "historical_manifest": "manifests/tco_precision_fresh_sites_v1.json",
+  "site_lock": "manifests/tco_precision_independent_scans_v1_sites.json",
+  "source_packets": "results/tco_precision_independent_scans_v1/fresh_packets.json",
+  "upstream": "65387333877723cf99086f7f29089379dd50c59a",
+  "image": "sha256:541dd1e09a32b8da7851929e73810882415aa30967b0ae2acd5473c9cf5ec3f1",
+  "checkpoint_sha256": "f164acf60724910d8fe1578bb499d800850c7bb0948db7555c413f9fbe60467e",
+  "gpu": "NVIDIA GeForce RTX 3080",
+  "model_allocator_cap_mib": 8960,
+  "first_attempt_seconds": 210,
+  "recovery_seconds": [
+    1800,
+    3600
+  ],
+  "views": 5,
+  "raster_hw": [
+    392,
+    518
+  ],
+  "updates": 10,
+  "rate": 0.0003,
+  "lora_rank": 4,
+  "lora_alpha": 16,
+  "seeds": [
+    7,
+    17,
+    42
+  ],
+  "arms": [
+    "stock",
+    "stable"
+  ],
+  "origin_m": [
+    0,
+    0,
+    0
+  ],
+  "domains": [
+    "arkitscenes"
+  ],
+  "sites_per_domain": 12,
+  "source_splits": {
+    "arkitscenes": "Validation"
+  },
+  "site_hash_prefix": "tco_precision_independent_scans_v1",
+  "primary_fits": 72,
+  "repeat": {
+    "seed": 7,
+    "arms": [
+      "stock",
+      "stable"
+    ],
+    "sites": "all",
+    "fits": 24
+  },
+  "frozen_fits": 12,
+  "primary_readout": "full_supplied_normalized",
+  "key_secondary": "native",
+  "readouts": [
+    "native",
+    "full_supplied_normalized",
+    "full_supplied_frozen_scale",
+    "full_supplied_raw"
+  ],
+  "endpoints": [
+    "accuracy_mm",
+    "completeness_mm"
+  ],
+  "thresholds": {
+    "accuracy_error_percent": -5,
+    "completeness_error_percent": 5
+  },
+  "domain_weights": {
+    "arkitscenes": 1
+  },
+  "confidence_level": 0.95,
+  "runpod_usd": 0,
+  "source_revision": "474aaa83d7b1c9080619d8485de2d7c885c01fc5",
+  "reference_source": "publisher_faro_mesh_rendered_axial_depth",
+  "source_selection": {
+    "site_group": "connected publisher visit / shared laser scan IDs",
+    "group_ranking": "SHA256(study|arkitscenes|decimal_site_group)",
+    "window_strides": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "baseline_m": [
+      0.05,
+      0.75
+    ],
+    "dense_max_adjacent_gap_ms": 350,
+    "max_pose_bracket_ms": 150,
+    "frame_calibration_join": "exact rounded millisecond across lowres_wide, lowres_wide_intrinsics, highres_depth and wide_intrinsics",
+    "pose_interpolation": "exact W2C when available; otherwise C2W center linear and shortest SO(3) slerp between timestamp brackets, no extrapolation"
+  },
+  "reference_protocol": {
+    "type": "stationary Faro Focus S70 independently acquired surface, publisher view-aligned axial depth",
+    "native_depth_hw": [
+      1440,
+      1920
+    ],
+    "native_input_hw": [
+      192,
+      256
+    ],
+    "valid_depth_mm": [
+      200,
+      10000
+    ],
+    "source_sampling": "nearest native Faro pixel along model pixel's calibrated optical ray; floor(x+0.5)",
+    "invalid_policy": "retain holes, no filling; keep sites and report any missing readouts"
+  },
+  "analysis": {
+    "unit": "distinct physical site",
+    "seed_pool": "mean log ratios",
+    "site_pool": "equal weight",
+    "confidence": "site Student t, df=n-1; two-sided 95% and one-sided 95% upper bounds",
+    "minimum_complete_sites_for_confirmatory_claim": 12,
+    "decision": "both point targets, both upper bounds, every single-site omission and all 4^12 primary/repeat seed-7 choices",
+    "secondary_bridge": "descriptive fixed supplied rig, device LiDAR and Faro evaluated on identical sparse model pixels, primary fits only; missing device data never changes recruitment or primary scores"
+  }
+}
