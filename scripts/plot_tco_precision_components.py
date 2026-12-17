@@ -7,11 +7,11 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
-from matplotlib.ticker import PercentFormatter
+from matplotlib.ticker import MultipleLocator, PercentFormatter
 
 from report_tco_precision_components import CONTROLS, HYBRIDS, PUBLIC, SEEDS, SITES, read
 
-LABELS = {"target_only": "Target only", "pose_only": "Pose consumer only", "stock": "stock", "stable": "full fix"}
+LABELS = {"target_only": "Target only", "pose_only": "Pose decode/loss only", "stock": "stock", "stable": "full fix"}
 STYLES = {7: ("#11796e", "o", -0.19), 17: ("#365f99", "s", -0.06), 42: ("#a45125", "^", 0.07)}
 INK = "#172733"
 
@@ -44,14 +44,16 @@ def plot(summary, output):
             ax.spines["bottom"].set_color("#b9c6ce")
             ax.set(yticks=range(5), yticklabels=[site.split("__")[1] for site in SITES] + ["Equal-site mean"],
                    ylim=(4.48, -.52), xlabel=f"{metric} change")
-            ax.xaxis.set_major_formatter(PercentFormatter(xmax=100))
+            ax.xaxis.set_major_locator(MultipleLocator(10))
+            ax.xaxis.set_major_formatter(PercentFormatter(xmax=100, decimals=0))
             ax.tick_params(axis="y", length=0)
             if i == 0:
                 ax.set_title(f"{LABELS[arm]} vs {LABELS[control]}", loc="left", color=INK, fontsize=11, fontweight="bold")
     handles = [Line2D([], [], color=color, marker=marker, linestyle="", label=f"Seed {seed}")
                for seed, (color, marker, _) in STYLES.items()]
     handles += [Line2D([], [], color=INK, marker="D", linestyle="", label="Geometric mean"),
-                Line2D([], [], color="#80558b", label="Range across seed-7 control substitutions")]
+                Line2D([], [], color="#80558b", label="Range across seed-7 control substitutions"),
+                Line2D([], [], color="#80558b", linestyle="--", label="Completeness limit vs stock")]
     fig.suptitle("Faro geometry with supplied cameras and normalized depth", fontsize=15, color=INK, fontweight="bold")
     fig.legend(handles=handles, loc="outside lower center", ncol=len(handles), frameon=False)
     fig.savefig(output, dpi=180)

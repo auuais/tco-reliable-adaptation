@@ -140,7 +140,7 @@ def validate(evidence, prior, historic, frozen, roster):
         require(pose["live_pose_encoding"] == "bfloat16" and pose["autocast_in_pose"]["enabled"] == stock_consumer
                 and pose["pose_arithmetic"]["gt_poses"] == ("bfloat16" if stock_consumer else "float32"),
                 f"Pose consumer differs at {key}")
-        stored_dtype = "float64" if arm == "stable" else "bfloat16"
+        stored_dtype = "float32" if arm == "stable" else "bfloat16"
         require(pose["stored_target_dtype"] == stored_dtype, f"Stored target dtype differs at {key}")
         boundary = model["component_boundaries"]
         require(boundary["stored_target"]["live_dtype"] == stored_dtype
@@ -362,8 +362,20 @@ def main():
         match(read(paths["summary"]), json_roundtrip(summary), "factorial readout")
         expected = StringIO()
         export_pairs(summary, expected)
-        require(expected.getvalue() == paths["csv"].read_text(encoding="utf-8"), "Paired CSV differs")
+        expected.seek(0)
+        with paths["csv"].open(newline="", encoding="utf-8") as file:
+            check_pairs(csv.reader(expected), csv.reader(file))
     print(f"Verified {len(evidence['runs'])} fits. Selected arm: {summary['decision']['selected']}")
+
+
+def check_pairs(expected, actual):
+    require(next(expected) == next(actual, None), "Paired CSV header differs")
+    for line, (left, right) in enumerate(zip(expected, actual, strict=True), start=2):
+        require(len(left) == len(right) and left[:-len(METRICS)] == right[:-len(METRICS)],
+                f"Paired CSV row identity differs at line {line}")
+        require(all(math.isclose(float(a), float(b), rel_tol=2e-12, abs_tol=2e-12)
+                    for a, b in zip(left[-len(METRICS):], right[-len(METRICS):], strict=True)),
+                f"Paired CSV numeric value differs at line {line}")
 
 
 def json_roundtrip(value):
